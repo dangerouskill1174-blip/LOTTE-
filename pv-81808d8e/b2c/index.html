@@ -518,6 +518,9 @@ html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pre
 @media print{body.v9p>*:not(#v9print){display:none!important}body.v9p #v9print{display:block}body.v9p{background:#fff}#v9print .oq svg{width:84px;height:84px}}
 .v9.l{font-size:110%}.v9.l .v9line,.v9.l .v9say{font-size:20px}
 .v9.xl .v9line,.v9.xl .v9say{font-size:22px}
+.v9lib{padding-bottom:0;max-width:none}
+.libov .v9lib .v9line{font-size:20px}
+div.v9oc{cursor:default}
 </style>
 </head>
 <body>
@@ -2132,22 +2135,39 @@ function stGreet() {
 
 /* ----- 유니트 ----- */
 function unitSeg(t) { return '<div class="v9units" role="group" aria-label="견본 유니트">' + uorder().map(function (x) { var n = likes9(x).length; return '<button type="button" data-a="v9unit" data-v="' + x + '" class="' + (x === t ? 'on' : '') + '">' + x + (n ? '<i>' + n + '</i>' : V().seen.indexOf(x) >= 0 ? '<i class="ck">✓</i>' : '') + '</button>'; }).join('') + '</div>'; }
-function stUnit() {
-  var v = V(), t = curType(); if (v.ex === t) return stExit(t);
-  var rt = route9(t), i = Math.max(0, Math.min(v.ui, rt.length - 1)), sp = rt[i], sc = (SCR[t] || {})[sp.k] || { s: '', q: '', o: [], x: null }, tf = (TF[t] || {})[sp.k], mk = v.lk[t + '|' + sp.k];
-  var dots = rt.map(function (p, j) { return '<button type="button" class="v9dot ' + (j === i ? 'cur' : j < i ? 'past' : '') + '" style="left:' + p.x + '%;top:' + p.y + '%" data-a="v9sp" data-v="' + j + '" aria-label="' + esc(spn(p.k)) + '"><i></i></button>'; }).join('');
-  var lab = '<span class="v9here" style="left:' + Math.min(78, Math.max(4, sp.x - 8)) + '%;top:' + (sp.y > 30 ? sp.y - 17 : sp.y + 7) + '%">지금 여기 · ' + esc(spShort(sp.k)) + '</span>';
+/* 유니트 한 화면 · 새 상담(visit) · 현장 자료(lib) · 고객 화면(cust) 공용 */
+function unitCore(t, i0, o) {
+  var v = V(), rt = route9(t), i = Math.max(0, Math.min(i0, rt.length - 1)), sp = rt[i], sc = (SCR[t] || {})[sp.k] || { s: '', q: '', o: [], x: null }, tf = (TF[t] || {})[sp.k], mk = v.lk[t + '|' + sp.k], vis = o.mode === 'visit', cust = o.mode === 'cust', G = o.go;
+  var dots = rt.map(function (p, j) { return '<button type="button" class="v9dot ' + (j === i ? 'cur' : j < i ? 'past' : '') + '" style="left:' + p.x + '%;top:' + p.y + '%" data-a="' + G + '" data-v="' + j + '" aria-label="' + esc(spn(p.k)) + '"><i></i></button>'; }).join('');
+  var lab = '<span class="v9here" style="left:' + Math.min(78, Math.max(4, sp.x - 8)) + '%;top:' + (sp.y > 30 ? sp.y - 17 : sp.y + 7) + '%">' + (cust ? '' : '지금 여기 · ') + esc(spShort(sp.k)) + '</span>';
   var plan = '<div class="v9plan"><img src="' + AG + 'fp-' + t + '.jpg" alt="' + t + ' 평면도">' + dots + lab + '</div>';
   var ops = (sc.o || []).map(function (id) { return optOf(id, t); }).filter(Boolean), sel = optSel(t);
-  var opt = ops.length ? '<div class="v9opt"><p><b>오해 막는 한 줄 ·</b> 견본주택에는 유상옵션이 함께 설치돼 있어요. 아래는 공고 옵션 품목이에요.</p>' + ops.map(function (o) { var on = sel.indexOf(o.id) >= 0; return '<button type="button" class="v9oc' + (on ? ' on' : '') + '" data-a="v9opt" data-v="' + o.id + '" data-t="' + t + '"><span><b>' + esc(o.n) + '</b><small>' + esc(o.d) + '</small></span><em>' + manw(o.price) + (on ? ' · 담음 ✓' : ' · + 견적에 담기') + '</em></button>'; }).join('') + '</div>' : '';
-  var cons = sc.x ? '<details class="v9cons"><summary>고객이 아쉬운 점을 물으면 <span>›</span></summary><p class="v9cq">“' + esc(sc.x[0]) + '”</p><p>' + esc(sc.x[1]) + '</p><p class="v9fine">인정 → 이유 → 대안 순서로 · 단점을 감추지 않습니다</p></details>' : '';
-  var prev = i > 0 ? '<button class="btn s v9nav" data-a="v9sp" data-v="' + (i - 1) + '">‹ ' + esc(spShort(rt[i - 1].k)) + '</button>' : '<button class="btn s v9nav" disabled>‹ 처음</button>';
-  var next = i < rt.length - 1 ? '<button class="btn p v9nav" data-a="v9sp" data-v="' + (i + 1) + '">' + esc(spShort(rt[i + 1].k)) + ' ›</button>' : '<button class="btn p v9nav" data-a="v9exit">' + t + ' 다 봤어요 ›</button>';
-  var sheet = '<section class="v9sheet" aria-label="지금 공간 설명"><div class="v9h"><h2>' + esc(spn(sp.k)) + '</h2><span class="v9n">' + (i + 1) + ' / ' + rt.length + '</span></div>' + (tf ? '<p class="v9tf">' + ic('check') + ' ' + esc(tf) + '</p>' : '') + '<p class="v9line">“' + esc(sc.s) + '”</p>' + (sc.q ? '<div class="v9qbox"><b>이렇게 여쭤보세요</b>“' + esc(sc.q) + '”</div>' : '') + opt +
-    '<div class="v9like"><button type="button" class="' + (mk === 's' ? 'on' : '') + '" data-a="v9lk" data-v="s" aria-pressed="' + (mk === 's') + '">♥ 좋다고 하심</button><button type="button" class="o' + (mk === 'o' ? ' on' : '') + '" data-a="v9lk" data-v="o" aria-pressed="' + (mk === 'o') + '">♡ 반응 보임</button></div>' + cons + '<div class="v9navs">' + prev + next + '</div></section>';
-  var others = '<details class="v9more"><summary>견본이 없는 타입 (84B · 84D · 84E · 113B)</summary>' + Object.keys(NOSHOW).map(function (k) { return '<p><b>' + k + '</b> · ' + esc(NOSHOW[k]) + '</p>'; }).join('') + '</details>';
-  return '<div class="v9h"><span class="v9k">견본 유니트 · ' + t + ' · ' + esc((TYPE[t] || '').split(' (')[0]) + '</span>' + badge() + '</div>' + unitSeg(t) + '<div class="v9ug"><div>' + plan + others + '</div>' + sheet + '</div>';
+  var opt = !ops.length ? '' : vis ? '<div class="v9opt"><p><b>오해 막는 한 줄 ·</b> 견본주택에는 유상옵션이 함께 설치돼 있어요. 아래는 공고 옵션 품목이에요.</p>' + ops.map(function (x) { var on = sel.indexOf(x.id) >= 0; return '<button type="button" class="v9oc' + (on ? ' on' : '') + '" data-a="v9opt" data-v="' + x.id + '" data-t="' + t + '"><span><b>' + esc(x.n) + '</b><small>' + esc(x.d) + '</small></span><em>' + manw(x.price) + (on ? ' · 담음 ✓' : ' · + 견적에 담기') + '</em></button>'; }).join('') + '</div>'
+    : '<div class="v9opt"><p>' + (cust ? '이 공간의 유상옵션 (입주자모집공고 금액)' : '<b>오해 막는 한 줄 ·</b> 견본주택에는 유상옵션이 함께 설치돼 있어요.') + '</p>' + ops.map(function (x) { return '<div class="v9oc"><span><b>' + esc(x.n) + '</b><small>' + esc(x.d) + '</small></span><em>' + manw(x.price) + '</em></div>'; }).join('') + '</div>';
+  var cons = sc.x && !cust ? '<details class="v9cons"><summary>고객이 아쉬운 점을 물으면 <span>›</span></summary><p class="v9cq">“' + esc(sc.x[0]) + '”</p><p>' + esc(sc.x[1]) + '</p><p class="v9fine">인정 → 이유 → 대안 순서로 · 단점을 감추지 않습니다</p></details>' : '';
+  var prev = i > 0 ? '<button class="btn s v9nav" data-a="' + G + '" data-v="' + (i - 1) + '">‹ ' + esc(spShort(rt[i - 1].k)) + '</button>' : '<button class="btn s v9nav" disabled>‹ 처음</button>';
+  var next = i < rt.length - 1 ? '<button class="btn p v9nav" data-a="' + G + '" data-v="' + (i + 1) + '">' + esc(spShort(rt[i + 1].k)) + ' ›</button>' : (o.end || '<button class="btn p v9nav" disabled>마지막 공간</button>');
+  var like = vis ? '<div class="v9like"><button type="button" class="' + (mk === 's' ? 'on' : '') + '" data-a="v9lk" data-v="s" aria-pressed="' + (mk === 's') + '">♥ 좋다고 하심</button><button type="button" class="o' + (mk === 'o' ? ' on' : '') + '" data-a="v9lk" data-v="o" aria-pressed="' + (mk === 'o') + '">♡ 반응 보임</button></div>' : '';
+  var line = cust ? '<p class="v9line">' + esc(sc.s) + '</p>' : '<p class="v9k" style="margin-bottom:-4px">이렇게 말해 보세요</p><p class="v9line">“' + esc(sc.s) + '”</p>';
+  var sheet = '<section class="v9sheet" aria-label="지금 공간 설명"><div class="v9h"><h2>' + esc(spn(sp.k)) + '</h2><span class="v9n">' + (i + 1) + ' / ' + rt.length + '</span></div>' + (tf ? '<p class="v9tf">' + ic('check') + ' ' + esc(tf) + '</p>' : '') + line + (sc.q && !cust ? '<div class="v9qbox"><b>이렇게 여쭤보세요</b>“' + esc(sc.q) + '”</div>' : '') + opt + like + cons + '<div class="v9navs">' + prev + next + '</div>' + (o.foot || '') + '</section>';
+  return '<div class="v9ug"><div>' + plan + (o.side || '') + '</div>' + sheet + '</div>';
 }
+function noshowBox(t) { return '<div class="v9ug"><div><div class="v9plan"><img src="' + AG + 'fp-' + t + '.jpg" alt="' + t + ' 평면도"></div></div><section class="v9sheet"><div class="v9h"><h2>' + t + ' · 견본 없음</h2></div><p class="v9tf">' + esc((TYPE[t] || '').split(' (')[0]) + '</p><p class="v9line">“' + esc(NOSHOW[t] || '') + '”</p><p class="v9fine">비슷한 견본 유니트를 같이 보여 주시고, 평면 차이는 평면도로 짚어 주세요.</p></section></div>'; }
+var NOSHOW_T = ['84B', '84D', '84E', '113B'];
+function stUnit() {
+  var v = V(), t = curType(); if (v.ex === t) return stExit(t);
+  var others = '<details class="v9more"><summary>견본이 없는 타입 (84B · 84D · 84E · 113B)</summary>' + Object.keys(NOSHOW).map(function (k) { return '<p><b>' + k + '</b> · ' + esc(NOSHOW[k]) + '</p>'; }).join('') + '</details>';
+  return '<div class="v9h"><span class="v9k">견본 유니트 · ' + t + ' · ' + esc((TYPE[t] || '').split(' (')[0]) + '</span>' + badge() + '</div>' + unitSeg(t) + '<div style="margin-top:10px">' + unitCore(t, v.ui, { mode: 'visit', go: 'v9sp', end: '<button class="btn p v9nav" data-a="v9exit">' + t + ' 다 봤어요 ›</button>', side: others }) + '</div>';
+}
+/* 현장 자료 · 유니트 투어 (상담 준비 · 고객에게 크게 보여주기) */
+var _tTour9 = tTour;
+tTour = function (mode) {
+  if (isGY()) return _tTour9(mode);
+  var T = S.tour || (S.tour = { type: '84A', i: 0 }), t = T.type, cust = mode === 'cust';
+  var seg = '<div class="v9units" role="group" aria-label="견본 유니트">' + VUNITS.map(function (x) { return '<button type="button" data-a="tourtype" data-v="' + x + '" class="' + (x === t ? 'on' : '') + '">' + x + '</button>'; }).join('') + '</div><div class="v9chips sm" style="margin-top:8px"><span class="v9k" style="align-self:center;margin-right:2px">견본 없음</span>' + NOSHOW_T.map(function (x) { return '<button type="button" data-a="tourtype" data-v="' + x + '" class="' + (x === t ? 'on' : '') + '">' + x + '</button>'; }).join('') + '</div>';
+  var body = SCR[t] ? unitCore(t, T.i, { mode: cust ? 'cust' : 'lib', go: 'tourgo', foot: cust ? '' : '<button class="btn s2 v9mid" data-a="libov" data-v="tour">고객에게 크게 보여주기</button>' }) : noshowBox(t);
+  return '<div class="v9 v9lib">' + (cust ? '<h1 class="lt">' + t + ' 유니트</h1>' : '<p class="v9k">' + t + ' · ' + esc((TYPE[t] || '').split(' (')[0]) + (cust ? '' : ' · 견본 동선 순서 · 점을 눌러 공간 이동') + '</p>') + seg + '<div style="margin-top:10px">' + body + '</div></div>';
+};
 function seenBefore(t) { var v = V(), j = v.seen.indexOf(t); return v.seen.slice(0, j < 0 ? v.seen.length : j).filter(function (x) { return x !== t; }); }
 function stExit(t) {
   var v = V(), rt = route9(t), prevs = seenBefore(t), pt = prevs[prevs.length - 1], pl = pt ? likes9(pt).sort(function (a, b) { return a.m === 's' ? -1 : 1; })[0] : null, e2 = EXIT2[t] || ['kitchen', 'living'];
@@ -2388,6 +2408,21 @@ sideNav = function () {
     '<button type="button" class="sbi" data-a="sbmore" aria-expanded="' + open + '">' + ic('more') + '<span>더보기 ' + (open ? '▴' : '▾') + '</span></button>' + (open ? it('perf', 'card', '내 실적 · 정산') + it('more', 'bell', '공지 · 운영') + ((S.persona === 'lead' || myMembers().length) ? it('team', 'users', '우리 팀') : '') : '') + '</nav>';
 };
 H.sbmore = function () { S.sbMore = !S.sbMore; render(); };
+/* 현장 자료 카드 · 동 · 호에도 ‘이렇게 말해 보세요’ 한마디 */
+var LSAY = {
+  'loc-train': LST[0].s, 'loc-school': LST[1].s, 'loc-life': LST[2].s, 'loc-dev': LST[3].s,
+  'loc-gate': '단지 기준으로 보시면 상동역 1번 출구가 북서쪽 모서리에 있어요. 걸어서는 북측 보행출입구로 바로 역까지 가시고, 차는 서쪽 27M 도로나 남쪽 30M 도로로 드나들어요.',
+  'cx-over': '지하 8층부터 지상 49층까지 7개 동, 1,859세대 대단지예요. 입주는 2032년 3월 예정이에요. 조감도는 CG라 실제와 조금 다를 수 있어요.',
+  'cx-dong': '101 · 107동은 상동역 쪽, 102 · 106동은 단지 가운데 정원 옆, 103 · 104 · 105동은 남쪽 어린이공원 쪽이에요. 어떻게 생활하시느냐에 따라 맞는 동이 달라요.',
+  'cx-comm': '운동하시는 분은 107동 옆 스포츠클럽, 아이 있는 집은 106동 어린이집 · 에듀클럽, 손님 오실 때는 103동 3층 게스트하우스를 쓰시면 돼요.',
+  'cx-land': '단지 안에 테마 테라스가 네 곳 있고, 남쪽으로 약 1.7천 평 어린이공원이 붙어 있어요. 아이랑 멀리 안 나가도 놀 곳이 많아요.',
+  'cx-park': '주차면이 일부 경차면을 빼고 다 넓은 광폭으로 계획돼 있어요(브리핑 자료). 문콕 걱정이 덜하실 거예요.',
+  'm-price': '같은 라인이라도 층 구간마다 분양가가 달라요. 높이를 더 보실지, 그 차이를 옵션이나 자금 여유로 두실지 같이 비교해 보세요.',
+  'm-pay': '계약하시는 날은 1,000만 원만 준비하시면 되고, 계약금 나머지는 30일 안에 내시면 돼요. 중도금 60%는 공사 중에 여섯 번, 잔금 35%는 입주할 때예요.',
+  'm-bal': '발코니 확장은 전 세대 무상이고 세대창고도 드려요. 돈이 더 드는 건 고르시는 유상옵션뿐이에요.'
+};
+var _libCard9 = libCard; libCard = function (x, mode) { var h = _libCard9(x, mode), s = LSAY[x.id]; if (!s || isGY()) return h; return h.replace('</h2>', '</h2>' + (mode === 'cust' ? '<p class="v9p" style="font-size:19px;margin-top:8px">' + esc(s) + '</p>' : say9(s))); };
+var _tDongHo9 = tDongHo; tDongHo = function (mode) { var h = _tDongHo9(mode); if (isGY()) return h; var q = dhState(), s = DST[q.d.dong]; return h.replace('<div class="plan">', (mode === 'cust' ? '<p class="v9p" style="font-size:18px">' + esc(s.s) + '</p>' : say9(s.s, q.d.dong + '동 이야기 · 이렇게 말해 보세요')) + '<div class="plan">'); };
 
 function refreshKeep() { var b = document.querySelector('[data-a=keep]'); if (!b) return; var cp = S.cp, ok = cp.name.trim().length >= 2 && cp.ok && cp.req; b.disabled = !ok; b.textContent = ok ? '담당자에게 확인 요청 보내기' : '성함 · 본인 확인 · [필수] 동의 후 누를 수 있어요'; }
 (function () { var t = 0, el = null; function up() { clearTimeout(t); if (el) el.classList.remove('down'); el = null; }
