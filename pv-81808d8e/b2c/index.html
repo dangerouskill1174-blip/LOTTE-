@@ -224,6 +224,16 @@ label.ck.on{border-color:var(--navy);background:var(--navy-s)}
 .drow span{color:var(--muted)}.drow b{text-align:right}
 .must{font-weight:800;color:#7A2E1F;font-size:.92em;margin-top:6px}
 .cv.xl .must,.cv.l .must{font-size:1em}
+.rvb{background:#FBF3E2;border:1px solid #E8D3A5;border-radius:14px;padding:10px 12px;margin-bottom:12px}
+.rrow{padding:10px 0;border-bottom:1px solid var(--line);gap:10px}
+.lnk{border:0;background:none;color:var(--navy);text-decoration:underline;font:inherit;padding:0;cursor:pointer;min-height:32px}
+.bad{color:#B3261E}
+.amb{color:#9A6B00}
+.fam{font-size:1.1em;line-height:1.6}
+.prom{background:var(--navy);color:#fff;border:0}
+.prom .btn.s{background:rgba(255,255,255,.12);color:#fff}
+.big2{font-size:22px;font-weight:900;margin-top:6px}
+.altb{margin-top:10px}
 .bubble{background:#EAF3EE;border-radius:14px 14px 14px 4px;padding:12px;margin-top:8px;font-size:14px;line-height:1.5;word-break:break-all}
 .snapbar{max-width:460px;margin:14px auto 0;border-style:dashed}
 .b2bs{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:800;color:var(--sub,#5B6474)}
@@ -255,7 +265,7 @@ label.ck.on{border-color:var(--navy);background:var(--navy-s)}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">B2C 시연판 v2.6</span><b>디어 상담 데스크</b><small>상동 기본 · 고양 추가 · 개인 구독 상담사용 · 가상 고객</small></div>
+    <div class="brand"><span class="tag">B2C 시연판 v2.7</span><b>디어 상담 데스크</b><small>상동 기본 · 고양 추가 · 개인 구독 상담사용 · 가상 고객</small></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -278,7 +288,7 @@ label.ck.on{border-color:var(--navy);background:var(--navy-s)}
 <details class="card rv" id="review">
 <summary>📝 검토자용 설명 (다른 AI · 동료 검토용 · v2.2에서 바뀐 것과 화면 구성을 글로 정리)</summary>
 <p class="sub">열쇠 없이 누구나 여는 <b>B2C(직원 · 팀장) 시연판</b>입니다. 고객 이름 · 번호 · 수수료 · <b>현황판(남은 호실)</b>은 모두 가상입니다. 분양가 · 납부 일정 · 동 · 라인 · 층 구간은 입주자모집공고(2026.08.14) 공급금액표에서 옮긴 값입니다. 위쪽 ‘🎬 시연 장면’에 합격 장면 5개가 바로 열리게 되어 있습니다.</p>
-<h3>v2.6에서 바뀐 것</h3><ul><li><b>개인 구독자 홈</b>: 첫 버튼 ‘새 고객 상담 시작’, 아래 ‘이전 상담 이어보기’ · ‘오늘 바뀐 현장 자료’. 업무 개시 체크인 · 수칙 · 워킹 순번 · 동시 알림은 접힌 ‘현장 도입(B2B) 기능’으로 옮김. 상담 전 필수 단계 없음.</li><li><b>담당자 회신 루프(서버 없이)</b>: 결과지 맨 앞 ‘문자로 문의’ · ‘전화하기’. 고객 본인 문자 앱이 열리고 후보 · 결과지 링크가 미리 적혀 결과지에 적힌 담당자 번호로만 갑니다. 디어는 고객 이름 · 번호를 받지 않습니다. 상담사가 받은 링크를 태블릿에서 열면 ‘이 결과지로 이어서 상담’ → 내 기록에 ‘재문의’ 1건. 다른 상담사는 이어받을 수 없음.</li><li>이름 · 번호 입력 ‘확인 요청’은 베타에서 꺼 둠(운영판 연결 · 처리자 · 위탁 확정 뒤). 결과지 링크로 연 휴대폰에서는 보이지 않음.</li><li><b>정산 표현</b>: 직접 계약 · 대리 응대(또는 팀원 계약) · 지급 예정을 따로 셈. 대리 응대 행에 ‘원 담당 강태오 / 응대 홍길동 / 수수료 배분 확인 중’. 청구서는 B2B로 접음.</li><li>결과지 보내기 전 확인 줄(현장 · 담당자 · 후보). 추천 설명은 ‘고객에게 보일 설명’(링크에 들어감)과 ‘내 메모’(비공개 · 링크 제외)로 분리.</li><li><b>현장 자료 오류 신고</b>: ‘이 정보가 달라요’ 한 번 → 현장 자료 담당 확인 · 반영 → 이 현장 상담사 모두 같은 기준 시각(시연은 한 브라우저 안, 실제 공유는 운영판). ‘현장 운영자’ → ‘현장 자료 담당’.</li><li>팀 연결: 혼자 → 첫 팀원 초대 → 수락 → 첫 요약 도착(예전 고객 · 연락처는 안 넘어옴). 장면 17 · 18 · 19.</li></ul><h3>v2.5에서 바뀐 것</h3><ul><li><b>상담별 결과지 링크</b>: QR · 링크에 현장 · 담당자(이름 · 시연 번호) · 단계 · 후보 · 최종 선호 · 이유 · 안내 당시 금액 · 기준 시각이 담겨 다른 휴대폰에서도 그대로 열립니다. 고객 이름 · 번호는 들어가지 않습니다(운영판은 같은 자리를 발급 토큰으로 바꿈).</li><li>마지막 버튼 · 기준 표시가 단계마다 다름: 청약 = 공고 기준일 · ‘이 타입 청약 준비 문의’ · 공고 원문 보기, 당첨 = 계약 서류 · 납부 일정 문의, 예비 · 무순위 = 일정 문의, 선착순 = 호실 확인 시각 · 이 호실 가능 여부 문의.</li><li>‘1순위’는 청약에서만. 고객이 담은 집은 ‘후보 ① ② ③’, 청약 관심은 ‘관심 층대’.</li><li>고양 청약 첫 화면: 고른 타입 + 오늘 기준 가장 가까운 일정 + 공고 원문 버튼, 나머지는 펼쳐 보기.</li><li><b>각개팀 구조</b>: 위 ‘누구로’에서 각개 팀장 · 옆 각개 팀장 · 팀 있는 팀장 · 그 팀원 · 현장 자료 담당. 공유 = 공지 · 공급 조건 · 현황, 개인 = 고객 · 결과지 · 실적 · 수수료. 옆 팀장끼리는 서로 안 보입니다.</li><li><b>내 실적 · 정산</b>: 계약 1건 = 직원분 · 팀장분 두 항목(+합계), 적용 기준 · 받는 사람 · 기준일. 대신 응대는 ‘배분 확인 중’. 같은 계약 두 번 집계 없음. 금액은 시연 가상.</li><li>팀원 초대: 수락한 때부터 요약만 공유, 예전 기록은 안 넘어감. 팀장은 팀원 체크인 · 근무 시간을 못 보고 지시 · 평가 기능 없음(‘보고’ 대신 ‘상담 요약 공유’).</li><li>단계 · 분양률 · 현황판 · 현장 공지는 현장 자료 담당만 바꿉니다. 각개 팀장은 ‘내 차례 알림’만(현장 순번 연결은 B2B).</li><li>법률 검토 목록 추가: 상담사 이동 · 퇴사 때 고객 기록 처리, 공유 해제 때 이미 공유된 요약 처리.</li></ul><h3>v2.4에서 바뀐 것</h3><ul><li>현장 두 곳: 상동역 롯데캐슬 시그니처(기본 · 선착순 중기) + 고양 한신더휴 퍼스트원(최초 청약 → 당첨 · 정당계약). 고양은 공개 입주자모집공고(2026.11.19) 원문의 공급금액표 · 납부 일정 · 청약 일정 · 규제 사항만 옮긴 상담 예시이며 사업주체와 무관. 위쪽 ‘상동 / 고양’으로 바꾸면 가격 · 일정 · 팀 · 담당자 번호 · 결과지가 모두 그 현장 것으로 바뀜.</li><li>자료가 부족한 현장: 모형 사진 · 배치도가 없으면 동 · 호 도식으로 대신하고, 현황판이 없는 청약 단계에서는 선착순 단계를 잠금. 현장 자료 상태표(있음 · 대조 필요 · 없음 → 대체 화면).</li><li>팀장 현황판 검토: 바뀐 층 구간과 그 후보를 담은 진행 중 상담 수를 보고 반영 → 팀원 패드에 기준 시각 표시.</li><li>추천 이유는 두 후보가 실제로 다른 점에서만(같은 장점은 공통 줄에 한 번), ‘오늘 무엇부터’에 따라 질문 순서가 바뀜, 태블릿에서도 가장 마음에 든 후보가 맨 위, 결과 전달을 열람만 · 결과지만 저장 · 확인 요청으로 구분해 팀장 보고에 남김.</li></ul><h3>v2.3에서 바뀐 것</h3><ul><li>“두 집” 대신 “예산에 맞는 두 후보 구간”: 현황판은 층 구간 단위로만 확인하고, 개별 호실은 상담사가 ‘호실 확인’으로 호수 · 확인 시각을 남겼을 때만 “○동 ○호 · 상담사 확인 시각 · 실시간 계약으로 바뀔 수 있음”으로 표시.</li><li>고객 조건에 맞는 확인된 층 구간 0곳 = 현황 확인 요청 · 참고 가격 따로 / 1곳 = 조건 충족표(✓ △ ✕ ?)와 더 확인할 것 / 2곳 이상 = 성격이 다른 두 후보(예산이 가장 가벼운 구간 + 두 번째 조건에 가장 맞는 구간)를 차이 한 문장과 함께 비교.</li><li>팀장 표는 “확인된 층 구간 N개 / 확인 필요 M개”로 단위 표시, 세부 타입 예외(예: 84D만 확인 필요).</li><li>고객 결과지는 “가장 마음에 든 집 / 함께 비교한 집”(순위 표현 없음), 처음 순위 → 최종 선호 이력은 팀장 보고에만.</li><li>디자인: 고객과 같이 보기 위쪽 한 줄(현장명 · 단계 · 글자 크기 · 메모 · 메뉴), 아래 버튼은 다음에 볼 것 이름, 비교는 같은 항목 순서로 다른 것만 굵게, 모형은 밝게 · 동 보기 버튼 · 얇은 윤곽과 층 띠 · 바로 아래 “이 후보가 가장 마음에 들어요”, 금액은 항목 왼쪽 · 금액 오른쪽 세 줄(줄바꿈 없음), 색 역할(네이비 = 다음 행동 · 금색 = 차이와 모형 위치 · 초록 = 고객이 고름 · 빨강 = 경고), 고객용 버튼은 선 아이콘.</li></ul><h3>v2.2 핵심 · 상담 단계 6개</h3>
+<h3>v2.7에서 바뀐 것</h3><ul><li><b>상담 기록 하나로</b>: 상담 건 · 방문 회차 · 원담당 · 실제 응대자 · 다음 방문 약속을 따로 저장. 결과지 링크와 같은 내용이라 홈에서 열든 문자 링크로 열든 같은 기록. 이 태블릿 브라우저에 보관(새로고침 · 다음 날에도 남음, 이름 · 번호 없음).</li><li>홈 ‘최근 상담’: 시각 · 타입 · 최종 후보 · 별칭(자동 제안, 결과지엔 안 들어감). 고객 이름은 홈에 안 보임.</li><li><b>지난 상담 카드</b>: 맨 위 ‘지난번 약속’(1차 다음 확인 → 주 버튼) + ‘오늘은 다른 내용 보기’ 5개. ‘지난 상담 당시 · 지금’(당시 금액 · 지금, 당시 확인 · 최근 확인 · 확인 필요). 특정 호실 계약 여부는 1차에 그 호실을 확인했을 때만.</li><li>회차: 보기만 하면 열람, 재방문 버튼을 누를 때 회차 생성 · 같은 방문 다시 열기는 같은 회차. ‘이어간 상담’ 집계(이 기기 기준). 1차 결과지는 그대로 열림. 옛 링크는 ‘날짜 · n차 상담 결과’로, 같은 기기에 더 최근 기록이 있을 때만 알림.</li><li>다른 집: 기준(지난 최종 선호) + 대안 한 곳, ‘후보에 담기’ → n차 추가 표시. 대안이 없으면 예산 바꾸기 · 다른 층 · 동 보기. 조건 변경: 지난 조건 보여 주고 바뀐 것만, 후보별 ✓/✕. 가족 3분 요약.</li><li>고양: 발표일 뒤에는 “청약 결과를 확인하셨나요?” → 당첨 · 예비 · 미선정 · 미확인(고객이 고름). 시연 날짜 바꾸기 표시.</li><li>상담 마칠 때 다음 방문 약속(선택) · 약속 건만 ‘내 폰에도 보관’ 안내. 다른 기기로 옮기기 QR.</li></ul><h3>v2.6에서 바뀐 것</h3><ul><li><b>개인 구독자 홈</b>: 첫 버튼 ‘새 고객 상담 시작’, 아래 ‘이전 상담 이어보기’ · ‘오늘 바뀐 현장 자료’. 업무 개시 체크인 · 수칙 · 워킹 순번 · 동시 알림은 접힌 ‘현장 도입(B2B) 기능’으로 옮김. 상담 전 필수 단계 없음.</li><li><b>담당자 회신 루프(서버 없이)</b>: 결과지 맨 앞 ‘문자로 문의’ · ‘전화하기’. 고객 본인 문자 앱이 열리고 후보 · 결과지 링크가 미리 적혀 결과지에 적힌 담당자 번호로만 갑니다. 디어는 고객 이름 · 번호를 받지 않습니다. 상담사가 받은 링크를 태블릿에서 열면 ‘이 결과지로 이어서 상담’ → 내 기록에 ‘재문의’ 1건. 다른 상담사는 이어받을 수 없음.</li><li>이름 · 번호 입력 ‘확인 요청’은 베타에서 꺼 둠(운영판 연결 · 처리자 · 위탁 확정 뒤). 결과지 링크로 연 휴대폰에서는 보이지 않음.</li><li><b>정산 표현</b>: 직접 계약 · 대리 응대(또는 팀원 계약) · 지급 예정을 따로 셈. 대리 응대 행에 ‘원 담당 강태오 / 응대 홍길동 / 수수료 배분 확인 중’. 청구서는 B2B로 접음.</li><li>결과지 보내기 전 확인 줄(현장 · 담당자 · 후보). 추천 설명은 ‘고객에게 보일 설명’(링크에 들어감)과 ‘내 메모’(비공개 · 링크 제외)로 분리.</li><li><b>현장 자료 오류 신고</b>: ‘이 정보가 달라요’ 한 번 → 현장 자료 담당 확인 · 반영 → 이 현장 상담사 모두 같은 기준 시각(시연은 한 브라우저 안, 실제 공유는 운영판). ‘현장 운영자’ → ‘현장 자료 담당’.</li><li>팀 연결: 혼자 → 첫 팀원 초대 → 수락 → 첫 요약 도착(예전 고객 · 연락처는 안 넘어옴). 장면 17 · 18 · 19.</li></ul><h3>v2.5에서 바뀐 것</h3><ul><li><b>상담별 결과지 링크</b>: QR · 링크에 현장 · 담당자(이름 · 시연 번호) · 단계 · 후보 · 최종 선호 · 이유 · 안내 당시 금액 · 기준 시각이 담겨 다른 휴대폰에서도 그대로 열립니다. 고객 이름 · 번호는 들어가지 않습니다(운영판은 같은 자리를 발급 토큰으로 바꿈).</li><li>마지막 버튼 · 기준 표시가 단계마다 다름: 청약 = 공고 기준일 · ‘이 타입 청약 준비 문의’ · 공고 원문 보기, 당첨 = 계약 서류 · 납부 일정 문의, 예비 · 무순위 = 일정 문의, 선착순 = 호실 확인 시각 · 이 호실 가능 여부 문의.</li><li>‘1순위’는 청약에서만. 고객이 담은 집은 ‘후보 ① ② ③’, 청약 관심은 ‘관심 층대’.</li><li>고양 청약 첫 화면: 고른 타입 + 오늘 기준 가장 가까운 일정 + 공고 원문 버튼, 나머지는 펼쳐 보기.</li><li><b>각개팀 구조</b>: 위 ‘누구로’에서 각개 팀장 · 옆 각개 팀장 · 팀 있는 팀장 · 그 팀원 · 현장 자료 담당. 공유 = 공지 · 공급 조건 · 현황, 개인 = 고객 · 결과지 · 실적 · 수수료. 옆 팀장끼리는 서로 안 보입니다.</li><li><b>내 실적 · 정산</b>: 계약 1건 = 직원분 · 팀장분 두 항목(+합계), 적용 기준 · 받는 사람 · 기준일. 대신 응대는 ‘배분 확인 중’. 같은 계약 두 번 집계 없음. 금액은 시연 가상.</li><li>팀원 초대: 수락한 때부터 요약만 공유, 예전 기록은 안 넘어감. 팀장은 팀원 체크인 · 근무 시간을 못 보고 지시 · 평가 기능 없음(‘보고’ 대신 ‘상담 요약 공유’).</li><li>단계 · 분양률 · 현황판 · 현장 공지는 현장 자료 담당만 바꿉니다. 각개 팀장은 ‘내 차례 알림’만(현장 순번 연결은 B2B).</li><li>법률 검토 목록 추가: 상담사 이동 · 퇴사 때 고객 기록 처리, 공유 해제 때 이미 공유된 요약 처리.</li></ul><h3>v2.4에서 바뀐 것</h3><ul><li>현장 두 곳: 상동역 롯데캐슬 시그니처(기본 · 선착순 중기) + 고양 한신더휴 퍼스트원(최초 청약 → 당첨 · 정당계약). 고양은 공개 입주자모집공고(2026.11.19) 원문의 공급금액표 · 납부 일정 · 청약 일정 · 규제 사항만 옮긴 상담 예시이며 사업주체와 무관. 위쪽 ‘상동 / 고양’으로 바꾸면 가격 · 일정 · 팀 · 담당자 번호 · 결과지가 모두 그 현장 것으로 바뀜.</li><li>자료가 부족한 현장: 모형 사진 · 배치도가 없으면 동 · 호 도식으로 대신하고, 현황판이 없는 청약 단계에서는 선착순 단계를 잠금. 현장 자료 상태표(있음 · 대조 필요 · 없음 → 대체 화면).</li><li>팀장 현황판 검토: 바뀐 층 구간과 그 후보를 담은 진행 중 상담 수를 보고 반영 → 팀원 패드에 기준 시각 표시.</li><li>추천 이유는 두 후보가 실제로 다른 점에서만(같은 장점은 공통 줄에 한 번), ‘오늘 무엇부터’에 따라 질문 순서가 바뀜, 태블릿에서도 가장 마음에 든 후보가 맨 위, 결과 전달을 열람만 · 결과지만 저장 · 확인 요청으로 구분해 팀장 보고에 남김.</li></ul><h3>v2.3에서 바뀐 것</h3><ul><li>“두 집” 대신 “예산에 맞는 두 후보 구간”: 현황판은 층 구간 단위로만 확인하고, 개별 호실은 상담사가 ‘호실 확인’으로 호수 · 확인 시각을 남겼을 때만 “○동 ○호 · 상담사 확인 시각 · 실시간 계약으로 바뀔 수 있음”으로 표시.</li><li>고객 조건에 맞는 확인된 층 구간 0곳 = 현황 확인 요청 · 참고 가격 따로 / 1곳 = 조건 충족표(✓ △ ✕ ?)와 더 확인할 것 / 2곳 이상 = 성격이 다른 두 후보(예산이 가장 가벼운 구간 + 두 번째 조건에 가장 맞는 구간)를 차이 한 문장과 함께 비교.</li><li>팀장 표는 “확인된 층 구간 N개 / 확인 필요 M개”로 단위 표시, 세부 타입 예외(예: 84D만 확인 필요).</li><li>고객 결과지는 “가장 마음에 든 집 / 함께 비교한 집”(순위 표현 없음), 처음 순위 → 최종 선호 이력은 팀장 보고에만.</li><li>디자인: 고객과 같이 보기 위쪽 한 줄(현장명 · 단계 · 글자 크기 · 메모 · 메뉴), 아래 버튼은 다음에 볼 것 이름, 비교는 같은 항목 순서로 다른 것만 굵게, 모형은 밝게 · 동 보기 버튼 · 얇은 윤곽과 층 띠 · 바로 아래 “이 후보가 가장 마음에 들어요”, 금액은 항목 왼쪽 · 금액 오른쪽 세 줄(줄바꿈 없음), 색 역할(네이비 = 다음 행동 · 금색 = 차이와 모형 위치 · 초록 = 고객이 고름 · 빨강 = 경고), 고객용 버튼은 선 아이콘.</li></ul><h3>v2.2 핵심 · 상담 단계 6개</h3>
 <ul><li>① 최초 청약 ② 당첨 · 정당계약 ③ 예비 · 무순위(들어가면 ‘예비입주자 안내’ / ‘무순위 공고 안내’ 두 갈래) ④ 선착순 초기(30% 미만) ⑤ 선착순 중기(30~80%) ⑥ 선착순 후기 · 마감(80% 이상). 구간값은 팀장이 현장별로 바꿈.</li>
 <li>⑤ 중기는 버튼 하나지만 분양률에 따라 안에서 자동 3구간: 30~50% 기준 찾기 · 50~70% 후보 간 차이 비교 · 70~80% 남은 후보 적합성 확인. 첫 질문 · 먼저 띄울 화면 · 마무리 멘트가 바뀜.</li>
 <li>분양률은 브리핑만 정하고, <b>무엇을 할 수 있는지(호실 담기 · 진행 요청)</b>는 타입별 공급 상태(절차 안내만 / 동 · 호 지정 가능 / 확인 필요)가 정함. ①~③에서는 호실 담기 · 추천 · 진행 요청이 잠기고 관심 층대 저장만 됨.</li>
@@ -412,7 +422,7 @@ function pad(n) { return String(n).padStart(2, '0'); }
 function stamp(d) { d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
 function hm() { var d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
 function dayStr(off) { var d = new Date(NOW.getTime() - off * 864e5); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-function newC() { return { step: 1, src: '', intent: '', fam: '', area: '', budget: '', prio: [], typeF: '', showAll: false, third: false, dong: '103', ho: 6, cands: [], likes: [], fav: '', favWhy: [], next: [], rec: null, qr: 'wait', start: '', qrAt: '', win: { dong: '', ho: '', band: '' }, recheck: null, flag: '', pay: '', held: {}, focus: '', ph: '' }; }
+function newC() { return { step: 1, src: '', intent: '', fam: '', area: '', budget: '', prio: [], typeF: '', showAll: false, third: false, dong: '103', ho: 6, cands: [], likes: [], fav: '', favWhy: [], next: [], rec: null, qr: 'wait', start: '', qrAt: '', win: { dong: '', ho: '', band: '' }, recheck: null, flag: '', pay: '', held: {}, focus: '', ph: '', recId: '', vid: '', n: 1, revisit: '', added: [], owner: null, prevFav: '', prev: null }; }
 function newCp() { return { open: false, purpose: '계약 가능 여부', name: '', tel: '', sent: false, ok: false, req: false, promo: false, ad: false, sms: false, kakao: false, call: false, done: null, err: '' }; }
 var S = {
   view: 'tablet', role: 'lead', persona: 'solo', tab: 'today', rule: false, checkin: null, route: '', qOpen: false,
@@ -642,7 +652,7 @@ function gyProc(k) {
 }
 function gyPhone() {
   var c = S.c, e = eff(), u = me(), tel = u.tel.replace(/\D/g, ''), k = e.k;
-  var hd = '<div class="card" style="background:var(--navy);color:#fff;border:0"><span class="chip" style="background:rgba(255,255,255,.15);color:#fff">이름 · 번호가 없는 결과지</span><h2 style="font-size:24px;margin-top:8px">' + (k === 'win' ? '계약 준비 결과지' : '청약 안내 결과지') + '</h2><p style="color:#C9D3E3">' + esc(ORG.site) + ' · ' + (S.snapAt ? '안내 ' + esc(S.snapAt) : stamp()) + '</p><p style="color:#C9D3E3;font-size:12px;margin-top:4px">' + esc(GY.note) + '</p></div>';
+  var hd = '<div class="card" style="background:var(--navy);color:#fff;border:0"><span class="chip" style="background:rgba(255,255,255,.15);color:#fff">이름 · 번호가 없는 결과지</span><h2 style="font-size:24px;margin-top:8px">' + (k === 'win' ? '계약 준비 결과지' : '청약 안내 결과지') + '</h2><p style="color:#C9D3E3">' + esc(ORG.site) + ' · ' + (S.snapAt ? '안내 ' + esc(S.snapAt) + (S.snapObj && S.snapObj.n ? ' · ' + S.snapObj.n + '차 상담 결과' : '') : stamp()) + '</p><p style="color:#C9D3E3;font-size:12px;margin-top:4px">' + esc(GY.note) + '</p></div>';
   var agent = '<div class="card agent"><p class="k">담당 상담사</p><div class="between" style="margin-top:4px"><b style="font-size:20px">' + esc(who(u)) + '</b><span class="mini won">' + u.tel + ' (시연용)</span></div><div class="grid2" style="margin-top:8px"><a class="btn p" href="tel:' + tel + '">' + ic('phone') + ' 전화하기</a><a class="btn s" href="' + smsHref(tel, smsBody(askLabel())) + '">' + ic('msg') + ' 문자로 질문</a></div><p class="fine" style="margin-top:6px">상담사 본인 번호입니다 · 현장 대표번호가 아닙니다</p></div>';
   var h;
   if (k === 'win') { var pk = gyWinPick(), w = c.win;
@@ -704,7 +714,7 @@ function side() {
   var order = fav ? [c.fav].concat(list.filter(function (k) { return k !== c.fav; })) : list;
   return '<aside class="card side" style="position:sticky;top:16px"><div class="between"><h3>' + (e.proc ? '관심 층대' : '우리 집 후보') + '</h3><span class="chip">' + list.length + '/3</span></div>' +
     (c.area || c.budget ? '<p class="sub" style="margin-top:6px">' + [c.area && c.area !== '아직' ? c.area + '㎡' : '', c.budget].filter(Boolean).map(esc).join(' · ') + '</p>' : '') + (c.prio.length ? '<div class="row" style="margin-top:6px">' + c.prio.map(function (p) { return '<span class="chip n">' + esc(p) + '</span>'; }).join('') + '</div>' : '') +
-    (order.length ? order.map(function (k, i) { var u = unit(k), f = fav && k === c.fav; return '<div class="cand ' + (f ? 'fav' : '') + '"><div class="between">' + (fav ? (f ? '<span class="chip ok">' + ic('check') + ' 가장 마음에 든 후보</span>' : '<span class="chip">함께 비교</span>') : '<span class="chip n">후보 ' + CIRC[i] + '</span>') + '</div><p style="font-weight:800;margin-top:4px">' + esc(u.label) + '</p><p class="won" style="font-weight:900;color:var(--navy)">' + won(u.price) + '</p></div>'; }).join('') : '<p class="sub" style="margin-top:10px">' + (e.proc ? '관심 층대를 저장하면 여기에 나옵니다.' : '마음에 드는 후보를 담으면 여기에 나옵니다.') + '</p>') + '</aside>';
+    (order.length ? order.map(function (k, i) { var u = unit(k), f = fav && k === c.fav; return '<div class="cand ' + (f ? 'fav' : '') + '"><div class="between">' + (fav ? (f ? '<span class="chip ok">' + ic('check') + ' 가장 마음에 든 후보</span>' : '<span class="chip">함께 비교</span>') : '<span class="chip n">후보 ' + CIRC[i] + '</span>' + (S.c.added && S.c.added.indexOf(k) >= 0 ? '<span class="chip gd">' + S.c.n + '차 추가</span>' : '')) + '</div><p style="font-weight:800;margin-top:4px">' + esc(u.label) + '</p><p class="won" style="font-weight:900;color:var(--navy)">' + won(u.price) + '</p></div>'; }).join('') : '<p class="sub" style="margin-top:10px">' + (e.proc ? '관심 층대를 저장하면 여기에 나옵니다.' : '마음에 드는 후보를 담으면 여기에 나옵니다.') + '</p>') + '</aside>';
 }
 function diffWhy(a, b, crit) {
   var w = [];
@@ -768,10 +778,10 @@ function wonW(v) { return v.toLocaleString('ko-KR') + '원'; }
 function vTablet() {
   var u = me(), tabs = [['today', '🏠', '내 상담'], ['cust', '📋', '내 고객'], ['more', '📌', '현장 자료'], ['perf', '💰', '내 실적 · 정산']];
   if (S.persona === 'lead' || myMembers().length) tabs.push(['team', '👥', '우리 팀']);
-  if (!tabs.some(function (t) { return t[0] === S.tab; })) S.tab = 'today';
+  if (S.tab !== 'rec' && !tabs.some(function (t) { return t[0] === S.tab; })) S.tab = 'today';
   var head = '<section class="card"><div class="row"><span class="chip n">' + esc(ORG.site) + '</span>' + (S.checkin ? '<span class="chip ok">● 업무 개시 체크인 (B2B)</span>' : '') + stageChip() + '</div><h1 style="font-size:24px;margin-top:8px">' + esc(who(u)) + '님, 안녕하세요</h1><p class="sub">' + esc(modeOf(u)) + (isGY() ? ' · ' + esc(GY.note) : '') + '</p>' +
     '<div class="tabs" style="grid-template-columns:repeat(' + tabs.length + ',minmax(0,1fr))">' + tabs.map(function (t) { return '<button data-a="tab" data-v="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '"><span>' + t[1] + '</span>' + t[2] + '</button>'; }).join('') + '</div></section>';
-  var b = S.tab === 'cust' ? tCust() : S.tab === 'perf' ? tPerf() : S.tab === 'more' ? tMore() : S.tab === 'team' ? tTeam() : tHome();
+  var b = S.tab === 'rec' ? tRec() : S.tab === 'cust' ? tCust() : S.tab === 'perf' ? tPerf() : S.tab === 'more' ? tMore() : S.tab === 'team' ? tTeam() : tHome();
   return head + '<div style="margin-top:14px">' + b + '</div>';
 }
 function tToday2() {
@@ -799,25 +809,6 @@ function gyProcSub() {
 }
 function b64e(s) { return btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 function b64d(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return decodeURIComponent(escape(atob(s))); }
-function snapLink() {
-  var c = S.c, u = me(), e = eff(), p = {};
-  c.cands.concat(c.likes).forEach(function (k) { p[k] = unit(k).price; }); if (c.rec) p[c.rec.key] = c.rec.price;
-  var o = { v: 1, s: S.sid, k: e.k, a: [u.title, u.name, u.tel], at: stamp(), p: p,
-    c: { ar: c.area, bu: c.budget, ca: c.cands, li: c.likes, fa: c.fav, fw: c.favWhy.map(function (x) { return FAVWHY.indexOf(x); }), nx: c.next.map(function (x) { return NEXTS.indexOf(x); }), wi: c.win, hd: c.held, fl: c.flag, ch: c.recheck && c.recheck.changed || '',
-      rc: c.rec ? { k: c.rec.key, f: c.rec.floor, h: c.rec.hosu, r: c.rec.reasons.map(function (x) { return REASONS.indexOf(x); }), n: (c.rec.note || '').slice(0, 60), t: c.rec.at } : null } };
-  return base() + '#r=' + b64e(JSON.stringify(o));
-}
-function loadSnap(h) {
-  var o; try { o = JSON.parse(b64d(h.slice(2))); } catch (x) { return false; }
-  if (!o || !o.c) return false;
-  if (o.s === 'GY') switchSite('GY');
-  var k = o.k; if (k === 'pre' || k === 'nos') { S.stage = 'res'; S.resPath = k; } else if (k === 'm1' || k === 'm2' || k === 'm3') { S.stage = 'm'; var v = { m1: 40, m2: 60, m3: 75 }[k]; S.rate = { lo: v, hi: v, src: S.rate.src, at: S.rate.at }; } else S.stage = k;
-  S.auto = false;
-  var c = S.c, d = o.c; c.area = d.ar || ''; c.budget = d.bu || ''; c.cands = d.ca || []; c.likes = d.li || []; c.fav = d.fa || ''; c.favWhy = (d.fw || []).map(function (i) { return FAVWHY[i]; }).filter(Boolean); c.next = (d.nx || []).map(function (i) { return NEXTS[i]; }).filter(Boolean); if (d.wi) c.win = d.wi; c.held = d.hd || {}; c.flag = d.fl || ''; if (d.ch) c.recheck = { at: '', changed: d.ch }; c.qr = 'open';
-  S.snapPrice = o.p || {}; S.snapAgent = { title: o.a[0], name: o.a[1], tel: o.a[2] }; S.snapAt = o.at; S.snapHash = '#' + h; S.view = 'phone';
-  if (d.rc) { var u = unit(d.rc.k); c.rec = { key: d.rc.k, dong: u.l.dong, type: u.l.type, floor: d.rc.f, hosu: d.rc.h, price: u.price, reasons: (d.rc.r || []).map(function (i) { return REASONS[i]; }).filter(Boolean), note: d.rc.n || '', at: d.rc.t }; }
-  return true;
-}
 function unit(k) { var r = unitRaw(k); if (S.snapPrice && S.snapPrice[k] != null) r.price = S.snapPrice[k]; return r; }
 function sceneTeam(v) {
   switchSite(v === '16' ? 'GY' : 'SD'); S.practice = null; S.rule = true; S.checkin = S.checkin || stamp();
@@ -846,7 +837,7 @@ function actions() {
 }
 function tHome() {
   var e = eff(), recent = myCust().slice(0, 3), dv = S.notices.filter(function (n) { return n.d === dayStr(0) && noticeVis(n); }).slice(0, 3), r = S.route || RSTAGE[e.stage];
-  var rc = '<section class="card"><div class="between"><h2>🔄 이전 상담 이어보기</h2><button class="btn s" data-a="tab" data-v="cust">내 고객 전체</button></div>' + (recent.length ? recent.map(function (c) { return '<div class="between" style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="min-width:0"><b>' + esc(c.temp ? '보관함 · 이름 없음' : c.name) + '</b><p class="fine">' + esc(c.interest) + '</p></div><button class="btn s" data-a="resume" data-v="' + c.id + '">이어서 상담</button></div>'; }).join('') : '<p class="sub" style="margin-top:6px">아직 이어 볼 상담이 없습니다.</p>') + '</section>';
+  var rc = recentBox();
   var dr = (S.dreps || []).filter(function (x) { return x.st.indexOf('반영') === 0 && x.day === dayStr(0); });
   var ch = '<section class="card"><div class="between"><h2>📌 오늘 바뀐 현장 자료</h2><button class="btn s" data-a="dreport" data-v="">⚠ 이 정보가 달라요</button></div>' +
     (S.boardAt ? '<p class="okn" style="margin-top:6px">' + ic('check') + ' 현황 반영 ' + esc(S.boardAt) + ' · 진행 중 상담은 다시 확인</p>' : '') +
@@ -870,12 +861,12 @@ function tPerf() {
     if (k.proxy) return '<tr><td>' + esc(k.date) + '</td><td>' + esc(k.label) + '<br><span class="fine">원 담당 <b>' + esc(pname(k.proxy)) + '</b> / 응대 <b>' + esc(pname(k.by)) + '</b></span></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td><span class="chip am">수수료 배분 확인 중</span><br><span class="fine">현장 기준으로 확인 후 정함</span></td></tr>';
     var a = k.s === id ? FEE.staff : 0, b = k.l === id ? FEE.lead : 0, kind = k.owner === id ? '직접 계약' : '팀원 계약 · 상담 ' + pname(k.owner);
     return '<tr><td>' + esc(k.date) + '</td><td>' + esc(k.label) + '<br><span class="fine">' + esc(kind) + '</span></td><td class="num">' + (a ? wonW(a) : '<span class="fine">' + esc(pname(k.s)) + ' 몫</span>') + '</td><td class="num">' + (b ? wonW(b) : '<span class="fine">' + esc(pname(k.l)) + ' 몫</span>') + '</td><td class="num"><b>' + wonW(a + b) + '</b></td><td><span class="chip ok">확정</span></td></tr>'; }).join('');
-  var reps = S.reports.filter(function (r) { return r.owner === id; }), re = reps.filter(function (r) { return r.cat === '재문의'; }).length;
+  var reps = S.reports.filter(function (r) { return r.owner === id; }), re = reps.filter(function (r) { return r.cat === '이어간 상담' || r.cat === '재문의'; }).length;
   return '<div class="grid3"><div class="card"><p class="k">직접 계약</p><p style="font-size:30px;font-weight:900;color:var(--navy)">' + o.direct + '건</p></div><div class="card"><p class="k">' + (lead2 ? '팀원 계약 (팀장분)' : '대리 응대 (배분 확인 중)') + '</p><p style="font-size:30px;font-weight:900">' + (lead2 ? o.team : o.proxy) + '건</p></div><div class="card"><p class="k">지급 예정 (확정분)</p><p class="won" style="font-size:26px;font-weight:900;color:var(--green)">' + wonW(o.tot) + '</p></div></div>' +
     '<section class="card" style="margin-top:14px"><h2>💰 계약 · 수수료</h2><p class="fine">계약은 1건으로 세고, 수수료는 항목(직원분 · 팀장분)마다 받는 사람에게 나눕니다. 같은 계약이 두 번 집계되지 않습니다. 대리 응대는 원 담당과 응대한 사람을 같이 적고, 배분이 정해지기 전까지 합계에 넣지 않습니다.</p>' +
     (ks.length ? '<div class="tw" style="margin-top:8px"><table><thead><tr><th>계약일</th><th>호실 구간</th><th class="num">직원분</th><th class="num">팀장분</th><th class="num">내 합계</th><th>상태</th></tr></thead><tbody>' + rows + '</tbody></table></div>' : '<p class="sub" style="margin-top:8px">' + (isGY() ? '아직 계약 단계 전입니다 (정당계약 2026.12.21 ~ 12.23).' : '아직 계약이 없습니다.') + '</p>') +
     '<p class="fine" style="margin-top:6px">적용 기준: 현장 약정(시연 가상 금액 · 2026-11 기준) · 대행사 약정을 받으면 바꿉니다 · 3.3% 원천징수 전 금액</p><details style="margin-top:6px"><summary class="fine" style="min-height:40px;display:flex;align-items:center;cursor:pointer">청구서 · 지급 승인 (대행사 도입 때 · B2B)</summary><button class="btn s" style="margin-top:6px" data-a="claim">🧾 청구서 예시 열기</button></details></section>' +
-    '<section class="card" style="margin-top:14px"><h2>📝 내 상담 기록</h2><p class="fine">고객 이름 · 번호 없이 단계 · 결과 · 후보만 남습니다. 결과지로 돌아온 문의 <b>' + re + '건</b>.' + (u.leader ? ' ' + esc(pname(u.leader)) + '에게도 같은 요약이 공유됩니다.' : S.soloTeam ? '' : ' 다른 팀장에게 자동으로 가지 않습니다.') + '</p>' + repTable(reps) + '</section>' + '<div style="margin-top:14px">' + setCard() + '</div>';
+    '<section class="card" style="margin-top:14px"><h2>📝 내 상담 기록</h2><p class="fine">고객 이름 · 번호 없이 단계 · 결과 · 후보만 남습니다. 이어간 상담 <b>' + re + '건</b> (이 기기 기준).' + (u.leader ? ' ' + esc(pname(u.leader)) + '에게도 같은 요약이 공유됩니다.' : S.soloTeam ? '' : ' 다른 팀장에게 자동으로 가지 않습니다.') + '</p>' + repTable(reps) + '</section>' + '<div style="margin-top:14px">' + setCard() + '</div>';
 }
 function setCard() {
   var u = me(), p = S.persona, inv = S.invites || [];
@@ -912,13 +903,179 @@ function sceneV26(v) {
   if (v === '19') { switchSite('SD'); S.persona = 'solo'; S.soldOut = {}; S.dreps = [{ id: 'd' + Date.now(), at: hm(), day: dayStr(0), by: '팀장 홍길동', type: '방금 계약됨', what: '106동 3호 라인 · 84F · 10~19층', key: '106-3-3', st: '자료 담당 검토 중' }]; S.persona = 'op'; go('tablet', 'more'); setTimeout(function () { var el = document.querySelector('[data-a=dok]'); if (el) el.scrollIntoView({ block: 'center' }); }, 50); toast('홍길동 팀장이 보낸 신고 1건 · 현장 자료 담당이 ‘확인 · 반영’을 누르면 모든 상담사 화면에 반영'); return; }
 }
 
+/* ===== v2.7 · 상담 기록(건 · 회차 · 원담당 · 응대자) · 지난 상담 카드 · 재방문 ===== */
+var RECKEY = 'dear.recs.v1', RECS = [], DEMOD = false;
+var RVN = { same: '지난 집 다시 보기', model: '모형에서 위치부터', money: '자금 · 일정부터', contract: '계약 · 자금 확인', alt: '다른 집도 보기', cond: '조건이 바뀌었어요', family: '가족과 함께', result: '청약 결과 확인', sched: '일정 · 서류' };
+var WD = ['일', '월', '화', '수', '목', '금', '토'];
+var PROMISE = { '가족과 상의': ['가족과 함께 다시 보기', 'family', '가족과 3분 요약 보기'], '자금 · 대출 확인': ['자금 · 대출 알아보고 오기', 'money', '자금 일정부터 보기'], '계약 가능 여부 확인': ['계약 가능 여부 확인', 'contract', '지금 상태 확인 · 계약 준비'], '평면 · 실측 다시 보기': ['평면 다시 보기', 'same', '평면 · 후보 다시 보기'], '조망 현장 확인': ['조망 확인', 'model', '모형에서 위치부터'] };
+function rid(p) { return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+function recSave() { try { localStorage.setItem(RECKEY, JSON.stringify(RECS)); } catch (e) { } }
+function recById(id) { return RECS.filter(function (r) { return r.id === id; })[0]; }
+function lastV(r) { return r.visits[r.visits.length - 1]; }
+function labelK(k) { return unitRaw(k).label; }
+function typeOfRec(o) { var d = o.c, k = d.fa || (d.ca || [])[0] || (d.li || [])[0]; return k ? (k.indexOf('G|') === 0 ? k.split('|')[1].slice(0, 2) + '㎡' : unitRaw(k).l.type) : (d.ar ? d.ar + '㎡' : '조건 확인'); }
+function autoAlias(o) { var d = new Date((o.at || stamp()).replace(' ', 'T')), h = d.getHours(); return WD[d.getDay()] + '요일 ' + (h < 12 ? '오전' : h < 18 ? '오후' : '저녁') + ' · ' + typeOfRec(o); }
+function snapObj() {
+  var c = S.c, u = c.owner || me(), e = eff(), p = {};
+  c.cands.concat(c.likes).forEach(function (k) { p[k] = unitRaw(k).price; }); if (c.rec) p[c.rec.key] = c.rec.price;
+  return { v: 2, s: S.sid, k: e.k, a: [u.title, u.name, u.tel], at: stamp(), p: p, r: c.recId || '', vi: c.vid || '', n: c.n || 1, vd: dayStr(0), b: who(me()),
+    c: { ar: c.area, bu: c.budget, pr: c.prio, ca: c.cands, li: c.likes, fa: c.fav, fw: c.favWhy.map(function (x) { return FAVWHY.indexOf(x); }), nx: c.next.map(function (x) { return NEXTS.indexOf(x); }), wi: c.win, hd: c.held, fl: c.flag, ch: c.recheck && c.recheck.changed || '', ad: c.added || [], rv: c.revisit || '',
+      rc: c.rec ? { k: c.rec.key, f: c.rec.floor, h: c.rec.hosu, r: c.rec.reasons.map(function (x) { return REASONS.indexOf(x); }), n: (c.rec.note || '').slice(0, 60), t: c.rec.at } : null } };
+}
+function linkOf(o) { return base() + '#r=' + b64e(JSON.stringify(o)); }
+function snapLink() { return linkOf(snapObj()); }
+function applySnap(o, stage) {
+  if (stage) { var k = o.k; if (k === 'pre' || k === 'nos') { S.stage = 'res'; S.resPath = k; } else if (k === 'm1' || k === 'm2' || k === 'm3') { S.stage = 'm'; var v = { m1: 40, m2: 60, m3: 75 }[k]; S.rate = { lo: v, hi: v, src: S.rate.src, at: S.rate.at }; } else S.stage = k; S.auto = false; }
+  var c = S.c, d = o.c; c.area = d.ar || ''; c.budget = d.bu || ''; c.prio = (d.pr || []).slice(); c.cands = (d.ca || []).slice(); c.likes = (d.li || []).slice(); c.fav = d.fa || ''; c.favWhy = (d.fw || []).map(function (i) { return FAVWHY[i]; }).filter(Boolean); c.next = (d.nx || []).map(function (i) { return NEXTS[i]; }).filter(Boolean); if (d.wi) c.win = JSON.parse(JSON.stringify(d.wi)); c.held = JSON.parse(JSON.stringify(d.hd || {})); c.flag = d.fl || ''; if (d.ch) c.recheck = { at: '', changed: d.ch }; c.added = (d.ad || []).slice();
+  c.recId = o.r || ''; c.vid = o.vi || ''; c.n = o.n || 1;
+  if (d.rc && d.rc.k.indexOf('G|') !== 0) { var u = unitRaw(d.rc.k); c.rec = { key: d.rc.k, dong: u.l.dong, type: u.l.type, floor: d.rc.f, hosu: d.rc.h, price: (o.p && o.p[d.rc.k]) || u.price, reasons: (d.rc.r || []).map(function (i) { return REASONS[i]; }).filter(Boolean), note: d.rc.n || '', at: d.rc.t }; }
+}
+function loadSnap(h) {
+  var o; try { o = JSON.parse(b64d(h.slice(2))); } catch (x) { return false; }
+  if (!o || !o.c) return false;
+  if (o.s === 'GY') switchSite('GY'); else if (o.s === 'SD') switchSite('SD');
+  S.c = newC(); applySnap(o, true); S.c.qr = 'open';
+  S.snapPrice = o.p || {}; S.snapAgent = { title: o.a[0], name: o.a[1], tel: o.a[2] }; S.snapAt = o.at; S.snapObj = o; S.snapHash = '#' + h; S.view = 'phone';
+  return true;
+}
+function upsertObj(o, memo, open) {
+  if (!o || !o.r || !o.vi) return null;
+  var r = recById(o.r);
+  if (!r) { r = { id: o.r, s: o.s, owner: { title: o.a[0], name: o.a[1], tel: o.a[2] }, alias: autoAlias(o), visits: [], nextv: '' }; RECS.unshift(r); }
+  var v = r.visits.filter(function (x) { return x.vi === o.vi; })[0];
+  if (v) { v.o = o; if (memo != null) v.memo = memo; if (open != null) v.open = open; }
+  else { r.visits.push({ vi: o.vi, n: o.n || r.visits.length + 1, at: o.at, by: o.b || '', o: o, memo: memo || '', open: !!open }); r.visits.sort(function (a, b) { return a.n - b.n; }); }
+  recSave(); return r;
+}
+function saveCur() { var c = S.c, e = eff(); if (e.pr || !c.recId || !c.vid) return null; if (!c.cands.length && !c.likes.length && !c.area) return null; return upsertObj(snapObj(), c.rec && c.rec.memo ? c.rec.memo : ''); }
+function seedObj(s, owner, at, n, c, p) { return { v: 2, s: s, k: s === 'GY' ? 'sub' : 'm2', a: [owner.title, owner.name, owner.tel], at: at, p: p, r: '', vi: '', n: n, vd: at.slice(0, 10), b: who(owner), c: c }; }
+function seedRecs() {
+  RECS = RECS.filter(function (r) { return !r.demo; });
+  var sd = PEOPLE.SD.solo, pe = PEOPLE.SD.peer, gy = PEOPLE.GY.solo, pr = function (ks) { var o = {}; ks.forEach(function (k) { o[k] = unitRaw(k).price; }); return o; };
+  var a = seedObj('SD', sd, dayStr(1) + ' 15:20', 1, { ar: '84', bu: '14억대', pr: ['예산', '공원 · 정원'], ca: ['103-6-0', '103-6-3'], li: [], fa: '103-6-3', fw: [1, 0], nx: [2], wi: { dong: '', ho: '', band: '' }, hd: { '103-6-3': { floor: 15, hosu: '1506', at: '15:12' } }, fl: '', ch: '', ad: [], rv: '', rc: null }, pr(['103-6-0', '103-6-3']));
+  a.r = 'RDEMOSD1'; a.vi = 'VDEMOSD1';
+  var b = seedObj('SD', pe, dayStr(2) + ' 11:10', 1, { ar: '84', bu: '14억대', pr: ['예산'], ca: ['106-3-3', '102-5-2'], li: [], fa: '106-3-3', fw: [2], nx: [1], wi: { dong: '', ho: '', band: '' }, hd: {}, fl: '', ch: '', ad: [], rv: '', rc: null }, pr(['106-3-3', '102-5-2']));
+  b.r = 'RDEMOSD2'; b.vi = 'VDEMOSD2';
+  var g = seedObj('GY', gy, dayStr(3) + ' 14:05', 1, { ar: '59', bu: '5억대 후반~6억대', pr: [], ca: [], li: ['G|59|2'], fa: '', fw: [], nx: [], wi: { dong: '', ho: '', band: '' }, hd: {}, fl: '', ch: '', ad: [], rv: '', rc: null }, pr(['G|59|2']));
+  g.r = 'RDEMOGY1'; g.vi = 'VDEMOGY1';
+  [a, b, g].forEach(function (o) { var r = upsertObj(o); r.demo = true; });
+  recById('RDEMOSD1').nextv = '오늘 오후'; recById('RDEMOGY1').nextv = '발표 뒤'; recSave();
+}
+function recLoad() { try { RECS = JSON.parse(localStorage.getItem(RECKEY) || '[]') || []; } catch (e) { RECS = []; } if (!RECS.some(function (r) { return r.demo; })) seedRecs(); }
+function myRecs() { var tel = PEOPLE[S.sid][S.persona].tel; return RECS.filter(function (r) { return r.s === S.sid && r.owner.tel === tel; }).sort(function (a, b) { return lastV(b).at < lastV(a).at ? -1 : 1; }); }
+function recentBox() {
+  var rs = myRecs().slice(0, 4);
+  return '<section class="card"><div class="between"><h2>🔄 최근 상담 · 이어보기</h2><button class="btn s" data-a="tab" data-v="cust">내 고객</button></div>' + (rs.length ? rs.map(function (r) { var v = lastV(r), d = v.o.c, fk = d.fa || (d.ca || [])[0] || (d.li || [])[0];
+    return '<div class="between rrow"><div style="min-width:0"><b>' + esc(v.at.slice(5)) + ' · ' + esc(typeOfRec(v.o)) + '</b> <span class="chip">' + esc(r.alias) + '</span>' + (r.visits.length > 1 ? ' <span class="chip n">' + r.visits.length + '회 상담</span>' : '') + '<p class="fine">' + (fk ? (d.fa ? '최종 ' : '관심 ') + esc(labelK(fk)) : '조건만 확인') + (r.nextv ? ' · 약속 ' + esc(r.nextv) : '') + '</p></div><button class="btn s" data-a="recopen" data-v="' + r.id + '">지난 상담 보기</button></div>'; }).join('') : '<p class="sub" style="margin-top:6px">상담을 마치면 여기에 고객 이름 · 번호 없이 남습니다.</p>') +
+    '<p class="fine" style="margin-top:8px">이 기기에 보관 · 고객 이름 · 번호 없음 · <button class="lnk" data-a="recclear">시연 기록 지우기</button></p></section>';
+}
+function recStatus(o, k) {
+  if (k.indexOf('G|') === 0) return ['관심 층대', '동 · 호는 전산 추첨 (상태 해당 없음)'];
+  var held = o.c.hd && o.c.hd[k], u = unitRaw(k), then = held ? held.hosu + '호 확인 ' + (o.vd || '').slice(5) + ' ' + held.at : '층 구간 · 개별 호실 미확인', now, a = av(u.l, u.b), hk = held ? k + '|' + held.hosu : '';
+  if (held && S.soldUnits && S.soldUnits[hk]) now = '<b class="bad">' + held.hosu + '호 계약 완료</b> · 확인 ' + esc(S.soldUnits[hk]) + (a === 'y' ? ' · 같은 구간 다른 호실은 확인 필요' : '');
+  else if (S.soldOut[k]) now = '<b class="bad">이 구간 계약됨</b> · 현황 ' + esc(S.boardAt || '반영');
+  else now = a === 'y' ? '확인된 구간 · ' + (S.boardAt ? '현황 ' + esc(S.boardAt) : '현황판 ' + esc(S.rate.at.slice(5))) + (held ? ' · ' + held.hosu + '호는 다시 확인' : '') : a === 'n' ? '확인된 호실 없음 (가격 참고)' : '<b class="amb">현재 상태 확인 필요</b>';
+  return [then, now];
+}
+function tRec() {
+  var r = recById(S.recId); if (!r) return '<section class="card"><p class="sub">기록을 찾을 수 없습니다.</p></section>';
+  var v = lastV(r), o = v.o, d = o.c, gy = o.s === 'GY', mine = r.owner.tel === PEOPLE[S.sid][S.persona].tel;
+  var favK = d.fa || (d.ca || [])[0] || (d.li || [])[0] || '', favL = favK ? labelK(favK) : (d.ar ? d.ar + '㎡' : '조건만 확인'), nx = (d.nx || []).map(function (i) { return NEXTS[i]; }).filter(Boolean), pm = nx[0] && PROMISE[nx[0]];
+  var dis = mine ? '' : ' disabled';
+  var head = '<section class="card"><div class="between"><div style="min-width:0"><p class="k">🔄 지난 상담</p><h2 style="margin-top:2px">' + esc(r.alias) + '</h2></div><button class="btn s" data-a="tab" data-v="today">홈</button></div><p class="fine" style="margin-top:4px">원담당 ' + esc(r.owner.title + ' ' + r.owner.name) + ' · 상담 ' + r.visits.length + '회 · 이 기기에 보관 · 이름 · 번호 없음</p>' +
+    '<div class="row" style="margin-top:8px">' + r.visits.map(function (x) { return '<button class="btn s" style="min-height:36px;font-size:13px" data-a="vopen" data-v="' + r.id + '|' + x.vi + '">' + x.n + '차 ' + esc(x.at.slice(5)) + ' · 응대 ' + esc(x.by || '—') + (x.open ? ' · 진행 중' : '') + ' · 결과지</button>'; }).join('') + '</div>' +
+    (mine ? '' : '<p class="must" style="margin-top:8px">이 기록의 담당은 ' + esc(r.owner.title + ' ' + r.owner.name) + '님입니다 · 이어서 상담은 담당자 본인만 (시연 · 계정 인증 전 · 대리상담은 다음 버전)</p>') + '</section>';
+  var main, line;
+  if (gy) {
+    var after = dayStr(0) >= '2026-12-09', nn = gyNext();
+    line = '지난번 관심 · <b>' + esc(favL) + '</b>';
+    main = after ? '<p class="big2">청약 결과를 확인하셨나요?</p><div class="grid2" style="margin-top:10px">' + [['win', '당첨'], ['pre', '예비번호 받음'], ['nos', '미선정'], ['none', '아직 확인 전']].map(function (x) { return '<button class="btn g" data-a="gyres" data-v="' + x[0] + '"' + dis + '>' + x[1] + '</button>'; }).join('') + '</div><p class="fine" style="margin-top:6px;color:#C9D3E3">발표일(2026.12.09)이 지났습니다 · 결과는 고객이 고릅니다</p>'
+      : '<p style="margin-top:6px">오늘 기준 다음 일정 · <b>' + esc(nn.name) + '</b> ' + esc(nn.date) + '</p><button class="btn g big" style="margin-top:10px" data-a="revisit" data-v="same"' + dis + '>지난번 타입 · 층대 다시 보기</button>';
+  } else {
+    line = '지난번 가장 마음에 든 집 · <b>' + esc(favL) + '</b>' + (pm ? '<br>다음에 하기로 한 것 · <b>' + pm[0] + '</b>' : '');
+    main = '<button class="btn g big" style="margin-top:10px" data-a="revisit" data-v="' + (pm ? pm[1] : 'same') + '"' + dis + '>' + (pm ? pm[2] : '지난 집 다시 보기') + '</button>';
+  }
+  var opts = gy ? [['same', '① 지난번 타입 · 층대'], ['alt', '② 다른 타입도 보기'], ['result', '③ 청약 결과가 나왔어요'], ['family', '④ 가족과 같이 왔어요'], ['sched', '⑤ 일정 · 서류']] : [['same', '① 지난 집 다시 보기'], ['alt', '② 다른 집도 보기'], ['cond', '③ 조건이 바뀌었어요'], ['family', '④ 가족과 같이 왔어요'], ['contract', '⑤ 계약 · 자금 확인']];
+  var prom = '<section class="card prom"><p class="k" style="color:#F1CF8A">지난번 약속</p><p style="margin-top:4px;font-size:18px;line-height:1.55">' + line + '</p>' + main +
+    '<button class="btn s w" style="margin-top:10px" data-a="recmore">' + (S.recMore ? '접기' : '오늘은 다른 내용 보기') + '</button>' + (S.recMore ? '<div class="stack" style="margin-top:8px">' + opts.map(function (x) { return '<button class="btn s w" data-a="revisit" data-v="' + x[0] + '"' + dis + '>' + x[1] + '</button>'; }).join('') + '</div>' : '') + '</section>';
+  var keys = gy ? (d.li || []) : (d.ca || []);
+  var tbl = '<section class="card"><h3>지난 상담 당시 · 지금</h3>' + (keys.length ? '<div class="tw" style="margin-top:8px"><table><thead><tr><th>' + (gy ? '관심 층대' : '후보') + '</th><th class="num">당시 금액</th><th class="num">지금</th><th>당시 확인</th><th>최근 확인</th></tr></thead><tbody>' + keys.map(function (k, i) { var st = recStatus(o, k), was = o.p && o.p[k], nw = unitRaw(k).price, same = was != null && Math.abs(was - nw) < 1e-9;
+      return '<tr><td><b>' + (gy ? '' : '후보 ' + CIRC[i] + ' ') + '</b>' + esc(labelK(k)) + (d.fa === k ? ' <span class="chip ok">최종 선호</span>' : '') + (d.ad && d.ad.indexOf(k) >= 0 ? ' <span class="chip gd">' + o.n + '차 추가</span>' : '') + '</td><td class="num">' + (was != null ? won(was) : '—') + '</td><td class="num">' + (same ? '같음' : '<b class="bad">' + won(nw) + '</b>') + '</td><td class="mini">' + st[0] + '</td><td class="mini">' + st[1] + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="sub" style="margin-top:6px">담은 후보가 없습니다.</p>') +
+    '<p class="fine" style="margin-top:6px">조건 · ' + esc((d.ar ? d.ar + '㎡' : '넓이 미정') + ' · ' + (d.bu || '예산 미정') + (d.pr && d.pr.length ? ' · ' + d.pr.join(' · ') : '')) + (nx.length ? ' · 다음 확인 ' + esc(nx.join(' · ')) : '') + '</p><p class="fine">분양가는 공고 금액이라 잘 바뀌지 않습니다 · 바뀌는 것은 주로 공급 상태입니다 · 특정 호실 계약 여부는 1차에 그 호실을 확인한 경우에만 표시</p></section>';
+  var foot = '<section class="card"><div class="row" style="align-items:center"><label class="mini" style="flex:1;min-width:200px">별칭 (실명 · 번호 넣지 않기 · 결과지에 안 들어감)<input class="inp" style="margin-top:4px;min-height:44px;font-size:16px" data-f="alias" value="' + esc(r.alias) + '" maxlength="30"></label><button class="btn s" data-a="recmove">📲 다른 기기로 옮기기 (QR)</button></div></section>';
+  return head + '<div class="grid2" style="margin-top:14px"><div>' + prom + '</div><div>' + tbl + '</div></div><div style="margin-top:14px">' + foot + '</div>';
+}
+function rvBanner() {
+  var c = S.c, h = '<div class="rvb"><div class="between"><b>🔄 ' + c.n + '차 상담 · ' + esc(RVN[c.revisit] || '이어서 상담') + '</b><button class="btn s" data-a="recback">지난 상담 카드</button></div>' + (c.prevFav ? '<p class="fine">지난번 가장 마음에 든 집 · ' + esc(labelK(c.prevFav)) + '</p>' : '');
+  if (c.revisit === 'cond' && c.step === 1 && c.prev) { var p = c.prev; h += '<p class="mini" style="margin-top:6px">지난 조건 · ' + esc((p.ar ? p.ar + '㎡' : '넓이 미정') + ' · ' + (p.bu || '예산 미정') + (p.pr && p.pr.length ? ' · ' + p.pr.join(' · ') : '')) + ' → <b>바뀐 것만</b> 고쳐 주세요</p>' + (c.cands.length && !isGY() ? '<div class="fitt" style="margin-top:6px">' + c.cands.map(function (k, i) { var u = unitRaw(k), ok = (!c.area || c.area === '아직' || grp(u.l) === c.area) && inBud(u.price); return '<div class="frow ' + (ok ? 'ok' : 'no') + '"><span>후보 ' + CIRC[i] + ' ' + esc(u.label) + '</span><b>' + (ok ? '✓ 새 조건에 맞음' : '✕ 새 조건과 다름') + '</b></div>'; }).join('') + '</div>' : ''); }
+  if (c.revisit === 'alt' && c.step === 2 && !isGY()) h += altBox();
+  if (c.revisit === 'alt' && isGY()) h += '<p class="mini" style="margin-top:6px">다른 타입도 같은 공고 기준으로 봅니다 · 지난 관심 층대는 그대로 남습니다</p>';
+  return h + '</div>';
+}
+function altBox() {
+  var c = S.c, b = c.prevFav || c.fav || c.cands[0]; if (!b) return '';
+  var bu = unitRaw(b), crit = c.prio.filter(function (p) { return p !== '예산'; })[0] || '';
+  var conf = confirmed().filter(function (x) { return c.cands.indexOf(x.key) < 0 && x.key !== b && !(c.altSkip || []).some(function (k) { return k === x.key; }); });
+  if (!conf.length) return '<div class="altb"><p><b>지금 조건으로 확인된 대안이 없습니다.</b> 직접 바꿔 보세요.</p><div class="row" style="margin-top:8px"><button class="btn s" data-a="altfix" data-v="bud">예산 바꾸기</button><button class="btn s" data-a="altfix" data-v="all">다른 층 · 동 모두 보기</button></div></div>';
+  var alt = conf.map(function (x) { var r = sec(x, crit); x.sc = r[0] - Math.abs(x.price - bu.price) * 2; x.w = r[1]; return x; }).sort(function (x, y) { return y.sc - x.sc; })[0];
+  return '<div class="altb">' + duo(Object.assign(bu, { why: '기준 · 지난번 가장 마음에 든 집' }), Object.assign(alt, { why: '대안 한 곳 · ' + alt.w }), '기준 집 + 대안 한 곳') + '<p class="fine" style="margin-top:6px">공급 확인 ' + esc(S.boardAt || S.rate.at.slice(5)) + ' · 마음에 드시면 ‘후보에 담기’ → ' + c.n + '차 추가로 표시됩니다</p><button class="btn s" style="margin-top:6px" data-a="altnext" data-v="' + alt.key + '">다른 대안 한 곳 보기</button></div>';
+}
+function familyModal() {
+  var c = S.c, gy = isGY(), k = c.fav || c.cands[0] || c.likes[0], u = k ? unitRaw(k) : null, r = recById(c.recId), st = r && k ? recStatus(lastV(r).o, k) : null;
+  var why = c.favWhy.length ? c.favWhy.join(' · ') : (c.rec ? c.rec.reasons.slice(0, 2).join(' · ') : '');
+  ov('<p class="k">가족분께 · 3분 요약</p><h2 style="margin-top:4px">' + (gy ? '지난번 관심 타입 · 층대' : '왜 이 집을 고르셨는지') + '</h2><div class="fam"><div class="card favc" style="margin-top:10px"><b style="font-size:1.25em">' + esc(u ? u.label : (c.area ? c.area + '㎡' : '—')) + '</b>' + (why ? '<p style="color:var(--green);font-weight:800;margin-top:4px">고른 이유 · ' + esc(why) + '</p>' : '') + (st ? '<p class="fine" style="margin-top:4px">지금 · ' + st[1] + '</p>' : '') + '</div>' +
+    (u ? '<div class="card"><h3>처음 필요한 금액</h3>' + moneyRows(u.price) + '<p class="fine" style="margin-top:6px">' + (gy ? '공고 2026.11.19 기준 · 동 · 호는 전산 추첨' : '공고 2026.08.14 기준 · 옵션 · 취득세 별도') + '</p></div>' : '') +
+    '<div class="card"><h3>다음에 할 일</h3><p>' + esc(gy ? gyNext().name + ' · ' + gyNext().date : (c.next.join(' · ') || '계약 가능 여부 확인')) + '</p></div></div>' +
+    '<div class="grid2" style="margin-top:12px">' + (gy ? '<button class="btn p" data-a="famgo" data-v="price">층대별 가격 보기</button><button class="btn s" data-a="famgo" data-v="result">청약 결과 확인</button>' : '<button class="btn p" data-a="famgo" data-v="model">모형에서 위치 보기</button><button class="btn s" data-a="famgo" data-v="alt">다른 집 한 곳 같이 보기</button>') + '</div>');
+}
+function resultModal() { ov('<p class="k">고양 · 청약 결과는 고객이 고릅니다</p><h2 style="margin-top:4px">청약 결과를 확인하셨나요?</h2><div class="stack" style="margin-top:10px">' + [['win', '당첨 · 배정받은 동 · 호가 있어요'], ['pre', '예비번호를 받았어요'], ['nos', '이번에는 선정되지 않았어요'], ['none', '아직 확인 전이에요']].map(function (x) { return '<button class="btn s w" data-a="gyres" data-v="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div><p class="fine" style="margin-top:8px">미선정 후속 공급(무순위 등)은 이 현장 공고가 나오면 그 공고 기준으로만 안내합니다.</p>'); }
+function nvisHtml() {
+  return '<p class="k" style="margin-top:14px">다음 방문 약속 (선택)</p><div class="fl" style="margin-top:6px">' + ['내일', '모레', '이번 주말', '다음 주', '날짜 미정'].map(function (x) { return '<button data-a="nvis" data-v="' + x + '" class="' + (S.nvis === x ? 'on' : '') + '">' + x + '</button>'; }).join('') + '</div>' +
+    (S.nvis ? '<div class="fl" style="margin-top:6px">' + ['오전', '오후', '저녁'].map(function (t) { return '<button data-a="nvslot" data-v="' + t + '" class="' + (S.nvslot === t ? 'on' : '') + '">' + t + '</button>'; }).join('') + '</div><p class="fine" style="margin-top:6px">약속이 있으면 결과지 QR을 내 폰으로도 찍어 ‘이 기기에 보관’해 두세요(선택). 외출 중에도 이 고객 기록을 꺼낼 수 있고, 다음 버전의 대리 부탁에 씁니다.</p>' : '');
+}
+function snapBar() {
+  var o = S.snapObj || {}, r = o.r ? recById(o.r) : null, newer = r && lastV(r).n > (o.n || 1) ? lastV(r).n : 0;
+  return '<div class="card snapbar"><p class="k">상담사 전용</p>' + (o.n ? '<p class="fine" style="margin-top:2px">이 링크 · ' + esc(o.vd || '') + ' · ' + o.n + '차 상담 결과' + (newer ? ' · <b>이 기기에 더 최근 상담(' + newer + '차)이 있습니다</b>' : '') + '</p>' : '') + '<p style="margin-top:4px">고객에게 이 결과지 링크를 받으셨나요? 지난 상담 카드로 열어 조건을 다시 묻지 않고 이어갈 수 있습니다.</p><div class="grid2" style="margin-top:8px"><button class="btn g" data-a="snapresume">지난 상담 카드로 열기</button><button class="btn s" data-a="snapkeep">이 기기에 보관만</button></div><p class="fine" style="margin-top:6px">결과지에 적힌 담당자 본인만 (시연: 위 ‘누구로’ 기준 · 계정 인증 전).</p></div>';
+}
+function startRevisit(mode) {
+  var r = recById(S.recId); if (!r) return false; var v = lastV(r), o = v.o, me0 = PEOPLE[S.sid][S.persona];
+  if (r.owner.tel !== me0.tel) { toast('이어서 상담은 담당자 본인만 (시연 · 계정 인증 전)'); return false; }
+  if (o.s !== S.sid) switchSite(o.s);
+  var c;
+  if (v.open && v.o.vd === dayStr(0)) {
+    if (S.c.vid !== v.vi) { S.c = newC(); applySnap(o, false); c = S.c; c.owner = r.owner; c.src = '재방문'; c.start = stamp(); c.qr = 'wait'; c.prevFav = v.pf || ''; c.prev = v.pv || null; S.cp = newCp(); }
+  } else {
+    S.c = newC(); applySnap(o, false); c = S.c; c.owner = r.owner; c.vid = rid('V'); c.n = v.n + 1; c.src = '재방문'; c.start = stamp(); c.qr = 'wait'; c.added = []; c.flag = ''; c.recheck = null; c.prevFav = o.c.fa || ''; c.prev = { ar: o.c.ar, bu: o.c.bu, pr: o.c.pr || [] }; S.cp = newCp(); S.cat = '';
+    c.revisit = mode; var nr = upsertObj(snapObj(), '', true), nv = lastV(nr); nv.pf = c.prevFav; nv.pv = c.prev; recSave();
+    var lab = c.prevFav ? labelK(c.prevFav) : c.likes[0] ? '관심 ' + labelK(c.likes[0]) : (c.area ? c.area + '㎡' : '');
+    S.reports.unshift({ at: stamp(), who: who(me0), owner: me0.id, share: me0.leader || '', k: eff().k, cat: '이어간 상담', first: lab, fav: '', next: RVN[mode] || '', sent: c.n + '차 상담 시작', vi: c.vid });
+  }
+  S.c.revisit = mode; S.view = 'client'; S.demoBar = false; close(); return true;
+}
+function goMode(mode) {
+  var c = S.c, gy = isGY();
+  if (mode === 'family') { c.step = gy ? 2 : 3; render(); scrollTo(0, 0); familyModal(); return; }
+  if (mode === 'result') { c.step = 3; render(); scrollTo(0, 0); resultModal(); return; }
+  c.step = mode === 'cond' ? 1 : mode === 'alt' ? 2 : mode === 'model' ? (gy ? 2 : 3) : mode === 'money' || mode === 'contract' ? (gy ? 3 : 4) : mode === 'sched' ? 3 : (gy ? 2 : 3);
+  if (mode === 'alt') c.altSkip = [];
+  render(); scrollTo(0, 0);
+  toast(c.n + '차 상담 · ' + (RVN[mode] || '') + (mode === 'contract' ? ' · 지금 상태를 다시 확인한 뒤 상담사 메모(2초 길게)에서 진행 요청' : mode === 'cond' ? ' · 지난 조건에서 바뀐 것만 고쳐 주세요' : ''));
+}
+function sceneV27(v) {
+  if (v === '20') { NOW = new Date(); DEMOD = false; switchSite('SD'); S.persona = 'solo'; S.practice = null; S.stage = 'm'; S.rate = { lo: 54, hi: 54, src: '현장 공지', at: dayStr(0) + ' 09:00' }; S.types = { '84': 'open', '113': 'open', '121': 'check' }; S.subx = {}; S.soldOut = {}; S.boardAt = hm(); S.soldUnits = {}; S.soldUnits['103-6-3|1506'] = dayStr(0) + ' 10:05';
+    seedRecs(); S.c = newC(); S.recId = 'RDEMOSD1'; S.recMore = false; go('tablet', 'rec'); toast('어제 상담 기록 · 1차에 확인한 1506호는 그사이 계약됨 → ‘가족과 3분 요약 보기’'); return; }
+  if (v === '21') { NOW = new Date('2026-12-10T11:00:00+09:00'); DEMOD = true; switchSite('GY'); S.persona = 'solo'; S.practice = null; S.stage = 'sub';
+    seedRecs(); S.c = newC(); S.recId = 'RDEMOGY1'; S.recMore = false; go('tablet', 'rec'); toast('시연 날짜 12/10 · 발표 뒤라 첫 질문이 ‘청약 결과를 확인하셨나요?’'); return; }
+}
+
 /* ===== 8. 그리기 ===== */
 function render() {
   document.querySelectorAll('#views button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === S.view); });
   var ps = $('#persona'); if (ps) ps.innerHTML = Object.keys(PLABEL).map(function (k) { return '<option value="' + k + '"' + (S.persona === k ? ' selected' : '') + '>' + PLABEL[k] + ' · ' + PEOPLE[S.sid][k].name + '</option>'; }).join(''); document.querySelectorAll('.sites button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === S.sid); });
   document.body.classList.toggle('cvmode', S.view === 'client' && !S.demoBar);
   var a = $('#app'), h = S.view === 'tablet' ? vTablet() : S.view === 'client' ? vClient() : S.view === 'phone' ? vPhone() : vStaff();
-  if (S.view === 'phone' && S.snapAt) h += '<div class="card snapbar"><p class="k">상담사 전용</p><p style="margin-top:4px">고객에게 이 결과지 링크를 받으셨나요? 내 태블릿에서 그대로 이어서 상담할 수 있습니다.</p><button class="btn g w" style="margin-top:8px" data-a="snapresume">이 결과지로 이어서 상담</button><p class="fine" style="margin-top:6px">결과지에 적힌 담당자 본인만 이어서 상담할 수 있습니다 (시연: 위 ‘누구로’ 기준).</p></div>';
+  if (S.view === 'phone' && S.snapAt) h += snapBar();
+  if (DEMOD) h = '<div class="prac">🗓 시연 날짜 ' + dayStr(0) + ' (실제 날짜 아님) <button class="btn s" data-a="realdate">오늘로 되돌리기</button></div>' + h;
   if (S.practice) h = '<div class="prac">🎓 교육 모드 · ' + esc(stName(S.practice.stage)) + (S.practice.stage === 'm' ? ' · 분양률 ' + S.practice.rate + '% (' + kName(eff().k) + ')' : S.practice.stage === 'res' ? ' · ' + kName(eff().k) : '') + ' · 고객 발송 · 실적 집계 · 진행 요청은 꺼져 있습니다<button class="btn s" data-a="pracend">교육 끝내기</button></div>' + h;
   a.innerHTML = h;
   if (S.alert && (S.view === 'tablet' || S.view === 'staff')) a.insertAdjacentHTML('afterbegin', alarmBox());
@@ -1014,6 +1171,7 @@ function vClient() {
   var body;
   if (e.proc) body = c.step === 1 ? cs1() : c.step === 2 ? priceRef() : c.step === 3 ? procPanel() : csLast();
   else body = c.step === 1 ? cs1() : c.step === 2 ? cs2() : c.step === 3 ? cs3() : c.step === 4 ? cs4() : csLast();
+  if (c.revisit) body = rvBanner() + body;
   var nl = (e.proc ? { 1: '층대별 가격 보기', 2: '절차 · 준비 보기', 3: '자료 받기' } : { 1: '조건에 맞는 후보 보기', 2: '모형에서 위치 보기', 3: '자금 · 일정 보기', 4: '결과지 받기' })[c.step];
   var nav = '<div class="between" style="margin-top:20px;padding-top:14px;border-top:1px solid var(--line)"><button class="btn s" data-a="step" data-v="' + Math.max(1, c.step - 1) + '" style="visibility:' + (c.step > 1 ? 'visible' : 'hidden') + '">' + ic('back') + ' 이전</button>' + (c.step < st.length ? '<button class="btn p" data-a="step" data-v="' + (c.step + 1) + '">' + nl + ' ' + ic('arrow') + '</button>' : '') + '</div>';
   var wide = c.step === 2 && !e.proc && !S.sideOpen;
@@ -1117,7 +1275,7 @@ function csLast() {
 /* ----- 고객 휴대폰 (결과지) ----- */
 function vPhoneSD() {
   var c = S.c, e = eff(), u = me(), h;
-  var hd = '<div class="card" style="background:var(--navy);color:#fff;border:0"><span class="chip" style="background:rgba(255,255,255,.15);color:#fff">이름 · 번호가 없는 결과지</span><h2 style="font-size:24px;margin-top:8px">우리 집 상담 결과지</h2><p style="color:#C9D3E3">' + esc(ORG.site) + ' · ' + (S.snapAt ? '안내 ' + esc(S.snapAt) : stamp()) + '</p>' + (e.pr ? '<p class="chip am" style="margin-top:6px">교육 모드 예시</p>' : '') + '</div>';
+  var hd = '<div class="card" style="background:var(--navy);color:#fff;border:0"><span class="chip" style="background:rgba(255,255,255,.15);color:#fff">이름 · 번호가 없는 결과지</span><h2 style="font-size:24px;margin-top:8px">우리 집 상담 결과지</h2><p style="color:#C9D3E3">' + esc(ORG.site) + ' · ' + (S.snapAt ? '안내 ' + esc(S.snapAt) + (S.snapObj && S.snapObj.n ? ' · ' + S.snapObj.n + '차 상담 결과' : '') : stamp()) + '</p>' + (e.pr ? '<p class="chip am" style="margin-top:6px">교육 모드 예시</p>' : '') + '</div>';
   var tel = u.tel.replace(/\D/g, '');
   var agent = '<div class="card agent"><p class="k">담당 상담사</p><div class="between" style="margin-top:4px"><b style="font-size:20px">' + esc(who(u)) + '</b><span class="mini won">' + u.tel + ' (시연용)</span></div><div class="grid2" style="margin-top:8px"><a class="btn p" href="tel:' + tel + '">' + ic('phone') + ' 전화하기</a><a class="btn s" href="' + smsHref(tel, smsBody(askLabel())) + '">' + ic('msg') + ' 문자로 질문</a></div><p class="fine" style="margin-top:6px">상담사 본인 번호입니다 · 현장 대표번호가 아닙니다</p></div>';
   if (e.proc) {
@@ -1191,7 +1349,7 @@ function scenesModal() {
   ov('<p class="k">시연판 전용 · 보여 줄 장면</p><h2 style="margin-top:4px">🎬 시연 장면</h2><div class="opt">' + [
     ['1', '같은 54%인데 84㎡는 예비 안내 중 → 담기 · 진행 요청 잠김, 113㎡ 선착순 → 열림'], ['2', '처음 후보 ③이었던 집을 모형에서 ‘가장 마음에 든 집’으로 골라도 두 기록이 다 남음'], ['3', '상담 중 후보 ①이 계약됨 → 결과지 보내기 전에 알리고 다음 후보로'], ['4', '같은 84A를 청약 · 중기 · 후기로 눌렀을 때 첫 화면 · 마무리 비교'], ['5', '분양률 35 · 60 · 75%로 바꾸면 중기 안에서 첫 질문 · 비교 화면 · 마무리가 바뀜'],
     ['6', '확인된 후보 0곳 (121㎡ · 현황판 확인 중) → 현황 확인 요청 · 참고 가격 따로'], ['7', '확인된 후보 1곳 (121㎡) → 조건 충족표 · 더 확인할 것'], ['8', '확인된 후보 2곳 이상 (113㎡) → 성격이 다른 두 후보 구간 비교'],
-    ['9', '현장 바꾸기 · 상동 → 고양 한신더휴 퍼스트원 (가격 · 일정 · 팀 · 담당자 번호가 섞이지 않음)'], ['10', '고양 · 최초 청약 상담 → 결과지(관심 타입 · 공고에서 확인할 조건 · 신청 일정)'], ['11', '고양 · 당첨 후 정당계약 준비 → 결과지(배정받은 집 · 계약금 · 일정 · 준비)'], ['12', '상동 · 현장 자료 담당 · 현황판 새 자료 → 검토(바뀐 점 · 진행 중 상담 영향) → 반영'], ['13', '각개 팀장 · 내가 직접 계약한 1건 = 직원분 + 팀장분 두 항목 → 내 지급 예정 합계'], ['14', '옆 각개 팀장 화면 · 홍길동 팀장의 고객 · 계약 · 금액이 안 보임'], ['15', '팀 있는 팀장 · 팀원 상담 요약(이름 · 번호 없음)과 팀장분 · 팀원 초대'], ['16', '고양 · 이 상담 전용 결과지 링크 · 내 휴대폰으로 QR을 찍으면 그대로 열림'], ['17', '고객이 결과지에서 ‘문자로 문의’ → 홍길동 휴대폰에만 도착, 강태오에게는 안 감 → 이어서 상담 · 재문의 1건'], ['18', '혼자 쓰던 각개 팀장이 첫 팀원 초대 → 수락 → 첫 상담 요약 도착 (예전 고객은 안 넘어옴)'], ['19', '상담사 ‘이 정보가 달라요’ 신고 → 현장 자료 담당 확인 · 반영 → 모든 상담사 화면에 같은 기준 시각']
+    ['9', '현장 바꾸기 · 상동 → 고양 한신더휴 퍼스트원 (가격 · 일정 · 팀 · 담당자 번호가 섞이지 않음)'], ['10', '고양 · 최초 청약 상담 → 결과지(관심 타입 · 공고에서 확인할 조건 · 신청 일정)'], ['11', '고양 · 당첨 후 정당계약 준비 → 결과지(배정받은 집 · 계약금 · 일정 · 준비)'], ['12', '상동 · 현장 자료 담당 · 현황판 새 자료 → 검토(바뀐 점 · 진행 중 상담 영향) → 반영'], ['13', '각개 팀장 · 내가 직접 계약한 1건 = 직원분 + 팀장분 두 항목 → 내 지급 예정 합계'], ['14', '옆 각개 팀장 화면 · 홍길동 팀장의 고객 · 계약 · 금액이 안 보임'], ['15', '팀 있는 팀장 · 팀원 상담 요약(이름 · 번호 없음)과 팀장분 · 팀원 초대'], ['16', '고양 · 이 상담 전용 결과지 링크 · 내 휴대폰으로 QR을 찍으면 그대로 열림'], ['17', '고객이 결과지에서 ‘문자로 문의’ → 홍길동 휴대폰에만 도착, 강태오에게는 안 감 → 이어서 상담 · 재문의 1건'], ['18', '혼자 쓰던 각개 팀장이 첫 팀원 초대 → 수락 → 첫 상담 요약 도착 (예전 고객은 안 넘어옴)'], ['19', '상담사 ‘이 정보가 달라요’ 신고 → 현장 자료 담당 확인 · 반영 → 모든 상담사 화면에 같은 기준 시각'], ['20', '상동 · 어제 상담 고객이 가족과 재방문 → 지난 상담 카드(1차에 확인한 1506호는 그사이 계약됨) → 가족 3분 요약 → 기준 집 + 대안 한 곳'], ['21', '고양 · 시연 날짜 12/10 · 지난번 59㎡ 고객 재방문 → “청약 결과를 확인하셨나요?” → 당첨 · 예비 · 미선정 · 미확인']
   ].map(function (x) { return '<button data-a="scene" data-v="' + x[0] + '"><b>장면 ' + x[0] + '</b><small>' + x[1] + '</small></button>'; }).join('') + '</div>');
 }
 function cmpModal(keys, title) {
@@ -1214,7 +1372,7 @@ function endModal() {
   var rows = e.proc ? [['관심 타입', (c.area && c.area !== '아직' ? c.area + '㎡' : '—')], ['관심 층대', c.likes.map(function (k) { return unit(k).label; }).join(' / ') || '—'], ['다음에 할 일', PB[e.k].rec.join(' · ')], ['결과 전달', sentTxt(c)]]
     : [['처음 후보', c.cands.map(function (k, i) { return CIRC[i] + ' ' + unit(k).label; }).join(' / ') || '—'], ['최종 선호', c.fav ? unit(c.fav).label : '—'], ['고른 이유', c.favWhy.join(' · ') || '—'], ['다음 확인', c.next.join(' · ') || '—'], ['🔒 내 메모 (비공개)', c.rec && c.rec.memo ? c.rec.memo : '—'], ['현황 재확인', c.recheck ? c.recheck.at + (c.recheck.changed ? ' · 후보 ' + (CIRC[c.cands.indexOf(c.recheck.changed)] || '') + ' 변경' : '') : '보내기 전 확인 안 함'], ['결과 전달', sentTxt(c)]];
   ov('<p class="k">상담 마치기 · ' + esc(kName(e.k)) + '</p><h2 style="margin-top:4px">오늘 상담 결과</h2><dl class="kv">' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl><p class="k" style="margin-top:14px">상담 결과 구분 · ' + (me().leader ? esc(pname(me().leader)) + '에게 요약 공유' : '내 상담 기록에만 저장') + ' (고객 이름 · 번호 없음)</p><div class="fl" style="margin-top:6px">' + cats.map(function (x, i) { return '<button data-a="cat" data-v="' + x + '" class="' + ((S.cat || cats[0]) === x ? 'on' : '') + '">' + x + '</button>'; }).join('') + '</div>' + (e.pr ? '<p class="chip am" style="margin-top:10px">교육 모드 · 실적에 들어가지 않습니다</p>' : '') +
-    '<div class="stack" style="margin-top:14px"><button class="btn p w" data-a="savenext">' + (me().leader ? '💾 저장하고 ' + esc(pname(me().leader)) + '에게 요약 공유' : '💾 내 상담 기록에 저장') + ' · 다음 고객</button><button class="btn s w" data-a="endnosave">저장하지 않고 지우기</button><button class="btn s w" data-a="close">계속 상담</button></div>');
+    nvisHtml() + '<div class="stack" style="margin-top:14px"><button class="btn p w" data-a="savenext">' + (me().leader ? '💾 저장하고 ' + esc(pname(me().leader)) + '에게 요약 공유' : '💾 내 상담 기록에 저장') + ' · 다음 고객</button><button class="btn s w" data-a="endnosave">저장하지 않고 지우기</button><button class="btn s w" data-a="close">계속 상담</button></div>');
 }
 function logModal(id) { var c = S.cust.filter(function (x) { return x.id === id; })[0]; ov('<p class="k">자료 전달 기록</p><h2 style="margin-top:4px">' + esc(c.name) + '</h2><p class="sub">' + esc(c.interest) + '</p><ul class="tl">' + c.log.map(function (r) { return '<li class="ok"><b>' + esc(r[1]) + '</b><br><span class="fine">' + esc(r[0]) + '</span></li>'; }).join('') + '</ul>', true); }
 function bulkModal() {
@@ -1229,11 +1387,26 @@ function bulkModal() {
 function claimModal() { var fee = +(S.fee || 4200000), it = Math.round(fee * .03), lt = Math.round(fee * .003), u = me(); function w(v) { return v.toLocaleString('ko-KR') + '원'; } ov('<p class="k">예시 양식</p><h2 style="margin-top:4px">🧾 분양 상담 수수료 청구서 (예시)</h2><div class="tw" style="margin-top:10px"><table><tbody><tr><th>현장</th><td>' + esc(ORG.site) + '</td></tr><tr><th>청구인</th><td>' + esc(who(u)) + '</td></tr><tr><th>대상</th><td>103동 15층대 84A 1건 (고객 이름은 적지 않음)</td></tr><tr><th>세전 수수료</th><td><input class="inp" type="number" id="fee" value="' + fee + '" style="max-width:220px"> <button class="btn s" data-a="feecalc">다시 계산</button></td></tr><tr><th>사업소득세 3%</th><td class="num">− ' + w(it) + '</td></tr><tr><th>지방소득세 0.3%</th><td class="num">− ' + w(lt) + '</td></tr><tr><th>실제 받는 금액</th><td class="num"><b>' + w(fee - it - lt) + '</b></td></tr></tbody></table></div><p class="fine" style="margin-top:8px">🔒 계좌번호 · 주민등록번호는 앱에 넣지 않습니다.</p><div class="grid2 noprint" style="margin-top:10px"><button class="btn p" data-a="print">🖨 출력 · PDF</button><button class="btn s" data-a="close">닫기</button></div>'); }
 /* ===== 10. 동작 ===== */
 function fire(kind, title, body) { if (!S.notif) { toast('알림이 꺼져 있습니다'); return; } S.alert = { kind: kind, title: title, body: body }; S.alerts.push({ title: title, at: stamp(), state: '알림 옴' }); beep(true); say(title + '. ' + body); render(); }
-function startC(src, step) { S.c = newC(); S.c.src = src; S.c.start = stamp(); S.cp = newCp(); S.cat = ''; if (step) S.c.step = step; S.view = 'client'; S.demoBar = false; close(); render(); scrollTo(0, 0); }
-function go(view, tab) { S.demoBar = false; if (view !== 'phone') { S.snapAgent = null; S.snapPrice = null; S.snapAt = ''; S.snapHash = ''; } S.view = view; if (tab) S.tab = tab; close(); render(); scrollTo(0, 0); }
+function startC(src, step) { S.c = newC(); S.c.recId = rid('R'); S.c.vid = rid('V'); S.recId = ''; S.nvis = ''; S.nvslot = ''; S.c.src = src; S.c.start = stamp(); S.cp = newCp(); S.cat = ''; if (step) S.c.step = step; S.view = 'client'; S.demoBar = false; close(); render(); scrollTo(0, 0); }
+function go(view, tab) { S.demoBar = false; if (view !== 'phone') { S.snapAgent = null; S.snapPrice = null; S.snapAt = ''; S.snapHash = ''; S.snapObj = null; } S.view = view; if (tab) S.tab = tab; close(); render(); scrollTo(0, 0); }
 var H = {
   view: function (v) { go(v); },
-  snapresume: function () { var a = S.snapAgent, mine = PEOPLE[S.sid][S.persona]; if (!a) return; if (a.tel !== mine.tel) { toast('이 결과지의 담당자는 ' + a.title + ' ' + a.name + '님입니다 · ' + who(mine) + '님은 이어서 상담할 수 없습니다'); return; } var c = S.c, e = eff(), lab = c.fav ? unit(c.fav).label : c.cands[0] ? unit(c.cands[0]).label : c.likes[0] ? '관심 ' + unit(c.likes[0]).label : (c.area ? c.area + '㎡' : ''); S.reports.unshift({ at: stamp(), who: who(mine), owner: mine.id, share: mine.leader || '', k: e.k, cat: '재문의', first: lab, fav: '', next: '이어서 상담', sent: '고객이 결과지로 문자 문의' }); S.snapAgent = null; S.snapPrice = null; S.snapAt = ''; S.snapHash = ''; c.src = '재문의'; c.start = stamp(); c.qr = 'wait'; c.step = Math.min(3, lastStep()); S.cp = newCp(); S.cat = ''; S.view = 'client'; S.demoBar = false; close(); render(); scrollTo(0, 0); toast('이어서 상담 · 내 상담 기록에 ‘재문의’ 1건 (고객 이름 · 번호 없음)'); },
+  snapresume: function () { var a = S.snapAgent, o = S.snapObj, mine = PEOPLE[S.sid][S.persona]; if (!a || !o) return; if (a.tel !== mine.tel) { toast('이 결과지의 담당자는 ' + a.title + ' ' + a.name + '님입니다 · ' + who(mine) + '님은 이어서 상담할 수 없습니다'); return; } if (!o.r) { o.r = rid('R'); o.vi = rid('V'); o.n = 1; } var r = upsertObj(o); S.snapAgent = null; S.snapPrice = null; S.snapAt = ''; S.snapHash = ''; S.snapObj = null; S.c = newC(); S.recId = r.id; S.recMore = false; S.view = 'tablet'; S.tab = 'rec'; S.demoBar = false; close(); render(); scrollTo(0, 0); toast('지난 상담 카드를 열었습니다 · 이 기기에 보관 (보기만 · 이어서 상담을 누르면 회차가 생깁니다)'); },
+  snapkeep: function () { var a = S.snapAgent, o = S.snapObj, mine = PEOPLE[S.sid][S.persona]; if (!a || !o) return; if (a.tel !== mine.tel) { toast('담당자 본인 기기에만 보관할 수 있습니다 (시연)'); return; } if (!o.r) { o.r = rid('R'); o.vi = rid('V'); o.n = 1; } upsertObj(o); render(); toast('이 기기에 보관했습니다 · 홈 ‘최근 상담’에서 열 수 있습니다'); },
+  recopen: function (v) { S.recId = v; S.recMore = false; go('tablet', 'rec'); },
+  recback: function () { if (S.c.recId) S.recId = S.c.recId; S.recMore = false; go('tablet', 'rec'); },
+  recmore: function () { S.recMore = !S.recMore; render(); },
+  revisit: function (v) { if (startRevisit(v)) goMode(v); },
+  famgo: function (v) { close(); if (v === 'alt') { S.c.revisit = 'alt'; goMode('alt'); return; } if (v === 'result') { S.c.revisit = 'result'; resultModal(); return; } S.c.step = isGY() ? 2 : 3; render(); scrollTo(0, 0); },
+  gyres: function (v) { if (!(S.c.recId === S.recId && S.c.revisit) && !startRevisit('result')) return; S.c.revisit = 'result'; close(); if (v === 'win') { S.stage = 'win'; } else if (v === 'pre' || v === 'nos') { S.stage = 'res'; S.resPath = v; } else { S.stage = 'sub'; } S.view = 'client'; S.c.step = 3; render(); scrollTo(0, 0); toast(v === 'win' ? '당첨 · 배정받은 주택형 · 동 · 호 · 층은 고객님이 직접 넣어 주세요' : v === 'pre' ? '예비번호 · 받은 번호 그대로, 예비 일정은 공고 · 사업주체 안내 기준' : v === 'nos' ? '미선정 · 후속 공급(무순위 등)은 이 현장 공고가 나오면 그 공고 기준으로 안내' : '아직 확인 전 · 당첨자 발표 2026.12.09 · 청약홈에서 확인'); },
+  altfix: function (v) { if (v === 'bud') { S.c.revisit = 'cond'; S.c.step = 1; } else { S.c.showAll = true; } render(); },
+  altnext: function (v) { S.c.altSkip = (S.c.altSkip || []).concat([v]); render(); },
+  vopen: function (v) { var p = v.split('|'), r = recById(p[0]), x = r && r.visits.filter(function (y) { return y.vi === p[1]; })[0]; if (!x) return; loadSnap('r=' + b64e(JSON.stringify(x.o))); render(); scrollTo(0, 0); },
+  recmove: function () { var r = recById(S.recId); if (!r) return; ov('<h2>📲 다른 기기로 옮기기</h2><p class="sub" style="margin-top:6px">내 폰이나 다른 태블릿의 카메라로 찍은 뒤 ‘이 기기에 보관만’을 누르면 그 기기에도 이 기록이 남습니다. 고객 이름 · 번호는 들어가지 않습니다.</p><div class="qr" style="max-width:260px;margin:12px auto">' + qrSvg(linkOf(lastV(r).o)) + '</div><p class="fine" style="text-align:center">' + lastV(r).n + '차 상담 기준 · 서버 연결 전 임시 방법</p>', true); },
+  recclear: function () { ov('<h2>시연 기록을 지울까요?</h2><p class="sub" style="margin-top:6px">이 기기에 보관된 상담 기록을 모두 지우고 시연용 기록 3건만 다시 넣습니다. 되돌릴 수 없습니다.</p><div class="grid2" style="margin-top:12px"><button class="btn r" data-a="recclearok">지우기</button><button class="btn s" data-a="close">그대로 두기</button></div>', true); },
+  recclearok: function () { RECS = []; seedRecs(); close(); render(); toast('시연 기록만 남겼습니다'); },
+  nvis: function (v) { S.nvis = S.nvis === v ? '' : v; endModal(); }, nvslot: function (v) { S.nvslot = S.nvslot === v ? '' : v; endModal(); },
+  realdate: function () { NOW = new Date(); DEMOD = false; render(); toast('오늘 날짜로 되돌렸습니다'); },
   snapresume2: function () { close(); var h = (S.snapSaved || '').split('#')[1]; if (h && loadSnap(h)) H.snapresume(); },
   accept: function (v) { var inv = S.invites || [], n = inv[+v] || '사원 이서윤', p = n.split(' '); inv.splice(+v, 1); if (S.persona === 'solo') { S.soloTeam = (S.soloTeam || []).concat([{ id: 'p7', title: p[0], name: p.slice(1).join(' ') || '이서윤', since: dayStr(0) }]); S.tab = 'team'; } render(); toast(n + '님이 수락했습니다 · 지금부터의 상담 요약만 공유 (예전 고객 · 연락처는 안 넘어옴)'); setTimeout(function () { S.reports.unshift({ at: stamp(), who: n, owner: 'p7', share: me().id, k: eff().k, cat: '방문 희망', first: '102동 1호 라인 · 113A · 20~26층', fav: '', next: '가족과 상의', sent: '결과지 열림' }); if (S.view === 'tablet') render(); toast('📝 ' + n + '님의 첫 상담 요약이 도착했습니다 (고객 이름 · 번호 없음)'); }, 1600); },
   dreport: function (v) { dreportModal(v); },
@@ -1261,7 +1434,7 @@ var H = {
   scenes: function () { scenesModal(); },
   scene: function (v) {
     if (+v <= 8 && S.sid !== 'SD') switchSite('SD');
-    if (+v >= 17) { sceneV26(v); return; } if (+v >= 13) { sceneTeam(v); return; } if (+v >= 9) { sceneGY(v); return; }
+    if (+v >= 20) { sceneV27(v); return; } if (+v >= 17) { sceneV26(v); return; } if (+v >= 13) { sceneTeam(v); return; } if (+v >= 9) { sceneGY(v); return; }
     S.practice = null; S.soldOut = {}; S.scene3 = false; S.stage = 'm'; S.rate = { lo: 54, hi: 54, src: '현장 공지', at: dayStr(0) + ' 09:00' }; S.types = { '84': 'open', '113': 'open', '121': 'check' }; S.subx = {}; S.tnote = { '84': '', '113': '', '121': '현황판 확인 중' }; S.checkin = S.checkin || stamp(); S.rule = true;
     if (v === '1') { S.types['84'] = 'proc'; S.tnote['84'] = '예비입주자 안내 중'; startC('워킹', 2); S.c.area = '84'; S.c.budget = '14억대'; render(); toast('84㎡는 예비입주자 안내 중 → 담기 · 진행 요청 잠김. 위 ‘고른 조건’에서 113㎡를 눌러 보세요'); return; }
     if (v === '2' || v === '3') { startC('워킹', 3); S.c.area = '84'; S.c.budget = '14억대'; S.c.prio = ['예산', '공원 · 정원']; S.c.cands = ['103-6-3', '102-5-2', '106-3-3']; if (v === '3') { S.c.fav = '103-6-3'; S.c.favWhy = ['위치 · 동선']; S.c.next = ['계약 가능 여부 확인']; S.scene3 = true; S.c.step = 5; } render(); toast(v === '2' ? '‘106동 보기’를 누른 뒤 ‘이 후보가 가장 마음에 들어요’를 눌러 보세요' : '보내기 직전 현황 재확인 → 후보 ①이 방금 계약된 상황(시연)'); if (v === '3') { recheck(); render(); } return; }
@@ -1296,12 +1469,13 @@ var H = {
   savenext: function () {
     var c = S.c, e = eff(), cats = e.proc ? ['안내 완료'] : ['선호'], cat = S.cat || cats[0], t = target();
     if (!e.pr) {
+      var rr = saveCur(); if (rr) { if (S.nvis) rr.nextv = S.nvis + (S.nvslot ? ' ' + S.nvslot : ''); lastV(rr).open = false; recSave(); }
       S.reports.unshift({ at: stamp(), who: who(me()), owner: me().id, share: me().leader || '', k: e.k, cat: cat, first: c.cands[0] ? unit(c.cands[0]).label : (c.likes[0] ? '관심 ' + unit(c.likes[0]).label : ''), fav: c.fav ? unit(c.fav).label : '', next: c.next.join(' · '), sent: sentTxt(c) });
       if (c.qr !== 'kept') S.cust.unshift({ id: 'c' + Date.now(), owner: me().id, name: '보관함 · 이름 없음 #' + pad(S.cust.filter(function (x) { return x.temp; }).length + 5), tel: '', src: c.src || '워킹', interest: t ? t.label : (c.likes[0] ? unit(c.likes[0]).label : '조건만 확인'), docs: ['우리 집 결과지'], kept: false, promo: false, ad: [], adDate: '', unsub: false, temp: true, log: [[c.start || stamp(), '상담 시작 (' + (c.src || '워킹') + ') · ' + kName(e.k)], [stamp(), '💾 저장하고 다음 고객 · ' + cat]] });
     }
-    S.c = newC(); S.cp = newCp(); S.cat = ''; go('tablet', 'today'); toast(e.pr ? '교육 모드라 실적에 들어가지 않았습니다 · 다음 고객 준비 완료' : (me().leader ? '저장하고 ' + pname(me().leader) + '에게 요약 공유 · ‘' + cat + '’' : '내 상담 기록에 저장 · ‘' + cat + '’') + ' (이름 · 번호 없음) · 다음 고객 준비 완료');
+    S.c = newC(); S.cp = newCp(); S.cat = ''; go('tablet', 'today'); toast(e.pr ? '교육 모드라 실적에 들어가지 않았습니다 · 다음 고객 준비 완료' : (me().leader ? '저장하고 ' + pname(me().leader) + '에게 요약 공유 · ‘' + cat + '’' : '내 상담 기록에 저장 · ‘' + cat + '’') + ' (이름 · 번호 없음) · 최근 상담에 보관 · 다음 고객 준비 완료'); S.nvis = ''; S.nvslot = '';
   },
-  step: function (v, el) { var n = +v, c = S.c; c.step = Math.min(n, lastStep()); if (c.step === lastStep() && !eff().proc) { if (!c.qrAt) c.qrAt = stamp(); recheck(); } render(); if (!el || !el.dataset.keep) scrollTo(0, 0); },
+  step: function (v, el) { var n = +v, c = S.c; c.step = Math.min(n, lastStep()); if (c.step === lastStep() && !eff().proc) { if (!c.qrAt) c.qrAt = stamp(); recheck(); } if (c.step === lastStep()) saveCur(); render(); if (!el || !el.dataset.keep) scrollTo(0, 0); },
   cf: function (v, el) { var f = el.dataset.f; S.c[f] = S.c[f] === v ? '' : v; if (f === 'area') { S.c.typeF = ''; } if (f === 'intent' && v === '지난번') { S.c.intent = ''; S.tab = 'cust'; S.filter = 'all'; go('tablet'); toast('지난번 고객을 고르면 이어서 상담합니다'); return; } render(); },
   prio: function (v) { var p = S.c.prio, i = p.indexOf(v); if (i >= 0) p.splice(i, 1); else if (p.length >= 3) { toast('최대 3개까지 고를 수 있어요'); return; } else p.push(v); render(); },
   typef: function (v) { S.c.typeF = S.c.typeF === v ? '' : v; render(); },
@@ -1310,7 +1484,7 @@ var H = {
   stair: function () { stairModal(); },
   dong: function (v) { S.c.dong = v; var ls = LN.filter(function (l) { return l.dong === v && (!S.c.area || S.c.area === '아직' || grp(l) === S.c.area); }); S.c.ho = ls[0] ? ls[0].ho : 1; render(); },
   ho: function (v) { S.c.ho = +v; render(); },
-  cand: function (v) { var c = S.c, i = c.cands.indexOf(v); if (i >= 0) { c.cands.splice(i, 1); if (c.fav === v) c.fav = ''; render(); return; } if (c.cands.length >= 3) { toast('후보는 ① ② ③ 세 곳까지 담을 수 있어요'); return; } c.cands.push(v); toast('후보 ' + CIRC[c.cands.length - 1] + '로 담았습니다'); render(); },
+  cand: function (v) { var c = S.c, i = c.cands.indexOf(v); if (i >= 0) { c.cands.splice(i, 1); if (c.fav === v) c.fav = ''; render(); return; } if (c.cands.length >= 3) { toast('후보는 ① ② ③ 세 곳까지 담을 수 있어요'); return; } c.cands.push(v); if (c.revisit && c.added.indexOf(v) < 0) c.added.push(v); toast('후보 ' + CIRC[c.cands.length - 1] + '로 담았습니다'); render(); },
   like: function (v) { var c = S.c, i = c.likes.indexOf(v); if (i >= 0) c.likes.splice(i, 1); else if (c.likes.length >= 3) { toast('관심 층대는 3개까지'); return; } else c.likes.push(v); render(); },
   fav: function (v) { S.c.fav = v; render(); toast('가장 마음에 든 집으로 기록했습니다 · 처음 담은 순서는 그대로 남습니다'); },
   favwhy: function (v) { var a = S.c.favWhy, i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else if (a.length >= 2) { toast('이유는 2개까지'); return; } else a.push(v); render(); },
@@ -1364,7 +1538,7 @@ document.addEventListener('change', function (e) {
 });
 document.addEventListener('input', function (e) {
   var el = e.target, f = el.dataset.f; if (!f) return;
-  if (f === 'ntext') S.ntext = el.value; else if (f === 'tnote') S.tnote[el.dataset.g] = el.value; else if (f === 'nos') S.nos[el.dataset.g] = el.value; else if (f === 'pre') S.pre[el.dataset.g] = el.value;
+  if (f === 'alias') { var rr = recById(S.recId); if (rr) { rr.alias = el.value.slice(0, 30); recSave(); } } else if (f === 'ntext') S.ntext = el.value; else if (f === 'tnote') S.tnote[el.dataset.g] = el.value; else if (f === 'nos') S.nos[el.dataset.g] = el.value; else if (f === 'pre') S.pre[el.dataset.g] = el.value;
   else if (f === 'nq') { S.nq = el.value; var pos = el.selectionStart; render(); var n = $('#nq'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) { } } }
   else if (f === 'msgBody') { S.msgBody = el.value; var pv = $('#mprev'); if (pv) pv.textContent = (S.msgType === 'ad' ? '(광고) ' : '') + '[' + ORG.site + '] ' + S.msgBody; }
   else if (f === 'cpname') { S.cp.name = el.value; refreshKeep(); }
@@ -1377,11 +1551,11 @@ function refreshKeep() { var b = document.querySelector('[data-a=keep]'); if (!b
   document.addEventListener('click', function (e) { if (e.target.closest('[data-hold]')) toast('🔒 메모는 2초 길게 누르면 열립니다'); }); })();
 if (window.MODELV) MODELV.bind($('#app'), function () { var c = S.c; return c.cands.map(function (k, i) { var u = unit(k); return { dong: u.l.dong, lo: u.b.lo, hi: Math.min(u.b.hi, u.l.top), r: i, label: '후보 ' + CIRC[i] + ' ' + u.l.dong + '동', col: c.fav === k ? '#2E9E6B' : null, mark: c.fav === k ? '💚' : null }; }); }, { base: 'g/' });
 (function () {
-  var h = (location.hash || '').replace('#', ''); if (h.indexOf('r=') === 0) { if (loadSnap(h)) { render(); return; } h = 'phone'; } if (/-gy$/.test(h)) { switchSite('GY'); h = h.replace('-gy', ''); } if (['tablet', 'client', 'phone', 'staff'].indexOf(h) >= 0) S.view = h; if (isGY() && S.view === 'phone') { S.c.area = '84'; S.c.budget = '8억대'; S.c.likes = ['G|84a|4', 'G|71|4']; }
+  recLoad(); var h = (location.hash || '').replace('#', ''); if (h.indexOf('r=') === 0) { if (loadSnap(h)) { render(); return; } h = 'phone'; } if (/-gy$/.test(h)) { switchSite('GY'); h = h.replace('-gy', ''); } if (['tablet', 'client', 'phone', 'staff'].indexOf(h) >= 0) S.view = h; if (isGY() && S.view === 'phone') { S.c.area = '84'; S.c.budget = '8억대'; S.c.likes = ['G|84a|4', 'G|71|4']; }
   if (!isGY() && S.view === 'phone' && !S.c.cands.length) { var c = S.c; c.area = '84'; c.budget = '14억대'; c.prio = ['예산', '공원 · 정원']; c.cands = ['103-6-0', '103-6-3']; c.fav = '103-6-3'; c.favWhy = ['층 · 조망', '위치 · 동선']; c.next = ['가족과 상의']; c.qr = 'open'; c.rec = { key: '103-6-3', dong: '103', type: '84A', floor: 15, hosu: '1506', price: P.A6[3], reasons: [REASONS[1], REASONS[2]], note: '정원 쪽이라 아이 키우기 좋습니다.', at: stamp() }; }
   render();
 })();
-window.addEventListener('hashchange', function () { var h = (location.hash || '').replace('#', ''); if (h !== S.view && ['tablet', 'client', 'phone', 'staff'].indexOf(h) >= 0) { S.view = h; render(); } });
+window.addEventListener('hashchange', function () { var h = (location.hash || '').replace('#', ''); if (h.indexOf('r=') === 0) { if ('#' + h !== S.snapHash && loadSnap(h)) { render(); scrollTo(0, 0); } return; } if (h !== S.view && ['tablet', 'client', 'phone', 'staff'].indexOf(h) >= 0) { S.view = h; render(); } });
 </script>
 </body>
 </html>
