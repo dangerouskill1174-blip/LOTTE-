@@ -260,12 +260,129 @@ label.ck.on{border-color:var(--navy);background:var(--navy-s)}
 .focusc.fav{border:2px solid var(--green);background:#F6FBF8}
 .favc{border:2px solid var(--green)}
 .linkb{border:0;background:none;color:var(--navy);text-decoration:underline;font:inherit;cursor:pointer;padding:0 2px;min-height:32px}
+/* ===== v2.8 · 애플식 화면 (HIG 원칙 참고 · 고유 서체 · 아이콘 미사용) ===== */
+:root{--bg:#F2F2F7;--surface:#FFFFFF;--ink:#1C1C1E;--muted:#6E6E73;--line:#E5E5EA;--line2:#D1D1D6;--navy:#0066CC;--navy2:#004C99;--navy-s:#E5F0FC;--green:#1F7A3A;--green-s:#E6F4EA;--red:#C9001E;--tint:#0066CC;--amb:#B25000;--amb-s:#FFF1E0}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pretendard,"Malgun Gothic",system-ui,sans-serif;letter-spacing:-.005em}
+.card{border:0;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.05)}
+.btn{border-radius:999px;border:0;font-weight:700}
+.btn.s{background:#E9E9EE;border:0}
+.btn.p{background:var(--tint);color:#fff}
+.btn.g{background:var(--tint);border:0;color:#fff}
+.btn.s2{background:var(--navy-s);color:var(--tint);border:0}
+.btn:disabled{opacity:.45}
+.chip{background:#EFEFF4;color:#3A3A3C;font-weight:600}
+.tabs{background:#E3E3E8;border-radius:12px;padding:3px;gap:2px}
+.tabs button{min-height:44px;border-radius:9px;background:transparent;font-size:16px;font-weight:600;color:var(--ink)}
+.tabs button span{display:none}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.today{background:#1C1C1E}
+.amb{color:var(--amb)}
+/* 사이드바 3단 */
+.split{display:grid;grid-template-columns:248px minmax(0,1fr);gap:22px;align-items:start}
+.sb{position:sticky;top:84px;display:flex;flex-direction:column;gap:2px;padding:14px 10px;background:#ECECF1;border-radius:18px}
+.sbs{font-size:13px;font-weight:700;color:var(--muted);padding:2px 10px 6px}
+.sbh{font-size:13px;font-weight:700;color:var(--muted);padding:12px 10px 4px}
+.sbi{display:flex;align-items:center;gap:12px;min-height:46px;border:0;border-radius:11px;background:transparent;padding:0 10px;font-size:17px;color:var(--ink);text-align:left}
+.sbi .ic{width:22px;height:22px;color:var(--tint);flex:0 0 auto}
+.sbi.on{background:var(--tint);color:#fff;font-weight:700}.sbi.on .ic{color:#fff}
+.sbm{min-width:0}
+@media (min-width:901px){.sbm .tabs{display:none}}
+@media (max-width:900px){.split{grid-template-columns:1fr}.sb{display:none}}
+/* 자료 */
+.lhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.lt{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.lt2{font-size:28px;font-weight:800;letter-spacing:-.015em;line-height:1.2}
+.segm{display:flex;flex-wrap:wrap;background:#E3E3E8;border-radius:12px;padding:3px;gap:2px}
+.segm button{flex:1 1 auto;min-height:40px;border:0;border-radius:9px;background:transparent;font-size:15px;color:var(--ink);padding:0 12px}
+.segm button.on{background:#fff;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.lhead .segm{flex:0 1 640px}
+@media (min-width:901px){.lhead .segm{display:none}}
+.lib2{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:760px){.lib2{grid-template-columns:1fr}}
+.srch{display:flex;align-items:center;gap:8px;min-height:46px;border-radius:12px;background:#E9E9EE;padding:0 12px;color:var(--muted)}
+.srch .ic{width:18px;height:18px}
+.srch input{flex:1;border:0;outline:0;background:transparent;font-size:17px;color:var(--ink);min-width:0}
+.gh{font-size:13px;font-weight:700;color:var(--muted);margin:12px 6px 4px}
+.glist{background:#fff;border-radius:14px;overflow:hidden;margin-top:10px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.grow{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:54px;border:0;background:#fff;padding:8px 14px;font-size:17px;text-align:left;color:var(--ink)}
+.grow+.grow{border-top:1px solid var(--line)}
+.grow .ic{width:16px;height:16px;color:#AEAEB2;flex:0 0 auto}
+.grow span .ic{width:20px;height:20px;color:var(--tint);margin-right:6px;vertical-align:-4px}
+.grow small{color:var(--muted);font-size:13px;margin-right:4px}
+.grow.on{background:var(--navy-s);font-weight:700}.grow.on .ic{color:var(--tint)}
+.grow b{font-weight:700;text-align:right}.grow b small{display:block;font-weight:400}
+.grow.st{cursor:default}
+.lcard{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06)}
+.limg{width:100%;max-height:260px;object-fit:cover;display:block;background:#E5E5EA}
+.lpad{padding:16px 20px 20px}
+.lcat{font-size:13px;font-weight:700;color:var(--muted)}
+.lcard h2{font-size:28px;font-weight:800;letter-spacing:-.015em;margin-top:2px}
+.lpts{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:18px;line-height:1.45}
+.lpts li{display:flex;gap:12px;align-items:flex-start}
+.lpts .n{flex:0 0 26px;height:26px;border-radius:50%;background:#F2F2F7;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.tgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tg{font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;background:#F2F2F7;color:#3A3A3C;align-items:center}
+.tg.w{background:var(--amb-s);color:var(--amb)}.tg.r{background:#FDE7EA;color:var(--red)}
+.staffc{margin-top:14px;background:#1C1C1E;color:#fff;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.5}
+.staffc .sl{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#AEAEB2}.staffc .sl .ic{width:13px;height:13px}
+.lbtn{margin-top:14px}
+.lcard.big .limg{max-height:380px}.lcard.big h2{font-size:34px}.lcard.big .lpts{font-size:22px}
+/* 동 · 호 */
+.dh{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+@media (max-width:900px){.dh{grid-template-columns:1fr}}
+.dhl{display:flex;flex-direction:column;gap:10px;min-width:0}
+.dhmap{position:relative;border-radius:20px;overflow:hidden;background:#E5E5EA;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06)}
+.dhmap img{width:100%;display:block}
+.dhring{position:absolute;width:6%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:4px solid #fff;box-shadow:0 0 0 4px var(--tint),0 6px 18px rgba(0,0,0,.25)}
+.dhtag{position:absolute;transform:translate(-50%,-190%);background:rgba(28,28,30,.86);color:#fff;font-size:15px;font-weight:700;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.cmp{position:absolute;right:12px;top:12px;width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 2px 10px rgba(0,0,0,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px}
+.seg7 button{min-width:0;padding:0 4px}
+.dhr{display:flex;flex-direction:column;gap:10px;min-width:0}
+.plan{background:#fff;border-radius:18px;padding:10px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06)}
+.plan img{width:100%;display:block}
+.caps{display:flex;flex-wrap:wrap;gap:6px}
+.caps button{min-height:40px;padding:0 14px;border-radius:999px;border:0;background:#E9E9EE;font-size:15px;color:var(--ink)}
+.caps button.on{background:var(--tint);color:#fff;font-weight:700}
+.pr2{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.big3{font-size:34px;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.grid2b{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px}
+/* 투어 */
+.tour{display:flex;flex-direction:column;gap:12px}
+.tour,.tgrid>*,.dh>*,.lib2>*{min-width:0}
+.tmap{overflow:hidden}
+.tgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.tgrid{grid-template-columns:1fr}}
+.tmap{position:relative;background:#fff;border-radius:20px;padding:8px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06)}
+.tmap img{width:100%;display:block}
+.tdot{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0}
+.tdot.past{background:var(--tint);color:#fff;border:0}
+.tdot.next{background:#fff;color:var(--muted);border:2px solid #C7C7CC}
+.tdot.cur{width:52px;height:52px;background:#fff;color:var(--tint);border:5px solid var(--tint);box-shadow:0 0 0 9px rgba(0,102,204,.18);font-size:20px;z-index:2}
+.tstrip{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 4px}
+.tstrip button{flex:0 0 auto;min-height:40px;border-radius:999px;border:0;background:#E9E9EE;font-size:15px;padding:0 12px;color:var(--ink)}
+.tstrip button.past{background:var(--navy-s);color:var(--tint)}
+.tstrip button.on{background:var(--tint);color:#fff;font-weight:700}
+.tcard{background:#fff;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);min-height:420px}
+.tf{color:var(--green);font-weight:700;display:flex;gap:6px;align-items:center}.tf .ic{width:18px;height:18px}
+.tsec b{font-size:14px;color:var(--muted)}.tsec ul{margin:4px 0 0;padding-left:20px;font-size:17px}.tsec p{font-size:17px;margin-top:2px}
+.big2b{min-height:64px;font-size:18px}
+/* 고객 화면 덮개 */
+.libov{position:fixed;inset:0;z-index:45;background:var(--bg);overflow-y:auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.libbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;background:rgba(242,242,247,.94);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.cbad{font-weight:800;font-size:15px;background:#fff;border-radius:999px;padding:6px 14px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.libbody{max-width:1180px;margin:0 auto;padding-top:8px}
+.ctiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:14px;margin-top:16px}
+.ctile{min-height:140px;border:0;border-radius:20px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:10px;padding:18px;font-size:24px;color:var(--ink)}
+.ctile .ic{width:34px;height:34px;color:var(--tint)}
+.ccards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:16px;margin-top:14px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px;margin-top:10px}
+.mgrid img{width:100%;border-radius:12px;display:block}.mgrid figure{margin:0}.mgrid figcaption{font-size:13px;color:var(--muted);margin-top:4px}
 </style>
 </head>
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">B2C 시연판 v2.7</span><b>디어 상담 데스크</b><small>상동 기본 · 고양 추가 · 개인 구독 상담사용 · 가상 고객</small></div>
+    <div class="brand"><span class="tag">B2C 시연판 v2.8</span><b>디어 상담 데스크</b><small>상동 기본 · 고양 추가 · 개인 구독 상담사용 · 가상 고객</small></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -288,7 +405,7 @@ label.ck.on{border-color:var(--navy);background:var(--navy-s)}
 <details class="card rv" id="review">
 <summary>📝 검토자용 설명 (다른 AI · 동료 검토용 · v2.2에서 바뀐 것과 화면 구성을 글로 정리)</summary>
 <p class="sub">열쇠 없이 누구나 여는 <b>B2C(직원 · 팀장) 시연판</b>입니다. 고객 이름 · 번호 · 수수료 · <b>현황판(남은 호실)</b>은 모두 가상입니다. 분양가 · 납부 일정 · 동 · 라인 · 층 구간은 입주자모집공고(2026.08.14) 공급금액표에서 옮긴 값입니다. 위쪽 ‘🎬 시연 장면’에 합격 장면 5개가 바로 열리게 되어 있습니다.</p>
-<h3>v2.7에서 바뀐 것</h3><ul><li><b>상담 기록 하나로</b>: 상담 건 · 방문 회차 · 원담당 · 실제 응대자 · 다음 방문 약속을 따로 저장. 결과지 링크와 같은 내용이라 홈에서 열든 문자 링크로 열든 같은 기록. 이 태블릿 브라우저에 보관(새로고침 · 다음 날에도 남음, 이름 · 번호 없음).</li><li>홈 ‘최근 상담’: 시각 · 타입 · 최종 후보 · 별칭(자동 제안, 결과지엔 안 들어감). 고객 이름은 홈에 안 보임.</li><li><b>지난 상담 카드</b>: 맨 위 ‘지난번 약속’(1차 다음 확인 → 주 버튼) + ‘오늘은 다른 내용 보기’ 5개. ‘지난 상담 당시 · 지금’(당시 금액 · 지금, 당시 확인 · 최근 확인 · 확인 필요). 특정 호실 계약 여부는 1차에 그 호실을 확인했을 때만.</li><li>회차: 보기만 하면 열람, 재방문 버튼을 누를 때 회차 생성 · 같은 방문 다시 열기는 같은 회차. ‘이어간 상담’ 집계(이 기기 기준). 1차 결과지는 그대로 열림. 옛 링크는 ‘날짜 · n차 상담 결과’로, 같은 기기에 더 최근 기록이 있을 때만 알림.</li><li>다른 집: 기준(지난 최종 선호) + 대안 한 곳, ‘후보에 담기’ → n차 추가 표시. 대안이 없으면 예산 바꾸기 · 다른 층 · 동 보기. 조건 변경: 지난 조건 보여 주고 바뀐 것만, 후보별 ✓/✕. 가족 3분 요약.</li><li>고양: 발표일 뒤에는 “청약 결과를 확인하셨나요?” → 당첨 · 예비 · 미선정 · 미확인(고객이 고름). 시연 날짜 바꾸기 표시.</li><li>상담 마칠 때 다음 방문 약속(선택) · 약속 건만 ‘내 폰에도 보관’ 안내. 다른 기기로 옮기기 QR.</li></ul><h3>v2.6에서 바뀐 것</h3><ul><li><b>개인 구독자 홈</b>: 첫 버튼 ‘새 고객 상담 시작’, 아래 ‘이전 상담 이어보기’ · ‘오늘 바뀐 현장 자료’. 업무 개시 체크인 · 수칙 · 워킹 순번 · 동시 알림은 접힌 ‘현장 도입(B2B) 기능’으로 옮김. 상담 전 필수 단계 없음.</li><li><b>담당자 회신 루프(서버 없이)</b>: 결과지 맨 앞 ‘문자로 문의’ · ‘전화하기’. 고객 본인 문자 앱이 열리고 후보 · 결과지 링크가 미리 적혀 결과지에 적힌 담당자 번호로만 갑니다. 디어는 고객 이름 · 번호를 받지 않습니다. 상담사가 받은 링크를 태블릿에서 열면 ‘이 결과지로 이어서 상담’ → 내 기록에 ‘재문의’ 1건. 다른 상담사는 이어받을 수 없음.</li><li>이름 · 번호 입력 ‘확인 요청’은 베타에서 꺼 둠(운영판 연결 · 처리자 · 위탁 확정 뒤). 결과지 링크로 연 휴대폰에서는 보이지 않음.</li><li><b>정산 표현</b>: 직접 계약 · 대리 응대(또는 팀원 계약) · 지급 예정을 따로 셈. 대리 응대 행에 ‘원 담당 강태오 / 응대 홍길동 / 수수료 배분 확인 중’. 청구서는 B2B로 접음.</li><li>결과지 보내기 전 확인 줄(현장 · 담당자 · 후보). 추천 설명은 ‘고객에게 보일 설명’(링크에 들어감)과 ‘내 메모’(비공개 · 링크 제외)로 분리.</li><li><b>현장 자료 오류 신고</b>: ‘이 정보가 달라요’ 한 번 → 현장 자료 담당 확인 · 반영 → 이 현장 상담사 모두 같은 기준 시각(시연은 한 브라우저 안, 실제 공유는 운영판). ‘현장 운영자’ → ‘현장 자료 담당’.</li><li>팀 연결: 혼자 → 첫 팀원 초대 → 수락 → 첫 요약 도착(예전 고객 · 연락처는 안 넘어옴). 장면 17 · 18 · 19.</li></ul><h3>v2.5에서 바뀐 것</h3><ul><li><b>상담별 결과지 링크</b>: QR · 링크에 현장 · 담당자(이름 · 시연 번호) · 단계 · 후보 · 최종 선호 · 이유 · 안내 당시 금액 · 기준 시각이 담겨 다른 휴대폰에서도 그대로 열립니다. 고객 이름 · 번호는 들어가지 않습니다(운영판은 같은 자리를 발급 토큰으로 바꿈).</li><li>마지막 버튼 · 기준 표시가 단계마다 다름: 청약 = 공고 기준일 · ‘이 타입 청약 준비 문의’ · 공고 원문 보기, 당첨 = 계약 서류 · 납부 일정 문의, 예비 · 무순위 = 일정 문의, 선착순 = 호실 확인 시각 · 이 호실 가능 여부 문의.</li><li>‘1순위’는 청약에서만. 고객이 담은 집은 ‘후보 ① ② ③’, 청약 관심은 ‘관심 층대’.</li><li>고양 청약 첫 화면: 고른 타입 + 오늘 기준 가장 가까운 일정 + 공고 원문 버튼, 나머지는 펼쳐 보기.</li><li><b>각개팀 구조</b>: 위 ‘누구로’에서 각개 팀장 · 옆 각개 팀장 · 팀 있는 팀장 · 그 팀원 · 현장 자료 담당. 공유 = 공지 · 공급 조건 · 현황, 개인 = 고객 · 결과지 · 실적 · 수수료. 옆 팀장끼리는 서로 안 보입니다.</li><li><b>내 실적 · 정산</b>: 계약 1건 = 직원분 · 팀장분 두 항목(+합계), 적용 기준 · 받는 사람 · 기준일. 대신 응대는 ‘배분 확인 중’. 같은 계약 두 번 집계 없음. 금액은 시연 가상.</li><li>팀원 초대: 수락한 때부터 요약만 공유, 예전 기록은 안 넘어감. 팀장은 팀원 체크인 · 근무 시간을 못 보고 지시 · 평가 기능 없음(‘보고’ 대신 ‘상담 요약 공유’).</li><li>단계 · 분양률 · 현황판 · 현장 공지는 현장 자료 담당만 바꿉니다. 각개 팀장은 ‘내 차례 알림’만(현장 순번 연결은 B2B).</li><li>법률 검토 목록 추가: 상담사 이동 · 퇴사 때 고객 기록 처리, 공유 해제 때 이미 공유된 요약 처리.</li></ul><h3>v2.4에서 바뀐 것</h3><ul><li>현장 두 곳: 상동역 롯데캐슬 시그니처(기본 · 선착순 중기) + 고양 한신더휴 퍼스트원(최초 청약 → 당첨 · 정당계약). 고양은 공개 입주자모집공고(2026.11.19) 원문의 공급금액표 · 납부 일정 · 청약 일정 · 규제 사항만 옮긴 상담 예시이며 사업주체와 무관. 위쪽 ‘상동 / 고양’으로 바꾸면 가격 · 일정 · 팀 · 담당자 번호 · 결과지가 모두 그 현장 것으로 바뀜.</li><li>자료가 부족한 현장: 모형 사진 · 배치도가 없으면 동 · 호 도식으로 대신하고, 현황판이 없는 청약 단계에서는 선착순 단계를 잠금. 현장 자료 상태표(있음 · 대조 필요 · 없음 → 대체 화면).</li><li>팀장 현황판 검토: 바뀐 층 구간과 그 후보를 담은 진행 중 상담 수를 보고 반영 → 팀원 패드에 기준 시각 표시.</li><li>추천 이유는 두 후보가 실제로 다른 점에서만(같은 장점은 공통 줄에 한 번), ‘오늘 무엇부터’에 따라 질문 순서가 바뀜, 태블릿에서도 가장 마음에 든 후보가 맨 위, 결과 전달을 열람만 · 결과지만 저장 · 확인 요청으로 구분해 팀장 보고에 남김.</li></ul><h3>v2.3에서 바뀐 것</h3><ul><li>“두 집” 대신 “예산에 맞는 두 후보 구간”: 현황판은 층 구간 단위로만 확인하고, 개별 호실은 상담사가 ‘호실 확인’으로 호수 · 확인 시각을 남겼을 때만 “○동 ○호 · 상담사 확인 시각 · 실시간 계약으로 바뀔 수 있음”으로 표시.</li><li>고객 조건에 맞는 확인된 층 구간 0곳 = 현황 확인 요청 · 참고 가격 따로 / 1곳 = 조건 충족표(✓ △ ✕ ?)와 더 확인할 것 / 2곳 이상 = 성격이 다른 두 후보(예산이 가장 가벼운 구간 + 두 번째 조건에 가장 맞는 구간)를 차이 한 문장과 함께 비교.</li><li>팀장 표는 “확인된 층 구간 N개 / 확인 필요 M개”로 단위 표시, 세부 타입 예외(예: 84D만 확인 필요).</li><li>고객 결과지는 “가장 마음에 든 집 / 함께 비교한 집”(순위 표현 없음), 처음 순위 → 최종 선호 이력은 팀장 보고에만.</li><li>디자인: 고객과 같이 보기 위쪽 한 줄(현장명 · 단계 · 글자 크기 · 메모 · 메뉴), 아래 버튼은 다음에 볼 것 이름, 비교는 같은 항목 순서로 다른 것만 굵게, 모형은 밝게 · 동 보기 버튼 · 얇은 윤곽과 층 띠 · 바로 아래 “이 후보가 가장 마음에 들어요”, 금액은 항목 왼쪽 · 금액 오른쪽 세 줄(줄바꿈 없음), 색 역할(네이비 = 다음 행동 · 금색 = 차이와 모형 위치 · 초록 = 고객이 고름 · 빨강 = 경고), 고객용 버튼은 선 아이콘.</li></ul><h3>v2.2 핵심 · 상담 단계 6개</h3>
+<h3>v2.8에서 바뀐 것</h3><ul><li><b>화면 다시 그림(애플 디자인 원칙 참고)</b>: 회색 바탕 위 흰 카드 · 큰 제목 하나 · 둥근 선택 막대 · 파랑 = 누르기, 초록 = 확인됨, 주황 = 확인 필요, 빨강 = 안 됨 · 검은 카드 = 상담사만 보임. 애플 고유 서체 · 아이콘 · 로고는 쓰지 않고 기기 기본 서체 사용.</li><li><b>태블릿 사이드바</b>(넓은 화면): 상담 · 현장 자료 6칸(입지 · 단지 · 동/호 · 유니트 투어 · 분양가 · 자금 · 시장 · 세금) · 나(내 고객 · 내 실적 · 공지 · 운영 · 우리 팀)가 항상 같은 자리. 좁은 화면은 위쪽 선택 막대.</li><li><b>현장 자료</b>: 운영판 자료(분양 브리핑 원문 · 배치도 · 광역 교통 · 생활 지도 · 조감도 · 커뮤니티 · 조경)를 카드 한 모양(그림 → 핵심 3줄 → 출처 · 기준일 → 상담사만 보이는 한마디)으로 옮김. 고객이 한 말 그대로 찾기. ‘고객에게 크게 보여주기’는 상담사 메모 없이 고객 화면으로.</li><li><b>동 → 호 → 평면 · 향 · 조망 · 일조</b>: 배치도에서 동 · 라인 고르기, 타입 평면, 향 · 앞 트임 · 모형 사진, 일조는 시행사 자료 전까지 ‘확인 필요’, 층 구간별 공급금액(공고). 남은 호실 표시 없음.</li><li><b>유니트 투어</b>: 견본주택 동선 순서(84A · 84C · 84F는 평면 위 점), 공간마다 ‘여기서 보여 줄 것 · 자주 묻는 것 · 주의(전시품 · 유상옵션)’, 큰 이전 / 다음.</li><li>시장 · 세금: 8 · 13 대책 · 세제개편안 · 2027 전망 · 하지 않는 말 — 원문 대조 전이라 상담사만 보임.</li><li>고양: 공고 기준 자료만, 배치도 · 평면 · 입지는 ‘자료 받는 중’.</li></ul><h3>v2.7에서 바뀐 것</h3><ul><li><b>상담 기록 하나로</b>: 상담 건 · 방문 회차 · 원담당 · 실제 응대자 · 다음 방문 약속을 따로 저장. 결과지 링크와 같은 내용이라 홈에서 열든 문자 링크로 열든 같은 기록. 이 태블릿 브라우저에 보관(새로고침 · 다음 날에도 남음, 이름 · 번호 없음).</li><li>홈 ‘최근 상담’: 시각 · 타입 · 최종 후보 · 별칭(자동 제안, 결과지엔 안 들어감). 고객 이름은 홈에 안 보임.</li><li><b>지난 상담 카드</b>: 맨 위 ‘지난번 약속’(1차 다음 확인 → 주 버튼) + ‘오늘은 다른 내용 보기’ 5개. ‘지난 상담 당시 · 지금’(당시 금액 · 지금, 당시 확인 · 최근 확인 · 확인 필요). 특정 호실 계약 여부는 1차에 그 호실을 확인했을 때만.</li><li>회차: 보기만 하면 열람, 재방문 버튼을 누를 때 회차 생성 · 같은 방문 다시 열기는 같은 회차. ‘이어간 상담’ 집계(이 기기 기준). 1차 결과지는 그대로 열림. 옛 링크는 ‘날짜 · n차 상담 결과’로, 같은 기기에 더 최근 기록이 있을 때만 알림.</li><li>다른 집: 기준(지난 최종 선호) + 대안 한 곳, ‘후보에 담기’ → n차 추가 표시. 대안이 없으면 예산 바꾸기 · 다른 층 · 동 보기. 조건 변경: 지난 조건 보여 주고 바뀐 것만, 후보별 ✓/✕. 가족 3분 요약.</li><li>고양: 발표일 뒤에는 “청약 결과를 확인하셨나요?” → 당첨 · 예비 · 미선정 · 미확인(고객이 고름). 시연 날짜 바꾸기 표시.</li><li>상담 마칠 때 다음 방문 약속(선택) · 약속 건만 ‘내 폰에도 보관’ 안내. 다른 기기로 옮기기 QR.</li></ul><h3>v2.6에서 바뀐 것</h3><ul><li><b>개인 구독자 홈</b>: 첫 버튼 ‘새 고객 상담 시작’, 아래 ‘이전 상담 이어보기’ · ‘오늘 바뀐 현장 자료’. 업무 개시 체크인 · 수칙 · 워킹 순번 · 동시 알림은 접힌 ‘현장 도입(B2B) 기능’으로 옮김. 상담 전 필수 단계 없음.</li><li><b>담당자 회신 루프(서버 없이)</b>: 결과지 맨 앞 ‘문자로 문의’ · ‘전화하기’. 고객 본인 문자 앱이 열리고 후보 · 결과지 링크가 미리 적혀 결과지에 적힌 담당자 번호로만 갑니다. 디어는 고객 이름 · 번호를 받지 않습니다. 상담사가 받은 링크를 태블릿에서 열면 ‘이 결과지로 이어서 상담’ → 내 기록에 ‘재문의’ 1건. 다른 상담사는 이어받을 수 없음.</li><li>이름 · 번호 입력 ‘확인 요청’은 베타에서 꺼 둠(운영판 연결 · 처리자 · 위탁 확정 뒤). 결과지 링크로 연 휴대폰에서는 보이지 않음.</li><li><b>정산 표현</b>: 직접 계약 · 대리 응대(또는 팀원 계약) · 지급 예정을 따로 셈. 대리 응대 행에 ‘원 담당 강태오 / 응대 홍길동 / 수수료 배분 확인 중’. 청구서는 B2B로 접음.</li><li>결과지 보내기 전 확인 줄(현장 · 담당자 · 후보). 추천 설명은 ‘고객에게 보일 설명’(링크에 들어감)과 ‘내 메모’(비공개 · 링크 제외)로 분리.</li><li><b>현장 자료 오류 신고</b>: ‘이 정보가 달라요’ 한 번 → 현장 자료 담당 확인 · 반영 → 이 현장 상담사 모두 같은 기준 시각(시연은 한 브라우저 안, 실제 공유는 운영판). ‘현장 운영자’ → ‘현장 자료 담당’.</li><li>팀 연결: 혼자 → 첫 팀원 초대 → 수락 → 첫 요약 도착(예전 고객 · 연락처는 안 넘어옴). 장면 17 · 18 · 19.</li></ul><h3>v2.5에서 바뀐 것</h3><ul><li><b>상담별 결과지 링크</b>: QR · 링크에 현장 · 담당자(이름 · 시연 번호) · 단계 · 후보 · 최종 선호 · 이유 · 안내 당시 금액 · 기준 시각이 담겨 다른 휴대폰에서도 그대로 열립니다. 고객 이름 · 번호는 들어가지 않습니다(운영판은 같은 자리를 발급 토큰으로 바꿈).</li><li>마지막 버튼 · 기준 표시가 단계마다 다름: 청약 = 공고 기준일 · ‘이 타입 청약 준비 문의’ · 공고 원문 보기, 당첨 = 계약 서류 · 납부 일정 문의, 예비 · 무순위 = 일정 문의, 선착순 = 호실 확인 시각 · 이 호실 가능 여부 문의.</li><li>‘1순위’는 청약에서만. 고객이 담은 집은 ‘후보 ① ② ③’, 청약 관심은 ‘관심 층대’.</li><li>고양 청약 첫 화면: 고른 타입 + 오늘 기준 가장 가까운 일정 + 공고 원문 버튼, 나머지는 펼쳐 보기.</li><li><b>각개팀 구조</b>: 위 ‘누구로’에서 각개 팀장 · 옆 각개 팀장 · 팀 있는 팀장 · 그 팀원 · 현장 자료 담당. 공유 = 공지 · 공급 조건 · 현황, 개인 = 고객 · 결과지 · 실적 · 수수료. 옆 팀장끼리는 서로 안 보입니다.</li><li><b>내 실적 · 정산</b>: 계약 1건 = 직원분 · 팀장분 두 항목(+합계), 적용 기준 · 받는 사람 · 기준일. 대신 응대는 ‘배분 확인 중’. 같은 계약 두 번 집계 없음. 금액은 시연 가상.</li><li>팀원 초대: 수락한 때부터 요약만 공유, 예전 기록은 안 넘어감. 팀장은 팀원 체크인 · 근무 시간을 못 보고 지시 · 평가 기능 없음(‘보고’ 대신 ‘상담 요약 공유’).</li><li>단계 · 분양률 · 현황판 · 현장 공지는 현장 자료 담당만 바꿉니다. 각개 팀장은 ‘내 차례 알림’만(현장 순번 연결은 B2B).</li><li>법률 검토 목록 추가: 상담사 이동 · 퇴사 때 고객 기록 처리, 공유 해제 때 이미 공유된 요약 처리.</li></ul><h3>v2.4에서 바뀐 것</h3><ul><li>현장 두 곳: 상동역 롯데캐슬 시그니처(기본 · 선착순 중기) + 고양 한신더휴 퍼스트원(최초 청약 → 당첨 · 정당계약). 고양은 공개 입주자모집공고(2026.11.19) 원문의 공급금액표 · 납부 일정 · 청약 일정 · 규제 사항만 옮긴 상담 예시이며 사업주체와 무관. 위쪽 ‘상동 / 고양’으로 바꾸면 가격 · 일정 · 팀 · 담당자 번호 · 결과지가 모두 그 현장 것으로 바뀜.</li><li>자료가 부족한 현장: 모형 사진 · 배치도가 없으면 동 · 호 도식으로 대신하고, 현황판이 없는 청약 단계에서는 선착순 단계를 잠금. 현장 자료 상태표(있음 · 대조 필요 · 없음 → 대체 화면).</li><li>팀장 현황판 검토: 바뀐 층 구간과 그 후보를 담은 진행 중 상담 수를 보고 반영 → 팀원 패드에 기준 시각 표시.</li><li>추천 이유는 두 후보가 실제로 다른 점에서만(같은 장점은 공통 줄에 한 번), ‘오늘 무엇부터’에 따라 질문 순서가 바뀜, 태블릿에서도 가장 마음에 든 후보가 맨 위, 결과 전달을 열람만 · 결과지만 저장 · 확인 요청으로 구분해 팀장 보고에 남김.</li></ul><h3>v2.3에서 바뀐 것</h3><ul><li>“두 집” 대신 “예산에 맞는 두 후보 구간”: 현황판은 층 구간 단위로만 확인하고, 개별 호실은 상담사가 ‘호실 확인’으로 호수 · 확인 시각을 남겼을 때만 “○동 ○호 · 상담사 확인 시각 · 실시간 계약으로 바뀔 수 있음”으로 표시.</li><li>고객 조건에 맞는 확인된 층 구간 0곳 = 현황 확인 요청 · 참고 가격 따로 / 1곳 = 조건 충족표(✓ △ ✕ ?)와 더 확인할 것 / 2곳 이상 = 성격이 다른 두 후보(예산이 가장 가벼운 구간 + 두 번째 조건에 가장 맞는 구간)를 차이 한 문장과 함께 비교.</li><li>팀장 표는 “확인된 층 구간 N개 / 확인 필요 M개”로 단위 표시, 세부 타입 예외(예: 84D만 확인 필요).</li><li>고객 결과지는 “가장 마음에 든 집 / 함께 비교한 집”(순위 표현 없음), 처음 순위 → 최종 선호 이력은 팀장 보고에만.</li><li>디자인: 고객과 같이 보기 위쪽 한 줄(현장명 · 단계 · 글자 크기 · 메모 · 메뉴), 아래 버튼은 다음에 볼 것 이름, 비교는 같은 항목 순서로 다른 것만 굵게, 모형은 밝게 · 동 보기 버튼 · 얇은 윤곽과 층 띠 · 바로 아래 “이 후보가 가장 마음에 들어요”, 금액은 항목 왼쪽 · 금액 오른쪽 세 줄(줄바꿈 없음), 색 역할(네이비 = 다음 행동 · 금색 = 차이와 모형 위치 · 초록 = 고객이 고름 · 빨강 = 경고), 고객용 버튼은 선 아이콘.</li></ul><h3>v2.2 핵심 · 상담 단계 6개</h3>
 <ul><li>① 최초 청약 ② 당첨 · 정당계약 ③ 예비 · 무순위(들어가면 ‘예비입주자 안내’ / ‘무순위 공고 안내’ 두 갈래) ④ 선착순 초기(30% 미만) ⑤ 선착순 중기(30~80%) ⑥ 선착순 후기 · 마감(80% 이상). 구간값은 팀장이 현장별로 바꿈.</li>
 <li>⑤ 중기는 버튼 하나지만 분양률에 따라 안에서 자동 3구간: 30~50% 기준 찾기 · 50~70% 후보 간 차이 비교 · 70~80% 남은 후보 적합성 확인. 첫 질문 · 먼저 띄울 화면 · 마무리 멘트가 바뀜.</li>
 <li>분양률은 브리핑만 정하고, <b>무엇을 할 수 있는지(호실 담기 · 진행 요청)</b>는 타입별 공급 상태(절차 안내만 / 동 · 호 지정 가능 / 확인 필요)가 정함. ①~③에서는 호실 담기 · 추천 · 진행 요청이 잠기고 관심 층대 저장만 됨.</li>
@@ -776,13 +893,13 @@ function pname(id) { var o = null; Object.keys(PEOPLE[S.sid]).forEach(function (
 function myCust() { var id = me().id; return S.cust.filter(function (c) { return (c.owner || PEOPLE[S.sid].solo.id) === id; }); }
 function wonW(v) { return v.toLocaleString('ko-KR') + '원'; }
 function vTablet() {
-  var u = me(), tabs = [['today', '🏠', '내 상담'], ['cust', '📋', '내 고객'], ['more', '📌', '현장 자료'], ['perf', '💰', '내 실적 · 정산']];
+  var u = me(), tabs = [['today', '🏠', '내 상담'], ['lib', '📂', '자료'], ['cust', '📋', '내 고객'], ['more', '📌', '공지 · 운영'], ['perf', '💰', '내 실적']];
   if (S.persona === 'lead' || myMembers().length) tabs.push(['team', '👥', '우리 팀']);
   if (S.tab !== 'rec' && !tabs.some(function (t) { return t[0] === S.tab; })) S.tab = 'today';
   var head = '<section class="card"><div class="row"><span class="chip n">' + esc(ORG.site) + '</span>' + (S.checkin ? '<span class="chip ok">● 업무 개시 체크인 (B2B)</span>' : '') + stageChip() + '</div><h1 style="font-size:24px;margin-top:8px">' + esc(who(u)) + '님, 안녕하세요</h1><p class="sub">' + esc(modeOf(u)) + (isGY() ? ' · ' + esc(GY.note) : '') + '</p>' +
     '<div class="tabs" style="grid-template-columns:repeat(' + tabs.length + ',minmax(0,1fr))">' + tabs.map(function (t) { return '<button data-a="tab" data-v="' + t[0] + '" class="' + (S.tab === t[0] ? 'on' : '') + '"><span>' + t[1] + '</span>' + t[2] + '</button>'; }).join('') + '</div></section>';
-  var b = S.tab === 'rec' ? tRec() : S.tab === 'cust' ? tCust() : S.tab === 'perf' ? tPerf() : S.tab === 'more' ? tMore() : S.tab === 'team' ? tTeam() : tHome();
-  return head + '<div style="margin-top:14px">' + b + '</div>';
+  var b = S.tab === 'lib' ? tLib() : S.tab === 'rec' ? tRec() : S.tab === 'cust' ? tCust() : S.tab === 'perf' ? tPerf() : S.tab === 'more' ? tMore() : S.tab === 'team' ? tTeam() : tHome();
+  return '<div class="split">' + sideNav() + '<div class="sbm">' + head + '<div style="margin-top:14px">' + b + '</div></div></div>';
 }
 function tToday2() {
   var u = me(), r = S.route || RSTAGE[eff().stage], q = '';
@@ -1068,6 +1185,153 @@ function sceneV27(v) {
     seedRecs(); S.c = newC(); S.recId = 'RDEMOGY1'; S.recMore = false; go('tablet', 'rec'); toast('시연 날짜 12/10 · 발표 뒤라 첫 질문이 ‘청약 결과를 확인하셨나요?’'); return; }
 }
 
+/* ===== v2.8 · 현장 자료(입지 · 단지 · 동/호 · 유니트 투어 · 분양가 · 자금 · 시장 · 세금) · 애플식 화면 ===== */
+var AG = '../assets/g/';
+IC.building = '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>';
+IC.compass = '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>';
+IC.door = '<path d="M6 21V4h10v17"/><path d="M4 21h16"/><circle cx="13" cy="12" r="1"/>';
+IC.coin = '<circle cx="12" cy="12" r="9"/><path d="M8 9l1.5 6L12 10l2.5 5L16 9M7.5 12h9"/>';
+IC.chart = '<path d="M4 20h16"/><path d="M6 16l4-5 3 3 5-7"/>';
+IC.user = '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>';
+IC.users = '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1.2-3.4 3.6-5 6.5-5s5.3 1.6 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c1.8.6 3 2.2 3.5 5"/>';
+IC.card = '<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>';
+IC.bell = '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>';
+IC.plusc = '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>';
+IC.search = '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>';
+IC.chev = '<path d="M9 6l6 6-6 6"/>';
+IC.eye = '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>';
+IC.sun = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>';
+IC.photo = '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>';
+var LCATS = [['loc', '입지', 'pin'], ['cx', '단지', 'building'], ['dongho', '동 · 호', 'compass'], ['tour', '유니트 투어', 'door'], ['money', '분양가 · 자금', 'coin'], ['mkt', '시장 · 세금', 'chart']];
+var SRC_BR = '분양 브리핑 자료(사업주체)', SRC_GO = '입주자모집공고 2026.08.14', SRC_SP = '단지 배치도(사업주체)';
+var LIB = {
+  SD: {
+    loc: [
+      { id: 'loc-train', t: '역과 광역 교통', img: 'map5.jpg', pts: ['7호선 상동역 1번 출구 도보 1분 (브리핑 자료 표기)', '중동IC · 서해선 · 1호선으로 서울 · 경기 남북부 이동', 'GTX-B 노선 — 예정 사항 · 개통 시기는 국토교통부 원문 대조 후 안내'], src: [SRC_BR, '광역 교통 지도'], chips: [['예정 사항 포함', 'w']], staff: '배치도에서 1번 출구와 북쪽 보행출입구를 같이 짚어 주세요. GTX는 꼭 ‘예정’이라고 말합니다. 브리핑 자료(’31년)와 이전 안내(2030년) 연도가 달라 연도는 말하지 않습니다.', k: '역 지하철 7호선 상동역 교통 GTX 서해선 IC 고속도로 서울 출퇴근' },
+      { id: 'loc-gate', t: '단지 출입구 · 걷는 길', img: 'siteplan.jpg', pts: ['보행출입구: 북측(상동역 쪽) · 서측 보행자도로 · 남측', '차량출입구: 서측 27M 도로 · 남측 30M 도로', '상동역 1번 출구는 단지 북서쪽 모서리'], src: [SRC_SP], chips: [], staff: '고객이 서 있는 위치(견본주택)와 헷갈리지 않게 “단지 기준”이라고 먼저 말합니다.', k: '출입구 보행 동선 걷는 길 차량 입구 주차장 입구' },
+      { id: 'loc-school', t: '학교 · 학원가', img: 'map14.jpg', pts: ['상일초 · 상일중 · 상일고 · 상동중 · 상원고 (브리핑 자료)', '초 · 중 · 고 도보 통학권, 상동 학원가 도보 이용 (브리핑 자료)', '실제 배정 학교는 교육청 배정 기준으로 따로 확인'], src: [SRC_BR, '주변 생활 지도'], chips: [['배정은 교육청 확인', 'w']], staff: '교육청 자료로 확인하기 전에는 “배정”이라고 하지 않고 “가까운 학교”로 설명합니다.', k: '학교 학군 초등학교 중학교 고등학교 학원 학원가 교육 배정 아이 통학' },
+      { id: 'loc-life', t: '생활 편의', img: 'map14.jpg', pts: ['뉴코아 · 세이브존 · 롯데 · 현대백화점 (브리핑 자료)', '이마트 · 부천시청 · 순천향대 부천병원 인접 (브리핑 자료)', '상동역 중심상업지역 안 (브리핑 자료)'], src: [SRC_BR, '주변 생활 지도'], chips: [], staff: '걸어서 몇 분인지는 고객이 직접 걸어 보시라고 권합니다(자료에 없는 시간은 말하지 않음).', k: '마트 백화점 병원 시청 쇼핑 생활 상권 편의 장보기' },
+      { id: 'loc-dev', t: '주변 개발 계획', img: 'map5.jpg', pts: ['상동 특별계획구역(옛 영상문화산업단지) 복합개발 · 상동 529-2 일원 · 사업기간 2020~2032 (부천시청 자료 인용)', '부천종합운동장 일원 역세권 융복합 개발 · 춘의동 8 일원 · 1,363세대(분양 520 · 임대 843) 등 (부천시청 자료 인용)', '모두 계획 · 진행 단계 — 일정과 내용은 바뀔 수 있음'], src: [SRC_BR + ' · 부천시청 인용'], chips: [['계획 · 변경 가능', 'w']], staff: '개발 계획은 “확정”이라고 하지 않습니다. 시청 원문 날짜를 같이 말하고, “집값이 오른다”로 잇지 않습니다.', k: '개발 호재 영상문화단지 특별계획구역 종합운동장 역세권 재정비 신도시 재건축' }
+    ],
+    cx: [
+      { id: 'cx-over', t: '단지 개요', img: 'aerial.jpg', pts: ['지하 8층 ~ 지상 49층 · 7개 동 · 1,859세대', '전용 84 ~ 121㎡ · 펜트하우스 타입', '입주 예정 2032년 3월'], src: [SRC_GO, SRC_BR], chips: [], staff: '조감도는 CG라 실제와 다를 수 있다고 같이 말합니다.', k: '개요 세대수 층 동 규모 입주 몇 세대 몇 층' },
+      { id: 'cx-dong', t: '동 배치 · 동별 특징', img: 'siteplan.jpg', pts: ['101 · 107동: 상동역 쪽 북측 · 107동 옆 스포츠클럽', '102 · 106동: 단지 중앙 · 오픈스퀘어 정원 옆 · 106동 커뮤니티 동', '103 · 104 · 105동: 남측 · 어린이공원 쪽'], src: [SRC_SP], chips: [], staff: '동별 특징은 배치도 기준 설명입니다. 조망 · 일조 우열은 자료 없이 말하지 않습니다.', k: '배치도 동 위치 특징 어느 동' },
+      { id: 'cx-comm', t: '커뮤니티', img: 'pool.jpg', pts: ['스포츠클럽(수영장 · GX · 피트니스 · 골프 · 사우나) — 107동 옆', '어린이집 · 다함께돌봄센터 · 에듀클럽 · 시니어클럽 — 106동', '컬쳐클럽(L-다이닝카페 · 게스트하우스) — 103동 3층'], src: [SRC_BR, SRC_SP], chips: [['CG · 실제와 다를 수 있음', 'w']], staff: '커뮤니티 이용료 · 운영 방식은 정해지기 전이면 단정하지 않습니다.', k: '커뮤니티 수영장 헬스 피트니스 어린이집 독서실 카페 게스트하우스 골프 사우나 돌봄' },
+      { id: 'cx-land', t: '조경 · 어린이공원', img: 'landscape.jpg', pts: ['테마형 테라스 4곳(가든 · 폰드 · 그린 · 모던 테라스)', '약 1.7천 평 규모 어린이공원 (브리핑 자료)', '중앙 오픈스퀘어 정원'], src: [SRC_BR, SRC_SP], chips: [['CG · 실제와 다를 수 있음', 'w']], staff: '', k: '조경 정원 공원 놀이터 산책 아이' },
+      { id: 'cx-park', t: '주차', img: '', pts: ['전체 광폭 주차면 계획 · 일부 경차면 제외 (브리핑 자료)', '주차 비율 1.55 : 1 (브리핑 자료 표기)', '차량출입구 3곳 (배치도 표기)'], src: [SRC_BR, SRC_SP], chips: [], staff: '세대당 주차 대수는 공고 · 사업승인 기준으로 다시 확인 후 숫자를 말합니다.', k: '주차 차 광폭 주차장 몇 대' }
+    ],
+    money: [
+      { id: 'm-price', t: '층별 공급금액 보는 법', img: '../s1/s02.jpg', pts: ['같은 라인이라도 층 구간마다 공급금액이 다름 (입주자모집공고 공급금액표)', '동 · 호 화면에서 층 구간을 누르면 금액이 바로 바뀜', '개별 호실 공급 여부는 상담사가 따로 확인'], src: [SRC_GO], chips: [], staff: '“저층이 더 오른다” · “프리미엄” 같은 말은 쓰지 않습니다.', k: '가격 분양가 층 금액 공급금액 얼마' },
+      { id: 'm-pay', t: '계약금 · 중도금 · 잔금', img: '', pts: ['계약금 5% · 계약할 때 1,000만 원 정액, 나머지는 30일 안', '중도금 60% · 잔금 35%', '입주 예정 2032년 3월'], src: [SRC_GO], chips: [], staff: '중도금 대출 조건은 은행 · 공고 기준으로 확인 후 안내합니다.', k: '계약금 중도금 잔금 납부 일정 대출 돈 언제' },
+      { id: 'm-bal', t: '발코니 확장 · 세대창고', img: '', pts: ['발코니 확장 전 세대 무상 제공 (브리핑 자료)', '세대창고 제공 (브리핑 자료)', '유상 옵션은 공고 옵션표 기준'], src: [SRC_BR, SRC_GO], chips: [], staff: '', k: '발코니 확장 옵션 무상 창고 유상' }
+    ]
+  },
+  GY: {
+    loc: [{ id: 'gy-loc', t: '단지 위치', img: '', pts: ['경기도 고양시 덕양구 행신동 173-1 일원 (입주자모집공고)', '견본주택: 고양시 덕양구 덕은동 271-1', '교통 · 학교 · 생활 자료는 공식 브로셔를 받는 대로 넣습니다'], src: ['입주자모집공고 2026.11.19'], chips: [['자료 받는 중', 'w']], staff: '공식 자료가 들어오기 전에는 교통 · 학교를 말로 단정하지 않습니다.', k: '위치 주소 교통 학교 견본주택' }],
+    cx: [{ id: 'gy-over', t: '단지 개요', img: '', pts: ['4개 동 · 지하 2층 ~ 지상 17층 · 총 272세대', '일반분양 102세대 (59 · 71 · 84㎡)', '입주 예정 2029년 5월'], src: ['입주자모집공고 2026.11.19'], chips: [], staff: '', k: '개요 세대수 층 동 규모 입주' }],
+    money: [{ id: 'gy-pay', t: '계약금 · 중도금 · 잔금', img: '', pts: ['계약금 5% (계약 때 1,000만 원 + 30일 안 나머지)', '중도금 60% 6회 · 잔금 35% 입주 지정일', '발코니 확장 별도: 59㎡ 1,500만 · 71㎡ 1,600만 · 84㎡ 1,800만 원'], src: ['입주자모집공고 2026.11.19'], chips: [], staff: '', k: '계약금 중도금 잔금 납부 발코니 옵션' }]
+  },
+  ALL: {
+    mkt: [
+      { id: 'k-813', t: '8 · 13 대책 (2026.8.13)', img: '', pts: ['수도권 공급 23만 호+α (국토교통부 · 금융위원회)', '수도권 · 규제지역 아파트에 실거주 안 하고 임대하는 1주택자 전세대출 제한', '신축 아파트 중도금 · 잔금대출은 가계대출 총량에서 별도 관리'], src: ['언론 보도(더팩트 · 파이낸셜뉴스) 인용'], chips: [['정부 원문 대조 전', 'w']], cust: false, staff: '고객에게 말하기 전에 국토부 · 금융위 보도자료 원문을 확인합니다. 이 현장 고객과 직접 관련: 신축 중도금 · 잔금대출 별도 관리.', k: '대책 정책 대출 규제 전세대출 공급 8.13' },
+      { id: 'k-tax', t: '2026 세제개편안 (8.3 발표)', img: '', pts: ['종부세: 주택 수 대신 가액 기준으로 바꾸는 방향', '1주택 양도세 장기보유공제: 거주 중심으로 단계적 변경(2028~)', '규제지역 일시적 2주택 처분 기한 3년 → 2년 (2026.10.1 이후 양도분)'], src: ['한국세정신문 인용 · 국회도서관 상세본'], chips: [['국회 처리 확인 필요', 'w']], cust: false, staff: '세금은 단정하지 않고 세무사 · 홈택스 모의계산으로 안내합니다.', k: '세금 양도세 종부세 취득세 보유세 세제 일시적 2주택' },
+      { id: 'k-out', t: '2027 집값 전망 · 엇갈린 의견', img: '', pts: ['한국건설산업연구원(11/11): 수도권 매매 +3.0%, 전국 +2.0%, 전세 +4.5%', '하락 전환을 예상하는 전문가 의견도 있음', '전망은 기관 의견 — 단정하지 않음'], src: ['파이낸셜뉴스 인용'], chips: [['반대 의견 같이', 'w']], cust: false, staff: '“오른다” 대신 “기관 전망은 이렇고, 반대 의견도 있습니다”로 말합니다.', k: '전망 집값 시장 동향 예측 내년 2027 오를까' },
+      { id: 'k-dont', t: '하지 않는 말', img: '', pts: ['“무조건 오른다” · “프리미엄 보장”', '“저층이 더 오른다”', '확정되지 않은 개발 · 교통을 “확정”처럼'], src: ['디어 상담 원칙'], chips: [['표시 · 광고 주의', 'r']], cust: false, staff: '허위 · 과장 표현은 분쟁의 출발점입니다.', k: '금지 하지 않는 말 주의 광고' }
+    ]
+  }
+};
+function libItems(cat) { if (cat === 'mkt') return LIB.ALL.mkt; return ((LIB[S.sid] || {})[cat]) || []; }
+function libAll() { var o = []; ['loc', 'cx', 'money', 'mkt'].forEach(function (c) { libItems(c).forEach(function (x) { o.push(Object.assign({ cat: c }, x)); }); }); return o; }
+function libFind(id) { return libAll().filter(function (x) { return x.id === id; })[0]; }
+function libSearch(q) { var ws = q.split(/\s+/).filter(function (w) { return w.length >= 1; }).map(function (w) { return w.replace(/(예요|에요|이에요|어디|있어요|있나요|돼요|되나요|요|은|는|이|가|을|를)$/, ''); }).filter(Boolean); return libAll().filter(function (x) { var h = x.t + ' ' + x.k + ' ' + x.pts.join(' '); return ws.some(function (w) { return h.indexOf(w) >= 0; }); }); }
+function catName(c) { return (LCATS.filter(function (x) { return x[0] === c; })[0] || [0, ''])[1]; }
+function libImg(x) { return x.img ? '<img class="limg" src="' + AG + x.img + '" alt="' + esc(x.t) + '" loading="lazy">' : ''; }
+function libCard(x, mode) {
+  var chips = (x.src || []).map(function (s) { return '<span class="tg">출처 · ' + esc(s) + '</span>'; }).join('') + (x.chips || []).map(function (c) { return '<span class="tg ' + c[1] + '">' + esc(c[0]) + '</span>'; }).join('');
+  var cust = mode === 'cust';
+  return '<article class="lcard' + (cust ? ' big' : '') + '">' + libImg(x) + '<div class="lpad"><p class="lcat">' + esc(catName(x.cat || S.libCat)) + '</p><h2>' + esc(x.t) + '</h2><ol class="lpts">' + x.pts.map(function (p, i) { return '<li><span class="n">' + (i + 1) + '</span><span>' + esc(p) + '</span></li>'; }).join('') + '</ol><div class="tgs">' + chips + '</div>' +
+    (!cust && x.staff ? '<div class="staffc"><span class="sl">' + ic('lock') + ' 상담사만 보임</span>' + esc(x.staff) + '</div>' : '') +
+    (!cust ? '<div class="lbtn">' + (x.cust === false ? '<button class="btn s w" disabled>원문 대조 후 고객에게</button>' : '<button class="btn p w" data-a="libov" data-v="' + x.id + '">고객에게 크게 보여주기</button>') + '</div>' : '') + '</div></article>';
+}
+function sideNav() {
+  function it(v, icn, t) { var on = (v === 'today' && (S.tab === 'today' || S.tab === 'rec')) || (v === 'lib:' + S.libCat && S.tab === 'lib') || v === S.tab; return '<button type="button" class="sbi' + (on ? ' on' : '') + '" data-a="sb" data-v="' + v + '">' + ic(icn) + '<span>' + t + '</span></button>'; }
+  return '<nav class="sb" aria-label="메뉴"><p class="sbs">' + esc(ORG.site) + '</p><p class="sbh">상담</p>' + it('new', 'plusc', '새 상담 시작') + it('today', 'home', '홈 · 최근 상담') + '<p class="sbh">현장 자료</p>' + LCATS.map(function (c) { return it('lib:' + c[0], c[2], c[1]); }).join('') +
+    '<p class="sbh">나</p>' + it('cust', 'user', '내 고객') + it('perf', 'card', '내 실적 · 정산') + it('more', 'bell', '공지 · 운영') + ((S.persona === 'lead' || myMembers().length) ? it('team', 'users', '우리 팀') : '') + '</nav>';
+}
+function tLib() {
+  var cat = S.libCat || 'loc';
+  var seg = '<div class="segm" role="group" aria-label="자료 분류">' + LCATS.map(function (c) { return '<button type="button" data-a="sb" data-v="lib:' + c[0] + '" class="' + (cat === c[0] ? 'on' : '') + '">' + c[1] + '</button>'; }).join('') + '</div>';
+  var head = '<div class="lhead"><h1 class="lt">' + esc(catName(cat)) + '</h1>' + seg + '</div>';
+  if (cat === 'dongho') return head + tDongHo('staff');
+  if (cat === 'tour') return head + tTour('staff');
+  var q = (S.libQ || '').trim(), items = q ? libSearch(q) : libItems(cat).map(function (x) { return Object.assign({ cat: cat }, x); }), sel = items.filter(function (x) { return x.id === S.libSel; })[0] || items[0];
+  var srch = '<label class="srch">' + ic('search') + '<input type="search" id="libq" data-f="libq" value="' + esc(S.libQ || '') + '" placeholder="고객이 한 말 그대로 · 예: 학교 어디예요" aria-label="자료 찾기"></label>';
+  var list = '<div class="glist">' + (items.length ? items.map(function (x) { return '<button type="button" class="grow' + (sel && x.id === sel.id ? ' on' : '') + '" data-a="libsel" data-v="' + x.id + '"><span>' + (q ? '<small>' + esc(catName(x.cat)) + '</small> ' : '') + esc(x.t) + '</span>' + ic('chev') + '</button>'; }).join('') : '<p class="sub" style="padding:14px">' + (q ? '찾는 자료가 없습니다 · 다른 말로 찾아 보세요' : '이 현장 자료를 받는 중입니다') + '</p>') + '</div>';
+  return head + '<div class="lib2"><div class="lcol">' + srch + (q ? '<p class="gh">“' + esc(q) + '” 찾은 자료</p>' : '') + list + (cat === 'mkt' ? '<p class="fine" style="margin-top:10px">시장 · 세금은 매주 갱신 · 원문 대조 전 항목은 고객 화면에 띄우지 않습니다.</p>' : '') + '</div><div class="ldet">' + (sel ? libCard(sel, 'staff') : '') + '</div></div>';
+}
+/* 동 · 호 */
+var DH_C = { '101': [688, 432], '107': [1037, 432], '102': [688, 683], '106': [1037, 683], '103': [686, 930], '105': [1037, 930], '104': [1037, 1186] };
+var DH_O = { 1: [-55, -64], 6: [52, -66], 2: [-60, 3], 5: [66, 0], 3: [-35, 64], 4: [34, 64] };
+var MODELIMG = { '101': 'model-m101.jpg', '103': 'model-m103.jpg', '104': 'model-m104.jpg', '107': 'model-m107e.jpg' };
+function dhState() { var d = S.dh || (S.dh = { dong: '103', ho: 6, bi: 3 }), ls = LN.filter(function (l) { return l.dong === d.dong; }), l = ls.filter(function (x) { return x.ho === d.ho; })[0] || ls[0]; d.ho = l.ho; var bs = bandsOf(l), b = bs.filter(function (x) { return x.i === d.bi; })[0] || bs[bs.length > 3 ? 3 : 0]; d.bi = b.i; return { d: d, ls: ls, l: l, bs: bs, b: b }; }
+function tDongHo(mode) {
+  if (isGY()) return '<section class="card"><h2>동 · 호는 전산 추첨입니다</h2><p class="sub" style="margin-top:6px">이 현장은 청약 단계라 동 · 호를 고르지 않고 전산 무작위 추첨으로 정해집니다. 층대별 공급금액은 상담 화면 ‘층대별 가격 참고’에서 봅니다. 배치도 · 평면은 공식 자료를 받는 대로 넣습니다.</p><span class="tg w" style="margin-top:8px;display:inline-flex">배치도 자료 받는 중</span></section>';
+  var s = dhState(), d = s.d, l = s.l, b = s.b, c = DH_C[d.dong], o = DH_O[l.ho] || [0, 0], x = ((c[0] + o[0]) / 1677 * 100).toFixed(2), y = ((c[1] + o[1]) / 1329 * 100).toFixed(2), price = P[l.pk][b.i];
+  var cust = mode === 'cust', canCand = cust && S.view === 'client' && !eff().proc && tstateL(l) !== 'proc';
+  var map = '<div class="dhmap"><img src="' + AG + 'siteplan.jpg" alt="단지 배치도"><span class="dhring" style="left:' + x + '%;top:' + y + '%"></span><span class="dhtag" style="left:' + x + '%;top:' + y + '%">' + d.dong + '동 ' + l.ho + '호 라인</span><span class="cmp" role="img" aria-label="위쪽이 북쪽"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l5 12h-10z" fill="#C9001E"/><path d="M12 22l-5-8h10z" fill="#AEAEB2"/></svg><b>북</b></span></div>';
+  var dseg = '<div class="segm seg7" role="group" aria-label="동">' + ['101', '102', '103', '104', '105', '106', '107'].map(function (n) { return '<button type="button" data-a="dhdong" data-v="' + n + '" class="' + (d.dong === n ? 'on' : '') + '">' + n + '</button>'; }).join('') + '</div>';
+  var hseg = '<div class="segm" role="group" aria-label="라인(호)">' + s.ls.map(function (q) { return '<button type="button" data-a="dhho" data-v="' + q.ho + '" class="' + (q.ho === l.ho ? 'on' : '') + '">' + q.ho + '호 · ' + q.type + '</button>'; }).join('') + '</div>';
+  var rows = '<div class="glist"><div class="grow st"><span>' + ic('compass') + ' 향</span><b>' + esc(l.dir) + '향</b></div><button type="button" class="grow" data-a="dhmodel" data-v="' + d.dong + '"><span>' + ic('eye') + ' 조망 · 앞</span><b>' + esc(FRONT[l.front]) + ' ' + ic('chev') + '</b></button><div class="grow st"><span>' + ic('sun') + ' 일조</span><b class="amb">확인 필요 <small>시행사 분석 자료 받는 중</small></b></div></div>';
+  var bands = '<div class="caps" role="group" aria-label="층 구간">' + s.bs.map(function (q) { return '<button type="button" data-a="dhband" data-v="' + q.i + '" class="' + (q.i === b.i ? 'on' : '') + '">' + bandName(l, q) + '</button>'; }).join('') + '</div>';
+  var priceB = '<div class="pr2"><div><p class="sub">' + esc(bandName(l, b)) + ' 공급금액</p><p class="big3">' + won(price) + '</p></div><p class="fine" style="text-align:right">' + SRC_GO + '<br><b class="amb">개별 호실은 상담사 확인</b></p></div>';
+  var btns = '<div class="grid2b">' + (cust ? (canCand ? '<button class="btn s2" data-a="dhcand">후보에 담기</button>' : '') : '<button class="btn s2" data-a="dhstart">이 집으로 새 상담</button>') + '<button class="btn p" data-a="dhtour">' + l.type + ' 유니트 투어</button>' + (cust ? '' : '<button class="btn p" data-a="libov" data-v="dongho">고객에게 크게 보여주기</button>') + '</div>';
+  return '<div class="dh"><div class="dhl">' + map + dseg + hseg + '</div><div class="dhr"><h2 class="lt2">' + d.dong + '동 ' + l.ho + '호 라인</h2><p class="sub">' + esc(l.type) + ' · ' + esc(DONG[d.dong] || '') + '</p><div class="plan"><img src="' + AG + 'fp-' + l.type + '.jpg" alt="' + l.type + ' 평면도"></div><p class="fine">' + esc(TYPE[l.type] || '') + '</p>' + rows + bands + priceB + btns + '</div></div>';
+}
+/* 유니트 투어 */
+var SPACE = {
+  door: { n: '현관', show: ['신발장 · 중문 위치(견본주택 기준)', '현관에서 거실 · 침실로 가는 동선'], ask: ['중문은 기본인가요?', '공고 옵션표로 확인해 드릴게요'] },
+  pantry: { n: '팬트리', show: ['수납 위치 · 문 방향', '선반 구성(견본주택 기준)'], ask: ['선반은 기본인가요?', '공고 옵션표로 확인해 드릴게요'] },
+  kitchen: { n: '주방 · 식당', show: ['조리대 · 개수대 · 창 위치', '식탁 놓을 자리 · 거실과 이어지는 정도'], ask: ['냉장고 · 김치냉장고 자리는요?', '견본주택 실측 · 옵션표로 확인해 드릴게요'] },
+  util: { n: '다용도실', show: ['세탁기 · 건조기 자리', '주방에서 드나드는 동선'], ask: ['세탁기 · 건조기 위아래로 놓을 수 있나요?', '실측으로 확인해 드릴게요'] },
+  living: { n: '거실', show: ['창 방향(향) · 앞 트임', '발코니 확장 범위'], ask: ['거실 폭은 얼마예요?', '평면도 치수로 확인해 드릴게요'] },
+  master: { n: '안방', show: ['드레스룸 · 욕실 연결', '침대 놓을 자리 · 창 방향'], ask: ['붙박이장은 기본인가요?', '공고 옵션표로 확인해 드릴게요'] },
+  dress: { n: '드레스룸 · 파우더룸', show: ['수납 길이 · 화장대 자리', '안방에서 들어가는 동선'], ask: ['시스템 선반은 기본인가요?', '공고 옵션표로 확인해 드릴게요'] },
+  bath1: { n: '욕실1 (공용)', show: ['욕조 · 샤워 구성(평면 표시 기준)', '침실에서 가는 거리'], ask: ['욕조 대신 샤워부스 되나요?', '공고 옵션표로 확인해 드릴게요'] },
+  bath2: { n: '욕실2 (안방)', show: ['안방에서 들어가는 위치', '세면대 · 샤워 구성'], ask: ['환기창이 있나요?', '평면 · 견본주택으로 같이 확인해요'] },
+  bed1: { n: '침실1', show: ['방 크기 · 창 방향', '붙박이장 자리'], ask: ['아이 방으로 쓰기 괜찮나요?', '가구 배치를 평면에 같이 그려 볼게요'] },
+  bed2: { n: '침실2', show: ['방 크기 · 창 방향', '다른 방과의 거리'], ask: ['책상 · 침대가 같이 들어가나요?', '가구 배치를 평면에 같이 그려 볼게요'] },
+  alpha: { n: '알파룸', show: ['서재 · 놀이방 등 쓰임', '문 · 창 위치'], ask: ['방으로 쓸 수 있나요?', '쓰임은 자유 · 구조 변경은 옵션표로 확인'] }
+};
+var TOUR_WARN = '견본주택 전시품 · 유상옵션 포함 여부는 공고 옵션표로 확인';
+var TF = { '84A': { living: '거실 · 주방 · 침실까지 3면 개방형 구조 (브리핑 자료)', kitchen: '와이드 주방 (브리핑 자료)', alpha: '알파룸이 있는 84 (브리핑 자료)' }, '84C': { alpha: '4Bay + 알파룸(서재 · 놀이방)' }, '84D': { alpha: '4Bay + 알파룸' }, '84F': { dress: '드레스룸 2곳 · 파우더룸', living: '4Bay 판상형' }, '113A': { kitchen: '보조주방', alpha: '알파룸' }, '113B': { kitchen: '보조주방', alpha: '알파룸' }, '121': { kitchen: '보조주방', dress: '드레스룸' } };
+var TOUR = {
+  '84A': [['door', 91.3, 47.8], ['pantry', 91.7, 59], ['bath1', 82.9, 62.8], ['bed2', 83.3, 23.7], ['alpha', 67.7, 23.7], ['kitchen', 25.6, 28.3], ['util', 44, 27.9], ['living', 16.8, 74.7], ['bed1', 35.7, 75], ['master', 52.1, 75], ['dress', 78.9, 85], ['bath2', 70.5, 62.5]],
+  '84C': [['door', 16.6, 54.3], ['pantry', 23.4, 44.8], ['bath1', 33.7, 40.7], ['bed1', 24.6, 77.3], ['bed2', 39.3, 77.3], ['kitchen', 53.6, 41.4], ['util', 44.6, 11.8], ['living', 58.2, 78], ['master', 80.2, 67.5], ['dress', 92.3, 54.6], ['bath2', 76.8, 42.5], ['alpha', 89.3, 29.2]],
+  '84F': [['door', 33.3, 17.4], ['pantry', 25.8, 22.8], ['bath1', 25.2, 40.2], ['bed1', 22.1, 77.6], ['bed2', 37, 77.6], ['kitchen', 51.3, 43.5], ['util', 44.8, 16.3], ['living', 56.8, 77.6], ['master', 78.7, 77.6], ['dress', 92.4, 79.9], ['bath2', 76.9, 47.9]]
+};
+function tourRoute(t) { if (TOUR[t]) return TOUR[t].map(function (a) { return { k: a[0], x: a[1], y: a[2] }; }); var r = ['door', 'kitchen', 'living', 'master', 'dress', 'bath2', 'bath1', 'bed1', 'bed2']; if (/알파룸/.test(TYPE[t] || '')) r.push('alpha'); return r.map(function (k) { return { k: k }; }); }
+function tTour(mode) {
+  if (isGY()) return '<section class="card"><h2>평면 · 유니트 투어 자료 받는 중</h2><p class="sub" style="margin-top:6px">고양 한신더휴 퍼스트원의 공식 평면을 받으면 공간별 투어를 넣습니다. 그전에는 공고의 주택형 · 면적만 안내합니다.</p><span class="tg w" style="margin-top:8px;display:inline-flex">평면 자료 받는 중</span></section>';
+  var T = S.tour || (S.tour = { type: '84A', i: 0 }), rt = tourRoute(T.type), i = Math.max(0, Math.min(T.i, rt.length - 1)), sp = rt[i], s = SPACE[sp.k], tf = (TF[T.type] || {})[sp.k], dots = rt[0].x != null, cust = mode === 'cust';
+  var tseg = '<div class="caps" role="group" aria-label="타입">' + ['84A', '84B', '84C', '84D', '84E', '84F', '113A', '113B', '121'].map(function (t) { return '<button type="button" data-a="tourtype" data-v="' + t + '" class="' + (t === T.type ? 'on' : '') + '">' + t + '</button>'; }).join('') + '</div>';
+  var plan = '<div class="tmap"><img src="' + AG + 'fp-' + T.type + '.jpg" alt="' + T.type + ' 평면도">' + (dots ? rt.map(function (p, j) { return '<button type="button" class="tdot ' + (j < i ? 'past' : j === i ? 'cur' : 'next') + '" style="left:' + p.x + '%;top:' + p.y + '%" data-a="tourgo" data-v="' + j + '" aria-label="' + (j + 1) + ' ' + SPACE[p.k].n + '">' + (j + 1) + '</button>'; }).join('') : '') + '</div>' + (dots ? '' : '<p class="fine" style="margin-top:6px">이 타입은 평면 위 위치 점을 아직 넣지 않았습니다 · 아래 순서대로 설명</p>');
+  var strip = '<div class="tstrip" role="group" aria-label="공간 순서">' + rt.map(function (p, j) { return '<button type="button" data-a="tourgo" data-v="' + j + '" class="' + (j === i ? 'on' : j < i ? 'past' : '') + '">' + (j + 1) + ' ' + SPACE[p.k].n + '</button>'; }).join('') + '</div>';
+  var card = '<article class="tcard"><p class="lcat">' + T.type + ' · ' + (i + 1) + ' / ' + rt.length + '</p><h2 class="lt2">' + s.n + '</h2>' + (tf ? '<p class="tf">' + ic('check') + ' ' + esc(tf) + '</p>' : '') +
+    '<div class="tsec"><b>여기서 보여 줄 것</b><ul>' + s.show.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div><div class="tsec"><b>자주 묻는 것</b><p>“' + esc(s.ask[0]) + '” → ' + esc(s.ask[1]) + '</p></div><div class="tsec"><b class="amb">주의</b><p>' + TOUR_WARN + '</p></div>' +
+    '<div class="grid2b" style="margin-top:auto"><button class="btn s2 big2b" data-a="tourgo" data-v="' + Math.max(0, i - 1) + '"' + (i === 0 ? ' disabled' : '') + '>' + ic('back') + ' 이전</button><button class="btn p big2b" data-a="tourgo" data-v="' + Math.min(rt.length - 1, i + 1) + '"' + (i === rt.length - 1 ? ' disabled' : '') + '>다음 ' + ic('arrow') + '</button></div>' + (cust ? '' : '<button class="btn s2 w" style="margin-top:8px" data-a="libov" data-v="tour">고객에게 크게 보여주기</button>') + '</article>';
+  return '<div class="tour">' + tseg + '<div class="tgrid"><div>' + plan + strip + '</div>' + card + '</div></div>';
+}
+/* 고객 화면 덮개 */
+function custMenu() { return '<h1 class="lt">현장 자료</h1><div class="ctiles">' + LCATS.filter(function (c) { return c[0] !== 'mkt'; }).map(function (c) { var v = c[0] === 'dongho' || c[0] === 'tour' ? c[0] : 'cat:' + c[0]; return '<button type="button" class="ctile" data-a="libov" data-v="' + v + '">' + ic(c[2]) + '<b>' + c[1] + '</b></button>'; }).join('') + '</div>'; }
+function custCat(cat) { var xs = libItems(cat).filter(function (x) { return x.cust !== false; }); return '<h1 class="lt">' + esc(catName(cat)) + '</h1>' + (xs.length ? '<div class="ccards">' + xs.map(function (x) { return libCard(Object.assign({ cat: cat }, x), 'cust'); }).join('') + '</div>' : '<p class="sub">자료를 받는 중입니다.</p>'); }
+function libOverlay() {
+  var v = S.libOv, body;
+  if (v === 'menu') body = custMenu(); else if (v === 'dongho') body = tDongHo('cust'); else if (v === 'tour') body = tTour('cust'); else if (v.indexOf('cat:') === 0) body = custCat(v.slice(4)); else { var x = libFind(v); body = x && x.cust !== false ? libCard(x, 'cust') : '<p class="sub">이 자료는 고객 화면에 띄우지 않습니다.</p>'; }
+  return '<div class="libov" role="dialog" aria-label="고객과 같이 보는 자료"><div class="libbar"><button type="button" class="btn s2" data-a="libback">' + ic('back') + ' 자료 목록</button><span class="cbad">고객 화면</span><button type="button" class="btn s2" data-a="libclose">닫기</button></div><div class="libbody">' + body + '</div></div>';
+}
+function modelModal(dong) { var fs = (MODELIMG[dong] ? [[MODELIMG[dong], dong + '동 쪽 모형']] : []).concat([['model-mnorth.jpg', '북쪽에서 본 모형'], ['model-meast.jpg', '동쪽에서 본 모형'], ['model-msouth.jpg', '남쪽에서 본 모형'], ['model-mwest.jpg', '서쪽에서 본 모형']]); ov('<p class="k">견본주택 모형 사진 · 실제 조망과 다를 수 있음</p><h2 style="margin-top:4px">' + dong + '동 주변 모형</h2><div class="mgrid">' + fs.map(function (f) { return '<figure><img src="' + AG + f[0] + '" alt="' + f[1] + '" loading="lazy"><figcaption>' + f[1] + '</figcaption></figure>'; }).join('') + '</div><p class="fine" style="margin-top:8px">층별 실제 조망 사진 · 일조 분석은 시행사 자료를 받으면 넣습니다.</p>'); }
+
+function sceneV28(v) { switchSite('SD'); S.persona = 'solo'; S.practice = null; S.libOv = ''; S.libQ = ''; if (v === '22') { S.libCat = 'loc'; S.libSel = 'loc-school'; go('tablet', 'lib'); toast('현장 자료 · 입지 → 학교 · 학원가 → ‘고객에게 크게 보여주기’'); return; } if (v === '23') { S.dh = { dong: '103', ho: 6, bi: 3 }; S.libCat = 'dongho'; go('tablet', 'lib'); toast('동 → 호 → 평면 · 향 · 조망 · 일조 → ‘유니트 투어’'); return; } }
 /* ===== 8. 그리기 ===== */
 function render() {
   document.querySelectorAll('#views button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === S.view); });
@@ -1075,6 +1339,7 @@ function render() {
   document.body.classList.toggle('cvmode', S.view === 'client' && !S.demoBar);
   var a = $('#app'), h = S.view === 'tablet' ? vTablet() : S.view === 'client' ? vClient() : S.view === 'phone' ? vPhone() : vStaff();
   if (S.view === 'phone' && S.snapAt) h += snapBar();
+  if (S.libOv && (S.view === 'tablet' || S.view === 'client')) h += libOverlay();
   if (DEMOD) h = '<div class="prac">🗓 시연 날짜 ' + dayStr(0) + ' (실제 날짜 아님) <button class="btn s" data-a="realdate">오늘로 되돌리기</button></div>' + h;
   if (S.practice) h = '<div class="prac">🎓 교육 모드 · ' + esc(stName(S.practice.stage)) + (S.practice.stage === 'm' ? ' · 분양률 ' + S.practice.rate + '% (' + kName(eff().k) + ')' : S.practice.stage === 'res' ? ' · ' + kName(eff().k) : '') + ' · 고객 발송 · 실적 집계 · 진행 요청은 꺼져 있습니다<button class="btn s" data-a="pracend">교육 끝내기</button></div>' + h;
   a.innerHTML = h;
@@ -1166,7 +1431,7 @@ function resForm() {
 /* ----- 고객과 같이 보기 ----- */
 function vClient() {
   var c = S.c, fs = S.font, st = steps(), e = eff(), cur = st[c.step - 1];
-  var bar = '<section class="card cv1"><button class="stepsbtn" data-a="stepsopen" aria-expanded="' + (S.stepsOpen ? 'true' : 'false') + '"><b>' + esc(ORG.site) + '</b>' + (isGY() ? '<small class="fine">' + esc(GY.note) + '</small>' : '') + '<span>' + c.step + '/' + st.length + ' · ' + cur[1] + ' ▾</span></button><div class="row"><div class="seg" role="group" aria-label="글자 크기">' + [['', '보통'], ['l', '크게'], ['xl', '아주 크게']].map(function (f) { return '<button data-a="font" data-v="' + f[0] + '" class="' + (fs === f[0] ? 'on' : '') + '">' + f[1] + '</button>'; }).join('') + '</div><button class="btn s icb hold" data-hold="memo" aria-label="상담사 메모 · 2초 길게 누르기">' + ic('lock') + '<i></i></button><button class="btn s icb" data-a="cvmenu" aria-label="메뉴">' + ic('more') + '</button></div></section>' +
+  var bar = '<section class="card cv1"><button class="stepsbtn" data-a="stepsopen" aria-expanded="' + (S.stepsOpen ? 'true' : 'false') + '"><b>' + esc(ORG.site) + '</b>' + (isGY() ? '<small class="fine">' + esc(GY.note) + '</small>' : '') + '<span>' + c.step + '/' + st.length + ' · ' + cur[1] + ' ▾</span></button><div class="row"><button class="btn s2" style="min-height:44px" data-a="libov" data-v="menu">' + ic('file') + ' 자료</button><div class="seg" role="group" aria-label="글자 크기">' + [['', '보통'], ['l', '크게'], ['xl', '아주 크게']].map(function (f) { return '<button data-a="font" data-v="' + f[0] + '" class="' + (fs === f[0] ? 'on' : '') + '">' + f[1] + '</button>'; }).join('') + '</div><button class="btn s icb hold" data-hold="memo" aria-label="상담사 메모 · 2초 길게 누르기">' + ic('lock') + '<i></i></button><button class="btn s icb" data-a="cvmenu" aria-label="메뉴">' + ic('more') + '</button></div></section>' +
     (S.stepsOpen ? '<div class="sbar" style="grid-template-columns:repeat(' + st.length + ',minmax(0,1fr))">' + st.map(function (x) { return '<button data-a="step" data-v="' + x[0] + '" class="' + (c.step === x[0] ? 'on' : c.step > x[0] ? 'done' : '') + '">' + x[0] + ' · ' + x[1] + '</button>'; }).join('') + '</div>' : '');
   var body;
   if (e.proc) body = c.step === 1 ? cs1() : c.step === 2 ? priceRef() : c.step === 3 ? procPanel() : csLast();
@@ -1349,7 +1614,7 @@ function scenesModal() {
   ov('<p class="k">시연판 전용 · 보여 줄 장면</p><h2 style="margin-top:4px">🎬 시연 장면</h2><div class="opt">' + [
     ['1', '같은 54%인데 84㎡는 예비 안내 중 → 담기 · 진행 요청 잠김, 113㎡ 선착순 → 열림'], ['2', '처음 후보 ③이었던 집을 모형에서 ‘가장 마음에 든 집’으로 골라도 두 기록이 다 남음'], ['3', '상담 중 후보 ①이 계약됨 → 결과지 보내기 전에 알리고 다음 후보로'], ['4', '같은 84A를 청약 · 중기 · 후기로 눌렀을 때 첫 화면 · 마무리 비교'], ['5', '분양률 35 · 60 · 75%로 바꾸면 중기 안에서 첫 질문 · 비교 화면 · 마무리가 바뀜'],
     ['6', '확인된 후보 0곳 (121㎡ · 현황판 확인 중) → 현황 확인 요청 · 참고 가격 따로'], ['7', '확인된 후보 1곳 (121㎡) → 조건 충족표 · 더 확인할 것'], ['8', '확인된 후보 2곳 이상 (113㎡) → 성격이 다른 두 후보 구간 비교'],
-    ['9', '현장 바꾸기 · 상동 → 고양 한신더휴 퍼스트원 (가격 · 일정 · 팀 · 담당자 번호가 섞이지 않음)'], ['10', '고양 · 최초 청약 상담 → 결과지(관심 타입 · 공고에서 확인할 조건 · 신청 일정)'], ['11', '고양 · 당첨 후 정당계약 준비 → 결과지(배정받은 집 · 계약금 · 일정 · 준비)'], ['12', '상동 · 현장 자료 담당 · 현황판 새 자료 → 검토(바뀐 점 · 진행 중 상담 영향) → 반영'], ['13', '각개 팀장 · 내가 직접 계약한 1건 = 직원분 + 팀장분 두 항목 → 내 지급 예정 합계'], ['14', '옆 각개 팀장 화면 · 홍길동 팀장의 고객 · 계약 · 금액이 안 보임'], ['15', '팀 있는 팀장 · 팀원 상담 요약(이름 · 번호 없음)과 팀장분 · 팀원 초대'], ['16', '고양 · 이 상담 전용 결과지 링크 · 내 휴대폰으로 QR을 찍으면 그대로 열림'], ['17', '고객이 결과지에서 ‘문자로 문의’ → 홍길동 휴대폰에만 도착, 강태오에게는 안 감 → 이어서 상담 · 재문의 1건'], ['18', '혼자 쓰던 각개 팀장이 첫 팀원 초대 → 수락 → 첫 상담 요약 도착 (예전 고객은 안 넘어옴)'], ['19', '상담사 ‘이 정보가 달라요’ 신고 → 현장 자료 담당 확인 · 반영 → 모든 상담사 화면에 같은 기준 시각'], ['20', '상동 · 어제 상담 고객이 가족과 재방문 → 지난 상담 카드(1차에 확인한 1506호는 그사이 계약됨) → 가족 3분 요약 → 기준 집 + 대안 한 곳'], ['21', '고양 · 시연 날짜 12/10 · 지난번 59㎡ 고객 재방문 → “청약 결과를 확인하셨나요?” → 당첨 · 예비 · 미선정 · 미확인']
+    ['9', '현장 바꾸기 · 상동 → 고양 한신더휴 퍼스트원 (가격 · 일정 · 팀 · 담당자 번호가 섞이지 않음)'], ['10', '고양 · 최초 청약 상담 → 결과지(관심 타입 · 공고에서 확인할 조건 · 신청 일정)'], ['11', '고양 · 당첨 후 정당계약 준비 → 결과지(배정받은 집 · 계약금 · 일정 · 준비)'], ['12', '상동 · 현장 자료 담당 · 현황판 새 자료 → 검토(바뀐 점 · 진행 중 상담 영향) → 반영'], ['13', '각개 팀장 · 내가 직접 계약한 1건 = 직원분 + 팀장분 두 항목 → 내 지급 예정 합계'], ['14', '옆 각개 팀장 화면 · 홍길동 팀장의 고객 · 계약 · 금액이 안 보임'], ['15', '팀 있는 팀장 · 팀원 상담 요약(이름 · 번호 없음)과 팀장분 · 팀원 초대'], ['16', '고양 · 이 상담 전용 결과지 링크 · 내 휴대폰으로 QR을 찍으면 그대로 열림'], ['17', '고객이 결과지에서 ‘문자로 문의’ → 홍길동 휴대폰에만 도착, 강태오에게는 안 감 → 이어서 상담 · 재문의 1건'], ['18', '혼자 쓰던 각개 팀장이 첫 팀원 초대 → 수락 → 첫 상담 요약 도착 (예전 고객은 안 넘어옴)'], ['19', '상담사 ‘이 정보가 달라요’ 신고 → 현장 자료 담당 확인 · 반영 → 모든 상담사 화면에 같은 기준 시각'], ['20', '상동 · 어제 상담 고객이 가족과 재방문 → 지난 상담 카드(1차에 확인한 1506호는 그사이 계약됨) → 가족 3분 요약 → 기준 집 + 대안 한 곳'], ['21', '고양 · 시연 날짜 12/10 · 지난번 59㎡ 고객 재방문 → “청약 결과를 확인하셨나요?” → 당첨 · 예비 · 미선정 · 미확인'], ['22', '현장 자료 · 입지 → 학교 · 학원가 카드 → 고객에게 크게 보여주기 (상담사 메모는 안 보임)'], ['23', '동 → 호 → 평면 · 향 · 조망 · 일조 → 층 구간 금액 → 유니트 투어(현관부터 공간별 설명)']
   ].map(function (x) { return '<button data-a="scene" data-v="' + x[0] + '"><b>장면 ' + x[0] + '</b><small>' + x[1] + '</small></button>'; }).join('') + '</div>');
 }
 function cmpModal(keys, title) {
@@ -1387,8 +1652,8 @@ function bulkModal() {
 function claimModal() { var fee = +(S.fee || 4200000), it = Math.round(fee * .03), lt = Math.round(fee * .003), u = me(); function w(v) { return v.toLocaleString('ko-KR') + '원'; } ov('<p class="k">예시 양식</p><h2 style="margin-top:4px">🧾 분양 상담 수수료 청구서 (예시)</h2><div class="tw" style="margin-top:10px"><table><tbody><tr><th>현장</th><td>' + esc(ORG.site) + '</td></tr><tr><th>청구인</th><td>' + esc(who(u)) + '</td></tr><tr><th>대상</th><td>103동 15층대 84A 1건 (고객 이름은 적지 않음)</td></tr><tr><th>세전 수수료</th><td><input class="inp" type="number" id="fee" value="' + fee + '" style="max-width:220px"> <button class="btn s" data-a="feecalc">다시 계산</button></td></tr><tr><th>사업소득세 3%</th><td class="num">− ' + w(it) + '</td></tr><tr><th>지방소득세 0.3%</th><td class="num">− ' + w(lt) + '</td></tr><tr><th>실제 받는 금액</th><td class="num"><b>' + w(fee - it - lt) + '</b></td></tr></tbody></table></div><p class="fine" style="margin-top:8px">🔒 계좌번호 · 주민등록번호는 앱에 넣지 않습니다.</p><div class="grid2 noprint" style="margin-top:10px"><button class="btn p" data-a="print">🖨 출력 · PDF</button><button class="btn s" data-a="close">닫기</button></div>'); }
 /* ===== 10. 동작 ===== */
 function fire(kind, title, body) { if (!S.notif) { toast('알림이 꺼져 있습니다'); return; } S.alert = { kind: kind, title: title, body: body }; S.alerts.push({ title: title, at: stamp(), state: '알림 옴' }); beep(true); say(title + '. ' + body); render(); }
-function startC(src, step) { S.c = newC(); S.c.recId = rid('R'); S.c.vid = rid('V'); S.recId = ''; S.nvis = ''; S.nvslot = ''; S.c.src = src; S.c.start = stamp(); S.cp = newCp(); S.cat = ''; if (step) S.c.step = step; S.view = 'client'; S.demoBar = false; close(); render(); scrollTo(0, 0); }
-function go(view, tab) { S.demoBar = false; if (view !== 'phone') { S.snapAgent = null; S.snapPrice = null; S.snapAt = ''; S.snapHash = ''; S.snapObj = null; } S.view = view; if (tab) S.tab = tab; close(); render(); scrollTo(0, 0); }
+function startC(src, step) { S.libOv = ''; S.c = newC(); S.c.recId = rid('R'); S.c.vid = rid('V'); S.recId = ''; S.nvis = ''; S.nvslot = ''; S.c.src = src; S.c.start = stamp(); S.cp = newCp(); S.cat = ''; if (step) S.c.step = step; S.view = 'client'; S.demoBar = false; close(); render(); scrollTo(0, 0); }
+function go(view, tab) { S.demoBar = false; S.libOv = ''; if (view !== 'phone') { S.snapAgent = null; S.snapPrice = null; S.snapAt = ''; S.snapHash = ''; S.snapObj = null; } S.view = view; if (tab) S.tab = tab; close(); render(); scrollTo(0, 0); }
 var H = {
   view: function (v) { go(v); },
   snapresume: function () { var a = S.snapAgent, o = S.snapObj, mine = PEOPLE[S.sid][S.persona]; if (!a || !o) return; if (a.tel !== mine.tel) { toast('이 결과지의 담당자는 ' + a.title + ' ' + a.name + '님입니다 · ' + who(mine) + '님은 이어서 상담할 수 없습니다'); return; } if (!o.r) { o.r = rid('R'); o.vi = rid('V'); o.n = 1; } var r = upsertObj(o); S.snapAgent = null; S.snapPrice = null; S.snapAt = ''; S.snapHash = ''; S.snapObj = null; S.c = newC(); S.recId = r.id; S.recMore = false; S.view = 'tablet'; S.tab = 'rec'; S.demoBar = false; close(); render(); scrollTo(0, 0); toast('지난 상담 카드를 열었습니다 · 이 기기에 보관 (보기만 · 이어서 상담을 누르면 회차가 생깁니다)'); },
@@ -1413,6 +1678,20 @@ var H = {
   dsend: function (v, el) { var key = el.dataset.k || '', what = ($('#dwhat').value || '').trim(); if (/01\d[-\s]?\d{3,4}[-\s]?\d{4}/.test(what)) { toast('전화번호는 넣지 않습니다'); return; } S.dreps = S.dreps || []; S.dreps.unshift({ id: 'd' + Date.now(), at: hm(), day: dayStr(0), by: who(me()), type: v, what: what, key: key, st: '자료 담당 검토 중' }); close(); render(); toast('현장 자료 담당에게 보냈습니다 · 반영되면 이 현장 상담사 모두에게 알림'); },
   dok: function (v) { var x = (S.dreps || []).filter(function (d) { return d.id === v; })[0]; if (!x) return; var t = hm(); x.st = '반영 ' + t; if (x.key && x.type === '방금 계약됨') S.soldOut[x.key] = true; S.boardAt = t; S.notices.unshift({ d: dayStr(0), t: '현장 자료 반영 ' + t + ' · ' + x.type + ' · ' + (x.what || '') + ' (진행 중 상담 다시 확인)', by: who(me()), seen: 1 }); S.alerts.push({ title: '현장 자료 반영 · ' + x.type, at: stamp(), state: '이 현장 상담사 모두에게' }); render(); toast('반영했습니다 · 이 현장 상담사 화면 기준 시각 ' + t); },
   dno: function (v) { var x = (S.dreps || []).filter(function (d) { return d.id === v; })[0]; if (!x) return; x.st = '변동 없음 · 자료 담당 확인 ' + hm(); render(); toast('변동 없음으로 회신했습니다'); },
+  sb: function (v) { if (v === 'new') { srcModal(); return; } if (v.indexOf('lib:') === 0) { S.tab = 'lib'; S.libCat = v.slice(4); S.libSel = ''; S.libQ = ''; } else S.tab = v; S.view = 'tablet'; render(); scrollTo(0, 0); },
+  libsel: function (v) { S.libSel = v; render(); },
+  libov: function (v) { S.libOv = v; render(); var o = document.querySelector('.libov'); if (o) o.scrollTop = 0; },
+  libback: function () { S.libOv = 'menu'; render(); },
+  libclose: function () { S.libOv = ''; render(); },
+  dhdong: function (v) { S.dh = S.dh || {}; S.dh.dong = v; render(); },
+  dhho: function (v) { S.dh = S.dh || {}; S.dh.ho = +v; render(); },
+  dhband: function (v) { S.dh = S.dh || {}; S.dh.bi = +v; render(); },
+  dhmodel: function (v) { modelModal(v); },
+  dhstart: function () { var q = dhState(); startC('워킹', 2); S.c.area = grp(q.l); S.c.cands = [kOf(q.l, q.b)]; render(); toast('새 상담 · 후보 ① ' + unitRaw(kOf(q.l, q.b)).label); },
+  dhcand: function () { var q = dhState(), k = kOf(q.l, q.b), c = S.c; if (c.cands.indexOf(k) < 0) { if (c.cands.length >= 3) { toast('후보는 ① ② ③ 세 곳까지 담을 수 있어요'); return; } c.cands.push(k); if (c.revisit && c.added.indexOf(k) < 0) c.added.push(k); } S.libOv = ''; render(); toast('후보 ' + CIRC[c.cands.indexOf(k)] + '로 담았습니다 · ' + unitRaw(k).label); },
+  dhtour: function () { var q = dhState(); S.tour = { type: q.l.type, i: 0 }; if (S.libOv) S.libOv = 'tour'; else { S.tab = 'lib'; S.libCat = 'tour'; } render(); scrollTo(0, 0); },
+  tourtype: function (v) { S.tour = { type: v, i: 0 }; render(); },
+  tourgo: function (v) { S.tour = S.tour || { type: '84A', i: 0 }; S.tour.i = +v; render(); },
   persona: function (v) { S.persona = v; if (S.tab === 'team' && v !== 'lead') S.tab = 'today'; render(); toast(PLABEL[v] + ' · ' + who(PEOPLE[S.sid][v]) + ' 화면 · ' + PEOPLE[S.sid][v].mode); },
   invite: function () { ov('<h2>👋 팀원 초대</h2><p class="sub" style="margin-top:6px">초대받은 사람이 수락한 때부터 <b>상담 요약만</b> 공유됩니다. 예전 고객 · 기록은 넘어오지 않고, 수수료는 계약 건마다 받는 사람을 따로 정합니다. 체크인 · 근무 시간은 공유되지 않습니다.</p><div class="grid2" style="margin-top:12px"><button class="btn p" data-a="inviteok">초대 보내기 (시연)</button><button class="btn s" data-a="close">닫기</button></div>', true); },
   inviteok: function () { S.invites = (S.invites || []).concat(['초대한 상담사 ' + ((S.invites || []).length + 1)]); close(); render(); toast('초대를 보냈습니다 · 수락하면 그때부터 상담 요약이 공유됩니다'); },
@@ -1434,7 +1713,7 @@ var H = {
   scenes: function () { scenesModal(); },
   scene: function (v) {
     if (+v <= 8 && S.sid !== 'SD') switchSite('SD');
-    if (+v >= 20) { sceneV27(v); return; } if (+v >= 17) { sceneV26(v); return; } if (+v >= 13) { sceneTeam(v); return; } if (+v >= 9) { sceneGY(v); return; }
+    if (+v >= 22) { sceneV28(v); return; } if (+v >= 20) { sceneV27(v); return; } if (+v >= 17) { sceneV26(v); return; } if (+v >= 13) { sceneTeam(v); return; } if (+v >= 9) { sceneGY(v); return; }
     S.practice = null; S.soldOut = {}; S.scene3 = false; S.stage = 'm'; S.rate = { lo: 54, hi: 54, src: '현장 공지', at: dayStr(0) + ' 09:00' }; S.types = { '84': 'open', '113': 'open', '121': 'check' }; S.subx = {}; S.tnote = { '84': '', '113': '', '121': '현황판 확인 중' }; S.checkin = S.checkin || stamp(); S.rule = true;
     if (v === '1') { S.types['84'] = 'proc'; S.tnote['84'] = '예비입주자 안내 중'; startC('워킹', 2); S.c.area = '84'; S.c.budget = '14억대'; render(); toast('84㎡는 예비입주자 안내 중 → 담기 · 진행 요청 잠김. 위 ‘고른 조건’에서 113㎡를 눌러 보세요'); return; }
     if (v === '2' || v === '3') { startC('워킹', 3); S.c.area = '84'; S.c.budget = '14억대'; S.c.prio = ['예산', '공원 · 정원']; S.c.cands = ['103-6-3', '102-5-2', '106-3-3']; if (v === '3') { S.c.fav = '103-6-3'; S.c.favWhy = ['위치 · 동선']; S.c.next = ['계약 가능 여부 확인']; S.scene3 = true; S.c.step = 5; } render(); toast(v === '2' ? '‘106동 보기’를 누른 뒤 ‘이 후보가 가장 마음에 들어요’를 눌러 보세요' : '보내기 직전 현황 재확인 → 후보 ①이 방금 계약된 상황(시연)'); if (v === '3') { recheck(); render(); } return; }
@@ -1538,6 +1817,7 @@ document.addEventListener('change', function (e) {
 });
 document.addEventListener('input', function (e) {
   var el = e.target, f = el.dataset.f; if (!f) return;
+  if (f === 'libq') { S.libQ = el.value; var lp = el.selectionStart; render(); var ln = $('#libq'); if (ln) { ln.focus(); try { ln.setSelectionRange(lp, lp); } catch (x) { } } return; }
   if (f === 'alias') { var rr = recById(S.recId); if (rr) { rr.alias = el.value.slice(0, 30); recSave(); } } else if (f === 'ntext') S.ntext = el.value; else if (f === 'tnote') S.tnote[el.dataset.g] = el.value; else if (f === 'nos') S.nos[el.dataset.g] = el.value; else if (f === 'pre') S.pre[el.dataset.g] = el.value;
   else if (f === 'nq') { S.nq = el.value; var pos = el.selectionStart; render(); var n = $('#nq'); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) { } } }
   else if (f === 'msgBody') { S.msgBody = el.value; var pv = $('#mprev'); if (pv) pv.textContent = (S.msgType === 'ad' ? '(광고) ' : '') + '[' + ORG.site + '] ' + S.msgBody; }
