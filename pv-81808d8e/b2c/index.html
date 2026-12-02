@@ -521,12 +521,20 @@ html,body{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",Pre
 .v9lib{padding-bottom:0;max-width:none}
 .libov .v9lib .v9line{font-size:20px}
 div.v9oc{cursor:default}
+/* ===== v3.0 · 대리 상담 ===== */
+.pxb{background:#FFF8E1;border-radius:14px;padding:10px 12px;margin-top:10px;box-shadow:inset 0 0 0 1.5px #E8B547}
+.pxb p{margin:0;font-size:15px;line-height:1.5}
+.pxb small{display:block;margin-top:4px;font-size:13px;color:#6B5B2A;line-height:1.5}
+.pxw{display:inline-block;font-size:12px;font-weight:700;background:#E8B547;color:#3A2A00;border-radius:999px;padding:1px 8px;margin-left:4px}
+.v9pk button{min-width:0}
+#ovl textarea.inp{width:100%;min-height:64px;font:inherit;font-size:16px;padding:8px 10px;box-sizing:border-box}
+.v9top .row{flex-wrap:nowrap;flex:0 0 auto}
 </style>
 </head>
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">B2C 시연판 v2.9</span><b>디어 상담 데스크</b><small>상동 기본 · 고양 추가 · 개인 구독 상담사용 · 가상 고객</small></div>
+    <div class="brand"><span class="tag">B2C 시연판 v3.0</span><b>디어 상담 데스크</b><small>상동 기본 · 고양 추가 · 개인 구독 상담사용 · 가상 고객</small></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -549,7 +557,7 @@ div.v9oc{cursor:default}
 <details class="card rv" id="review">
 <summary>📝 검토자용 설명 (다른 AI · 동료 검토용 · v2.2에서 바뀐 것과 화면 구성을 글로 정리)</summary>
 <p class="sub">열쇠 없이 누구나 여는 <b>B2C(직원 · 팀장) 시연판</b>입니다. 고객 이름 · 번호 · 수수료 · <b>현황판(남은 호실)</b>은 모두 가상입니다. 분양가 · 납부 일정 · 동 · 라인 · 층 구간은 입주자모집공고(2026.08.14) 공급금액표에서 옮긴 값입니다. 위쪽 ‘🎬 시연 장면’에 합격 장면 5개가 바로 열리게 되어 있습니다.</p>
-<h3>v2.9에서 바뀐 것</h3><ul><li><b>새 상담 = 현장 동선 그대로</b>: 맞이(세 가지 질문 → 추천 순서 → 고객이 ‘집 안부터 / 동네 · 단지부터’ 고름) → 유니트(견본 5개 84A · 84C · 84F · 113A · 121, 공간마다 말할 멘트 · 생활 질문 · 오해 막는 옵션 한 줄 · 아쉬운 점 답) → 모형도(동 이야기 · 층 이야기 · 두 집에 불 켜기 → 고객이 고르기 → 클로징 → 진행 요청) → 입지(교통 · 학교 · 생활 · 개발) → 상담석(정리 → 집 2곳 + 예비 → 좋은 점 → 금액 → 옵션 견적서 A4 → QR 하나로 전달).</li><li><b>마음에 든 곳</b>: ♥ 고객이 말함 · ♡ 상담사가 본 반응. 방마다 묻지 않고 유니트를 나설 때 한 번, 두 번째 유니트부터는 비교로 묻기. 결과지에 그대로 남음.</li><li><b>옵션 견적서</b>: 입주자모집공고 추가선택품목 금액 그대로(예전 A4 견적서) + 위에 공급금액 · 발코니 무상 · 총액(취득세 별도) · QR. 종이 · PDF 출력, 가족에게 보내기, 상담사 휴대폰 문자.</li><li>예전 단계 화면(조건 → 후보 → 모형 → 자금)은 메뉴에서 그대로 열 수 있고, 시연 장면 1~23은 예전 화면으로 열림. 고양 · 청약 단계는 예전 화면 그대로.</li></ul><h3>v2.8에서 바뀐 것</h3><ul><li><b>화면 다시 그림(애플 디자인 원칙 참고)</b>: 회색 바탕 위 흰 카드 · 큰 제목 하나 · 둥근 선택 막대 · 파랑 = 누르기, 초록 = 확인됨, 주황 = 확인 필요, 빨강 = 안 됨 · 검은 카드 = 상담사만 보임. 애플 고유 서체 · 아이콘 · 로고는 쓰지 않고 기기 기본 서체 사용.</li><li><b>태블릿 사이드바</b>(넓은 화면): 상담 · 현장 자료 6칸(입지 · 단지 · 동/호 · 유니트 투어 · 분양가 · 자금 · 시장 · 세금) · 나(내 고객 · 내 실적 · 공지 · 운영 · 우리 팀)가 항상 같은 자리. 좁은 화면은 위쪽 선택 막대.</li><li><b>현장 자료</b>: 운영판 자료(분양 브리핑 원문 · 배치도 · 광역 교통 · 생활 지도 · 조감도 · 커뮤니티 · 조경)를 카드 한 모양(그림 → 핵심 3줄 → 출처 · 기준일 → 상담사만 보이는 한마디)으로 옮김. 고객이 한 말 그대로 찾기. ‘고객에게 크게 보여주기’는 상담사 메모 없이 고객 화면으로.</li><li><b>동 → 호 → 평면 · 향 · 조망 · 일조</b>: 배치도에서 동 · 라인 고르기, 타입 평면, 향 · 앞 트임 · 모형 사진, 일조는 시행사 자료 전까지 ‘확인 필요’, 층 구간별 공급금액(공고). 남은 호실 표시 없음.</li><li><b>유니트 투어</b>: 견본주택 동선 순서(84A · 84C · 84F는 평면 위 점), 공간마다 ‘여기서 보여 줄 것 · 자주 묻는 것 · 주의(전시품 · 유상옵션)’, 큰 이전 / 다음.</li><li>시장 · 세금: 8 · 13 대책 · 세제개편안 · 2027 전망 · 하지 않는 말 — 원문 대조 전이라 상담사만 보임.</li><li>고양: 공고 기준 자료만, 배치도 · 평면 · 입지는 ‘자료 받는 중’.</li></ul><h3>v2.7에서 바뀐 것</h3><ul><li><b>상담 기록 하나로</b>: 상담 건 · 방문 회차 · 원담당 · 실제 응대자 · 다음 방문 약속을 따로 저장. 결과지 링크와 같은 내용이라 홈에서 열든 문자 링크로 열든 같은 기록. 이 태블릿 브라우저에 보관(새로고침 · 다음 날에도 남음, 이름 · 번호 없음).</li><li>홈 ‘최근 상담’: 시각 · 타입 · 최종 후보 · 별칭(자동 제안, 결과지엔 안 들어감). 고객 이름은 홈에 안 보임.</li><li><b>지난 상담 카드</b>: 맨 위 ‘지난번 약속’(1차 다음 확인 → 주 버튼) + ‘오늘은 다른 내용 보기’ 5개. ‘지난 상담 당시 · 지금’(당시 금액 · 지금, 당시 확인 · 최근 확인 · 확인 필요). 특정 호실 계약 여부는 1차에 그 호실을 확인했을 때만.</li><li>회차: 보기만 하면 열람, 재방문 버튼을 누를 때 회차 생성 · 같은 방문 다시 열기는 같은 회차. ‘이어간 상담’ 집계(이 기기 기준). 1차 결과지는 그대로 열림. 옛 링크는 ‘날짜 · n차 상담 결과’로, 같은 기기에 더 최근 기록이 있을 때만 알림.</li><li>다른 집: 기준(지난 최종 선호) + 대안 한 곳, ‘후보에 담기’ → n차 추가 표시. 대안이 없으면 예산 바꾸기 · 다른 층 · 동 보기. 조건 변경: 지난 조건 보여 주고 바뀐 것만, 후보별 ✓/✕. 가족 3분 요약.</li><li>고양: 발표일 뒤에는 “청약 결과를 확인하셨나요?” → 당첨 · 예비 · 미선정 · 미확인(고객이 고름). 시연 날짜 바꾸기 표시.</li><li>상담 마칠 때 다음 방문 약속(선택) · 약속 건만 ‘내 폰에도 보관’ 안내. 다른 기기로 옮기기 QR.</li></ul><h3>v2.6에서 바뀐 것</h3><ul><li><b>개인 구독자 홈</b>: 첫 버튼 ‘새 고객 상담 시작’, 아래 ‘이전 상담 이어보기’ · ‘오늘 바뀐 현장 자료’. 업무 개시 체크인 · 수칙 · 워킹 순번 · 동시 알림은 접힌 ‘현장 도입(B2B) 기능’으로 옮김. 상담 전 필수 단계 없음.</li><li><b>담당자 회신 루프(서버 없이)</b>: 결과지 맨 앞 ‘문자로 문의’ · ‘전화하기’. 고객 본인 문자 앱이 열리고 후보 · 결과지 링크가 미리 적혀 결과지에 적힌 담당자 번호로만 갑니다. 디어는 고객 이름 · 번호를 받지 않습니다. 상담사가 받은 링크를 태블릿에서 열면 ‘이 결과지로 이어서 상담’ → 내 기록에 ‘재문의’ 1건. 다른 상담사는 이어받을 수 없음.</li><li>이름 · 번호 입력 ‘확인 요청’은 베타에서 꺼 둠(운영판 연결 · 처리자 · 위탁 확정 뒤). 결과지 링크로 연 휴대폰에서는 보이지 않음.</li><li><b>정산 표현</b>: 직접 계약 · 대리 응대(또는 팀원 계약) · 지급 예정을 따로 셈. 대리 응대 행에 ‘원 담당 강태오 / 응대 홍길동 / 수수료 배분 확인 중’. 청구서는 B2B로 접음.</li><li>결과지 보내기 전 확인 줄(현장 · 담당자 · 후보). 추천 설명은 ‘고객에게 보일 설명’(링크에 들어감)과 ‘내 메모’(비공개 · 링크 제외)로 분리.</li><li><b>현장 자료 오류 신고</b>: ‘이 정보가 달라요’ 한 번 → 현장 자료 담당 확인 · 반영 → 이 현장 상담사 모두 같은 기준 시각(시연은 한 브라우저 안, 실제 공유는 운영판). ‘현장 운영자’ → ‘현장 자료 담당’.</li><li>팀 연결: 혼자 → 첫 팀원 초대 → 수락 → 첫 요약 도착(예전 고객 · 연락처는 안 넘어옴). 장면 17 · 18 · 19.</li></ul><h3>v2.5에서 바뀐 것</h3><ul><li><b>상담별 결과지 링크</b>: QR · 링크에 현장 · 담당자(이름 · 시연 번호) · 단계 · 후보 · 최종 선호 · 이유 · 안내 당시 금액 · 기준 시각이 담겨 다른 휴대폰에서도 그대로 열립니다. 고객 이름 · 번호는 들어가지 않습니다(운영판은 같은 자리를 발급 토큰으로 바꿈).</li><li>마지막 버튼 · 기준 표시가 단계마다 다름: 청약 = 공고 기준일 · ‘이 타입 청약 준비 문의’ · 공고 원문 보기, 당첨 = 계약 서류 · 납부 일정 문의, 예비 · 무순위 = 일정 문의, 선착순 = 호실 확인 시각 · 이 호실 가능 여부 문의.</li><li>‘1순위’는 청약에서만. 고객이 담은 집은 ‘후보 ① ② ③’, 청약 관심은 ‘관심 층대’.</li><li>고양 청약 첫 화면: 고른 타입 + 오늘 기준 가장 가까운 일정 + 공고 원문 버튼, 나머지는 펼쳐 보기.</li><li><b>각개팀 구조</b>: 위 ‘누구로’에서 각개 팀장 · 옆 각개 팀장 · 팀 있는 팀장 · 그 팀원 · 현장 자료 담당. 공유 = 공지 · 공급 조건 · 현황, 개인 = 고객 · 결과지 · 실적 · 수수료. 옆 팀장끼리는 서로 안 보입니다.</li><li><b>내 실적 · 정산</b>: 계약 1건 = 직원분 · 팀장분 두 항목(+합계), 적용 기준 · 받는 사람 · 기준일. 대신 응대는 ‘배분 확인 중’. 같은 계약 두 번 집계 없음. 금액은 시연 가상.</li><li>팀원 초대: 수락한 때부터 요약만 공유, 예전 기록은 안 넘어감. 팀장은 팀원 체크인 · 근무 시간을 못 보고 지시 · 평가 기능 없음(‘보고’ 대신 ‘상담 요약 공유’).</li><li>단계 · 분양률 · 현황판 · 현장 공지는 현장 자료 담당만 바꿉니다. 각개 팀장은 ‘내 차례 알림’만(현장 순번 연결은 B2B).</li><li>법률 검토 목록 추가: 상담사 이동 · 퇴사 때 고객 기록 처리, 공유 해제 때 이미 공유된 요약 처리.</li></ul><h3>v2.4에서 바뀐 것</h3><ul><li>현장 두 곳: 상동역 롯데캐슬 시그니처(기본 · 선착순 중기) + 고양 한신더휴 퍼스트원(최초 청약 → 당첨 · 정당계약). 고양은 공개 입주자모집공고(2026.11.19) 원문의 공급금액표 · 납부 일정 · 청약 일정 · 규제 사항만 옮긴 상담 예시이며 사업주체와 무관. 위쪽 ‘상동 / 고양’으로 바꾸면 가격 · 일정 · 팀 · 담당자 번호 · 결과지가 모두 그 현장 것으로 바뀜.</li><li>자료가 부족한 현장: 모형 사진 · 배치도가 없으면 동 · 호 도식으로 대신하고, 현황판이 없는 청약 단계에서는 선착순 단계를 잠금. 현장 자료 상태표(있음 · 대조 필요 · 없음 → 대체 화면).</li><li>팀장 현황판 검토: 바뀐 층 구간과 그 후보를 담은 진행 중 상담 수를 보고 반영 → 팀원 패드에 기준 시각 표시.</li><li>추천 이유는 두 후보가 실제로 다른 점에서만(같은 장점은 공통 줄에 한 번), ‘오늘 무엇부터’에 따라 질문 순서가 바뀜, 태블릿에서도 가장 마음에 든 후보가 맨 위, 결과 전달을 열람만 · 결과지만 저장 · 확인 요청으로 구분해 팀장 보고에 남김.</li></ul><h3>v2.3에서 바뀐 것</h3><ul><li>“두 집” 대신 “예산에 맞는 두 후보 구간”: 현황판은 층 구간 단위로만 확인하고, 개별 호실은 상담사가 ‘호실 확인’으로 호수 · 확인 시각을 남겼을 때만 “○동 ○호 · 상담사 확인 시각 · 실시간 계약으로 바뀔 수 있음”으로 표시.</li><li>고객 조건에 맞는 확인된 층 구간 0곳 = 현황 확인 요청 · 참고 가격 따로 / 1곳 = 조건 충족표(✓ △ ✕ ?)와 더 확인할 것 / 2곳 이상 = 성격이 다른 두 후보(예산이 가장 가벼운 구간 + 두 번째 조건에 가장 맞는 구간)를 차이 한 문장과 함께 비교.</li><li>팀장 표는 “확인된 층 구간 N개 / 확인 필요 M개”로 단위 표시, 세부 타입 예외(예: 84D만 확인 필요).</li><li>고객 결과지는 “가장 마음에 든 집 / 함께 비교한 집”(순위 표현 없음), 처음 순위 → 최종 선호 이력은 팀장 보고에만.</li><li>디자인: 고객과 같이 보기 위쪽 한 줄(현장명 · 단계 · 글자 크기 · 메모 · 메뉴), 아래 버튼은 다음에 볼 것 이름, 비교는 같은 항목 순서로 다른 것만 굵게, 모형은 밝게 · 동 보기 버튼 · 얇은 윤곽과 층 띠 · 바로 아래 “이 후보가 가장 마음에 들어요”, 금액은 항목 왼쪽 · 금액 오른쪽 세 줄(줄바꿈 없음), 색 역할(네이비 = 다음 행동 · 금색 = 차이와 모형 위치 · 초록 = 고객이 고름 · 빨강 = 경고), 고객용 버튼은 선 아이콘.</li></ul><h3>v2.2 핵심 · 상담 단계 6개</h3>
+<h3>v3.0에서 바뀐 것</h3><ul><li><b>대리 상담</b>: 원담당이 지난 상담 카드 · 홈 · 상담 메뉴에서 ‘대리 부탁’(고객 · 대신 안내할 상담사 · 사유 상담 중/외출 · 메모 선택 · 기한 오늘) → QR · 1:1 링크. 받은 상담사는 지난 상담 요약을 보고 ‘대리 상담 시작’ → 화면 위 노란 띠(원담당 · 오늘 안내) · 맞이 멘트가 대리용으로 바뀜 · 결과지 연락처는 원담당 고정 · 대리인 휴대폰으로 고객 번호 받지 않음.</li><li><b>인계</b>: 대리 상담 끝 → 오늘 본 것 · 선호 변경 · 결과지 전달 · 진행 요청 · 다음 확인 · 다음 연락 담당 → 인계 QR. 원담당 기기에서 ‘내 기록에 반영’ → 2차(대리) 회차로 붙음(두 번 열어도 한 번). 실적은 양쪽 ‘대리 응대 · 배분 확인 중’.</li><li><b>워킹 · 고객 QR 대리</b>: 새 상담 시작에서 원담당을 고르면 대리 상담으로 시작. 고객 결과지 ‘상담사에게 보여 주기’ QR을 다른 상담사가 찍으면 ‘대리 상담으로 열기’(고객 결과지 범위만).</li><li><b>현장 보관함</b>: 분양이 끝난 뒤 읽기 전용 · 계약자 · 관심 고객 응대 멘트(입주 · 중도금 · 잔금 · 옵션 대금 · 전매는 공고 원문 확인) · 공개 자료 · 내 상담 기록 · 고객 연락처 정리(다른 현장 홍보는 재동의).</li></ul><h3>v2.9에서 바뀐 것</h3><ul><li><b>새 상담 = 현장 동선 그대로</b>: 맞이(세 가지 질문 → 추천 순서 → 고객이 ‘집 안부터 / 동네 · 단지부터’ 고름) → 유니트(견본 5개 84A · 84C · 84F · 113A · 121, 공간마다 말할 멘트 · 생활 질문 · 오해 막는 옵션 한 줄 · 아쉬운 점 답) → 모형도(동 이야기 · 층 이야기 · 두 집에 불 켜기 → 고객이 고르기 → 클로징 → 진행 요청) → 입지(교통 · 학교 · 생활 · 개발) → 상담석(정리 → 집 2곳 + 예비 → 좋은 점 → 금액 → 옵션 견적서 A4 → QR 하나로 전달).</li><li><b>마음에 든 곳</b>: ♥ 고객이 말함 · ♡ 상담사가 본 반응. 방마다 묻지 않고 유니트를 나설 때 한 번, 두 번째 유니트부터는 비교로 묻기. 결과지에 그대로 남음.</li><li><b>옵션 견적서</b>: 입주자모집공고 추가선택품목 금액 그대로(예전 A4 견적서) + 위에 공급금액 · 발코니 무상 · 총액(취득세 별도) · QR. 종이 · PDF 출력, 가족에게 보내기, 상담사 휴대폰 문자.</li><li>예전 단계 화면(조건 → 후보 → 모형 → 자금)은 메뉴에서 그대로 열 수 있고, 시연 장면 1~23은 예전 화면으로 열림. 고양 · 청약 단계는 예전 화면 그대로.</li></ul><h3>v2.8에서 바뀐 것</h3><ul><li><b>화면 다시 그림(애플 디자인 원칙 참고)</b>: 회색 바탕 위 흰 카드 · 큰 제목 하나 · 둥근 선택 막대 · 파랑 = 누르기, 초록 = 확인됨, 주황 = 확인 필요, 빨강 = 안 됨 · 검은 카드 = 상담사만 보임. 애플 고유 서체 · 아이콘 · 로고는 쓰지 않고 기기 기본 서체 사용.</li><li><b>태블릿 사이드바</b>(넓은 화면): 상담 · 현장 자료 6칸(입지 · 단지 · 동/호 · 유니트 투어 · 분양가 · 자금 · 시장 · 세금) · 나(내 고객 · 내 실적 · 공지 · 운영 · 우리 팀)가 항상 같은 자리. 좁은 화면은 위쪽 선택 막대.</li><li><b>현장 자료</b>: 운영판 자료(분양 브리핑 원문 · 배치도 · 광역 교통 · 생활 지도 · 조감도 · 커뮤니티 · 조경)를 카드 한 모양(그림 → 핵심 3줄 → 출처 · 기준일 → 상담사만 보이는 한마디)으로 옮김. 고객이 한 말 그대로 찾기. ‘고객에게 크게 보여주기’는 상담사 메모 없이 고객 화면으로.</li><li><b>동 → 호 → 평면 · 향 · 조망 · 일조</b>: 배치도에서 동 · 라인 고르기, 타입 평면, 향 · 앞 트임 · 모형 사진, 일조는 시행사 자료 전까지 ‘확인 필요’, 층 구간별 공급금액(공고). 남은 호실 표시 없음.</li><li><b>유니트 투어</b>: 견본주택 동선 순서(84A · 84C · 84F는 평면 위 점), 공간마다 ‘여기서 보여 줄 것 · 자주 묻는 것 · 주의(전시품 · 유상옵션)’, 큰 이전 / 다음.</li><li>시장 · 세금: 8 · 13 대책 · 세제개편안 · 2027 전망 · 하지 않는 말 — 원문 대조 전이라 상담사만 보임.</li><li>고양: 공고 기준 자료만, 배치도 · 평면 · 입지는 ‘자료 받는 중’.</li></ul><h3>v2.7에서 바뀐 것</h3><ul><li><b>상담 기록 하나로</b>: 상담 건 · 방문 회차 · 원담당 · 실제 응대자 · 다음 방문 약속을 따로 저장. 결과지 링크와 같은 내용이라 홈에서 열든 문자 링크로 열든 같은 기록. 이 태블릿 브라우저에 보관(새로고침 · 다음 날에도 남음, 이름 · 번호 없음).</li><li>홈 ‘최근 상담’: 시각 · 타입 · 최종 후보 · 별칭(자동 제안, 결과지엔 안 들어감). 고객 이름은 홈에 안 보임.</li><li><b>지난 상담 카드</b>: 맨 위 ‘지난번 약속’(1차 다음 확인 → 주 버튼) + ‘오늘은 다른 내용 보기’ 5개. ‘지난 상담 당시 · 지금’(당시 금액 · 지금, 당시 확인 · 최근 확인 · 확인 필요). 특정 호실 계약 여부는 1차에 그 호실을 확인했을 때만.</li><li>회차: 보기만 하면 열람, 재방문 버튼을 누를 때 회차 생성 · 같은 방문 다시 열기는 같은 회차. ‘이어간 상담’ 집계(이 기기 기준). 1차 결과지는 그대로 열림. 옛 링크는 ‘날짜 · n차 상담 결과’로, 같은 기기에 더 최근 기록이 있을 때만 알림.</li><li>다른 집: 기준(지난 최종 선호) + 대안 한 곳, ‘후보에 담기’ → n차 추가 표시. 대안이 없으면 예산 바꾸기 · 다른 층 · 동 보기. 조건 변경: 지난 조건 보여 주고 바뀐 것만, 후보별 ✓/✕. 가족 3분 요약.</li><li>고양: 발표일 뒤에는 “청약 결과를 확인하셨나요?” → 당첨 · 예비 · 미선정 · 미확인(고객이 고름). 시연 날짜 바꾸기 표시.</li><li>상담 마칠 때 다음 방문 약속(선택) · 약속 건만 ‘내 폰에도 보관’ 안내. 다른 기기로 옮기기 QR.</li></ul><h3>v2.6에서 바뀐 것</h3><ul><li><b>개인 구독자 홈</b>: 첫 버튼 ‘새 고객 상담 시작’, 아래 ‘이전 상담 이어보기’ · ‘오늘 바뀐 현장 자료’. 업무 개시 체크인 · 수칙 · 워킹 순번 · 동시 알림은 접힌 ‘현장 도입(B2B) 기능’으로 옮김. 상담 전 필수 단계 없음.</li><li><b>담당자 회신 루프(서버 없이)</b>: 결과지 맨 앞 ‘문자로 문의’ · ‘전화하기’. 고객 본인 문자 앱이 열리고 후보 · 결과지 링크가 미리 적혀 결과지에 적힌 담당자 번호로만 갑니다. 디어는 고객 이름 · 번호를 받지 않습니다. 상담사가 받은 링크를 태블릿에서 열면 ‘이 결과지로 이어서 상담’ → 내 기록에 ‘재문의’ 1건. 다른 상담사는 이어받을 수 없음.</li><li>이름 · 번호 입력 ‘확인 요청’은 베타에서 꺼 둠(운영판 연결 · 처리자 · 위탁 확정 뒤). 결과지 링크로 연 휴대폰에서는 보이지 않음.</li><li><b>정산 표현</b>: 직접 계약 · 대리 응대(또는 팀원 계약) · 지급 예정을 따로 셈. 대리 응대 행에 ‘원 담당 강태오 / 응대 홍길동 / 수수료 배분 확인 중’. 청구서는 B2B로 접음.</li><li>결과지 보내기 전 확인 줄(현장 · 담당자 · 후보). 추천 설명은 ‘고객에게 보일 설명’(링크에 들어감)과 ‘내 메모’(비공개 · 링크 제외)로 분리.</li><li><b>현장 자료 오류 신고</b>: ‘이 정보가 달라요’ 한 번 → 현장 자료 담당 확인 · 반영 → 이 현장 상담사 모두 같은 기준 시각(시연은 한 브라우저 안, 실제 공유는 운영판). ‘현장 운영자’ → ‘현장 자료 담당’.</li><li>팀 연결: 혼자 → 첫 팀원 초대 → 수락 → 첫 요약 도착(예전 고객 · 연락처는 안 넘어옴). 장면 17 · 18 · 19.</li></ul><h3>v2.5에서 바뀐 것</h3><ul><li><b>상담별 결과지 링크</b>: QR · 링크에 현장 · 담당자(이름 · 시연 번호) · 단계 · 후보 · 최종 선호 · 이유 · 안내 당시 금액 · 기준 시각이 담겨 다른 휴대폰에서도 그대로 열립니다. 고객 이름 · 번호는 들어가지 않습니다(운영판은 같은 자리를 발급 토큰으로 바꿈).</li><li>마지막 버튼 · 기준 표시가 단계마다 다름: 청약 = 공고 기준일 · ‘이 타입 청약 준비 문의’ · 공고 원문 보기, 당첨 = 계약 서류 · 납부 일정 문의, 예비 · 무순위 = 일정 문의, 선착순 = 호실 확인 시각 · 이 호실 가능 여부 문의.</li><li>‘1순위’는 청약에서만. 고객이 담은 집은 ‘후보 ① ② ③’, 청약 관심은 ‘관심 층대’.</li><li>고양 청약 첫 화면: 고른 타입 + 오늘 기준 가장 가까운 일정 + 공고 원문 버튼, 나머지는 펼쳐 보기.</li><li><b>각개팀 구조</b>: 위 ‘누구로’에서 각개 팀장 · 옆 각개 팀장 · 팀 있는 팀장 · 그 팀원 · 현장 자료 담당. 공유 = 공지 · 공급 조건 · 현황, 개인 = 고객 · 결과지 · 실적 · 수수료. 옆 팀장끼리는 서로 안 보입니다.</li><li><b>내 실적 · 정산</b>: 계약 1건 = 직원분 · 팀장분 두 항목(+합계), 적용 기준 · 받는 사람 · 기준일. 대신 응대는 ‘배분 확인 중’. 같은 계약 두 번 집계 없음. 금액은 시연 가상.</li><li>팀원 초대: 수락한 때부터 요약만 공유, 예전 기록은 안 넘어감. 팀장은 팀원 체크인 · 근무 시간을 못 보고 지시 · 평가 기능 없음(‘보고’ 대신 ‘상담 요약 공유’).</li><li>단계 · 분양률 · 현황판 · 현장 공지는 현장 자료 담당만 바꿉니다. 각개 팀장은 ‘내 차례 알림’만(현장 순번 연결은 B2B).</li><li>법률 검토 목록 추가: 상담사 이동 · 퇴사 때 고객 기록 처리, 공유 해제 때 이미 공유된 요약 처리.</li></ul><h3>v2.4에서 바뀐 것</h3><ul><li>현장 두 곳: 상동역 롯데캐슬 시그니처(기본 · 선착순 중기) + 고양 한신더휴 퍼스트원(최초 청약 → 당첨 · 정당계약). 고양은 공개 입주자모집공고(2026.11.19) 원문의 공급금액표 · 납부 일정 · 청약 일정 · 규제 사항만 옮긴 상담 예시이며 사업주체와 무관. 위쪽 ‘상동 / 고양’으로 바꾸면 가격 · 일정 · 팀 · 담당자 번호 · 결과지가 모두 그 현장 것으로 바뀜.</li><li>자료가 부족한 현장: 모형 사진 · 배치도가 없으면 동 · 호 도식으로 대신하고, 현황판이 없는 청약 단계에서는 선착순 단계를 잠금. 현장 자료 상태표(있음 · 대조 필요 · 없음 → 대체 화면).</li><li>팀장 현황판 검토: 바뀐 층 구간과 그 후보를 담은 진행 중 상담 수를 보고 반영 → 팀원 패드에 기준 시각 표시.</li><li>추천 이유는 두 후보가 실제로 다른 점에서만(같은 장점은 공통 줄에 한 번), ‘오늘 무엇부터’에 따라 질문 순서가 바뀜, 태블릿에서도 가장 마음에 든 후보가 맨 위, 결과 전달을 열람만 · 결과지만 저장 · 확인 요청으로 구분해 팀장 보고에 남김.</li></ul><h3>v2.3에서 바뀐 것</h3><ul><li>“두 집” 대신 “예산에 맞는 두 후보 구간”: 현황판은 층 구간 단위로만 확인하고, 개별 호실은 상담사가 ‘호실 확인’으로 호수 · 확인 시각을 남겼을 때만 “○동 ○호 · 상담사 확인 시각 · 실시간 계약으로 바뀔 수 있음”으로 표시.</li><li>고객 조건에 맞는 확인된 층 구간 0곳 = 현황 확인 요청 · 참고 가격 따로 / 1곳 = 조건 충족표(✓ △ ✕ ?)와 더 확인할 것 / 2곳 이상 = 성격이 다른 두 후보(예산이 가장 가벼운 구간 + 두 번째 조건에 가장 맞는 구간)를 차이 한 문장과 함께 비교.</li><li>팀장 표는 “확인된 층 구간 N개 / 확인 필요 M개”로 단위 표시, 세부 타입 예외(예: 84D만 확인 필요).</li><li>고객 결과지는 “가장 마음에 든 집 / 함께 비교한 집”(순위 표현 없음), 처음 순위 → 최종 선호 이력은 팀장 보고에만.</li><li>디자인: 고객과 같이 보기 위쪽 한 줄(현장명 · 단계 · 글자 크기 · 메모 · 메뉴), 아래 버튼은 다음에 볼 것 이름, 비교는 같은 항목 순서로 다른 것만 굵게, 모형은 밝게 · 동 보기 버튼 · 얇은 윤곽과 층 띠 · 바로 아래 “이 후보가 가장 마음에 들어요”, 금액은 항목 왼쪽 · 금액 오른쪽 세 줄(줄바꿈 없음), 색 역할(네이비 = 다음 행동 · 금색 = 차이와 모형 위치 · 초록 = 고객이 고름 · 빨강 = 경고), 고객용 버튼은 선 아이콘.</li></ul><h3>v2.2 핵심 · 상담 단계 6개</h3>
 <ul><li>① 최초 청약 ② 당첨 · 정당계약 ③ 예비 · 무순위(들어가면 ‘예비입주자 안내’ / ‘무순위 공고 안내’ 두 갈래) ④ 선착순 초기(30% 미만) ⑤ 선착순 중기(30~80%) ⑥ 선착순 후기 · 마감(80% 이상). 구간값은 팀장이 현장별로 바꿈.</li>
 <li>⑤ 중기는 버튼 하나지만 분양률에 따라 안에서 자동 3구간: 30~50% 기준 찾기 · 50~70% 후보 간 차이 비교 · 70~80% 남은 후보 적합성 확인. 첫 질문 · 먼저 띄울 화면 · 마무리 멘트가 바뀜.</li>
 <li>분양률은 브리핑만 정하고, <b>무엇을 할 수 있는지(호실 담기 · 진행 요청)</b>는 타입별 공급 상태(절차 안내만 / 동 · 호 지정 가능 / 확인 필요)가 정함. ①~③에서는 호실 담기 · 추천 · 진행 요청이 잠기고 관심 층대 저장만 됨.</li>
@@ -2115,10 +2123,12 @@ function vVisit() {
   b = v.st === 'unit' ? stUnit() : v.st === 'model' ? stModel() : v.st === 'loc' ? stLoc() : v.st === 'desk' ? stDesk() : stGreet();
   var top = '<div class="v9top"><span class="v9site">' + esc(ORG.site) + (c.n > 1 ? ' · ' + c.n + '차 상담' : '') + '</span><div class="row" style="gap:6px"><button class="btn s2 v9tb" data-a="libov" data-v="menu">' + ic('file') + ' 자료</button><button class="btn s icb hold" data-hold="memo" aria-label="상담사 메모 · 2초 길게 누르기">' + ic('lock') + '<i></i></button><button class="btn s icb" data-a="cvmenu" aria-label="메뉴">' + ic('more') + '</button></div></div>';
   var seg = '<nav class="v9seg" aria-label="상담 순서">' + ST9.map(function (s) { var done = s[0] === 'unit' ? v.seen.length > 0 : s[0] === 'model' ? !!c.fav : s[0] === 'desk' ? c.qr !== 'wait' : false; return '<button type="button" data-a="v9go" data-v="' + s[0] + '" class="' + (v.st === s[0] ? 'on' : '') + (done ? ' dn' : '') + '"' + (v.st === s[0] ? ' aria-current="step"' : '') + '>' + s[1] + '</button>'; }).join('') + '</nav>';
-  return '<div class="v9 ' + (S.font || '') + '">' + top + seg + (c.revisit ? rvBanner() : '') + '<div class="v9b v9-' + v.st + '">' + b + '</div></div>';
+  return '<div class="v9 ' + (S.font || '') + '">' + top + seg + pxBanner() + (c.revisit ? rvBanner() : '') + '<div class="v9b v9-' + v.st + '">' + b + '</div></div>';
 }
 
 /* ----- 맞이 ----- */
+function greetLine() { return '안녕하세요, 상담 도와드릴 ' + who(me()) + '입니다. 오시는 길 괜찮으셨어요? 천천히 둘러보시게 제가 옆에서 같이 다닐게요.'; }
+function pxBanner() { return ''; }
 function grec() {
   var v = V(), first = uorder()[0], city = v.fam === '혼자' || v.live === '부모님 댁';
   var why = city ? '처음 집을 고르시는 분은 동네 · 단지를 먼저 보시면 집 안을 볼 때 기준이 빨리 잡혀요.' : v.fam === '아이와 함께' ? '아이와 사실 집이면 생활 동선부터 보시는 게 좋아요. ' + first + '부터 보여 드리세요.' : v.fam === '부모님 모시고' ? '부모님 방과 욕실 거리부터 보시면 좋아요. ' + first + '부터 보여 드리세요.' : v.live === '내 집 갈아타기' ? '지금 집과 비교하시게 집 안부터 보시는 게 좋아요. ' + first + '부터 보여 드리세요.' : '보통은 집 안부터 보시고 동네 · 단지로 넘어가요. ' + first + '부터 보여 드리세요.';
@@ -2130,7 +2140,7 @@ function stGreet() {
   var q = '<div class="v9card v9q"><div><p class="v9ql">“누구랑 사실 집 보러 오셨어요?”</p>' + chipRow('fam', FAM, v.fam) + '</div><div><p class="v9ql">“지금은 어떻게 살고 계세요?”</p>' + chipRow('live', LIVEQ, v.live) + '</div><div><p class="v9ql">“생각해 두신 크기가 있으세요?”</p>' + chipRow('size', SIZE.map(function (s) { return [s, /\d/.test(s) ? s + '㎡' : s]; }), v.size) + '</div></div>';
   var rec = '<div class="v9card v9rec"><p class="v9k">추천 순서 · ' + (r.city ? '동네 · 단지부터' : '집 안부터') + '</p><p class="v9p">' + esc(r.why) + '</p><p class="v9ask">고객에게 · “집 안부터 보실래요, 동네 · 단지부터 보실래요?”</p></div>';
   var bU = '<button class="btn ' + (r.city ? 's2' : 'p') + ' v9big" data-a="v9go" data-v="unit" data-u="' + r.first + '">집 안부터 · ' + r.first + ' 유니트</button>', bM = '<button class="btn ' + (r.city ? 'p' : 's2') + ' v9big" data-a="v9go" data-v="model">동네 · 단지부터 (모형도 · 입지)</button>';
-  return '<div class="v9h"><h1>맞이</h1>' + badge() + '</div>' + say9('안녕하세요, 상담 도와드릴 ' + who(u) + '입니다. 오시는 길 괜찮으셨어요? 천천히 둘러보시게 제가 옆에서 같이 다닐게요.', '이렇게 시작하세요') + q + rec + '<div class="v9btns">' + (r.city ? bM + bU : bU + bM) + '</div><p class="v9fine">고른 답은 오늘 상담 기록에만 남고, 고객 결과지에는 크기 · 마음에 든 곳만 들어갑니다.</p>';
+  return '<div class="v9h"><h1>맞이</h1>' + badge() + '</div>' + say9(greetLine(), '이렇게 시작하세요') + q + rec + '<div class="v9btns">' + (r.city ? bM + bU : bU + bM) + '</div><p class="v9fine">고른 답은 오늘 상담 기록에만 남고, 고객 결과지에는 크기 · 마음에 든 곳만 들어갑니다.</p>';
 }
 
 /* ----- 유니트 ----- */
@@ -2228,7 +2238,7 @@ function modelClose() {
     var ds = DST[f.l.dong];
     tail = say9('여기가 ' + f.l.dong + '동 ' + f.l.ho + '호 라인, ' + bandName(f.l, f.b) + '이에요. ' + ds.s.split('. ')[0].replace(/\.$/, '') + '. 앞은 ' + FRONT[f.l.front] + ', ' + f.l.dir + '향이고요. 이 집으로 계약 가능한지 지금 바로 확인해 볼게요.', '고객이 고른 뒤 · 클로징 멘트') +
       (c.recheck ? (c.recheck.changed === f.key ? '<div class="warn"><b>방금 확인해 보니 이 집은 상담사가 다시 확인해야 합니다</b><p style="margin-top:4px">' + esc(c.recheck.at) + ' 확인 · 다른 불을 다시 고르시거나 예비 집을 보세요.</p></div>' : '<div class="okn">' + ic('check') + ' ' + esc(c.recheck.at) + ' 계약 가능 여부 확인 요청 · 실시간 계약으로 바뀔 수 있어 담당자가 최종 확인합니다</div>') + '<div class="v9btns"><button class="btn p v9big" data-a="v9desk" data-v="good">상담석으로 · 이 집의 좋은 점</button></div>'
-        : '<div class="v9btns"><button class="btn p v9big" data-a="v9req">진행 요청 · 계약 가능 여부 지금 확인</button></div>');
+        : '<div class="v9btns"><button class="btn p v9big" data-a="v9req">' + (S.c.px ? '원담당 · 계약 창구에 진행 요청' : '진행 요청 · 계약 가능 여부 지금 확인') + '</button></div>');
   }
   return '<div class="v9h"><h1>우리 집에 불 켜기</h1>' + badge(1) + '</div><button class="linkb" style="margin-top:6px" data-a="v9mx" data-v="1">동 이야기 · 층 이야기 보기 ›</button>' + (f ? '' : say9('두 집에 불을 켜 놨어요. 모형으로 보시니까 어느 쪽 불이 ‘우리 집’ 같으세요? 손으로 하나 짚어 주세요.', '고객이 직접 고르게')) + '<div class="v9mg"><div>' + photoBox(ph, items) + (ph2 ? photoBox(ph2, items, 1) : '') + '</div><div>' + pick + tail + (f ? '' : '<p class="v9fine">고객이 하나를 고르면 나머지 불은 꺼집니다(지운 집도 기록에 남음). 마음에 든다는 표시는 계약 의사가 아닙니다.</p>') + '</div></div>';
 }
@@ -2334,8 +2344,8 @@ function dSend() {
     '<div class="qrbox v9qr"><div class="qr">' + qrSvg(snapLink()) + '</div><div><b style="font-size:1.2em">휴대폰 카메라로<br>이 코드(QR)를 비춰 주세요</b><ul class="v9inc"><li>고른 집 · ' + esc(u.label) + '</li><li>마음에 든 곳 ' + likes9().length + '곳</li><li>옵션 견적 ' + R.lines.length + '개 · ' + OPT.won(R.sum) + '원</li><li>담당 ' + esc(who(me())) + ' 연락처</li></ul></div></div>' +
     '<div class="st ' + st[0] + '">' + st[1] + '</div><p class="v9fine">호실 확인 ' + (rc ? esc(rc.at) : '—') + ' <button class="linkb" data-a="recheck">현황 다시 확인</button></p>' +
     '<div class="v9card"><p class="v9ql">다른 방법</p><div class="v9ways"><button class="btn s2" data-a="share">' + ic('share') + ' 가족에게 보내기</button><button class="btn s2" data-a="v9print">종이 · PDF로 출력</button><button class="btn s2" data-a="openphone">📲 고객 휴대폰 화면 보기 (시연)</button></div>' +
-    '<p class="v9ql" style="margin-top:12px">전화로 이어 가실 고객이면 · 상담사 휴대폰 문자로</p><input class="inp" style="margin-top:6px" type="tel" inputmode="tel" id="ctel" data-f="ctel" placeholder="010-0000-0000" aria-label="고객 휴대폰 번호 (저장하지 않음)"><div class="v9ways" style="margin-top:8px"><button class="btn p" data-a="smsgo" data-v="ctel">📱 문자 앱 열기</button><button class="btn s2" data-a="smsqr" data-v="ctel">💻 태블릿이면 내 휴대폰으로</button></div><div id="smsqr"></div><p class="v9fine">번호는 디어에 저장되지 않고 상담사 휴대폰 문자 앱으로만 넘어갑니다 · 60대 이상 고객은 종이 출력을 같이 드리세요</p></div>' +
-    '<div class="v9btns"><button class="btn p v9big" data-a="endc">✓ 상담 마치기 · 기록 저장</button></div>';
+    (S.c.px ? pxSendNote() : '<p class="v9ql" style="margin-top:12px">전화로 이어 가실 고객이면 · 상담사 휴대폰 문자로</p><input class="inp" style="margin-top:6px" type="tel" inputmode="tel" id="ctel" data-f="ctel" placeholder="010-0000-0000" aria-label="고객 휴대폰 번호 (저장하지 않음)"><div class="v9ways" style="margin-top:8px"><button class="btn p" data-a="smsgo" data-v="ctel">📱 문자 앱 열기</button><button class="btn s2" data-a="smsqr" data-v="ctel">💻 태블릿이면 내 휴대폰으로</button></div><div id="smsqr"></div><p class="v9fine">번호는 디어에 저장되지 않고 상담사 휴대폰 문자 앱으로만 넘어갑니다 · 60대 이상 고객은 종이 출력을 같이 드리세요</p></div>') +
+    (S.c.px ? '<div class="v9btns"><button class="btn p v9big" data-a="pxhand">✓ 대리 상담 마치기 · 원담당에게 인계</button></div>' : '<div class="v9btns"><button class="btn p v9big" data-a="endc">✓ 상담 마치기 · 기록 저장</button></div>');
 }
 
 /* ----- 고객 결과지에 덧붙이는 카드 ----- */
@@ -2423,6 +2433,224 @@ var LSAY = {
 };
 var _libCard9 = libCard; libCard = function (x, mode) { var h = _libCard9(x, mode), s = LSAY[x.id]; if (!s || isGY()) return h; return h.replace('</h2>', '</h2>' + (mode === 'cust' ? '<p class="v9p" style="font-size:19px;margin-top:8px">' + esc(s) + '</p>' : say9(s))); };
 var _tDongHo9 = tDongHo; tDongHo = function (mode) { var h = _tDongHo9(mode); if (isGY()) return h; var q = dhState(), s = DST[q.d.dong]; return h.replace('<div class="plan">', (mode === 'cust' ? '<p class="v9p" style="font-size:18px">' + esc(s.s) + '</p>' : say9(s.s, q.d.dong + '동 이야기 · 이렇게 말해 보세요')) + '<div class="plan">'); };
+
+/* ===== v3.0 · 대리 상담 · 인계 · 현장 보관함 ===== */
+var H30 = location.hash;
+IC.box = '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>';
+IC.swap = '<path d="M7 7h12l-3-3"/><path d="M17 17H5l3 3"/>';
+function pp() { return PEOPLE[S.sid][S.persona || 'solo']; }
+function pkeyOf(tel) { var P0 = PEOPLE[S.sid]; return Object.keys(P0).filter(function (k) { return P0[k].tel === tel; })[0] || ''; }
+function others30() { var me0 = pp(), P0 = PEOPLE[S.sid]; return Object.keys(P0).filter(function (k) { return k !== 'op' && P0[k].tel !== me0.tel; }).map(function (k) { return Object.assign({ k: k }, P0[k]); }); }
+function whoA(a) { return a ? (a.title || a[0]) + ' ' + (a.name || a[1]) : ''; }
+function aObj(a) { return { title: a[0], name: a[1], tel: a[2] }; }
+function sumLines(o) {
+  var d = o.c, out = [], fk = d.fa || (d.ca || [])[0] || (d.li || [])[0];
+  if (fk) out.push([d.fa ? '가장 마음에 든 집' : '관심 집', labelK(fk)]);
+  var others = (d.ca || []).filter(function (k) { return k !== d.fa; }); if (others.length) out.push(['같이 본 집', others.map(labelK).join(' / ')]);
+  var fw = (d.fw || []).map(function (i) { return FAVWHY[i]; }).filter(Boolean); if (fw.length) out.push(['고른 이유', fw.join(' · ')]);
+  var v9 = d.v9; if (v9 && v9.lk && v9.lk.length) out.push(['마음에 든 곳', v9.lk.map(function (x) { var p = x.split('|'); return (p[2] === 's' ? '♥ ' : '♡ ') + p[0] + ' ' + spShort(p[1]); }).join(' · ')]);
+  if (v9 && v9.op) Object.keys(v9.op).forEach(function (t) { var ids = String(v9.op[t]).split('.').filter(Boolean); if (ids.length && optOK()) out.push(['옵션 견적 · ' + t, OPT.lines(t, ids).lines.map(function (x) { return x.n; }).join(' · ')]); });
+  var nx = (d.nx || []).map(function (i) { return NEXTS[i]; }).filter(Boolean); if (nx.length) out.push(['다음에 확인할 것', nx.join(' · ')]);
+  if (d.ar || d.bu) out.push(['조건', [d.ar ? d.ar + '㎡' : '', d.bu || ''].filter(Boolean).join(' · ')]);
+  return out;
+}
+function dlHtml(rows) { return '<dl class="v9dl lg">' + rows.map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>'; }
+
+/* ----- 대리 상담 화면 안 ----- */
+var _greet30 = greetLine;
+greetLine = function () {
+  var x = S.c.px; if (!x) return _greet30();
+  var o = who(S.c.owner), m = who(me());
+  if (x.why === '외출') return '안녕하세요, 오늘은 ' + o + '님이 자리를 비우셔서 제가 대신 안내해 드릴 ' + m + '입니다. 지난번 보신 내용은 다 받아 두었어요. 이후 연락은 ' + o + '님이 이어서 드릴게요.';
+  if (x.why === '상담 중') return '안녕하세요, ' + o + '님이 지금 다른 고객님 상담 중이셔서 그동안 제가 먼저 안내해 드릴게요. 저는 ' + m + '입니다. 이후 연락은 ' + o + '님이 이어서 드려요.';
+  if (x.why === '워킹') return '안녕하세요, 오늘 안내는 제가 ' + m + ' 드리고, 이후 연락은 ' + o + '님이 이어서 드릴게요. 천천히 둘러보시게 옆에서 같이 다닐게요.';
+  return '안녕하세요, 보여 주신 결과지로 지난번 내용을 이어서 볼게요. 오늘은 제가 ' + m + ' 안내해 드리고, 이후 연락은 담당 ' + o + '님이 드려요.';
+};
+pxBanner = function () { var x = S.c.px; if (!x) return ''; return '<div class="pxb"><p><b>대리 상담</b> · 원담당 ' + esc(who(S.c.owner)) + ' · 오늘 안내 ' + esc(who(me())) + ' <span class="pxw">' + esc(x.why) + '</span></p><small>결과지 연락처는 원담당 · 계약 · 호실 확정 · 이후 연락은 원담당이 이어 갑니다' + (x.memo ? '<br>원담당이 공유한 메모 · ' + esc(x.memo) : '') + '</small></div>'; };
+function pxSendNote() { var o = S.c.owner; return '<p class="v9ql" style="margin-top:12px">문자로 받고 싶어 하시면</p><p class="v9p">“' + esc(o.tel) + ' 번호로 ‘결과지’라고 문자 주시면 ' + esc(who(o)) + '이 바로 보내 드려요.”</p><p class="v9fine">대리 상담에서는 고객 번호를 받지 않습니다 · 결과지 연락처는 원담당으로 고정</p></div>'; }
+function startPx(o, px) {
+  S._old = false; S.c = newC(); var c = S.c;
+  if (o) applySnap(o, false);
+  c.owner = px.owner; c.px = px; c.src = o ? '재방문' : '워킹'; c.start = stamp(); c.qr = 'wait'; S.cp = newCp();
+  c.recId = o && o.r ? o.r : rid('R'); c.vid = rid('V'); c.n = o ? (o.n || 1) + 1 : 1; c.prevFav = o ? (o.c.fa || '') : ''; c.recheck = null; c.flag = ''; c.added = [];
+  var v = V(); v.st = 'greet'; v.dk = c.fav ? 'good' : c.cands.length ? 'pick' : 'ask';
+  S.p30 = ''; S.view = 'client'; S.demoBar = false; close(); render(); scrollTo(0, 0);
+}
+
+/* ----- 대리 부탁 (원담당) ----- */
+function dlgModal() {
+  var g = S.dg || (S.dg = { why: '상담 중', memo: '' }), rs = myRecs().filter(function (r) { return r.s === S.sid; });
+  if (!g.r || !recById(g.r)) g.r = rs.length ? (rs.filter(function (r) { return r.nextv; })[0] || rs[0]).id : '';
+  var os = others30(); if (!g.to || !os.some(function (p) { return p.tel === g.to; })) g.to = os[0] ? os[0].tel : '';
+  if (!rs.length) { ov('<h2>대리 부탁</h2><p class="v9p">아직 이 기기에 보관된 내 상담 기록이 없어요. 상담을 마치면 이름 · 번호 없이 남고, 그 기록으로 대리 부탁을 할 수 있어요.</p>'); return; }
+  var recRows = '<div class="v9pk">' + rs.slice(0, 5).map(function (r) { var o = lastV(r).o, d = o.c, fk = d.fa || (d.ca || [])[0]; return '<button type="button" data-a="dgset" data-k="r" data-v="' + r.id + '" class="' + (g.r === r.id ? 'on' : '') + '"><b>' + esc(r.alias) + (r.nextv ? ' · 약속 ' + esc(r.nextv) : '') + '</b><span>' + (fk ? esc(labelK(fk)) : '조건만 확인') + ' · ' + r.visits.length + '회 상담</span></button>'; }).join('') + '</div>';
+  ov('<p class="k">대리 부탁 · 고객 이름 · 번호 · 수수료는 들어가지 않습니다</p><h2 style="margin-top:4px">누구에게 어떤 고객을 부탁할까요?</h2>' +
+    '<p class="v9ql" style="margin-top:12px">1. 고객 (오늘 약속 있는 고객이 먼저)</p>' + recRows +
+    '<p class="v9ql" style="margin-top:12px">2. 대신 안내할 상담사</p><div class="v9chips">' + os.map(function (p) { return '<button type="button" data-a="dgset" data-k="to" data-v="' + p.tel + '" class="' + (g.to === p.tel ? 'on' : '') + '">' + esc(who(p)) + '</button>'; }).join('') + '</div>' +
+    '<p class="v9ql" style="margin-top:12px">3. 사유</p><div class="v9chips">' + ['상담 중', '외출'].map(function (w) { return '<button type="button" data-a="dgset" data-k="why" data-v="' + w + '" class="' + (g.why === w ? 'on' : '') + '">' + w + '</button>'; }).join('') + '</div>' +
+    '<p class="v9ql" style="margin-top:12px">4. 같이 알려 줄 메모 <small>선택 · 기본은 비움 · 이름 · 번호 쓰지 않기</small></p><textarea class="inp" id="dgmemo" data-f="dgmemo" rows="2" maxlength="80" placeholder="예: 가족분이 주방을 중요하게 보심">' + esc(g.memo) + '</textarea>' +
+    '<div class="v9card" style="background:#F2F2F7"><p class="v9fine" style="margin:0">맡기는 범위 · 지난 기록 이어서 안내 · 새 집 비교 가능 · <b>계약 · 호실 확정 · 이후 연락은 원담당</b> · 기한 오늘(' + dayStr(0).slice(5) + ')까지</p></div>' +
+    '<div class="v9btns"><button class="btn p v9big" data-a="dgmake">대리 부탁 만들기 (QR · 링크)</button></div>');
+}
+function dgObj() { var g = S.dg, r = recById(g.r), p = others30().filter(function (x) { return x.tel === g.to; })[0]; return { v: 3, t: 'd', o: lastV(r).o, x: { to: [p.title, p.name, p.tel], why: g.why, memo: (g.memo || '').slice(0, 80), exp: dayStr(0), at: stamp(), al: r.alias, nv: r.nextv || '' } }; }
+function dgDone(link, p) {
+  ov('<p class="k">대리 부탁 · ' + esc(who(p)) + '</p><h2 style="margin-top:4px">' + esc(who(p)) + '님 태블릿 카메라로 찍게 해 주세요</h2><div class="qrbox v9qr"><div class="qr">' + qrSvg(link) + '</div><div><p class="v9p" style="margin:0">현장에 같이 있으면 → 이 QR을 찍게<br>밖에 있으면 → 카톡 · 문자로 1:1 보내기</p><span class="v9lc n" style="display:inline-block;margin-top:8px">QR 표시 중 · 받았는지는 상대가 열어야 알 수 있어요</span></div></div>' +
+    '<div class="v9ways" style="margin-top:12px"><button class="btn s2" data-a="dgshare">' + ic('share') + ' 카톡 · 문자로 보내기</button><button class="btn s2" data-a="dgopen">' + ic('swap') + ' ' + esc(p.name) + ' 태블릿에서 열어 보기 (시연)</button></div><p class="v9fine">서버 연결 전에는 링크를 가진 사람은 열 수 있어요 · 그래서 이름 · 번호 · 수수료 · 내 메모(직접 고른 것 빼고)는 넣지 않았습니다 · 1:1로만 보내 주세요</p>');
+}
+
+/* ----- 받은 대리 부탁 · 받은 인계 (페이지) ----- */
+function notMine(a) { var k = pkeyOf(a[2]); return '<div class="warn"><b>이 화면은 ' + esc(whoA(a)) + '님께 온 것입니다</b><p style="margin-top:4px">지금 화면은 ' + esc(who(pp())) + ' · 받은 사람 태블릿에서만 이어서 할 수 있어요.</p>' + (k ? '<button class="btn s" style="margin-top:8px" data-a="pxas" data-v="' + k + '">' + esc(whoA(a)) + ' 태블릿으로 보기 (시연)</button>' : '') + '</div>'; }
+function pDin() {
+  var d = S.dIn, o = d.o, x = d.x, mine = x.to[2] === pp().tel, late = x.exp < dayStr(0);
+  return '<section class="v9 v9lib"><div class="v9h"><h1>대리 부탁 받음</h1><span class="v9bd">상담사 화면</span></div>' + (mine ? '' : notMine(x.to)) +
+    say9(whoA(o.a) + '님이 ' + (x.why === '외출' ? '자리를 비워서' : '상담 중이라') + ' 이 고객을 부탁했어요. 고객이 오시면 “' + whoA(o.a) + '님 고객이시죠? 지난번 보신 내용 받아 두었어요”로 시작하세요.', '받으면 먼저') +
+    '<div class="v9card"><p class="v9ql">부탁 내용</p><dl class="v9dl"><dt>원담당</dt><dd>' + esc(whoA(o.a)) + '</dd><dt>대신 안내</dt><dd>' + esc(whoA(x.to)) + '</dd><dt>사유</dt><dd>' + esc(x.why) + '</dd><dt>찾는 단서</dt><dd>' + esc(x.al || '') + (x.nv ? ' · 약속 ' + esc(x.nv) : '') + '</dd><dt>기한</dt><dd>' + esc(x.exp) + (late ? ' · <b class="bad">기한 지남 · 원담당에게 다시 받기</b>' : '까지') + '</dd><dt>범위</dt><dd>지난 기록 이어서 · 새 집 비교 가능 · 계약 · 호실 확정 · 이후 연락은 원담당</dd></dl>' + (x.memo ? '<div class="v9qbox" style="margin-top:10px"><b>원담당 메모</b>' + esc(x.memo) + '</div>' : '') + '</div>' +
+    '<div class="v9card"><p class="v9ql">지난 상담 (' + (o.n || 1) + '차 · ' + esc((o.vd || '').slice(5)) + ')</p>' + dlHtml(sumLines(o)) + '</div>' +
+    '<div class="v9btns"><button class="btn p v9big" data-a="pxstart"' + (mine && !late ? '' : ' disabled') + '>고객 맞이 · 대리 상담 시작</button></div><p class="v9fine">고객 이름 · 번호는 이 화면에 없습니다 · 고객 결과지 QR이나 별칭 · 약속 시간으로 맞춰 보세요</p></section>';
+}
+function pHin() {
+  var d = S.hIn, o = d.o, x = d.x, mine = o.a[2] === pp().tel, r = o.r ? recById(o.r) : null, done = r && r.visits.some(function (v) { return v.vi === o.vi; });
+  return '<section class="v9 v9lib"><div class="v9h"><h1>대리 상담 인계 받음</h1><span class="v9bd">상담사 화면</span></div>' + (mine ? '' : notMine(o.a)) +
+    say9(whoA(x.by) + '님이 ' + (o.n || 1) + '차 상담을 대신 했어요. 아래 내용을 내 기록에 붙이고, ' + (x.next === 'me' ? whoA(x.by) + '님이 다음 연락을 맡기로 했어요.' : '다음 연락은 제가 이어서 하면 돼요.'), '인계 받으면') +
+    '<div class="v9card"><p class="v9ql">오늘 대리 상담 요약</p>' + dlHtml((x.sum || []).concat(sumLines(o))) + '</div>' +
+    (done ? '<div class="okn">' + ic('check') + ' 내 기록에 반영됨 · ' + (o.n || 1) + '차(대리 · ' + esc(whoA(x.by)) + ')</div><div class="v9btns"><button class="btn p v9big" data-a="recopen" data-v="' + o.r + '">지난 상담 카드 보기</button></div>'
+      : '<div class="v9btns"><button class="btn p v9big" data-a="hkeep"' + (mine ? '' : ' disabled') + '>내 기록에 반영</button></div><p class="v9fine">같은 인계를 두 번 열어도 한 번만 붙습니다 · 실적에는 양쪽 모두 ‘대리 응대 · 배분 확인 중’으로 남고, 배분은 현장 규칙을 따릅니다</p>') + '</section>';
+}
+function handModal() {
+  var c = S.c, hs = S.hs || (S.hs = { next: 'owner', nx: [] }), v = V(), f = c.fav ? labelK(c.fav) : '', pf = c.prevFav ? labelK(c.prevFav) : '';
+  var lines = handSum();
+  ov('<p class="k">대리 상담 마치기 · 고객 이름 · 번호 없음</p><h2 style="margin-top:4px">' + esc(who(c.owner)) + '님에게 인계</h2><div class="v9card">' + dlHtml(lines) + '</div>' +
+    '<p class="v9ql" style="margin-top:12px">다음에 확인할 것</p><div class="v9chips sm">' + NEXTS.map(function (n) { return '<button type="button" data-a="hsnx" data-v="' + n + '" class="' + (hs.nx.indexOf(n) >= 0 ? 'on' : '') + '">' + n + '</button>'; }).join('') + '</div>' +
+    '<p class="v9ql" style="margin-top:12px">다음 연락 담당</p><div class="v9chips">' + [['owner', '원담당 ' + who(c.owner) + ' (기본)'], ['me', '오늘 안내한 ' + who(me())]].map(function (x) { return '<button type="button" data-a="hsnext" data-v="' + x[0] + '" class="' + (hs.next === x[0] ? 'on' : '') + '">' + esc(x[1]) + '</button>'; }).join('') + '</div><p class="v9fine">담당 바꾸기는 기록만 남고, 확정은 현장 규칙을 따릅니다</p>' +
+    '<div class="v9btns"><button class="btn p v9big" data-a="hmake">인계 QR · 링크 만들기</button></div>');
+}
+function handSum() {
+  var c = S.c, v = V(), o = [], f = c.fav ? labelK(c.fav) : '', pf = c.prevFav ? labelK(c.prevFav) : '';
+  o.push(['오늘 안내', who(me()) + ' · ' + (c.px ? c.px.why : '') + ' · ' + hm()]);
+  if (v.seen.length) o.push(['오늘 본 유니트', v.seen.join(' · ')]);
+  o.push(['선호', f ? (pf && pf !== f ? pf + ' → ' + f + ' (바뀜)' : f + (pf ? ' (그대로)' : '')) : '오늘 고른 집 없음']);
+  o.push(['결과지 전달', c.qr === 'open' || c.qr === 'kept' ? '고객 휴대폰에서 열림' : '아직']);
+  o.push(['진행 요청', c.recheck ? c.recheck.at + ' 계약 가능 여부 확인 요청' : '없음']);
+  return o;
+}
+
+/* ----- 현장 보관함 ----- */
+var ARCH = { SD: { name: SITES.SD.org.site, move: '2032년 3월 예정', notice: '2026.08.14' }, GY: { name: SITES.GY.org.site, move: '2029년 5월 예정', notice: '2026.11.19' } };
+function pArch() {
+  var a = S.archOpen;
+  if (!a) return '<section class="v9 v9lib"><div class="v9h"><h1>현장 보관함</h1></div><p class="v9p">분양이 끝나도 구독을 유지하면 그 현장의 공개 자료와 내 상담 기록(이름 · 번호 없음)이 <b>읽기 전용</b>으로 남습니다. 계약하신 분이나 관심 고객이 나중에 연락해도 바로 답할 수 있게요.</p>' +
+    Object.keys(ARCH).map(function (k) { var x = ARCH[k], n = RECS.filter(function (r) { return r.s === k; }).length; return '<div class="v9hc"><p class="v9k">분양 중 · 상담 기록 ' + n + '건</p><h2>' + esc(x.name) + '</h2><p class="v9why" style="color:var(--muted)">입주 ' + x.move + ' · 공고 ' + x.notice + '</p><button class="btn s2 v9mid" style="margin-top:10px" data-a="archopen" data-v="' + k + '">현장이 끝난 뒤 모습 보기 (미리보기)</button></div>'; }).join('') +
+    '<p class="v9fine">보관함에서는 새 상담 · 진행 요청 · 광고 발송이 꺼집니다 · 보관 기간과 시행사 자료 사용 범위는 구독 약관 · 대행사 확인 사항입니다</p></section>';
+  var sid = a, x = ARCH[sid], gy = sid === 'GY', recs = RECS.filter(function (r) { return r.s === sid; }), today = dayStr(0);
+  var nm = gy ? null : MID.map(function (d, i) { return { d: d.replace(/\./g, '-'), s: d, i: i + 1 }; }).filter(function (m) { return m.d >= today; })[0];
+  var cards = [
+    ['입주', '입주는 ' + x.move + '이에요(공고 기준). 정확한 입주지정일은 시행사가 따로 안내해요. 안내문이 오면 저도 같이 확인해 드릴게요.'],
+    gy ? ['납부', '계약금 5%, 중도금 60%는 6번, 잔금 35%는 입주지정일에 내세요(공고 기준). 회차별 날짜는 공고 원문으로 같이 볼게요.'] : ['중도금', nm ? '다음 중도금은 ' + nm.s + '이에요(공고 기준 ' + nm.i + '회차). 은행 안내 문자도 같이 확인해 주세요.' : '중도금 6회는 모두 지난 일정이에요. 잔금 안내를 기다려 주세요.'],
+    ['잔금', '잔금 35%는 입주할 때 내세요. 대출은 그 시점 규정과 소득(DSR)으로 은행이 정해요.'],
+    gy ? null : ['옵션 대금', '옵션은 계약 때 10%, 입주지정일에 90%예요. 옵션 계좌는 분양대금 계좌와 달라서, 입금 전에 꼭 한 번 더 확인해 주세요.'],
+    ['전매', '전매가 언제 되는지는 이 현장 공고의 ‘전매 제한’ 항목 원문으로 확인해 드릴게요. 제가 기억으로 말씀드리지 않을게요.']
+  ].filter(Boolean);
+  var cs = S.cust.filter(function (c) { return !c.owner || c.owner === me().id; }), withTel = cs.filter(function (c) { return c.tel && !c.temp; }), old = withTel.filter(function (c) { return adState(c)[1] === '2년 지나 재확인 필요'; }), uns = withTel.filter(function (c) { return c.unsub; });
+  return '<section class="v9 v9lib"><button class="linkb" data-a="archopen" data-v="">‹ 현장 보관함</button><div class="v9h" style="margin-top:6px"><h1>' + esc(x.name) + '</h1><span class="v9bd c">보관 · 읽기 전용 미리보기</span></div>' +
+    '<div class="pxb"><p><b>분양이 끝난 뒤</b> · 새 상담 · 진행 요청 · 광고 발송 꺼짐</p><small>공고 ' + x.notice + ' 기준 자료를 그대로 보관 · 바뀐 내용은 시행사 공지로 확인</small></div>' +
+    '<h2 class="v9t" style="font-size:22px">계약하신 분 · 관심 고객이 연락하면</h2>' + cards.map(function (c) { return '<div class="v9card"><p class="v9ql">' + c[0] + '</p>' + say9(c[1]) + (c[0] === '전매' ? '<p class="v9fine"><span class="tg w">확인 필요</span> 공고 원문 대조 후 안내 · <a href="' + (gy ? 'https://gy-thehue.com/pdf/notice_full.pdf' : 'https://www.applyhome.co.kr') + '" target="_blank" rel="noopener">공고 원문</a></p>' : '') + (c[0] === '중도금' ? '<p class="v9fine">' + MID.map(function (d, i) { return (i + 1) + '회 ' + d; }).join(' · ') + '</p>' : '') + '</div>'; }).join('') +
+    '<h2 class="v9t" style="font-size:22px">공개 자료</h2><div class="v9ways">' + [['loc', '입지'], ['cx', '단지'], ['dongho', '동 · 호 · 공급금액'], ['tour', '유니트 투어'], ['money', '분양가 · 자금']].map(function (c) { return '<button class="btn s2" data-a="archlib" data-v="' + sid + '|' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div>' +
+    '<h2 class="v9t" style="font-size:22px">내 상담 기록 · 이름 · 번호 없음</h2>' + (recs.length ? '<div class="glist">' + recs.map(function (r) { var v = lastV(r); return '<button type="button" class="grow" data-a="vopen" data-v="' + r.id + '|' + v.vi + '"><span>' + esc(r.alias) + ' <small>' + r.visits.length + '회 · ' + esc(v.at.slice(0, 10)) + '</small></span>' + ic('chev') + '</button>'; }).join('') + '</div>' : '<p class="v9p">보관된 기록이 없어요.</p>') +
+    '<h2 class="v9t" style="font-size:22px">고객 연락처 정리</h2><div class="v9card"><dl class="v9dl"><dt>연락처 있는 고객</dt><dd>' + withTel.length + '명 · 이 현장 안내 목적으로만</dd><dt>다른 현장 홍보</dt><dd>다시 동의를 받아야 합니다 (전원)</dd><dt>2년 지나 재확인</dt><dd>' + old.length + '명</dd><dt>수신거부</dt><dd>' + uns.length + '명 · 발송 제외</dd></dl><p class="v9fine">수집할 때 알린 보유 기간이 지나면 지웁니다 · 지우기 전에 목록을 보여 드리고 한 번 더 묻습니다</p></div>' +
+    '<p class="v9fine" style="margin-top:12px">시행사 CG · 평면 이미지는 사용 허락 범위 안에서만 보관 · 표시합니다 (대행사 · 시행사 확인 필요)</p></section>';
+}
+
+/* ----- 바꿔 끼우기 ----- */
+var _tRec30 = tRec;
+tRec = function () {
+  if (S.p30 === 'din' && S.dIn) return pDin(); if (S.p30 === 'hin' && S.hIn) return pHin(); if (S.p30 === 'arch') return pArch();
+  var h = _tRec30(), r = recById(S.recId); if (!r) return h;
+  h = h.replace(' (시연 · 계정 인증 전 · 대리상담은 다음 버전)', ' · 대리 상담은 원담당이 보낸 ‘대리 부탁’ QR이나 고객 결과지 QR로 엽니다');
+  var mine = r.owner.tel === pp().tel;
+  var dl = (r.dlg || []).map(function (d) { return '<li>' + esc(d.d.slice(5) + ' ' + d.at) + ' · ' + esc(d.to) + '님께 대리 부탁 (' + esc(d.why) + ')' + (d.recv ? ' · <b>인계 받아 반영 ' + esc(d.recv) + '</b>' : ' · 받았는지는 인계가 와야 알 수 있음') + '</li>'; }).join('');
+  var box = '<section class="card" style="margin-top:14px"><div class="between"><h3>대리 상담</h3>' + (mine ? '<button class="btn p" data-a="dgfor" data-v="' + r.id + '">' + ic('swap') + ' 대리 부탁</button>' : '') + '</div>' + (dl ? '<ul style="padding-left:18px;margin:8px 0 0">' + dl + '</ul>' : '<p class="fine" style="margin-top:6px">상담 중이거나 자리를 비울 때 다른 상담사에게 이 고객을 맡길 수 있어요 · 이름 · 번호 · 수수료는 넘어가지 않습니다</p>') + '</section>';
+  return h + box;
+};
+var _recentBox30 = recentBox;
+recentBox = function () { return _recentBox30().replace('<button class="btn s" data-a="tab" data-v="cust">내 고객</button>', '<div class="row" style="gap:6px"><button class="btn s2" data-a="dgfor">' + ic('swap') + ' 외출 · 대리 부탁</button><button class="btn s" data-a="tab" data-v="cust">내 고객</button></div>'); };
+var _snapBar30 = snapBar;
+snapBar = function () { var a = S.snapAgent, h = _snapBar30(); if (!a || a.tel === pp().tel || isGY()) return h; return h.replace('<div class="grid2" style="margin-top:8px">', '<div class="warn" style="margin-top:8px"><b>' + esc(whoA(a)) + '님 고객입니다</b><p style="margin-top:4px">원담당이 없으면 고객 결과지 범위로 대리 상담을 할 수 있어요. 메모 · 다른 고객 기록은 보이지 않습니다.</p><button class="btn p" style="margin-top:8px" data-a="pxcust">대리 상담으로 열기 · 원담당 ' + esc(a.name) + '</button></div><div class="grid2" style="margin-top:8px">'); };
+var _vPhoneSD30 = vPhoneSD;
+vPhoneSD = function () {
+  var tmp = !S.snapAgent && S.c.px; if (tmp) S.snapAgent = S.c.owner; var h = _vPhoneSD30(); if (tmp) S.snapAgent = null; var o = S.snapObj || (S.c.px ? snapObj() : null), i = h.indexOf('<div class="card agent">'); if (i < 0) return h;
+  var add = '';
+  if (o && o.b && o.a && o.b !== o.a[0] + ' ' + o.a[1]) add += '<p class="fine" style="margin:-4px 0 8px;text-align:right">오늘 안내 · ' + esc(o.b) + ' (대신 안내)</p>';
+  var j = h.indexOf('</div>', h.indexOf('<p class="fine" style="margin-top:6px">상담사 본인 번호입니다'));
+  var show = '<div class="card"><h3>다음에 오실 때</h3><p class="fine" style="margin-top:2px">이 화면을 상담사에게 보여 주세요. 담당자가 자리에 없어도 다른 상담사가 지난 내용을 이어서 안내해 드려요.</p><button class="btn s2 w" style="margin-top:8px" data-a="cshow">' + (S.cshow ? '접기' : '상담사에게 보여 주기 (QR 크게)') + '</button>' + (S.cshow ? '<div class="qr" style="max-width:260px;margin:10px auto 0">' + qrSvg(base() + (S.snapHash || ('#r=' + b64e(JSON.stringify(snapObj()))))) + '</div>' : '') + '</div>';
+  return h.slice(0, i) + add + h.slice(i, j + 6) + show + h.slice(j + 6);
+};
+var _sideNav30 = sideNav;
+sideNav = function () { var h = _sideNav30(); h = h.replace('<button type="button" class="sbi on" data-a="sb" data-v="today">', S.p30 ? '<button type="button" class="sbi" data-a="sb" data-v="today">' : '<button type="button" class="sbi on" data-a="sb" data-v="today">'); return h.replace('<span>내 고객</span></button>', '<span>내 고객</span></button><button type="button" class="sbi' + (S.p30 === 'arch' ? ' on' : '') + '" data-a="sb" data-v="arch">' + ic('box') + '<span>현장 보관함</span></button>'); };
+var _tMore30 = tMore;
+tMore = function () { return '<section class="card"><div class="between"><div><h3>현장 보관함</h3><p class="fine">분양이 끝나도 자료 · 내 상담 기록이 읽기 전용으로 남습니다</p></div><button class="btn s2" data-a="sb" data-v="arch">' + ic('box') + ' 열기</button></div></section><div style="margin-top:14px"></div>' + _tMore30(); };
+var _srcModal30 = srcModal;
+srcModal = function () {
+  _srcModal30(); if (isGY()) return; var os = others30(), w = S.wOwner || '';
+  var box = $('#ovl .box'); if (!box) return;
+  box.insertAdjacentHTML('beforeend', '<details class="v9more" style="background:#F2F2F7"' + (w ? ' open' : '') + '><summary>다른 상담사 고객 · 대리 상담으로 시작 (워킹 · 지명)</summary><p class="v9fine" style="margin-top:0">원담당을 고르고 위에서 어디서 보고 오셨는지 누르면, 결과지 연락처가 원담당으로 고정되고 “오늘 안내는 저, 이후 연락은 원담당” 멘트로 시작합니다.</p><div class="v9chips sm" style="margin:8px 0 10px">' + os.map(function (p) { return '<button type="button" data-a="wown" data-v="' + p.tel + '" class="' + (w === p.tel ? 'on' : '') + '">원담당 · ' + esc(who(p)) + '</button>'; }).join('') + '</div></details>');
+};
+var _start30 = H.start; H.start = function (v) { var w = S.wOwner; if (w && !isGY()) { var p = others30().filter(function (x) { return x.tel === w; })[0]; S.wOwner = ''; if (p) { startPx(null, { owner: { title: p.title, name: p.name, tel: p.tel }, why: '워킹', memo: '' }); S.c.src = v; return; } } _start30(v); };
+var _cvmenu30 = H.cvmenu; H.cvmenu = function () { _cvmenu30(); var st = $('#ovl .stack'); if (!st || isGY()) return; st.insertAdjacentHTML('afterbegin', S.c.px ? '<button class="btn p w" data-a="pxhand">대리 상담 마치기 · 원담당에게 인계</button>' : '<button class="btn s w" data-a="dgfor">' + ic('swap') + ' 대리 부탁 (이 화면은 가려짐)</button>'); };
+['sb', 'tab', 'recopen', 'vopen', 'newc'].forEach(function (k) { var f = H[k]; H[k] = function (v, el, e) { if (k === 'sb' && v === 'arch') { S.p30 = 'arch'; S.archOpen = ''; S.tab = 'rec'; S.view = 'tablet'; render(); scrollTo(0, 0); return; } S.p30 = ''; return f(v, el, e); }; });
+document.addEventListener('input', function (e) { var el = e.target; if (el.dataset && el.dataset.f === 'dgmemo') (S.dg || (S.dg = {})).memo = el.value; });
+function load30(h) {
+  h = (h || '').replace(/^#/, ''); if (h.indexOf('d=') !== 0 && h.indexOf('h=') !== 0) return false;
+  var o; try { o = JSON.parse(b64d(h.slice(2))); } catch (e) { return false; } if (!o || !o.o || !o.x) return false;
+  if (o.o.s && o.o.s !== S.sid) switchSite(o.o.s);
+  if (h[0] === 'd') { S.dIn = o; S.p30 = 'din'; } else { S.hIn = o; S.p30 = 'hin'; }
+  S.tab = 'rec'; S.view = 'tablet'; S.snapAgent = null; S.snapObj = null; S.snapHash = ''; close(); return true;
+}
+window.addEventListener('hashchange', function () { if (load30(location.hash)) { render(); scrollTo(0, 0); } });
+document.addEventListener('DOMContentLoaded', function () { if (load30(H30)) render(); });
+
+Object.assign(H, {
+  dgfor: function (v) { S.dg = { why: '상담 중', memo: '', r: v || '' }; if (S.view === 'client') S.dg.why = '상담 중'; dlgModal(); },
+  dgset: function (v, el) { S.dg[el.dataset.k] = v; dlgModal(); },
+  dgmake: function () { var o = dgObj(), link = base() + '#d=' + b64e(JSON.stringify(o)), r = recById(S.dg.r), p = aObj(o.x.to); r.dlg = (r.dlg || []).concat([{ to: who(p), why: o.x.why, at: hm(), d: dayStr(0) }]); recSave(); S.dgLink = link; dgDone(link, p); },
+  dgshare: function () { var t = '[대리 부탁] ' + S.dgLink; if (navigator.share) navigator.share({ title: '대리 부탁', text: t }).then(function () { toast('공유창을 열었습니다 · 보냈는지는 메신저에서 확인'); }).catch(function () { }); else { try { navigator.clipboard.writeText(t); toast('링크를 복사했습니다 · 카톡에 1:1로 붙여 넣으세요'); } catch (e) { toast('주소를 길게 눌러 복사해 주세요'); } } },
+  dgopen: function () { var h = S.dgLink.split('#')[1], o = JSON.parse(b64d(h.slice(2))), k = pkeyOf(o.x.to[2]); if (k) S.persona = k; S.c = newC(); load30(h); render(); scrollTo(0, 0); toast(whoA(o.x.to) + ' 태블릿 (시연) · 대리 부탁을 열었습니다'); },
+  pxas: function (v) { S.persona = v; render(); scrollTo(0, 0); },
+  pxstart: function () { var d = S.dIn; startPx(d.o, { owner: aObj(d.o.a), why: d.x.why, memo: d.x.memo || '' }); },
+  pxcust: function () { var o = S.snapObj, a = S.snapAgent; S.snapAgent = null; S.snapPrice = null; S.snapAt = ''; S.snapHash = ''; S.snapObj = null; startPx(o, { owner: { title: a.title, name: a.name, tel: a.tel }, why: '고객 QR', memo: '' }); },
+  pxhand: function () { S.hs = { next: 'owner', nx: [] }; handModal(); },
+  hsnx: function (v) { var a = S.hs.nx, i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); handModal(); },
+  hsnext: function (v) { S.hs.next = v; handModal(); },
+  hmake: function () {
+    var c = S.c; c.next = S.hs.nx.slice(); var o = snapObj(), x = { by: [me().title, me().name, me().tel], next: S.hs.next, at: stamp(), sum: handSum() }, link = base() + '#h=' + b64e(JSON.stringify({ v: 3, t: 'h', o: o, x: x }));
+    S.hLink = link; var lab = c.fav ? labelK(c.fav) : c.cands[0] ? labelK(c.cands[0]) : '';
+    S.reports.unshift({ at: stamp(), who: who(me()), owner: me().id, share: me().leader || '', k: eff().k, cat: '대리 응대', first: lab, fav: c.fav ? labelK(c.fav) : '', next: '원담당 ' + who(c.owner) + ' 인계', sent: '인계 QR 표시 · 배분 확인 중' });
+    ov('<p class="k">인계 · ' + esc(who(c.owner)) + '님</p><h2 style="margin-top:4px">' + esc(who(c.owner)) + '님 태블릿 카메라로 찍게 해 주세요</h2><div class="qrbox v9qr"><div class="qr">' + qrSvg(link) + '</div><div><p class="v9p" style="margin:0">현장에 있으면 → 이 QR을 찍게<br>밖에 있으면 → 원담당 휴대폰으로 1:1 보내기</p><span class="v9lc n" style="display:inline-block;margin-top:8px">인계 QR 표시 중 · 반영은 원담당 기기에서만 확인돼요</span></div></div><div class="v9ways" style="margin-top:12px"><button class="btn s2" data-a="hshare">' + ic('share') + ' 카톡 · 문자로 보내기</button><button class="btn s2" data-a="hopen">' + ic('swap') + ' ' + esc(c.owner.name) + ' 태블릿에서 열어 보기 (시연)</button><button class="btn s" data-a="hend">상담 화면 닫기</button></div>');
+  },
+  hshare: function () { var t = '[대리 상담 인계] ' + S.hLink; if (navigator.share) navigator.share({ title: '대리 상담 인계', text: t }).catch(function () { }); else { try { navigator.clipboard.writeText(t); toast('링크를 복사했습니다 · 원담당에게 1:1로 보내세요'); } catch (e) { toast('주소를 길게 눌러 복사해 주세요'); } } },
+  hopen: function () { var h = S.hLink.split('#')[1], o = JSON.parse(b64d(h.slice(2))), k = pkeyOf(o.o.a[2]); if (k) S.persona = k; S.c = newC(); load30(h); render(); scrollTo(0, 0); toast(whoA(o.o.a) + ' 태블릿 (시연) · 인계를 열었습니다'); },
+  hend: function () { S.c = newC(); close(); go('tablet', 'today'); },
+  hkeep: function () { var d = S.hIn, o = d.o, x = d.x; var r = upsertObj(o, ''); if (!r) return; var dg = (r.dlg || []).filter(function (q) { return !q.recv; }).pop(); if (dg) dg.recv = hm(); else r.dlg = (r.dlg || []).concat([{ to: whoA(x.by), why: '고객 QR · 워킹', at: hm(), d: dayStr(0), recv: hm() }]); if (x.next === 'me') r.nextBy = whoA(x.by); recSave();
+    var me0 = pp(); S.reports.unshift({ at: stamp(), who: who(me0), owner: me0.id, share: me0.leader || '', k: o.k, cat: '대리 응대 받음', first: o.c.fa ? labelK(o.c.fa) : '', fav: '', next: '응대 ' + whoA(x.by), sent: '배분 확인 중' }); render(); toast('내 기록에 반영했습니다 · ' + (o.n || 1) + '차(대리)'); },
+  wown: function (v) { S.wOwner = S.wOwner === v ? '' : v; srcModal(); },
+  cshow: function () { S.cshow = !S.cshow; render(); },
+  archopen: function (v) { S.archOpen = v; render(); scrollTo(0, 0); },
+  archlib: function (v) { var p = v.split('|'); if (p[0] !== S.sid) switchSite(p[0]); S.p30 = ''; S.tab = 'lib'; S.libCat = p[1]; S.libSel = ''; render(); scrollTo(0, 0); }
+});
+var _scene30 = H.scene; H.scene = function (v, el) { if (['28', '29', '30', '31', '32'].indexOf(v) >= 0) return sceneV30(v); return _scene30(v, el); };
+function sceneV30(v) {
+  NOW = new Date(); DEMOD = false; switchSite('SD'); S.persona = 'solo'; S.practice = null; S.stage = 'm'; S.p30 = ''; close(); seedRecs();
+  if (v === '32') { S.p30 = 'arch'; S.archOpen = 'SD'; go('tablet', 'rec'); toast('분양이 끝난 뒤에도 남는 것 · 계약자 응대 멘트 · 공개 자료 · 내 기록 · 연락처 정리'); return; }
+  S.dg = { r: 'RDEMOSD1', to: PEOPLE.SD.peer.tel, why: '외출', memo: '가족분이 주방을 중요하게 보심' };
+  if (v === '28') { S.c = newC(); S.recId = 'RDEMOSD1'; go('tablet', 'rec'); dlgModal(); toast('홍길동 · 지난 상담 카드 → 대리 부탁 → 강태오 · 외출 · 메모(선택)'); return; }
+  var link = base() + '#d=' + b64e(JSON.stringify(dgObj())); S.dgLink = link; var r = recById('RDEMOSD1'); r.dlg = [{ to: who(PEOPLE.SD.peer), why: '외출', at: '11:50', d: dayStr(0) }]; recSave();
+  S.persona = 'peer'; S.c = newC(); load30(link.split('#')[1]);
+  if (v === '29') { render(); scrollTo(0, 0); toast('강태오 태블릿 · 받은 대리 부탁 → 고객 맞이 · 대리 상담 시작'); return; }
+  H.pxstart(); var s = V(); s.st = 'desk'; s.seen = ['84A']; S.c.fav = S.c.fav || S.c.cands[0]; recheck(); S.hs = { next: 'owner', nx: ['계약 가능 여부 확인'] }; S.c.next = ['계약 가능 여부 확인'];
+  var o = snapObj(), x = { by: [me().title, me().name, me().tel], next: 'owner', at: stamp(), sum: handSum() }; S.hLink = base() + '#h=' + b64e(JSON.stringify({ v: 3, t: 'h', o: o, x: x }));
+  if (v === '30') { s.dk = 'send'; render(); H.pxhand(); toast('강태오 · 대리 상담 끝 → 인계 요약 → 인계 QR'); return; }
+  S.persona = 'solo'; S.c = newC(); load30(S.hLink.split('#')[1]); render(); scrollTo(0, 0); toast('홍길동 태블릿 · 인계 받음 → 내 기록에 반영 → 2차(대리 · 강태오)');
+}
+var _scenesModal30 = scenesModal; scenesModal = function () { _scenesModal30(); var o = document.querySelector('#ovl .opt'); if (o) o.insertAdjacentHTML('afterbegin', [['28', 'v3.0 · 원담당이 외출 전 대리 부탁 (지난 상담 카드 → 강태오 · 사유 · 메모 선택 → QR)'], ['29', 'v3.0 · 강태오 태블릿에서 대리 부탁 열기 → 지난 상담 요약 → 대리 상담 시작'], ['30', 'v3.0 · 대리 상담 끝 → 인계 요약(선호 변경 · 다음 확인 · 다음 연락 담당) → 인계 QR'], ['31', 'v3.0 · 원담당 태블릿에서 인계 열기 → 내 기록에 반영(2차 · 대리)'], ['32', 'v3.0 · 현장 보관함 · 분양 끝난 뒤 계약자 응대 · 공개 자료 · 내 기록 · 연락처 정리']].map(function (x) { return '<button data-a="scene" data-v="' + x[0] + '"><b>장면 ' + x[0] + '</b><small>' + x[1] + '</small></button>'; }).join('')); };
 
 function refreshKeep() { var b = document.querySelector('[data-a=keep]'); if (!b) return; var cp = S.cp, ok = cp.name.trim().length >= 2 && cp.ok && cp.req; b.disabled = !ok; b.textContent = ok ? '담당자에게 확인 요청 보내기' : '성함 · 본인 확인 · [필수] 동의 후 누를 수 있어요'; }
 (function () { var t = 0, el = null; function up() { clearTimeout(t); if (el) el.classList.remove('down'); el = null; }
