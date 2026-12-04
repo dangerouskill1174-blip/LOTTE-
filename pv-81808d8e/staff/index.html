@@ -182,7 +182,7 @@ button.card{font:inherit;text-align:left;color:var(--ink);cursor:pointer}
 <div id="root"><p class="loading">여는 중…</p></div>
 <script>
 (function(){
-var PAGES={cust:1,alarm:1,vault:1,stage:1,cmp:1,call:1,notice:1,claim:1,ads:1,walk:1,team:1,wait:1,arch:1,promo:1,hub:1,v1:1,v2:1,sc:1,cd:1,sim:1,consult:1,desk3:1,guide:1,basic:1,tut:1,kit:1,admin:1,edu:1,qa:1,set:1,stat:1,src:1};
+var PAGES={cust:1,alarm:1,vault:1,stage:1,cmp:1,call:1,notice:1,claim:1,ads:1,walk:1,team:1,wait:1,arch:1,promo:1,hub:1,v1:1,v2:1,sc:1,cd:1,sim:1,consult:1,guide:1,basic:1,tut:1,kit:1,admin:1,edu:1,qa:1,set:1,stat:1,src:1};
 var DCFG={api:'https://script.google.com/macros/s/AKfycbw5Klo1YLrsJe_aLt5TnMqTTDV8JXAOFtrUd53f0x1ABgoE8t2qYG9IAcMGrh9XkyUi/exec',sid:'OWNER'}, RAW=null, W=null;
 var te=new TextEncoder(), td=new TextDecoder();
 var K=null, KEY=null, $=function(q){return document.querySelector(q)};
@@ -296,7 +296,7 @@ async function show(){
   }
   try{
     var html=td.decode(await fetchDec(p+'.enc'));
-    if(p==='desk3'){var R3=new URL('../b2c/',location.href).href;html=html.replace('<head>','<head><base href="'+R3+'"><script>window.DESK3={sid:'+JSON.stringify(DCFG.sid)+',home:'+JSON.stringify(location.pathname+'?p=hub')+',res:'+JSON.stringify(R3)+'}<\/script>');document.open();document.write(html);document.close();return}if(p==='sim'||p==='consult'){document.open();document.write(html);document.close();return}
+    if(p==='sim'||p==='consult'){document.open();document.write(html);document.close();return}
     $('#root').innerHTML=(SUBRES?SIGSUB.banner(SUBRES):'')+'<main class="wrap">'+html+'</main>';window.scrollTo(0,0);hydrate();
     var hh=$('.htop h1'); if(hh&&SUBRES&&SUBRES.ok) hh.insertAdjacentHTML('afterend','<p class="subok">구독 중 · '+SUBRES.sub.until.replace(/-/g,'.')+'까지</p>');
     document.body.classList.toggle('hubp',p==='hub');
