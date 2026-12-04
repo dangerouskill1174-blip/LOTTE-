@@ -670,6 +670,32 @@ body.topf32 .top{padding-top:6px;padding-bottom:6px}
 .g33trl .lk{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:7px}
 .g33trl .lk a{font-size:13.5px;font-weight:700;color:#0052A3;text-decoration:none}
 @media (min-width:900px){.g33trl{display:grid;grid-template-columns:1fr 1fr}}
+/* 태블릿 · 한눈에 */
+.g33wide{display:none}
+.g33gcap{font-weight:800;font-size:13px;margin:4px 6px 2px;color:#0052A3}
+.g33cpt{border-collapse:separate;border-spacing:0;width:100%;font-size:13px;line-height:1.45}
+.g33cpt th,.g33cpt td{padding:7px 8px;border-bottom:1px solid #EFEFF4;vertical-align:top;text-align:left}
+.g33cpt thead th{font-size:13px;color:#1C1C1E;background:#F8F8FA;position:sticky;top:0}
+.g33cpt thead th small{display:block;font-weight:600;color:#6E6E73;font-size:11px}
+.g33cpt tbody th{color:#0052A3;font-size:12.5px;width:96px;white-space:normal}
+.g33cpt .ours{background:#EEF5FD}
+.g33cpt thead th.ours{background:#DCEBFB;color:#0052A3}
+.g33cpt td.unk{color:#8E8E93}
+@media (min-width:1000px){
+  .g33wide{display:flex}
+  .g33cpw{display:block;margin-top:12px;border:1.5px solid #E5E5EA;border-radius:12px;overflow:hidden}
+  .g33narrow{display:none}
+  .g33mapc .g33gw{max-height:none;overflow:visible}
+  .g33mapc .g33cell{min-height:13px;font-size:10px;padding:0;line-height:13px;border-radius:3px}
+  .g33mapc .g33grid{border-spacing:1px}
+  .g33mapc .g33grid th{font-size:9.5px;padding:0 3px;line-height:13px}
+  .g33mapc .g33grid thead th{font-size:11.5px}
+  .g33two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .g33two .g33gw{margin-top:0}
+  .g33rbg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:18px;align-items:start;margin-top:6px}
+  .g33rbg .r{position:sticky;top:12px}
+  .g33rbg .r .mrows{margin-top:0!important}
+}
 </style>
 </head>
 <body>
@@ -3316,16 +3342,22 @@ function gCol(u) {
   var i = Math.min(4, Math.floor(x * 5)); return [pal[i], i >= 3 ? '#fff' : '#12263F'];
 }
 function gTyCol(t) { return { '84A': '#E8F1FB', '84B': '#EAF6EE', '84C': '#FFF4DE', '84D': '#F3EAFB', '84E': '#FDEBEC', '84F': '#E7F7F7', '113A': '#F9E6D4', '113B': '#F1E2CF', '121': '#E9E1F5' }[t] || '#3B2A6B'; }
-function gMap(cust) {
-  var m = S.g33, d = m.d, hos = [1, 2, 3, 4, 5, 6].filter(function (h) { return GDH[d + '-' + h]; }), fl = {};
+function gGridT(d, two) {
+  var m = S.g33, hos = [1, 2, 3, 4, 5, 6].filter(function (h) { return GDH[d + '-' + h]; }), fl = {};
   hos.forEach(function (h) { GDH[d + '-' + h].forEach(function (f) { fl[f] = 1; }); });
   var floors = Object.keys(fl).map(Number).sort(function (a, b) { return b - a; }), sel = m.sel, selU = sel ? gU(sel.split('-')[0] + '-' + sel.split('-')[1], +sel.split('-')[2]) : null;
-  var dseg = '<div class="segm seg7" role="group" aria-label="동">' + ['101', '102', '103', '104', '105', '106', '107'].map(function (n) { return '<button type="button" data-a="g33d" data-v="' + n + '" class="' + (d === n ? 'on' : '') + '">' + n + '</button>'; }).join('') + '</div>';
-  var tog = '<div class="v9chips sm" style="margin-top:8px"><button type="button" data-a="g33col" data-v="price" class="' + (m.col === 'price' ? 'on' : '') + '">금액으로 색칠</button><button type="button" data-a="g33col" data-v="type" class="' + (m.col === 'type' ? 'on' : '') + '">타입으로 색칠</button></div>';
   var head = '<tr><th></th>' + hos.map(function (h) { var b = GG.filter(function (x) { return x.t.slice(-1) !== 'P' && x.ln.indexOf(d + '-' + h) >= 0; })[0]; return '<th>' + h + '호<small>' + (b ? b.t : '') + '</small></th>'; }).join('') + '</tr>';
   var body = floors.map(function (f) { return '<tr><th>' + f + '</th>' + hos.map(function (h) { var k = d + '-' + h; if (GDH[k].indexOf(f) < 0) return '<td class="x"></td>'; var u = gU(k, f), c = m.col === 'type' ? [gTyCol(u.t), u.bi === 7 ? '#fff' : '#12263F'] : gCol(u), on = sel === k + '-' + f, pr = selU && u.w === selU.w; return '<td><button type="button" class="g33cell' + (on ? ' on' : pr ? ' pr' : '') + '" data-a="g33c" data-v="' + k + '-' + f + '" style="background:' + c[0] + ';color:' + c[1] + '" aria-label="' + f + '층 ' + h + '호 ' + u.t + ' ' + gW(u.w) + '">' + (u.bi === 7 ? 'PH' : (u.w / 1e8).toFixed(2)) + '</button></td>'; }).join('') + '</tr>'; }).join('');
+  return '<div class="g33gw">' + (two ? '<p class="g33gcap">' + d + '동</p>' : '') + '<table class="g33grid"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>';
+}
+function gMap(cust) {
+  var m = S.g33, d = m.d, d2 = m.d2 && m.d2 !== d ? m.d2 : '';
+  var dseg = '<div class="segm seg7" role="group" aria-label="동">' + ['101', '102', '103', '104', '105', '106', '107'].map(function (n) { return '<button type="button" data-a="g33d" data-v="' + n + '" class="' + (d === n ? 'on' : '') + '">' + n + '</button>'; }).join('') + '</div>';
+  var dseg2 = '<div class="v9chips sm g33wide" style="margin-top:8px"><span class="fine" style="align-self:center">옆에 같이 볼 동</span>' + [''].concat(['101', '102', '103', '104', '105', '106', '107'].filter(function (n) { return n !== d; })).map(function (n) { return '<button type="button" data-a="g33d2" data-v="' + n + '" class="' + (d2 === n ? 'on' : '') + '">' + (n || '없음') + '</button>'; }).join('') + '</div>';
+  var tog = '<div class="v9chips sm" style="margin-top:8px"><button type="button" data-a="g33col" data-v="price" class="' + (m.col === 'price' ? 'on' : '') + '">금액으로 색칠</button><button type="button" data-a="g33col" data-v="type" class="' + (m.col === 'type' ? 'on' : '') + '">타입으로 색칠</button></div>';
   var leg = m.col === 'price' ? '<div class="g33leg"><span>84㎡</span>' + ['#E3F0FB', '#C3DDF5', '#9CC5EE', '#6AA6E0', '#3A80CC'].map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '<span>' + gW(1401000000) + ' → ' + gW(1638000000) + '</span></div><div class="g33leg"><span>113 · 121㎡</span>' + ['#FBE9D7', '#F6CFA6', '#EFB176', '#E38E45', '#C96A1F'].map(function (c) { return '<i style="background:' + c + '"></i>'; }).join('') + '<span>' + gW(2097000000) + ' → ' + gW(2349000000) + '</span></div>' : '';
-  return '<section class="card g33c"><p class="v9k">가격 배치도 · 입주자모집공고 공급금액 · 칸 하나 = 한 세대</p>' + dseg + tog + leg + '<p class="fine" style="margin-top:6px">칸의 숫자는 억 원 (14.65 = 14억 6,500만 원) · 칸을 누르면 <b>같은 금액인 다른 집</b>에 테두리가 생깁니다 · 26층은 피난층이라 세대가 없습니다</p><div class="g33gw"><table class="g33grid"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' + srcLine32(['gg', 'gs']) + (cust ? '' : '<p class="fine">계약 가능 여부(남은 호실)는 이 화면에 나오지 않습니다 · 담당자가 확인합니다</p>') + '</section>';
+  var grids = d2 ? '<div class="g33two">' + gGridT(d, true) + gGridT(d2, true) + '</div>' : gGridT(d, false);
+  return '<section class="card g33c g33mapc"><p class="v9k">가격 배치도 · 입주자모집공고 공급금액 · 칸 하나 = 한 세대</p>' + dseg + dseg2 + tog + leg + '<p class="fine" style="margin-top:6px">칸의 숫자는 억 원 (14.65 = 14억 6,500만 원) · 칸을 누르면 <b>같은 금액인 다른 집</b>에 테두리가 생깁니다 · 26층은 피난층이라 세대가 없습니다</p>' + grids + srcLine32(['gg', 'gs']) + (cust ? '' : '<p class="fine">계약 가능 여부(남은 호실)는 이 화면에 나오지 않습니다 · 담당자가 확인합니다</p>') + '</section>';
 }
 function gCellPop(k, f) {
   var u = gU(k, f), pe = gPeers(u.w), tot = pe.reduce(function (s, x) { return s + x.n; }, 0), r = u.bi === 7 ? null : gRange(u.t.indexOf('84') === 0 ? '84' : u.t);
@@ -3363,9 +3395,10 @@ function gCp(cust) {
   var v = S.v33, all = CP33.filter(function (c) { return !c.ours; }), sel = CP33.filter(function (c) { return c.ours || v.pick.indexOf(c.id) >= 0; });
   var pick = '<div class="v9chips sm" style="margin-top:10px"><span class="fine" style="align-self:center">비교할 단지</span>' + all.map(function (c) { return '<button type="button" data-a="v33pk" data-v="' + c.id + '" class="' + (v.pick.indexOf(c.id) >= 0 ? 'on' : '') + '">' + esc(c.nm.replace(' (공공분양)', '')) + '</button>'; }).join('') + '</div>';
   var axes = AX33.map(function (a) { return '<section class="g33ax"><h3>' + a[1] + '</h3><ul>' + sel.map(function (c) { var t = c[a[0]], unk = /확인 필요/.test(t); return '<li class="' + (c.ours ? 'ours' : '') + '"><span class="n">' + esc(c.ours ? '이 단지' : c.nm) + '</span><span class="t' + (unk ? ' unk' : '') + '">' + esc(t) + '</span></li>'; }).join('') + '</ul></section>'; }).join('');
+  var tbl = '<div class="g33wide g33cpw"><table class="g33cpt"><thead><tr><th></th>' + sel.map(function (c) { return '<th class="' + (c.ours ? 'ours' : '') + '">' + esc(c.ours ? '이 단지' : c.nm.replace(' (공공분양)', '')) + (c.id === 'hs' ? '<small>공공분양</small>' : '') + '</th>'; }).join('') + '</tr></thead><tbody>' + AX33.map(function (a) { return '<tr><th>' + a[1] + '</th>' + sel.map(function (c) { var t = c[a[0]]; return '<td class="' + (c.ours ? 'ours' : '') + (/확인 필요/.test(t) ? ' unk' : '') + '">' + esc(t) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
   var wins = sel.filter(function (c) { return !c.ours; }).map(function (c) { var w = WIN33[c.id]; return '<div class="g33win"><p class="h">' + esc(c.nm) + '와 견주면</p><div class="g33w2"><div><b>이 단지가 앞서는 점</b><ul>' + w.us.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div><div class="th"><b>그 단지가 앞서는 점</b><ul>' + w.them.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div></div>'; }).join('');
   var srcs = '<p class="s32src">출처 · ' + sel.map(function (c) { return esc(c.ours ? '이 단지' : c.nm) + ': ' + c.src.map(function (s) { return s[1] ? '<a href="' + s[1] + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>' : esc(s[0]); }).join(', '); }).join(' · ') + '</p>';
-  return '<section class="card g33c"><p class="v9k">같은 기준으로 나란히 · 각 단지 입주자모집공고 · 보도 기준</p><p class="fine" style="margin-top:4px">다른 단지를 깎아내리지 않습니다 · 비교 대상 · 기준 · 출처를 모두 밝히고, 이 단지가 불리한 점도 그대로 적었습니다</p>' + pick + axes + wins + srcs + '<p class="fine">[확인 필요] 칸은 그 단지 공고 원문으로 확인한 뒤 채웁니다 · 미래가치 칸은 계획 · 예정이며 가격이 오른다는 뜻이 아닙니다</p>' + (cust ? '' : gTip('표를 다 보여 드린 뒤 “그래서 이 가격 차이는 역 앞 1분 · 완성된 생활권 · 대단지 값이라고 저는 봐요. 고객님께 이게 그만한 값인지가 핵심이에요”처럼 ‘제 생각엔요’로 마무리하세요.')) + '</section>';
+  return '<section class="card g33c"><p class="v9k">같은 기준으로 나란히 · 각 단지 입주자모집공고 · 보도 기준</p><p class="fine" style="margin-top:4px">다른 단지를 깎아내리지 않습니다 · 비교 대상 · 기준 · 출처를 모두 밝히고, 이 단지가 불리한 점도 그대로 적었습니다</p>' + pick + tbl + '<div class="g33narrow">' + axes + '</div>' + wins + srcs + '<p class="fine">[확인 필요] 칸은 그 단지 공고 원문으로 확인한 뒤 채웁니다 · 미래가치 칸은 계획 · 예정이며 가격이 오른다는 뜻이 아닙니다</p>' + (cust ? '' : gTip('표를 다 보여 드린 뒤 “그래서 이 가격 차이는 역 앞 1분 · 완성된 생활권 · 대단지 값이라고 저는 봐요. 고객님께 이게 그만한 값인지가 핵심이에요”처럼 ‘제 생각엔요’로 마무리하세요.')) + '</section>';
 }
 
 /* 3. 구축 → 재건축까지 총비용 (중동 은하마을 고시 자료로) */
@@ -3381,8 +3414,8 @@ function gRb(cust) {
   var pre = '<div class="v9chips sm" style="margin-top:10px">' + Object.keys(RBP33).map(function (k) { return '<button type="button" data-a="rbpre" data-v="' + k + '" class="' + (r.pre === k ? 'on' : '') + '">' + esc(RBP33[k].nm) + '</button>'; }).join('') + '</div>';
   var sl = function (f, lab, val, min, max, step, show) { return '<div class="s32sl"><label><span>' + lab + '</span><b id="rbv-' + f + '">' + show + '</b></label><input type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '" data-f="rb-' + f + '" aria-label="' + lab + '"></div>'; };
   var ins = sl('buy', '구축 매수가', r.buy, 3, 12, 0.1, won(r.buy)) + sl('rep', '재건축 전까지 살 수 있게 인테리어 · 고객님이 정해 주세요', r.rep, 0, 1, 0.05, r.rep ? won(r.rep) : '0원') + sl('rgt', '내 집 평가액 (감정평가 · 시세와 다를 수 있음)', r.rgt, 3, 12, 0.1, won(r.rgt)) + sl('years', '새 아파트 입주까지 (지금부터)', r.years, 5, 15, 1, r.years + '년 · ' + (2026 + r.years) + '년') + sl('mv', '공사 기간 이사 가서 사는 기간', r.mv, 2, 6, 0.5, r.mv + '년') + sl('rent', '그동안 다른 집 사는 비용 (1년)', r.rent, 0.05, 0.5, 0.01, won(r.rent));
-  return '<section class="card g33c"><p class="v9k">구축을 사서 재건축까지 기다리면 · 실제 재건축 현장 숫자로</p><p class="fine" style="margin-top:4px">예시 현장: 중동 1기 신도시 선도지구 <b>은하마을</b> · 부천시가 2026.06.15 특별정비계획을 고시했습니다 (2,387세대 → 최고 49층 3,432세대 · 추정 비례율 101.57% · 새 84㎡ 조합원 분양가 추정 11억 4,300만 원)</p>' + pre + '<p class="fine">' + esc(RBP33[r.pre].src) + '</p>' + ins +
-    '<div id="rbres">' + rbRes(c) + '</div>' +
+  return '<section class="card g33c"><p class="v9k">구축을 사서 재건축까지 기다리면 · 실제 재건축 현장 숫자로</p><p class="fine" style="margin-top:4px">예시 현장: 중동 1기 신도시 선도지구 <b>은하마을</b> · 부천시가 2026.06.15 특별정비계획을 고시했습니다 (2,387세대 → 최고 49층 3,432세대 · 추정 비례율 101.57% · 새 84㎡ 조합원 분양가 추정 11억 4,300만 원)</p>' + pre + '<p class="fine">' + esc(RBP33[r.pre].src) + '</p><div class="g33rbg"><div class="l">' + ins + '</div>' +
+    '<div class="r" id="rbres">' + rbRes(c) + '</div></div>' +
     srcLine32(['gh', 'gt', 'it', 'dt', 'mi', 'hr']) +
     '<p class="fine">분담금 = 새 집 조합원 분양가 − (내 집 평가액 × 비례율) · 평가액 · 공사비 · 일정은 바뀔 수 있고, 실제 분담금은 관리처분 때 정해집니다 · 이 계산은 고객님이 넣은 숫자로 본 참고입니다</p>' + (cust ? '' : gTip('“구축이 싸다”는 비교에서 빠진 것: 살면서 들이는 인테리어 · 분담금 · 공사 기간 이사 비용 · 기다리는 시간. 숫자를 다 넣고도 구축 쪽이 맞는 가족도 있습니다. 그때는 그렇게 말씀드리는 게 신뢰입니다.')) + '</section>';
 }
@@ -3422,6 +3455,7 @@ dPick = function () { var h = _dPick33(), c = S.c; if (isGY() || c.cands.length 
 Object.assign(H, {
   g33tab: function (v) { S.g33.tab = v; if (S.libOv) render(); else { S.libCat = 'money'; render(); } },
   g33d: function (v) { S.g33.d = v; S.g33.sel = null; render(); },
+  g33d2: function (v) { S.g33.d2 = v; render(); },
   g33col: function (v) { S.g33.col = v; render(); },
   g33ty: function (v) { S.g33.ty = v; render(); },
   g33rate: function (v) { S.irate = +v; render(); },
@@ -3449,7 +3483,7 @@ function orgPop33(id) { var o = ORG33[id]; if (!o) return; ov('<p class="k">근�
 ORG33.site = { t: '단지 배치도 · 동 위치 · 출입구 · 커뮤니티', img: 'gs-site.jpg', src: '공급안내 6쪽 (사업주체 · 실제와 다를 수 있음)' };
 orgPop33 = function (id) { var o = ORG33[id]; if (!o) return; ov('<p class="k">근거 원문 · ' + esc(o.src || '입주자모집공고 (2026.08.14)') + '</p><h2 style="margin-top:4px">' + esc(o.t) + '</h2><div class="g33org' + (id === 'site' ? ' site' : '') + '"><img src="' + AG + o.img + '" alt="' + esc(o.t) + ' 원문" onerror="this.parentNode.innerHTML=\'<p class=sub>원문 이미지를 준비 중입니다 · 견본주택 비치 공고문 해당 쪽을 함께 펼쳐 보세요.</p>\'"></div><p class="fine" style="margin-top:8px">' + (id === 'site' ? '7호선 상동역 1번 출구 · 보행 출입구 · 101~107동 위치 · 커뮤니티센터(B1~2F)를 같이 짚어 보세요' : '노란 표시가 화면 숫자의 근거입니다 · 원문 전체는 청약홈 · 견본주택에서 확인할 수 있습니다') + '</p>'); };
 var _gMap33 = gMap;
-gMap = function (cust) { return _gMap33(cust).replace('<div class="g33gw">', '<button type="button" class="linkb g33src" data-a="g33org" data-v="site">단지 배치도(공급안내)와 같이 보기 ›</button><div class="g33gw">'); };
+gMap = function (cust) { var h = _gMap33(cust), a = h.indexOf('<div class="g33two">'), b = h.indexOf('<div class="g33gw">'), i = a >= 0 ? a : b; return h.slice(0, i) + '<button type="button" class="linkb g33src" data-a="g33org" data-v="site">단지 배치도(공급안내)와 같이 보기 ›</button>' + h.slice(i); };
 
 /* 9. 교통 · 서울 · 대도시까지 (노선 · 정거장은 노선도 기준, 시간은 네이버 지도로 지금 조회) */
 var TR33 = [
