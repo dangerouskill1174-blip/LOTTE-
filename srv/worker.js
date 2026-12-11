@@ -1,10 +1,51 @@
 // 디어 상담 데스크 서버 (Cloudflare Workers · 무료 요금제)
 // 1) /pair : 태블릿 ↔ 상담사 휴대폰 짝 연결 (상담 하나 = 방 하나 · 화면 상태만 오감 · 저장 안 함)
 // 2) /ask  : 상담 도우미(AI) — ANTHROPIC_API_KEY · TEAM_KEY 비밀 변수를 넣었을 때만 켜짐
+// 3) /log  : 질문 데이터 쌓기 (이름 · 번호 없음 · 현장별 · 400일 보관)  /stats : 팀 열쇠가 있는 기기만 읽기
+//    팀 열쇠 자체는 이 코드에 없음 — 열쇠의 지문(SHA-256)만 아래 TEAM_HASHES 에 둠 (지문으로는 열쇠를 알 수 없음)
 import { DurableObject } from 'cloudflare:workers';
 
 const ORIGINS = ['https://dangerouskill1174-blip.github.io', 'http://localhost:8797'];
 const MODEL = 'claude-haiku-5-5';
+const TEAM_HASHES = [];  // 팀장님 기기에서 만든 '확인 코드'(열쇠 지문)를 여기에 넣음
+const KEEP_DAYS = 400;
+
+function clean(x, n) { return String(x == null ? '' : x).replace(/[\u0000-\u001f]/g, ' ').replace(/(\d[\d\s-]{6,}\d)/g, '[숫자 가림]').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[메일 가림]').trim().slice(0, n || 120); }
+async function sha256(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+
+export class Stats extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env); this.hits = new Map();
+    ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS ev (ts INTEGER, site TEXT, k TEXT, a TEXT, b TEXT, dev TEXT)');
+    ctx.storage.sql.exec('CREATE INDEX IF NOT EXISTS ev_ts ON ev (site, ts)');
+  }
+  async fetch(req) {
+    const u = new URL(req.url);
+    if (u.pathname === '/log') {
+      const ip = req.headers.get('cf-connecting-ip') || 'x', now = Date.now(), h = this.hits.get(ip) || { n: 0, t: now };
+      if (now - h.t > 60000) { h.n = 0; h.t = now; } h.n++; this.hits.set(ip, h);
+      if (h.n > 60) return new Response('slow', { status: 429 });
+      let b; try { b = JSON.parse(await req.text()); } catch (e) { return new Response('body', { status: 400 }); }
+      const site = /^[a-z0-9]{2,8}$/.test(b.site || '') ? b.site : '', dev = clean(b.dev, 16), ev = Array.isArray(b.ev) ? b.ev.slice(0, 50) : [];
+      if (!site) return new Response('site', { status: 400 });
+      let n = 0;
+      for (const e of ev) {
+        const k = /^[a-z]{1,8}$/.test(e.k || '') ? e.k : ''; if (!k) continue;
+        const ts = Math.min(now, Math.max(now - 7 * 864e5, +e.ts || now));
+        this.ctx.storage.sql.exec('INSERT INTO ev VALUES (?,?,?,?,?,?)', ts, site, k, clean(e.a), clean(e.b), dev); n++;
+      }
+      if (Math.random() < 0.02) this.ctx.storage.sql.exec('DELETE FROM ev WHERE ts < ?', now - KEEP_DAYS * 864e5);
+      return Response.json({ ok: n });
+    }
+    if (u.pathname === '/stats') {
+      const site = u.searchParams.get('site') || 'sd', days = Math.min(400, Math.max(1, +u.searchParams.get('days') || 7)), since = Date.now() - days * 864e5;
+      const rows = this.ctx.storage.sql.exec('SELECT k, a, b, count(*) AS n FROM ev WHERE site = ? AND ts >= ? GROUP BY k, a, b ORDER BY n DESC LIMIT 400', site, since).toArray();
+      const devs = this.ctx.storage.sql.exec('SELECT count(DISTINCT dev) AS d FROM ev WHERE site = ? AND ts >= ?', site, since).one().d;
+      return Response.json({ site, days, devs, rows });
+    }
+    return new Response('no', { status: 404 });
+  }
+}
 
 export class Room extends DurableObject {
   async fetch(req) {
@@ -26,7 +67,7 @@ export class Room extends DurableObject {
 }
 
 function cors(origin) {
-  return { 'access-control-allow-origin': ORIGINS.includes(origin) ? origin : ORIGINS[0], 'access-control-allow-methods': 'POST, OPTIONS', 'access-control-allow-headers': 'content-type, x-team-key', 'vary': 'origin' };
+  return { 'access-control-allow-origin': ORIGINS.includes(origin) ? origin : ORIGINS[0], 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'content-type, x-team-key', 'vary': 'origin' };
 }
 function json(o, s, h) { return new Response(JSON.stringify(o), { status: s || 200, headers: Object.assign({ 'content-type': 'application/json; charset=utf-8' }, h) }); }
 
@@ -69,6 +110,22 @@ export default {
       if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
       if (req.method !== 'POST' || !ORIGINS.includes(origin)) return json({ error: 'no' }, 403, h);
       return ask(req, env, h);
+    }
+    if (u.pathname === '/log' || u.pathname === '/stats') {
+      const h = cors(origin);
+      if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
+      if (!ORIGINS.includes(origin)) return json({ error: 'origin' }, 403, h);
+      const st = env.STATS.get(env.STATS.idFromName('all'));
+      if (u.pathname === '/log') {
+        if (req.method !== 'POST') return json({ error: 'no' }, 405, h);
+        const r = await st.fetch(new Request('https://do/log', { method: 'POST', body: (await req.text()).slice(0, 20000), headers: { 'cf-connecting-ip': req.headers.get('cf-connecting-ip') || '' } }));
+        return new Response(r.body, { status: r.status, headers: Object.assign({ 'content-type': 'application/json' }, h) });
+      }
+      const key = req.headers.get('x-team-key') || '';
+      const hs = TEAM_HASHES.concat(String(env.TEAM_HASHES_EXTRA || '').split(',').map(x => x.trim()).filter(Boolean));
+      if (!key || !hs.includes(await sha256(key))) return json({ error: 'key' }, 401, h);
+      const r = await st.fetch(new Request('https://do/stats' + u.search));
+      return new Response(r.body, { status: r.status, headers: Object.assign({ 'content-type': 'application/json; charset=utf-8' }, h) });
     }
     return new Response('dear desk server ok', { headers: { 'content-type': 'text/plain; charset=utf-8' } });
   },
