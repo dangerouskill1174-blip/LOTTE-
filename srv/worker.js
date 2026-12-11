@@ -7,7 +7,7 @@ import { DurableObject } from 'cloudflare:workers';
 
 const ORIGINS = ['https://dangerouskill1174-blip.github.io', 'http://localhost:8797'];
 const MODEL = 'claude-haiku-5-5';
-const TEAM_HASHES = [];  // 팀장님 기기에서 만든 '확인 코드'(열쇠 지문)를 여기에 넣음
+const TEAM_HASHES = ['f8041949f8af093c78e9cf31647300262315dd61939ed25480a6c081cc330008'];  // 2026-12-11 팀장님 태블릿  // 팀장님 기기에서 만든 '확인 코드'(열쇠 지문)를 여기에 넣음
 const KEEP_DAYS = 400;
 
 function clean(x, n) { return String(x == null ? '' : x).replace(/[\u0000-\u001f]/g, ' ').replace(/(\d[\d\s-]{6,}\d)/g, '[숫자 가림]').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[메일 가림]').trim().slice(0, n || 120); }
