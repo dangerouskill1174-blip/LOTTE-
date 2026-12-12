@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.5</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.6</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -10016,15 +10016,30 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   };
   H.key53 = function (k) { if (sales68()) clearPick67(); var s = V(), a = (s.key53 || []).slice(), i = a.indexOf(k); if (i >= 0) a.splice(i, 1); else { if (a.length >= 3) a.shift(); a.push(k); } s.key53 = a; render(); };
   MULTI62 = /2개까지|3개까지|최대 3개|여러 개/;
+  function cap85(p) { return Math.min(p * 0.7, p <= 15 ? 6 : p <= 25 ? 4 : 2); } /* 수도권 주택 구입 주담대 (6.27 · 10.15) · 부천 비규제 LTV 70% */
   function need85() {
     var b = BUD[S.c.budget];
-    if (!b) return '<div class="need85"><h3>필요 예산</h3><p class="hint68">분양가 금액대를 고르면 언제 얼마가 필요한지 보여 드려요. 분양가와 실제로 먼저 준비할 돈은 달라요.</p></div>';
-    var r = function (t, s, p) { return '<div class="nr85"><span><b>' + t + '</b><small>' + s + '</small></span><strong>' + won(b[0] * p) + ' ~ ' + won(b[1] * p) + '</strong></div>'; };
+    if (!b) return '<div class="need85"><h3>필요 예산</h3><p class="hint68">분양가 금액대를 고르면 언제 얼마가 필요한지, 대출은 얼마까지인지, 실제로 내 돈이 대략 얼마 드는지 보여 드려요.</p></div>';
+    var lo = b[0], hi = b[1], big = lo >= 17, r1 = function (x) { return Math.round(x * 100) / 100; };
+    var R = function (f) { var a = f(lo), z = f(hi); return Math.abs(a - z) < 0.00005 ? won(a) : won(a) + ' ~ ' + won(z); };
+    var row = function (t, s, f, cls) { return '<div class="nr85' + (cls ? ' ' + cls : '') + '"><span><b>' + t + '</b><small>' + s + '</small></span><strong>' + R(f) + '</strong></div>'; };
+    var tx = function (p) { return r1(p * taxRate(p, big).sum / 100); }, ins = function (p) { return r1(gIns(p)); };
+    var own = function (p) { return r1(p - cap85(p) + tx(p) + ins(p)); };
     return '<div class="need85"><h3>필요 예산 · 분양가 ' + esc(S.c.budget) + '일 때</h3>' +
-      r('계약 때 · 계약금 5%', '계약일 1차 1,000만 원 + 30일 안에 2차', 0.05) +
-      r('공사 중 · 중도금 60%', '6회 · 시행위탁자가 알선한 대출로 낼 수 있어요', 0.6) +
-      r('입주 때 · 잔금 35%', '입주지정일(2032년 3월 예정)', 0.35) +
-      '<p class="hint68">입주자모집공고(2026.08.14) 납부 비율 기준이에요. 유상옵션 · 취득세 등은 따로 들어요. 중도금 대출은 정책 · 금융기관 사정으로 제한될 수 있어요.</p></div>';
+      '<div class="g85"><div class="sec85"><p class="nh85">① 언제 얼마를 내나요</p>' +
+      row('계약 때 · 계약금 5%', '계약일 1차 1,000만 원 + 30일 안에 2차', function (p) { return p * 0.05; }) +
+      row('공사 중 · 중도금 60%', '6회 · 2027.10 ~ 2031.04', function (p) { return p * 0.6; }) +
+      row('입주 때 · 잔금 35%', '입주지정일(2032년 3월 예정)', function (p) { return p * 0.35; }) +
+      '</div><div class="sec85"><p class="nh85">② 대출은 얼마까지 (최대 · 참고)</p>' +
+      row('중도금 대출', '분양가의 60% · 시행위탁자 알선 · 이자 후불 · 입주 때 잔금 대출로 바뀌어요', function (p) { return p * 0.6; }) +
+      row('입주 때 잔금 대출 한도', '수도권 주택 구입 주담대: 시가 15억 원 이하 6억 · 15~25억 4억 · 부천은 비규제(LTV 70%)', cap85) +
+      '</div><div class="sec85"><p class="nh85">③ 실제로 드는 내 돈 (대략 · 무주택 1주택 기준)</p>' +
+      row('계약 때', '계약금 5%', function (p) { return p * 0.05; }) +
+      row('입주 때', '중도금 + 잔금(95%)에서 잔금 대출을 뺀 돈', function (p) { return p * 0.95 - cap85(p); }) +
+      row('취득세 등 (잔금 때)', '취득세 3% + 지방교육세' + (big ? ' + 농어촌특별세(85㎡ 초과)' : ''), tx) +
+      row('중도금 이자 정산', '후불제 · 연 ' + (S.irate * 100).toFixed(1) + '% 가정', ins) +
+      row('합계 · 대략', '분양가 − 잔금 대출 + 취득세 + 중도금 이자', own, 'sum85') + '</div></div>' +
+      '<p class="hint68">분양가 범위는 금액대의 아래 끝 ~ 위 끝(미만) 기준 · 대략 금액은 100만 원 단위로 반올림 · 입주자모집공고(2026.08.14) 납부 비율과 현재 대출 규정(2025.6.27 · 10.15 대책) 기준 추정이에요. 대출 한도는 입주 때 시세 · 소득(DSR 40% · 수도권 스트레스 금리 3%p) · 그때 규정으로 정해져 더 줄 수 있어요. 2주택 이상 세대는 수도권 주택 구입 대출이 안 돼요. 유상옵션 · 이사비 등은 따로예요.</p></div>';
   }
   var _ask85 = dAsk;
   dAsk = function () {
@@ -10033,8 +10048,12 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     h = h.replace('<h3>전용면적</h3>', '<h3>평형 · 공급 / 전용 면적</h3>')
       .replace('<h3>분양가 예산</h3>', '<h3>분양가</h3>')
       .replace('생활에서 중요한 것 · 2개까지', '생활에서 중요한 것 · 3개까지')
-      .replace('<small>(2개까지)</small>', '<small>(3개까지)</small>');
-    h = h.replace(/(<div class="field68"><h3>분양가<\/h3>[\s\S]*?<\/div><\/div>)/, function (m) { return m + need85(); });
+      .replace('<small>(2개까지)</small>', '<small>(3개까지)</small>')
+      .replace('평형만 고르거나 아래에서 타입을 3개까지 선택하세요.', '평형을 고르거나, 아래 관심 타입에서 골라 주세요.')
+      .replace('타입 아래는 공급 평형입니다.', '타입을 3개까지 선정할 수 있습니다. 타입 아래 숫자는 공급 평형이에요.');
+    h = h.replace(/(<div class="field68"><h3>분양가<\/h3>[\s\S]*?<\/div><\/div>)/, function (m) { return m + '<p class="needp85">↓ 아래 <b>필요 예산</b>에서 대출 한도와 실제로 드는 돈을 볼 수 있어요</p>'; });
+    var nd = need85(), fam = '<div class="block68"><div class="field68"><h3>함께 사실 분</h3>';
+    if (h.indexOf(fam) >= 0) h = h.replace(fam, nd + fam); else h = h.replace('</section><div class="nextbar68">', nd + '</section><div class="nextbar68">');
     h = h.replace(/(<div class="field68"><h3>가장 중요한 조건<\/h3>)/, '$1<p class="hint68">역: 101 · 107동 · 커뮤니티: 103동(컬쳐클럽) · 106동(어린이집 · 돌봄 · 에듀 · 시니어) · 107동 옆(스포츠클럽) · 아이: 103 · 104동(어린이공원) · 106동(돌봄)</p>');
     return h;
   };
@@ -10042,7 +10061,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   st.textContent = '#ovl .time85{margin:10px 0 12px;padding:12px 14px;border-radius:14px;background:#FAEEDA;color:#412402}#ovl .time85 p{margin:0 0 4px;line-height:1.55}#ovl .time85 small{color:#633806}' +
     '#ovl .pct85{margin:-2px 0 10px 12px;padding:10px 12px;border-left:3px solid #1D9E75;background:#F1EFE8;border-radius:0 12px 12px 0}#ovl .pct85 p{margin:0 0 6px;font-size:14px}#ovl .pct85 small{color:#5F5E5A}' +
     '.chips68 button[data-k=area]{flex:1 1 100%;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:8px 12px}.chips68 button[data-k=area] small{white-space:normal;text-align:right}' +
-    '.need85{margin:-4px 0 14px;padding:12px 14px;border-radius:14px;background:#F1EFE8}.need85 h3{margin:0 0 8px;font-size:15px}.nr85{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #e3e1d9}.nr85 span{min-width:0;flex:1 1 100%}.nr85 strong{margin-left:auto}.nr85 b{display:block}.nr85 small{display:block;color:#5F5E5A;font-size:12px}.nr85 strong{white-space:nowrap;font-size:14px}' +
+    '.needp85{margin:-6px 0 12px;font-size:13px;color:#0F6E56}.g85{display:grid;grid-template-columns:1fr;gap:4px 18px}@media (min-width:700px){.g85{grid-template-columns:repeat(3,minmax(0,1fr))}}.need85{margin:4px 0 14px;padding:12px 14px;border-radius:14px;background:#F1EFE8}.need85 h3{margin:0 0 8px;font-size:15px}.nr85{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #e3e1d9}.nr85 span{min-width:0;flex:1 1 100%}.nr85 strong{margin-left:auto}.nh85{margin:10px 0 2px;font-weight:800;font-size:13px;color:#0F6E56}.nr85.sum85{border-bottom:0;padding-top:9px}.nr85.sum85 strong{font-size:15px;color:#0C2D4E}.nr85 b{display:block}.nr85 small{display:block;color:#5F5E5A;font-size:12px}.nr85 strong{white-space:normal;text-align:right;font-size:14px;overflow-wrap:anywhere}' +
     '.bands85{margin:6px 0 2px}.bands85>small{display:block;color:#5F5E5A;font-size:12px;margin-bottom:4px}.bands85>div{display:flex;flex-wrap:wrap;gap:5px}.bands85 button{min-height:34px;padding:0 9px;border-radius:999px;border:1px solid #d3d1c7;background:#fff;font-size:12.5px;font-weight:600;color:#2C2C2A}.bands85 button.on{background:#0F6E56;border-color:#0F6E56;color:#fff}';
   document.head.appendChild(st);
 })();
