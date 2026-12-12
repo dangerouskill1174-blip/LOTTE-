@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.1</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.3</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -9473,6 +9473,8 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   var MIRK = 'dear.beta68.mir81';
   function isMir() { try { return PR58.role === 'rem' && sessionStorage.getItem(MIRK) === '1'; } catch (e) { return false; } }
   window.isMir81 = isMir;
+  /* 서버에는 'mir'(두 번째 태블릿)로 붙어서 상담사 휴대폰 연결을 밀어내지 않음 (연결을 열기 전에 먼저 바꿔 둠) */
+  if (typeof wsUrl59 === 'function') { var _ws81 = wsUrl59; wsUrl59 = function () { var u = _ws81.apply(this, arguments); return isMir() ? u.replace('role=rem', 'role=mir') : u; }; }
   /* 주소 #mir81=번호 로 들어오면: 두 번째 태블릿(고객 화면)으로 연결 */
   var m = /[#&]mir81=([a-z0-9]{4,12})/.exec(location.hash || '') || /[#&]mir81=([a-z0-9]{4,12})/.exec((typeof H0_58 === 'string' ? H0_58 : '') || '');
   if (m) {
@@ -9482,8 +9484,6 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     prOpen58(); setTimeout(function () { prSend58({ t: 'hello' }); }, 300);
   }
   if (PR58.role !== 'rem') { try { sessionStorage.removeItem(MIRK); } catch (e) { } }
-  /* 서버에는 'mir'(두 번째 태블릿)로 붙어서 상담사 휴대폰 연결을 밀어내지 않음 */
-  if (typeof wsUrl59 === 'function') { var _ws81 = wsUrl59; wsUrl59 = function () { var u = _ws81.apply(this, arguments); return isMir() ? u.replace('role=rem', 'role=mir') : u; }; }
   /* 두 번째 태블릿은 고객 화면처럼: 상담사 멘트 · 관찰 · 리모컨 막대 숨김 */
   var _clean81 = clean67; clean67 = function () { return isMir() ? true : _clean81.apply(this, arguments); };
   cv64 = function () { return clean67(); };
@@ -9525,6 +9525,149 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   st.textContent = 'body.mir81 #rm58bar{display:none!important}body.mir81 .v64ob,body.mir81 .st64{display:none!important}.views .mir81b{background:#185FA5!important;color:#fff!important;font-weight:700}@media (max-width:699px){.views .mir81b{display:none!important}}';
   document.head.appendChild(st);
   try { topMir(); if (isMir()) render(); } catch (e) { }
+})();
+</script>
+
+<script>
+/* ===== v6.8.2 (Claude) · 두 번째 태블릿 연결을 쉽게
+   1) 휴대폰과 연결된 첫 번째 태블릿의 '● 휴대폰 연결됨' 창에 같이 보기 QR · 6글자 번호
+   2) 두 번째 태블릿의 '🖥 같이 보는 태블릿' 버튼: 연결 창을 열었다 닫아도 · 좁은 화면에서도 보임
+   3) 고객 화면(고객과 같이 보기)에서도 화면 맨 아래 '🖥 두 번째 태블릿으로 같이 보기 연결'
+   4) 두 번째 태블릿에서 실수로 📱 휴대폰 연결을 눌러도 거기서 바로 같이 보기로 ===== */
+(function () {
+  function live82() { try { return PR58.role === 'tab' && prLive58(); } catch (e) { return false; } }
+  function mir82() { try { return !!(window.isMir81 && isMir81()); } catch (e) { return false; } }
+  function mirLink82() { return location.origin + location.pathname + '?c=' + Date.now().toString(36) + '#mir81=' + PR58.room; }
+  var _p82 = H.pair58;
+  H.pair58 = function () {
+    var r = _p82.apply(this, arguments);
+    try {
+      var box = document.querySelector('#ovl .box'); if (!box || box.querySelector('.mir82')) return r;
+      if (live82()) {
+        var old = box.querySelector('.mir81c'); if (old) old.remove();
+        var html = '<div class="mir82"><p class="mir82t">👫 두 번째 태블릿도 같이 보기</p><div class="mir82r"><div class="mir82q">' + qrSvg(mirLink82()) + '</div>' +
+          '<div class="mir82x"><p>두 번째 태블릿 카메라로 이 QR을 찍거나, 두 번째 태블릿 위쪽 <b>🖥 같이 보는 태블릿</b>을 누르고 이 번호를 넣어요</p><b class="mir82c">' + code64(PR58.room) + '</b></div></div></div>';
+        var a = box.querySelector('.v9p') || box.querySelector('h2'); if (a) a.insertAdjacentHTML('afterend', html);
+      } else {
+        var btns = box.querySelector('.v9btns');
+        if (btns) btns.insertAdjacentHTML('beforebegin', '<div class="mir82 mir82s"><p>이 태블릿이 <b>두 번째 태블릿</b>인가요? 첫 번째 태블릿이 이미 휴대폰과 연결돼 있으면 아래를 누르세요</p><button type="button" class="btn s2" data-a="mir82go">🖥 같이 보는 태블릿으로 연결</button></div>');
+      }
+    } catch (e) { }
+    return r;
+  };
+  H.mir82go = function () {
+    try { if (PR58.role === 'tab' && !prLive58()) { try { resetChannel67(); } catch (e) { } try { PR58.ch && PR58.ch.close(); } catch (e) { } PR58.ch = null; PR58.role = ''; PR58.room = ''; PR58.on = false; prSave58(); } } catch (e) { }
+    H.mir81();
+  };
+  LOCAL58.mir82go = 1;
+  /* 버튼 보이기: 휴대폰과 실제로 연결된 태블릿 · 휴대폰만 숨김 */
+  function show82() {
+    var can = !live82() && !(PR58.role === 'rem' && !mir82()) && !mir82();
+    document.body.classList.toggle('mir82show', can);
+    var f = document.getElementById('mir82f');
+    if (!f) { f = document.createElement('button'); f.type = 'button'; f.id = 'mir82f'; f.setAttribute('data-a', 'mir81'); f.textContent = '🖥 두 번째 태블릿으로 같이 보기 연결'; var ap = document.getElementById('app'); if (ap && ap.parentNode) ap.parentNode.insertBefore(f, ap.nextSibling); else document.body.appendChild(f); }
+  }
+  var _r82 = render; render = function () { var r = _r82.apply(this, arguments); try { show82(); } catch (e) { } return r; };
+  setInterval(function () { try { show82(); } catch (e) { } }, 1000);
+  var st = document.createElement('style');
+  st.textContent = 'body.mir82show .views .mir81b{display:block!important}' +
+    '#mir82f{display:none;margin:6px auto 28px;border:1px solid #B5D4F4;border-radius:999px;background:#E6F1FB;color:#185FA5;font-weight:700;font-size:13px;min-height:38px;padding:0 16px}' +
+    'body.mir82show.cvmode #mir82f{display:block}' +
+    '#ovl .mir82{margin-top:12px;padding:12px;border-radius:14px;background:#E6F1FB;color:#0C2D4E}#ovl .mir82t{font-weight:800;margin:0 0 8px}' +
+    '#ovl .mir82r{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#ovl .mir82q{background:#fff;padding:6px;border-radius:10px;width:132px;flex:0 0 auto}#ovl .mir82q svg{width:120px;height:120px;display:block}' +
+    '#ovl .mir82x{flex:1 1 180px;min-width:0}#ovl .mir82x p{margin:0 0 6px;line-height:1.5}#ovl .mir82c{display:block;font-size:30px;letter-spacing:4px;font-family:ui-monospace,Menlo,monospace}' +
+    '#ovl .mir82s p{margin:0 0 8px;line-height:1.5}';
+  document.head.appendChild(st);
+  try { show82(); } catch (e) { }
+})();
+</script>
+
+<script>
+/* ===== v6.8.3 (Claude) · 태블릿 ↔ 휴대폰 같이 바뀌기 보강
+   1) '상세정보 펼치기'(펼치는 칸)를 태블릿에서 열고 닫으면 휴대폰 · 두 번째 태블릿도 같이 (휴대폰에서 눌러도 태블릿이 같이)
+   2) 태블릿에서 새 고객 정보를 넣는 동안 휴대폰에 안내 (고객 정보는 휴대폰으로 안 보냄)
+   3) 유니트: 평면도 바로 아래에 '미리 알고 보기'가 먼저 ===== */
+(function () {
+  function dk(d) { var s = d.querySelector('summary'); return s ? (s.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40) : ''; }
+  function dets() { return Array.prototype.slice.call(document.querySelectorAll('#app details')); }
+  var TDET = null, MYDET = {};
+  /* 태블릿: 화면 상태에 '열린 칸' 목록을 같이 보냄 */
+  var _ps83 = prState58;
+  prState58 = function () {
+    var m = _ps83.apply(this, arguments);
+    try {
+      var o = [], a = []; dets().forEach(function (d) { var k = dk(d); if (!k) return; a.push(k); if (d.open) o.push(k); });
+      m.det = o; m.detAll = a;
+      var ov = document.getElementById('ovl'); if (ov && ov.querySelector('.form67, .private68')) m.priv = 1;
+    } catch (e) { }
+    return m;
+  };
+  /* 칸을 열고 닫을 때 */
+  document.addEventListener('toggle', function (e) {
+    var d = e.target; if (!d || d.tagName !== 'DETAILS' || !d.closest || !d.closest('#app')) return;
+    var k = dk(d); if (!k) return;
+    if (PR58.role === 'tab') { prPush58(); return; }
+    if (PR58.role === 'rem') {
+      if (REMAPPLY58) return;
+      if (TDET && TDET.all.indexOf(k) >= 0) { if ((TDET.open.indexOf(k) >= 0) === d.open) return; prSend58({ t: 'det', k: k, o: d.open ? 1 : 0 }); }
+      else MYDET[k] = d.open; /* 휴대폰에만 있는 칸(상담사 기록 등)은 휴대폰에서만 */
+    }
+  }, true);
+  /* 태블릿: 휴대폰(또는 두 번째 태블릿)이 연 칸을 똑같이 */
+  var _rv83 = prRecv58;
+  prRecv58 = function (m) {
+    if (m && m.t === 'det' && PR58.role === 'tab' && m.from !== PR58.role) {
+      PR58.last = Date.now(); PR58.remT = Date.now();
+      var d = dets().filter(function (x) { return dk(x) === m.k; })[0];
+      if (d) { if (d.open !== !!m.o) d.open = !!m.o; else prPush58(); if (m.o) { try { d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) { } } }
+      return;
+    }
+    return _rv83.apply(this, arguments);
+  };
+  /* 두 번째 태블릿이 보내는 신호는 '휴대폰이 살아 있다'로 치지 않음 (휴대폰 창을 그냥 닫아도 태블릿이 알아채게) */
+  var _sd83 = prSend58;
+  prSend58 = function (o) { try { if (o && window.isMir81 && isMir81()) o.mir = 1; } catch (e) { } return _sd83.apply(this, arguments); };
+  var _rv83b = prRecv58;
+  prRecv58 = function (m) {
+    if (m && m.mir && PR58.role === 'tab' && m.t !== 'det') {
+      if (!PR58.on) { if (m.t === 'hello') prPush58(); else if (m.t === 'ping') prSend58({ t: 'pong' }); else if (m.t === 'cmd') { PR58.remT = Date.now(); cmd58(m); } return; }
+      var L = PR58.last, r = _rv83b.apply(this, arguments); PR58.last = L; return r;
+    }
+    if (m && m.mir && m.t === 'det' && PR58.role === 'tab') { var L2 = PR58.last, r2 = _rv83b.apply(this, arguments); PR58.last = L2; return r2; }
+    return _rv83b.apply(this, arguments);
+  };
+  /* 휴대폰 · 두 번째 태블릿: 받은 화면에 열린 칸 맞추기 + 새 고객 정보 입력 중 안내 */
+  var _ap83 = remApply58;
+  remApply58 = function (m) {
+    var r = _ap83.apply(this, arguments);
+    try {
+      if (m && m.det && m.detAll) {
+        TDET = { open: m.det, all: m.detAll };
+        REMAPPLY58 = true;
+        dets().forEach(function (d) { var k = dk(d); if (!k) return; var want = m.detAll.indexOf(k) >= 0 ? m.det.indexOf(k) >= 0 : !!MYDET[k]; if (d.open !== want) d.open = want; });
+        setTimeout(function () { REMAPPLY58 = false; }, 0);
+      }
+      if (m && m.priv && !PR58.localOv && !(window.isMir81 && isMir81())) {
+        REMAPPLY58 = true;
+        document.getElementById('ovl').innerHTML = '<div class="ov"><div class="box priv83" role="dialog"><p class="k">📱 휴대폰 리모컨</p><h2 style="margin-top:4px">태블릿에서 새 고객 정보를 넣는 중이에요</h2><p class="v9p">고객 이름 · 연락처는 휴대폰으로 오지 않아요. 태블릿에서 상담 방식과 오신 경로를 고르면 휴대폰도 바로 상담 화면으로 바뀌어요.</p></div></div>';
+        REMAPPLY58 = false;
+      }
+    } catch (e) { REMAPPLY58 = false; }
+    return r;
+  };
+  /* 유니트: '미리 알고 보기'를 평면도 바로 아래로 */
+  function unit83() {
+    var u = document.querySelector('#app .v9-unit'); if (!u) return;
+    var mini = u.querySelector(':scope > details.t45mini'); if (!mini) return;
+    var more = u.querySelector('details.v9more'), plan = u.querySelector('.v9plan');
+    var at = more || (plan && plan.nextSibling);
+    if (at && at.parentNode && mini.nextSibling !== at) { at.parentNode.insertBefore(mini, at); mini.classList.add('mini83'); }
+  }
+  var _r83 = render; render = function () { var r = _r83.apply(this, arguments); try { unit83(); } catch (e) { } return r; };
+  var st = document.createElement('style');
+  st.textContent = '#app .v9-unit details.mini83{margin:10px 0}';
+  document.head.appendChild(st);
+  try { unit83(); } catch (e) { }
 })();
 </script>
 
