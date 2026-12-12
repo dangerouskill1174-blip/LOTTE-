@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.19</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.20</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -9775,7 +9775,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     var dep = payOf(x.price).dep, other = optSum(t);
     return '<article class="unit68 ' + (base ? 'on68' : '') + (isFav ? ' fav84' : '') + '"><div class="flag68"><span>' + (base ? '비교 기준' : '비교 ' + (i + 1)) + (isFav ? ' · ✓ 정한 집' : '') + '</span><b>' + esc(t) + ' · ' + py54(t) + '</b></div>' +
       '<h3>' + x.l.dong + '동 ' + x.l.ho + '호 라인</h3><p>' + bandName(x.l, x.b) + ' · ' + esc(x.l.dir || '') + (x.l.dir ? '향' : '') + '</p>' +
-      '<p>' + esc(FRONTS[x.l.front] || '창 앞 확인 필요') + '</p>' +
+      '<p>' + esc(FRONTS[x.l.front] || '창 앞 확인 필요') + '</p>' + (window.area93 ? area93(t) : '') +
       '<div class="mon68"><small>분양가</small><strong>' + won(x.price) + '</strong><span>' + (base ? '비교 기준' : d84(x.price - a.price, won)) + '</span></div>' +
       '<div class="mon68"><small>계약금 5%</small><strong>' + won(dep) + '</strong><span>' + (base ? '비교 기준' : d84(dep - payOf(a.price).dep, won)) + '</span></div>' +
       (other ? '<p class="opt68">담은 옵션 +' + esc(OPT.won(other)) + '</p>' : '') +
@@ -9783,7 +9783,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
       (isFav ? '' : bands85(x)) +
       '<div class="foot68">' + button68('ask36u', x.key, '위치 보기 · 장단점 ›', 'quiet68') +
       (!base ? button68('base84', x.key, '비교 기준으로', 'btn s2') : '') +
-      (isFav ? '<span class="isfav84">✓ 지금 정한 집</span>' : button68('v9fav', x.key, '이 집으로 정하기', base ? 'btn p' : 'btn s2')) + '</div></article>';
+      (isFav ? '<span class="isfav84">✓ 지금 정한 집</span>' : button68('v9fav', x.key, '이 집으로 정하기', 'btn p')) + '</div></article>';
   }
   function bands85(x) { /* 같은 동 · 라인 · 타입의 다른 층 구간 */
     var opts = all().filter(function (y) { return y.l.dong === x.l.dong && y.l.ho === x.l.ho && y.l.type === x.l.type && y.av === 'y' && tstateL(y.l) === 'open' && y.price > 0; }).sort(function (p, q) { return p.b.i - q.b.i; });
@@ -9828,7 +9828,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     if (flip.length) modeRow = '<div class="flip89">' + flip.map(function (t) { return '<p>' + t + '</p>'; }).join('') + '<p class="hint68">타입마다 담은 옵션이 달라서 생기는 차이예요. ‘같은 옵션으로 비교’로 같은 조건에서도 보세요.</p></div>' + modeRow;
     var head = '<tr><th scope="col">항목</th>' + us.map(function (x, i) { var j = all3.indexOf(x); return '<th scope="col">' + (j ? '비교 ' + (j + 1) : '비교 기준') + '<small><b class="ty89">' + esc(x.l.type) + '</b> · ' + x.l.dong + '동 ' + x.l.ho + '호 · ' + esc(bandName(x.l, x.b)) + (S.c.fav === x.key ? ' · ✓' : '') + '</small></th>'; }).join('') + '</tr>';
     var body = rows.map(function (r) { var av = r[1](a); return '<tr><th scope="row">' + r[0] + '</th>' + us.map(function (x, i) { var v = r[1](x); return '<td><b>' + r[2](v) + '</b>' + (i ? '<small>' + d84(v - av, r[2]) + '</small>' : '') + '</td>'; }).join('') + '</tr>'; }).join('') +
-      [['타입 · 공급', function (x) { return esc(x.l.type) + ' · ' + py54(x.l.type); }], ['층 구간', function (x) { return esc(bandName(x.l, x.b)); }], ['방향', function (x) { return x.l.dir ? esc(x.l.dir) + '향' : '확인 필요'; }], ['창 앞 · 조망', function (x) { return esc(FRONTS[x.l.front] || '현장 확인 필요'); }]].map(function (r) { return '<tr class="txt89"><th scope="row">' + r[0] + '</th>' + us.map(function (x) { return '<td>' + r[1](x) + '</td>'; }).join('') + '</tr>'; }).join('');
+      [['타입 · 공급', function (x) { return esc(x.l.type) + ' · ' + py54(x.l.type); }], ['공급 · 전용 면적', function (x) { return window.area93t ? area93t(x.l.type) : ''; }], ['층 구간', function (x) { return esc(bandName(x.l, x.b)); }], ['방향', function (x) { return x.l.dir ? esc(x.l.dir) + '향' : '확인 필요'; }], ['창 앞 · 조망', function (x) { return esc(FRONTS[x.l.front] || '현장 확인 필요'); }]].map(function (r) { return '<tr class="txt89"><th scope="row">' + r[0] + '</th>' + us.map(function (x) { return '<td>' + r[1](x) + '</td>'; }).join('') + '</tr>'; }).join('');
     var lab = function (x) { return x.l.dong + '동 ' + x.l.type + ' ' + bandName(x.l, x.b); };
     var val = om ? function (x) { return tot(x); } : function (x) { return Math.round(x.price * 1e8); };
     var fmt = function (n) { return om ? wonW(n) : won(n / 1e8); };
@@ -10581,6 +10581,68 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     '.lt96.on{background:#E1F5EE;color:#085041}.lt96{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#E6F1FB;color:#0C447C;font-size:12px;font-weight:800;vertical-align:middle}' +
     '.sp93{margin-top:10px;padding:10px 12px;border-radius:12px;background:#FAEEDA;color:#412402;font-size:14px;line-height:1.55}';
   document.head.appendChild(st);
+})();
+</script>
+
+<script>
+/* v6.8.20 (GPT 7.0 시안 검토 중 베타에 바로 쓸 수 있는 것)
+   1) 비교: 세 집의 '이 집으로 정하기' 버튼을 같은 모양으로 (한 집만 진하면 추천처럼 보임)
+   2) 비교: 집마다 공급 · 전용 면적(㎡ · 평) · 비교표에도 한 줄
+   3) 유니트 옵션: 담은 품목은 '담기 완료 ✓ · 다시 누르면 빼기'로 상태를 분명하게
+   4) 유니트(상담사 화면에만): 롯데캐슬 공식 자료 링크 — 사이버 견본주택 VR · 타입별 평면도 · 마감재 리스트 · 투어 영상
+      공식 사이트 화면에 대표번호가 나와서, VR 바로 열기와 번호 노출을 확인하기 전까지 고객 화면에는 넣지 않음 */
+(function () {
+  function f2(n) { return (Math.round(n * 100) / 100).toFixed(2); }
+  function f1(n) { return (Math.round(n * 10 + 1e-6) / 10).toFixed(1); }
+  window.area93t = function (t) {
+    var d = TYP45[t]; if (!d || !d.sup || !d.ex) return '확인 필요';
+    return '공급 ' + f2(d.sup) + '㎡ (' + f1(d.supP) + '평) · 전용 ' + f2(d.ex) + '㎡ (' + f1(d.exP) + '평)';
+  };
+  window.area93 = function (t) {
+    var d = TYP45[t]; if (!d || !d.sup || !d.ex) return '';
+    return '<p class="ar93"><span>공급 <b>' + f2(d.sup) + '㎡</b> (' + f1(d.supP) + '평)</span><span>전용 <b>' + f2(d.ex) + '㎡</b> (' + f1(d.exP) + '평)</span></p>';
+  };
+
+  var SITE93 = {
+    sangdong: [
+      ['사이버 견본주택 (VR)', 'https://vr.lottecastle.co.kr/2026/260821_상동역/'],
+      ['타입별 평면도 (12타입)', 'https://www.lottecastle.co.kr/APT/AT00430/16920/plane/view.do'],
+      ['마감재 리스트', 'https://www.lottecastle.co.kr/APT/AT00430/16922/download/view.do'],
+      ['투어 영상', 'https://www.lottecastle.co.kr/APT/AT00430/17037/video/view.do']
+    ]
+  };
+  function links93() {
+    /* 현장이 섞이지 않게: 상동(SD) 현장에서만 */
+    return (window.S && S.sid === 'SD') ? SITE93.sangdong : null;
+  }
+  function decorate93() {
+    var app = document.getElementById('app'); if (!app) return;
+    /* 3) 옵션 상태 */
+    app.querySelectorAll('.v9oc.on em').forEach(function (em) {
+      if (/담음 ✓/.test(em.textContent) && !/다시 누르면/.test(em.textContent)) em.textContent = em.textContent.replace('담음 ✓', '담기 완료 ✓ · 다시 누르면 빼기');
+    });
+    /* 4) 공식 자료 — 상담사 화면(‘이렇게 말해 보세요’가 보이는 때)에만 */
+    var sh = app.querySelector('.v9sheet');
+    var old = app.querySelector('.off93');
+    var staff = sh && sh.querySelector('.v9k');
+    var L = links93();
+    if (!sh || !staff || !L) { if (old) old.remove(); return; }
+    if (old) return;
+    var d = document.createElement('div'); d.className = 'off93';
+    d.innerHTML = '<p class="v9k">🔒 롯데캐슬 공식 자료 · 상담사 화면에만</p><div class="off93l">' +
+      L.map(function (x) { return '<a href="' + x[1] + '" target="_blank" rel="noopener noreferrer">' + x[0] + ' ↗</a>'; }).join('') +
+      '</div><p class="off93n">공식 사이트 화면에는 회사 대표 연락처와 관심고객 등록이 함께 보여요. 고객 화면에 띄우는 방법은 확인 중이에요 · 새 창으로 열리고, 닫으면 상담 화면은 그대로예요.</p>';
+    sh.parentNode.insertBefore(d, sh.nextSibling);
+  }
+  var css = document.createElement('style');
+  css.textContent = '.ar93{display:flex;flex-wrap:wrap;gap:2px 12px;margin:2px 0 0;font-size:15px;color:#13222E}.ar93 b{font-weight:700}' +
+    '.off93{margin:12px 0;padding:14px 16px;border:1px dashed #B89B68;border-radius:14px;background:#FBF7EF}.off93 .v9k{margin:0 0 8px}' +
+    '.off93l{display:flex;flex-wrap:wrap;gap:8px}.off93l a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:#fff;border:1px solid #D9C7A3;color:#10283D;font-weight:700;text-decoration:none}' +
+    '.off93n{margin:8px 0 0;font-size:13px;color:#5B6B78;line-height:1.5}';
+  document.head.appendChild(css);
+  var mo = new MutationObserver(function () { decorate93(); });
+  function start() { var app = document.getElementById('app'); if (app) { mo.observe(app, { childList: true, subtree: true }); decorate93(); } else setTimeout(start, 200); }
+  start();
 })();
 </script>
 
