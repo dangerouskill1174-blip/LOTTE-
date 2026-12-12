@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.14</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.15</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -10315,7 +10315,8 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   var _uo89 = uorder;
   uorder = function () { var a = _uo89.apply(this, arguments), t = favT(); if (t && a.indexOf(t) > 0) { a = a.slice(); a.splice(a.indexOf(t), 1); a.unshift(t); } return a; }; /* 견본 유니트가 있는 타입만 (없는 타입은 v6.8.11에서 평면도로 안내) */
   var _fav89 = H.v9fav;
-  H.v9fav = function () { var r = _fav89.apply(this, arguments); W(function () { var t = favT(), z = V(), g = function (x) { var m = /^\d+/.exec(x || ''); return m ? m[0] : ''; }; if (!t) return; if (VUNITS.indexOf(t) >= 0) z.ut = t; else if (!z.ut || g(z.ut) !== g(t)) { z.ut = VUNITS.filter(function (x) { return g(x) === g(t); })[0] || ''; } z.ui = 0; }); return r; }; /* 평형을 바꿔 정하면 그 크기의 견본으로 (84C 보다 113B로 정하면 113A) */
+  H.v9fav = function () { var r = _fav89.apply(this, arguments); W(function () { var t = favT(), z = V(), g = function (x) { var m = /^\d+/.exec(x || ''); return m ? m[0] : ''; }; if (!t) return; if (VUNITS.indexOf(t) >= 0) z.ut = t; else if (!z.ut || g(z.ut) !== g(t) || z.ut !== window.simT89(t)) { z.ut = window.simT89(t); } z.ui = 0; }); return r; };
+  window.simT89 = function (t) { var SIM = { '84D': '84C', '113B': '113A' }; /* 브리핑 자료: 84D는 84C와 같은 4Bay, 113B는 113A처럼 코너 거실 */ if (SIM[t]) return SIM[t]; var m = /^\d+/.exec(t || ''), g = m ? m[0] : ''; return VUNITS.filter(function (x) { return x.indexOf(g) === 0; })[0] || ''; }; /* 평형을 바꿔 정하면 그 크기의 견본으로 (84C 보다 113B로 정하면 113A) */
   /* 3. 두 번째 태블릿 연결이 끝나면 잠금 화면 */
   var EK = 'dear.beta68.end90';
   function lock89() {
@@ -10405,7 +10406,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   var _go91 = H.v9go;
   H.v9go = function (v, el) {
     var t = favT(), s = V();
-    if (v === 'unit' && t && VUNITS.indexOf(t) < 0 && !(el && el.dataset && el.dataset.u) && (!s.ut || grpT(s.ut) !== grpT(t))) { var g = VUNITS.filter(function (x) { return grpT(x) === grpT(t); })[0]; if (g) s.ut = g; }
+    if (v === 'unit' && t && VUNITS.indexOf(t) < 0 && !(el && el.dataset && el.dataset.u) && (!s.ut || grpT(s.ut) !== grpT(t))) { var g = window.simT89 ? window.simT89(t) : ''; if (g) s.ut = g; }
     return _go91.apply(this, arguments);
   };
   /* 1. 다른 견본을 볼 때 옵션 안내 */
@@ -10436,15 +10437,16 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   };
   H.dif92 = function (cur) {
     var ft = favT(); cur = cur || curType(); var a = TYP45[cur], b = TYP45[ft]; if (!a || !b) return;
-    var row = function (k, x, y) { return '<tr><th scope="row">' + k + '</th><td>' + x + '</td><td' + (x !== y ? ' class="d92"' : '') + '>' + y + '</td></tr>'; };
+    var same = [], row = function (k, x, y) { var h = '<tr><th scope="row">' + k + '</th><td>' + x + '</td><td' + (x !== y ? ' class="d92"' : '') + '>' + y + '</td></tr>'; if (x === y) { same.push(h); return ''; } return h; };
     var p2 = function (n) { return (+n).toFixed(2) + '평'; };
     var ia = optOK() ? OPT.items(cur) : [], ib = optOK() ? OPT.items(ft) : [], dd = [];
-    ib.forEach(function (y) { var x = ia.filter(function (z) { return z.id === y.id; })[0]; if (!x) dd.push('<li><b>' + esc(y.n) + '</b> · ' + esc(ft) + '에만 있어요</li>'); else if ((x.d || '') !== (y.d || '')) dd.push('<li><b>' + esc(y.n) + '</b><br><small>' + esc(cur) + ' 견본: ' + esc(x.d) + '</small><br><small>' + esc(ft) + ': ' + esc(y.d) + '</small></li>'); });
-    ia.forEach(function (x) { if (!ib.some(function (y) { return y.id === x.id; })) dd.push('<li><b>' + esc(x.n) + '</b> · ' + esc(ft) + '에는 없어요</li>'); });
+    ib.forEach(function (y) { var x = ia.filter(function (z) { return z.id === y.id; })[0]; if (!x) dd.push('<li><b>' + esc(y.sp) + ' · ' + esc(y.n) + '</b> <small>(유상옵션)</small> · ' + esc(ft) + '에만 있는 유상옵션이에요</li>'); else if ((x.d || '') !== (y.d || '')) dd.push('<li><b>' + esc(y.n) + '</b><br><small>' + esc(cur) + ' 견본: ' + esc(x.d) + '</small><br><small>' + esc(ft) + ': ' + esc(y.d) + '</small></li>'); });
+    ia.forEach(function (x) { if (!ib.some(function (y) { return y.id === x.id; })) dd.push('<li><b>' + esc(x.sp) + ' · ' + esc(x.n) + '</b> <small>(유상옵션)</small> · ' + esc(ft) + '에는 이 유상옵션이 없어요 <small>(공간이 없다는 뜻은 아니에요 · 평면도를 보세요)</small></li>'); });
     ov('<p class="k">지금 보시는 견본과 정하신 집</p><h2 style="margin-top:4px">' + esc(cur) + ' 견본 ↔ ' + esc(ft) + ' 다른 점</h2>' +
       '<div class="scroll84"><table class="t92"><thead><tr><th></th><th>' + esc(cur) + ' 견본</th><th>' + esc(ft) + ' (정하신 집)</th></tr></thead><tbody>' +
       row('공급', p2(a.supP), p2(b.supP)) + row('전용', p2(a.exP), p2(b.exP)) + row('실제로 쓰는 넓이', p2(a.use), p2(b.use)) + row('방 구성', esc(a.rooms), esc(b.rooms)) +
       row('특징', esc((a.key || []).join(' · ')), esc((b.key || []).join(' · '))) + '</tbody></table></div>' +
+      (same.length ? '<details class="same92"><summary>같은 점 ' + same.length + '가지 보기</summary><div class="scroll84"><table class="t92"><tbody>' + same.join('') + '</tbody></table></div></details>' : '') +
       '<h3 style="margin-top:14px;font-size:16px">옵션 중 설치 사양이 다른 품목</h3>' + (dd.length ? '<ul class="u92">' + dd.join('') + '</ul>' : '<p class="sub">옵션 품목 사양은 같아요.</p>') +
       '<p class="v9fine" style="margin-top:8px">면적 · 방 구성은 분양 브리핑 자료, 옵션은 입주자모집공고 옵션 자료 기준이에요. 주방 · 수납 등 실제 모습은 평면도와 현장에서 확인해 주세요.</p>');
   };
@@ -10468,6 +10470,56 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     '.v9opt .x91{display:block;margin:-2px 0 10px;padding:10px 12px;border-radius:12px;background:#E1F5EE;color:#04342C;font-size:14px}.v9opt .x91t{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;justify-content:space-between}.v9opt .x91t b{font-size:16px}.v9opt .x91s{font-size:13px;font-weight:700}.v9opt .x91d{margin:6px 0;line-height:1.55}.v9opt .x91r{margin:0 0 6px;font-size:12.5px;opacity:.85}.v9opt .x91f{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between}.v9opt .x91b{margin-left:6px;font-weight:700}' +
     '#ovl .t92{width:100%;border-collapse:collapse;min-width:420px}#ovl .t92 th,#ovl .t92 td{padding:8px 6px;border-bottom:1px solid #eef0f2;text-align:left;vertical-align:top;font-size:14px}#ovl .t92 td.d92{background:#FAEEDA;font-weight:700}#ovl .u92{padding-left:18px;line-height:1.55}#ovl .u92 li{margin-bottom:6px}' +
     '.sp92{margin:-2px 0 8px;padding:6px 10px;border-radius:10px;background:#F1EFE8;font-size:14px}.sp92 summary{cursor:pointer;color:#185FA5;font-weight:700}.sp92 p{margin:6px 0 2px;line-height:1.55}.v9opt .x91.no{background:#F1EFE8;color:#5F5E5A}.v9opt .x91 .btn{min-height:36px;font-size:13.5px}';
+  document.head.appendChild(st);
+})();
+</script>
+
+<script>
+/* ===== v6.8.15 (Claude) · GPT 6.8.14 시연 검토 반영 (견적 정확성)
+   1) 하나만 고르는 옵션(안방 드레스룸 1안/2안 · 전열교환기 1안/2안 · 조명 1안/2안)은 마지막에 누른 것으로 바로 교체
+   2) 옵션을 담거나 빼거나 바꾸면 합계가 얼마 늘고 줄었는지 알림
+   3) 공간이 바뀌는 옵션(알파룸 통합 등)은 유니트 · 결과지에 표시 ===== */
+(function () {
+  var W = function (f) { try { return f(); } catch (e) { } };
+  function wonW(n) { return (n < 0 ? '−' : '+') + Math.abs(Math.round(n)).toLocaleString('ko-KR') + '원'; }
+  var SPACE = /통합|구조 변경|벽체 철거|방 대신/;
+  function favT() { return W(function () { return S.c && S.c.fav ? unit(S.c.fav).l.type : ''; }) || ''; }
+  /* 1 · 2. 같은 묶음 옵션은 교체 + 금액 변화 알림 */
+  var _o92 = H.v9opt;
+  H.v9opt = function (v, el) {
+    var t = el && el.dataset && el.dataset.t; if (!t || !optOK()) return _o92.apply(this, arguments);
+    var sel = optSel(t), items = OPT.items(t), x = items.filter(function (y) { return y.id === v; })[0], before = optSum(t), adding = sel.indexOf(v) < 0, gone = [];
+    if (adding && x && x.g) { for (var i = sel.length - 1; i >= 0; i--) { var y = items.filter(function (z) { return z.id === sel[i]; })[0]; if (y && y.g === x.g && y.id !== v) { gone.push(y.n); sel.splice(i, 1); } } }
+    var r = _o92.apply(this, arguments);
+    W(function () {
+      var after = optSum(t), d = after - before; if (!x) return;
+      var msg = gone.length ? gone.join(' · ') + ' → ' + x.n + '(으)로 바꿨어요' : (adding ? x.n + ' 담았어요' : x.n + ' 뺐어요');
+      toast(t + ' 옵션 · ' + msg + ' · 합계 ' + wonW(d) + ' (옵션 합계 ' + Math.round(after).toLocaleString('ko-KR') + '원)');
+    });
+    return r;
+  };
+  /* 3. 공간이 바뀌는 옵션 */
+  var _r92b = render;
+  render = function () {
+    var r = _r92b.apply(this, arguments);
+    W(function () {
+      var app = document.getElementById('app'); if (!app || !optOK()) return;
+      app.querySelectorAll('.v9opt .x91').forEach(function (b) { var d = b.querySelector('.x91d'); if (d && SPACE.test(d.textContent) && !b.querySelector('.sp93t')) { var t0 = b.querySelector('.x91t'); if (t0) t0.insertAdjacentHTML('beforeend', '<span class="sp93t">공간이 바뀌는 옵션</span>'); } });
+      app.querySelectorAll('.v9opt [data-a=v9opt]').forEach(function (b) { var s = b.querySelector('small'); if (s && SPACE.test(s.textContent) && !b.querySelector('.sp93t')) { var bb = b.querySelector('b'); if (bb) bb.insertAdjacentHTML('afterend', ' <span class="sp93t">공간이 바뀌는 옵션</span>'); } });
+      app.querySelectorAll('.sp92').forEach(function (d) { if (SPACE.test(d.textContent) && !d.querySelector('.sp93t')) d.querySelector('summary').insertAdjacentHTML('beforeend', ' <span class="sp93t">공간 변경</span>'); });
+      var ft = favT(); if (!ft) return;
+      var sel = optSel(ft), ch = OPT.items(ft).filter(function (x) { return sel.indexOf(x.id) >= 0 && SPACE.test(x.d || ''); });
+      if (!ch.length) return;
+      var note = '<p class="sp93">⚠️ <b>고른 옵션으로 공간 구성이 바뀌어요</b><br>' + ch.map(function (x) { return esc(x.n) + ' · ' + esc(x.d); }).join('<br>') + '<br><small>방 개수 · 구성은 기본 평면 기준이에요. 계약 전 옵션 평면도로 확인해 주세요.</small></p>';
+      var cs = app.querySelectorAll('.t46r');
+      if (cs.length) cs.forEach(function (c) { if (!c.querySelector('.sp93')) c.insertAdjacentHTML('beforeend', note); });
+      else { var m = app.querySelectorAll('.mrows'); if (m.length && !app.querySelector('.sp93')) m[m.length - 1].insertAdjacentHTML('afterend', note); }
+    });
+    return r;
+  };
+  var st = document.createElement('style');
+  st.textContent = '.sp93t{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#FAC775;color:#412402;font-size:12px;font-weight:800;vertical-align:middle}' +
+    '.sp93{margin-top:10px;padding:10px 12px;border-radius:12px;background:#FAEEDA;color:#412402;font-size:14px;line-height:1.55}';
   document.head.appendChild(st);
 })();
 </script>
