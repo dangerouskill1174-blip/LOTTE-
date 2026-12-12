@@ -2,6 +2,7 @@
 // 1) /pair : 태블릿 ↔ 상담사 휴대폰 짝 연결 (상담 하나 = 방 하나 · 화면 상태만 오감 · 저장 안 함)
 // 2) /ask  : 상담 도우미(AI) — ANTHROPIC_API_KEY · TEAM_KEY 비밀 변수를 넣었을 때만 켜짐
 // 3) /log  : 질문 데이터 쌓기 (이름 · 번호 없음 · 현장별 · 400일 보관)  /stats : 팀 열쇠가 있는 기기만 읽기
+// 4) /archive : '완전 초기화' 전에 상담 내용 · 질문 기록을 보관 (이름 · 연락처 · 메모 없이 · 팀 열쇠가 있는 기기만 쓰고 읽기 · 지우지 않음)
 //    팀 열쇠 자체는 이 코드에 없음 — 열쇠의 지문(SHA-256)만 아래 TEAM_HASHES 에 둠 (지문으로는 열쇠를 알 수 없음)
 import { DurableObject } from 'cloudflare:workers';
 
@@ -11,6 +12,14 @@ const TEAM_HASHES = ['f8041949f8af093c78e9cf31647300262315dd61939ed25480a6c081cc
 const KEEP_DAYS = 400;
 
 function clean(x, n) { return String(x == null ? '' : x).replace(/[\u0000-\u001f]/g, ' ').replace(/(\d[\d\s-]{6,}\d)/g, '[숫자 가림]').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[메일 가림]').trim().slice(0, n || 120); }
+function scrub(x, d) { /* 보관용: 전화번호 · 긴 숫자 · 메일만 가림 (날짜 · 동호 키는 그대로) */
+  d = d || 0; if (d > 7) return null;
+  if (typeof x === 'string') return x.replace(/[\u0000-\u001f]/g, ' ').replace(/01[016789][-\s.]?\d{3,4}[-\s.]?\d{4}/g, '[번호 가림]').replace(/\d{9,}/g, '[숫자 가림]').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[메일 가림]').slice(0, 300);
+  if (typeof x === 'number' || typeof x === 'boolean' || x === null) return x;
+  if (Array.isArray(x)) return x.slice(0, 200).map(function (y) { return scrub(y, d + 1); });
+  if (typeof x === 'object') { const o = {}; Object.keys(x).slice(0, 80).forEach(function (k) { o[String(k).slice(0, 30)] = scrub(x[k], d + 1); }); return o; }
+  return null;
+}
 async function sha256(t) { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
 
 export class Stats extends DurableObject {
@@ -18,6 +27,7 @@ export class Stats extends DurableObject {
     super(ctx, env); this.hits = new Map();
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS ev (ts INTEGER, site TEXT, k TEXT, a TEXT, b TEXT, dev TEXT)');
     ctx.storage.sql.exec('CREATE INDEX IF NOT EXISTS ev_ts ON ev (site, ts)');
+    ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS arch (ts INTEGER, site TEXT, dev TEXT, kind TEXT, batch TEXT, body TEXT)');
   }
   async fetch(req) {
     const u = new URL(req.url);
@@ -36,6 +46,19 @@ export class Stats extends DurableObject {
       }
       if (Math.random() < 0.02) this.ctx.storage.sql.exec('DELETE FROM ev WHERE ts < ?', now - KEEP_DAYS * 864e5);
       return Response.json({ ok: n });
+    }
+    if (u.pathname === '/archive') {
+      if (req.method === 'POST') {
+        let b; try { b = JSON.parse(await req.text()); } catch (e) { return new Response('body', { status: 400 }); }
+        const site = /^[a-z0-9]{2,8}$/.test(b.site || '') ? b.site : '', kind = /^[a-z]{1,10}$/.test(b.kind || '') ? b.kind : '', dev = clean(b.dev, 16), batch = clean(b.batch, 24), items = Array.isArray(b.items) ? b.items.slice(0, 200) : [];
+        if (!site || !kind || !batch) return new Response('bad', { status: 400 });
+        let n = 0; const now = Date.now();
+        for (const it of items) { const j = JSON.stringify(scrub(it)); if (!j || j.length > 60000) continue; this.ctx.storage.sql.exec('INSERT INTO arch VALUES (?,?,?,?,?,?)', now, site, dev, kind, batch, j); n++; }
+        return Response.json({ ok: n });
+      }
+      const site = u.searchParams.get('site') || 'sd';
+      const rows = this.ctx.storage.sql.exec('SELECT batch, kind, count(*) AS n, max(ts) AS t FROM arch WHERE site = ? GROUP BY batch, kind ORDER BY t DESC LIMIT 60', site).toArray();
+      return Response.json({ site, rows });
     }
     if (u.pathname === '/stats') {
       const site = u.searchParams.get('site') || 'sd', days = Math.min(400, Math.max(1, +u.searchParams.get('days') || 7)), since = Date.now() - days * 864e5;
@@ -110,6 +133,17 @@ export default {
       if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
       if (req.method !== 'POST' || !ORIGINS.includes(origin)) return json({ error: 'no' }, 403, h);
       return ask(req, env, h);
+    }
+    if (u.pathname === '/archive') {
+      const h = cors(origin);
+      if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
+      if (!ORIGINS.includes(origin)) return json({ error: 'origin' }, 403, h);
+      const key = req.headers.get('x-team-key') || '';
+      const hs = TEAM_HASHES.concat(String(env.TEAM_HASHES_EXTRA || '').split(',').map(x => x.trim()).filter(Boolean));
+      if (!key || !hs.includes(await sha256(key))) return json({ error: 'key' }, 401, h);
+      const st = env.STATS.get(env.STATS.idFromName('all'));
+      const r = req.method === 'POST' ? await st.fetch(new Request('https://do/archive', { method: 'POST', body: (await req.text()).slice(0, 900000) })) : await st.fetch(new Request('https://do/archive' + u.search));
+      return new Response(r.body, { status: r.status, headers: Object.assign({ 'content-type': 'application/json; charset=utf-8' }, h) });
     }
     if (u.pathname === '/log' || u.pathname === '/stats') {
       const h = cors(origin);

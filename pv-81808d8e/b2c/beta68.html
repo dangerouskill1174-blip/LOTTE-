@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.7</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.8</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -10101,6 +10101,101 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   };
   var st = document.createElement('style');
   st.textContent = '.chips68 button.off86{opacity:.35;cursor:not-allowed;background:#F1EFE8!important;color:#888780!important;border-color:#e3e1d9!important}';
+  document.head.appendChild(st);
+})();
+</script>
+
+<script>
+/* ===== v6.8.8 (Claude) · 상담 기록 정리
+   1) 첫 화면 최근 상담을 둘로: '이어서 상담할 고객' / '결과지까지 전한 고객' (결과지 단계까지 간 상담)
+   2) 상담 기록마다 '지우기' (이 기기에서만)
+   3) 🔒 완전 초기화 (디어 전용): 상담 내용 · 질문 기록을 이름 · 연락처 · 메모 없이 서버에 보관한 뒤 이 기기 기록을 지움
+      팀 열쇠가 서버에서 확인돼야만 진행 · 서버 보관이 끝까지 확인되지 않으면 아무것도 지우지 않음 ===== */
+(function () {
+  var W = function (f) { try { return f(); } catch (e) { } };
+  /* 1. 결과지 단계까지 갔는지 표시 */
+  var _r87 = render;
+  render = function () { W(function () { if (S.c && S.c.v9 && V().st === 'desk' && V().dk === 'send') S.c.sent87 = 1; }); return _r87.apply(this, arguments); };
+  var _snap87 = snapObj;
+  snapObj = function () { var o = _snap87.apply(this, arguments); W(function () { if (S.c && S.c.sent87) o.c.sn = 1; }); return o; };
+  function sent87(r) { var v = lastV(r); return !!(v && v.o && v.o.c && v.o.c.sn); }
+  window.sent87 = sent87;
+  function row87(r) {
+    var v = lastV(r), d = v.o.c, fk = d.fa || (d.ca || [])[0] || (d.li || [])[0];
+    return '<div class="between rrow"><div style="min-width:0"><b>' + esc(v.at.slice(5)) + ' · ' + esc(typeOfRec(v.o)) + '</b> <span class="chip">' + esc(r.alias) + '</span>' + (r.visits.length > 1 ? ' <span class="chip n">' + r.visits.length + '회 상담</span>' : '') +
+      '<p class="fine">' + (fk ? (d.fa ? '최종 ' : '관심 ') + esc(labelK(fk)) : '조건만 확인') + (r.nextv ? ' · 약속 ' + esc(r.nextv) : '') + '</p></div>' +
+      '<div class="rbtn87"><button class="btn s" data-a="recopen" data-v="' + r.id + '">지난 상담 보기</button><button class="btn s del87" data-a="recdel87" data-v="' + r.id + '" aria-label="이 상담 기록 지우기">지우기</button></div></div>';
+  }
+  recentBox = function () {
+    var all = myRecs(), go = all.filter(function (r) { return !sent87(r); }), done = all.filter(sent87);
+    var list = function (rs, empty) { return rs.length ? rs.slice(0, 6).map(row87).join('') + (rs.length > 6 ? '<p class="fine">' + (rs.length - 6) + '건 더 있어요 · 내 고객에서 볼 수 있어요</p>' : '') : '<p class="sub" style="margin-top:6px">' + empty + '</p>'; };
+    return '<section class="card"><div class="between"><h2>🔄 최근 상담</h2><button class="btn s" data-a="tab" data-v="cust">내 고객</button></div>' +
+      '<h3 class="rh87">이어서 상담할 고객 <span>' + go.length + '</span></h3>' + list(go, '결과지 전 단계에서 마친 상담이 여기에 남아요.') +
+      '<h3 class="rh87 done87">📨 결과지까지 전한 고객 <span>' + done.length + '</span></h3>' + list(done, '결과지 단계까지 간 상담이 여기에 남아요.') +
+      '<p class="fine" style="margin-top:8px">이 기기에 보관 · 고객 이름 · 번호 없음 · <button class="lnk" data-a="recclear">🔒 완전 초기화 (디어 전용)</button></p></section>';
+  };
+  /* 2. 기록 지우기 */
+  H.recdel87 = function (id) {
+    var r = recById(id); if (!r) return;
+    ov('<h2>이 상담 기록을 지울까요?</h2><p class="sub" style="margin-top:6px"><b>' + esc(lastV(r).at.slice(5)) + ' · ' + esc(r.alias) + '</b><br>이 기기에서만 지워지고 되돌릴 수 없어요. 후속 할 일도 같이 지워져요.</p><div class="grid2" style="margin-top:12px"><button class="btn r" data-a="recdel87ok" data-v="' + esc(id) + '">지우기</button><button class="btn s" data-a="close">그대로 두기</button></div>', true);
+  };
+  H.recdel87ok = function (id) { RECS = RECS.filter(function (r) { return r.id !== id; }); recSave(); close(); render(); toast('상담 기록을 지웠어요'); };
+  /* 3. 완전 초기화 (디어 전용) */
+  var WIPE87 = ['dear.beta68.evh65', 'dear.beta68.ev65', 'dear.beta68.pend65', 'dear.beta68.post65open', 'dear.beta68.miss41'];
+  function key87() { try { return localStorage.getItem('dear.tk65') || localStorage.getItem('dear.beta68.tk65') || ''; } catch (e) { return ''; } }
+  function pick(o, ks) { var r = {}; ks.forEach(function (k) { if (o && o[k] != null) r[k] = o[k]; }); return r; }
+  function consult87(r) { /* 이름 · 연락처 · 메모 · 상담사 연락처 빼고 */
+    return { id: r.id, site: r.s, alias: r.alias, nextv: r.nextv || '', follow: pick(r.follow68 || {}, ['status', 'action', 'purpose', 'block', 'result', 'date', 'time', 'done']),
+      visits: r.visits.map(function (v) { var o = v.o || {}, c = o.c || {}, rc = c.rc ? pick(c.rc, ['k', 'f', 'h', 'r', 't']) : null;
+        return { n: v.n, at: v.at, open: !!v.open, k: o.k, p: o.p || {}, c: Object.assign(pick(c, ['ar', 'bu', 'pr', 'ca', 'li', 'fa', 'fw', 'nx', 'hd', 'fl', 'ch', 'ad', 'rv', 'v9', 'sn']), { rc: rc }), local: pick(v.local68 || {}, ['path68', 'flr', 'front', 'tp46', 'key53', 'ppl', 'kids', 'home42', 'live', 'seen', 'nm53', 'aw62', 'sq64', 'ob', 'fam', 'size']) }; }) };
+  }
+  function data87() {
+    var recs = RECS.filter(function (r) { return !r.demo; }).map(consult87), ev = [];
+    W(function () { ev = JSON.parse(localStorage.getItem('dear.beta68.evh65') || '[]') || []; });
+    return { recs: recs, ev: ev };
+  }
+  window.data87 = data87;
+  H.recclear = function () {
+    var d = data87(), k = key87();
+    ov('<p class="k">🔒 디어 전용</p><h2 style="margin-top:4px">완전 초기화</h2>' +
+      '<div class="w87"><p><b>① 서버에 보관해요</b> (이름 · 연락처 · 메모는 빼고)</p><ul><li>상담 기록 <b>' + d.recs.length + '건</b> · 조건 · 후보 · 정한 집 · ♥ · 옵션 · 후속 상태</li><li>질문 기록 <b>' + d.ev.length + '건</b> · 찾은 말 · 연 질문 · 30초 정리</li></ul>' +
+      '<p><b>② 서버 보관이 확인되면 이 기기에서 지워요</b></p><ul><li>상담 기록 · 질문 기록 · 정리 안 한 상담</li></ul><p class="fine">남는 것: 테스트 의견 · 현장 단계 · 연결 설정 · 시연용 기록 3건</p></div>' +
+      (k ? '<p class="fine">이 기기에 저장된 디어 열쇠로 확인해요.</p>' : '<label class="k87">디어 관리자 열쇠<input id="k87" type="password" autocomplete="off" placeholder="열쇠를 직접 입력해 주세요"></label>') +
+      '<p id="e87" class="fine" style="color:#A32D2D;margin-top:6px"></p><div class="grid2" style="margin-top:12px"><button class="btn r" data-a="wipe87">서버에 보관하고 초기화</button><button class="btn s" data-a="close">취소</button></div>');
+  };
+  function err87(t) { var e = document.getElementById('e87'); if (e) e.textContent = t; var b = document.querySelector('#ovl [data-a=wipe87]'); if (b) { b.disabled = false; b.textContent = '서버에 보관하고 초기화'; } }
+  H.wipe87 = function () {
+    if (PR58.role === 'rem') return;
+    var inp = document.getElementById('k87'), k = key87() || (inp && inp.value.trim()) || ''; if (!k) { err87('디어 관리자 열쇠가 필요해요.'); return; }
+    if (!SRV59 || !window.fetch) { err87('서버 주소가 없어 보관할 수 없어요. 아무것도 지우지 않았어요.'); return; }
+    var b = document.querySelector('#ovl [data-a=wipe87]'); if (b) { b.disabled = true; b.textContent = '서버에 보관하는 중…'; }
+    var d = data87(), site = site65(), dev = W(function () { return localStorage.getItem('dear.beta68.dev65') || ''; }) || '', batch = 'W' + Date.now().toString(36);
+    var jobs = []; for (var i = 0; i < d.recs.length; i += 50) jobs.push({ kind: 'consult', items: d.recs.slice(i, i + 50) });
+    for (var j = 0; j < d.ev.length; j += 200) jobs.push({ kind: 'ev', items: d.ev.slice(j, j + 200) });
+    var want = { consult: d.recs.length, ev: d.ev.length }, url = SRV59.replace(/\/$/, '') + '/archive';
+    var send = function (q) { return fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', 'x-team-key': k }, body: JSON.stringify({ site: site, dev: dev, batch: batch, kind: q.kind, items: q.items }) }).then(function (r) { if (r.status === 401) throw new Error('key'); if (!r.ok) throw new Error('net'); return r.json(); }).then(function (j) { if (!j || j.ok !== q.items.length) throw new Error('count'); }); };
+    var chain = Promise.resolve(); jobs.forEach(function (q) { chain = chain.then(function () { return send(q); }); });
+    chain.then(function () { /* 서버에 실제로 들어갔는지 다시 확인 */
+      return fetch(url + '?site=' + encodeURIComponent(site), { headers: { 'x-team-key': k } }).then(function (r) { if (!r.ok) throw new Error('net'); return r.json(); }).then(function (j) {
+        var got = { consult: 0, ev: 0 }; (j.rows || []).forEach(function (x) { if (x.batch === batch && got[x.kind] != null) got[x.kind] += x.n; });
+        if (got.consult !== want.consult || got.ev !== want.ev) throw new Error('verify');
+      });
+    }).then(function () {
+      WIPE87.forEach(function (key) { W(function () { localStorage.removeItem(key); }); });
+      RECS = []; seedRecs(); recSave();
+      W(function () { log65('wipe', batch, String(want.consult) + '/' + String(want.ev)); });
+      close(); render(); toast('서버에 보관했어요 (상담 ' + want.consult + '건 · 질문 ' + want.ev + '건) · 이 기기 기록을 초기화했어요');
+    }).catch(function (e) {
+      var m = e && e.message;
+      err87(m === 'key' ? '디어 열쇠가 맞지 않아요. 아무것도 지우지 않았어요.' : m === 'verify' || m === 'count' ? '서버 보관이 끝까지 확인되지 않았어요. 아무것도 지우지 않았어요. 다시 눌러 주세요.' : '서버에 연결하지 못했어요(와이파이 · 데이터 확인). 아무것도 지우지 않았어요.');
+    });
+  };
+  ['recdel87', 'recdel87ok', 'recclear', 'wipe87'].forEach(function (k) { LOCAL58[k] = 1; });
+  var st = document.createElement('style');
+  st.textContent = '.rh87{margin:14px 0 4px;font-size:15px;display:flex;align-items:center;gap:6px}.rh87 span{font-size:12px;background:#E1F5EE;color:#085041;border-radius:999px;padding:1px 8px}.rh87.done87 span{background:#E6F1FB;color:#0C447C}' +
+    '.rbtn87{display:flex;gap:6px;flex-shrink:0}.del87{color:#A32D2D!important}' +
+    '#ovl .w87{margin-top:10px;padding:12px 14px;border-radius:14px;background:#F1EFE8}#ovl .w87 p{margin:0 0 4px}#ovl .w87 ul{margin:0 0 10px;padding-left:18px;line-height:1.6}' +
+    '#ovl .k87{display:block;margin-top:12px;font-weight:700}#ovl .k87 input{display:block;width:100%;margin-top:6px;min-height:44px;border:1px solid #d3d1c7;border-radius:10px;padding:0 12px;font-size:16px}';
   document.head.appendChild(st);
 })();
 </script>
