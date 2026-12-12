@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.6</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.7</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -10063,6 +10063,44 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     '.chips68 button[data-k=area]{flex:1 1 100%;width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:8px 12px}.chips68 button[data-k=area] small{white-space:normal;text-align:right}' +
     '.needp85{margin:-6px 0 12px;font-size:13px;color:#0F6E56}.g85{display:grid;grid-template-columns:1fr;gap:4px 18px}@media (min-width:700px){.g85{grid-template-columns:repeat(3,minmax(0,1fr))}}.need85{margin:4px 0 14px;padding:12px 14px;border-radius:14px;background:#F1EFE8}.need85 h3{margin:0 0 8px;font-size:15px}.nr85{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #e3e1d9}.nr85 span{min-width:0;flex:1 1 100%}.nr85 strong{margin-left:auto}.nh85{margin:10px 0 2px;font-weight:800;font-size:13px;color:#0F6E56}.nr85.sum85{border-bottom:0;padding-top:9px}.nr85.sum85 strong{font-size:15px;color:#0C2D4E}.nr85 b{display:block}.nr85 small{display:block;color:#5F5E5A;font-size:12px}.nr85 strong{white-space:normal;text-align:right;font-size:14px;overflow-wrap:anywhere}' +
     '.bands85{margin:6px 0 2px}.bands85>small{display:block;color:#5F5E5A;font-size:12px;margin-bottom:4px}.bands85>div{display:flex;flex-wrap:wrap;gap:5px}.bands85 button{min-height:34px;padding:0 9px;border-radius:999px;border:1px solid #d3d1c7;background:#fff;font-size:12.5px;font-weight:600;color:#2C2C2A}.bands85 button.on{background:#0F6E56;border-color:#0F6E56;color:#fff}';
+  document.head.appendChild(st);
+})();
+</script>
+
+<script>
+/* ===== v6.8.7 (Claude) · 상담석 평형 → 관심 타입 잠금
+   평형(84 · 113 · 121)을 고르면 그 평형의 타입만 고를 수 있고 다른 평형 타입은 눌리지 않음.
+   같은 평형을 다시 누르면 풀림. 평형 없이 타입부터 고르면 그 타입의 평형으로 잠김. ===== */
+(function () {
+  function g86(t) { var m = /^\d+/.exec(t || ''); return m ? m[0] : ''; }
+  function lock86() { var a = /^\d+$/.test(S.c.area || '') ? S.c.area : ''; if (a) return a; var ts = tps53(); return ts.length ? g86(ts[0]) : ''; }
+  window.lock86 = lock86;
+  sizeGroup68 = function () {
+    var ts = tps53(), lk = lock86();
+    return row68('평형 · 공급 / 전용 면적', 'area', ['84', '113', '121'].map(function (t) { return [t, size68(t)]; }), lk ? [lk] : [], '평형을 고르면 아래에서 그 평형의 타입만 고를 수 있어요. 다시 누르면 풀려요.') +
+      row68('관심 타입', 'type', types68.map(function (t) { return [t, '<b>' + t + '</b><small>' + py54(t) + '</small>']; }), ts, '타입을 3개까지 선정할 수 있습니다. 타입 아래 숫자는 공급 평형이에요.') +
+      (ts.length ? '<div class="exact68">' + ts.map(function (t) { return '<p>' + esc(sizeLabel67(t, true)) + '</p>'; }).join('') + '</div>' : '');
+  };
+  var _q86 = H.quick67;
+  H.quick67 = function (x, el) {
+    var k = el && el.dataset && el.dataset.k;
+    if (sales68() && k === 'area') {
+      clearPick67(); var p = tp46(), z = V();
+      if (lock86() === x) { S.c.area = ''; p.tps = []; p.main = ''; }
+      else { S.c.area = x; p.tps = tps53().filter(function (t) { return g86(t) === x; }); p.main = p.tps[0] || ''; }
+      z.tp46 = null; z.size = ''; z.area = ''; render(); return;
+    }
+    if (sales68() && k === 'type') { var lk = lock86(); if (lk && g86(x) !== lk && tps53().indexOf(x) < 0) { toast(lk + '㎡ 타입만 고를 수 있어요 · 다른 평형은 위에서 평형을 바꿔 주세요'); return; } }
+    return _q86.apply(this, arguments);
+  };
+  var _ask86 = dAsk;
+  dAsk = function () {
+    var h = _ask86.apply(this, arguments); if (!sales68()) return h;
+    var lk = lock86(); if (!lk) return h;
+    return h.replace(/<button type="button" data-a="quick67" data-v="([^"]+)" class="([^"]*)" data-k="type"/g, function (m, v, cls) { return g86(v) === lk ? m : '<button type="button" disabled aria-disabled="true" data-a="quick67" data-v="' + v + '" class="' + cls + ' off86" data-k="type"'; });
+  };
+  var st = document.createElement('style');
+  st.textContent = '.chips68 button.off86{opacity:.35;cursor:not-allowed;background:#F1EFE8!important;color:#888780!important;border-color:#e3e1d9!important}';
   document.head.appendChild(st);
 })();
 </script>
