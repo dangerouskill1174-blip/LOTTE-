@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.16</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.17</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -10456,11 +10456,14 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   render = function () {
     var r = _r92.apply(this, arguments);
     W(function () {
-      var ft = favT(); if (!ft || !optOK()) return; var items = OPT.items(ft), sel = optSel(ft);
+      var ft = favT(); if (!ft || !optOK()) return; var lines = OPT.lines(ft, optSel(ft)).lines; /* 실제 견적 줄(에어컨 포함) 기준 */
       document.querySelectorAll('#app .mrows > div').forEach(function (row) {
         if (row.nextElementSibling && row.nextElementSibling.classList.contains('sp92')) return;
-        var sp = row.querySelector('span'), x = sp && items.filter(function (y) { return y.n === sp.textContent.trim() && sel.indexOf(y.id) >= 0; })[0];
-        if (x && x.d) row.insertAdjacentHTML('afterend', '<details class="sp92"><summary>' + esc(x.n) + ' 설치 사양 보기</summary><p>' + esc(x.d) + '</p></details>');
+        var sp = row.querySelector('span'), x = sp && lines.filter(function (y) { return y.n === sp.textContent.trim(); })[0];
+        if (!x || !x.d) return;
+        var where = /^ac\d/.test(x.id) ? String(x.d).split(' · ')[0] : '';
+        if (where) sp.textContent = x.n + ' · ' + where;
+        row.insertAdjacentHTML('afterend', '<details class="sp92"><summary>' + esc(where ? '에어컨 설치 공간 · 사양 보기' : x.n + ' 설치 사양 보기') + '</summary><p>' + esc(x.d) + '</p></details>');
       });
     });
     return r;
@@ -10493,12 +10496,17 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   var _o92 = H.v9opt;
   H.v9opt = function (v, el) {
     var t = el && el.dataset && el.dataset.t; if (!t || !optOK()) return _o92.apply(this, arguments);
-    var sel = optSel(t), items = OPT.items(t), byId = function (id) { return items.filter(function (y) { return y.id === id; })[0]; }, x = byId(v);
+    var sel = optSel(t), items = OPT.items(t), byId = function (id) { var y = items.filter(function (z) { return z.id === id; })[0]; if (y) return y; var l = W(function () { return OPT.lines(t, [id]).lines[0]; }); return l ? { id: l.id, n: /^ac\d/.test(l.id) ? l.n + ' (' + String(l.d).split(' · ')[0] + ')' : l.n, g: /^ac\d/.test(l.id) ? 'ac' : '', price: l.p, d: l.d } : null; }, x = byId(v);
     var before = optSum(t), b0 = norm(t, sel), adding = sel.indexOf(v) < 0;
     /* 자동으로 정해지는 옵션(조명 1안/2안)은 규칙과 다른 안을 누르면 바꾸지 않고 이유를 알려 줌 */
     if (x && x.auto && adding) {
       var trial = sel.filter(function (id) { var y = byId(id); return !(y && y.g === x.g); }).concat([v]), tn = norm(t, trial);
-      if (tn.indexOf(v) < 0) { var keep = tn.filter(function (id) { var y = byId(id); return y && y.g === x.g; })[0], ky = keep && byId(keep); toast((ky ? ky.n : '다른 안') + '이 그대로 적용돼요 · 조명은 거실 스타일업을 ' + (sel.indexOf('lv') >= 0 ? '고르면 2안' : '안 고르면 1안') + '으로 자동으로 정해져요'); return; }
+      if (tn.indexOf(v) < 0) {
+        var keep = tn.filter(function (id) { var y = byId(id); return y && y.g === x.g; })[0], ky = keep && byId(keep), already = keep && norm(t, sel).indexOf(keep) >= 0;
+        if (!ky) return;
+        if (already) { toast(ky.n + '이 이미 담겨 있어요 · 조명은 거실 스타일업을 ' + (sel.indexOf('lv') >= 0 ? '고르면 2안' : '안 고르면 1안') + '으로 자동으로 정해져요'); return; }
+        v = keep; x = ky; if (el && el.dataset) el = { dataset: { t: t } }; arguments[0] = keep; arguments[1] = el;
+      }
     }
     if (adding && x && x.g) { for (var i = sel.length - 1; i >= 0; i--) { var y = byId(sel[i]); if (y && y.g === x.g && y.id !== v) sel.splice(i, 1); } }
     var r = _o92.apply(this, arguments);
@@ -10513,6 +10521,22 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
       parts.push(d === 0 ? '금액 변화 없음' : man(d) + (d < 0 ? ' 절감' : ' 추가'));
       parts.push('변경 후 옵션 합계 ' + man(after));
       toast(t + ' · ' + parts.join(' · '));
+    });
+    return r;
+  };
+  /* 조명 1안/2안은 지금 적용되는 한 가지만 보이게 (거실 스타일업 선택 여부로 자동) */
+  var _r92u = render;
+  render = function () {
+    var r = _r92u.apply(this, arguments);
+    W(function () {
+      var app = document.getElementById('app'); if (!app || !optOK()) return;
+      var ts = {}; app.querySelectorAll('[data-a=v9opt][data-v^="lt"]').forEach(function (b) { if (b.dataset.t) ts[b.dataset.t] = 1; });
+      Object.keys(ts).forEach(function (t) {
+        var sel = optSel(t), base = sel.filter(function (id) { return !/^lt\d$/.test(id); }), use = (norm(t, base.concat(['lt1'])).filter(function (id) { return /^lt\d$/.test(id); })[0]) || 'lt1', hide = use === 'lt1' ? 'lt2' : 'lt1';
+        var why = sel.indexOf('lv') >= 0 ? '거실 스타일업을 고르셔서 2안' : '거실 스타일업을 안 고르셔서 1안';
+        app.querySelectorAll('[data-a=v9opt][data-t="' + t + '"][data-v="' + hide + '"]').forEach(function (b) { var w = b.closest('.x91') || b; w.classList.add('hide91'); w.style.display = 'none'; });
+        app.querySelectorAll('[data-a=v9opt][data-t="' + t + '"][data-v="' + use + '"]').forEach(function (b) { var host = b.closest('.x91') || b; if (host.querySelector('.lt96')) return; var tgt = host.querySelector('b') || host; tgt.insertAdjacentHTML('afterend', ' <span class="lt96">' + why + ' 자동 적용</span>'); });
+      });
     });
     return r;
   };
@@ -10537,6 +10561,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   };
   var st = document.createElement('style');
   st.textContent = '.sp93t{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#FAC775;color:#412402;font-size:12px;font-weight:800;vertical-align:middle}' +
+    '.lt96{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#E6F1FB;color:#0C447C;font-size:12px;font-weight:800;vertical-align:middle}' +
     '.sp93{margin-top:10px;padding:10px 12px;border-radius:12px;background:#FAEEDA;color:#412402;font-size:14px;line-height:1.55}';
   document.head.appendChild(st);
 })();
