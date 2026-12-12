@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.15</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.16</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -10435,13 +10435,14 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     });
     return r;
   };
+  function nm92(x) { var n = x.n || '', sp = x.sp || ''; if (n !== sp) return n; var f = String(x.d || '').split(' · ')[0].trim(); if (!f) return n; return f.indexOf(sp) === 0 ? f : sp + ' ' + f; } /* '침실1 · 침실1' 대신 '침실1 드레스룸 특화' */
   H.dif92 = function (cur) {
     var ft = favT(); cur = cur || curType(); var a = TYP45[cur], b = TYP45[ft]; if (!a || !b) return;
     var same = [], row = function (k, x, y) { var h = '<tr><th scope="row">' + k + '</th><td>' + x + '</td><td' + (x !== y ? ' class="d92"' : '') + '>' + y + '</td></tr>'; if (x === y) { same.push(h); return ''; } return h; };
     var p2 = function (n) { return (+n).toFixed(2) + '평'; };
     var ia = optOK() ? OPT.items(cur) : [], ib = optOK() ? OPT.items(ft) : [], dd = [];
-    ib.forEach(function (y) { var x = ia.filter(function (z) { return z.id === y.id; })[0]; if (!x) dd.push('<li><b>' + esc(y.sp) + ' · ' + esc(y.n) + '</b> <small>(유상옵션)</small> · ' + esc(ft) + '에만 있는 유상옵션이에요</li>'); else if ((x.d || '') !== (y.d || '')) dd.push('<li><b>' + esc(y.n) + '</b><br><small>' + esc(cur) + ' 견본: ' + esc(x.d) + '</small><br><small>' + esc(ft) + ': ' + esc(y.d) + '</small></li>'); });
-    ia.forEach(function (x) { if (!ib.some(function (y) { return y.id === x.id; })) dd.push('<li><b>' + esc(x.sp) + ' · ' + esc(x.n) + '</b> <small>(유상옵션)</small> · ' + esc(ft) + '에는 이 유상옵션이 없어요 <small>(공간이 없다는 뜻은 아니에요 · 평면도를 보세요)</small></li>'); });
+    ib.forEach(function (y) { var x = ia.filter(function (z) { return z.id === y.id; })[0]; if (!x) dd.push('<li><b>' + esc(nm92(y)) + '</b> <small>(유상옵션)</small> · ' + esc(ft) + '에만 있는 유상옵션이에요</li>'); else if ((x.d || '') !== (y.d || '')) dd.push('<li><b>' + esc(y.n) + '</b><br><small>' + esc(cur) + ' 견본: ' + esc(x.d) + '</small><br><small>' + esc(ft) + ': ' + esc(y.d) + '</small></li>'); });
+    ia.forEach(function (x) { if (!ib.some(function (y) { return y.id === x.id; })) dd.push('<li><b>' + esc(nm92(x)) + '</b> <small>(유상옵션)</small> · ' + esc(ft) + '에는 이 유상옵션이 없어요 <small>(공간이 없다는 뜻은 아니에요 · 평면도를 보세요)</small></li>'); });
     ov('<p class="k">지금 보시는 견본과 정하신 집</p><h2 style="margin-top:4px">' + esc(cur) + ' 견본 ↔ ' + esc(ft) + ' 다른 점</h2>' +
       '<div class="scroll84"><table class="t92"><thead><tr><th></th><th>' + esc(cur) + ' 견본</th><th>' + esc(ft) + ' (정하신 집)</th></tr></thead><tbody>' +
       row('공급', p2(a.supP), p2(b.supP)) + row('전용', p2(a.exP), p2(b.exP)) + row('실제로 쓰는 넓이', p2(a.use), p2(b.use)) + row('방 구성', esc(a.rooms), esc(b.rooms)) +
@@ -10485,16 +10486,33 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   var SPACE = /통합|구조 변경|벽체 철거|방 대신/;
   function favT() { return W(function () { return S.c && S.c.fav ? unit(S.c.fav).l.type : ''; }) || ''; }
   /* 1 · 2. 같은 묶음 옵션은 교체 + 금액 변화 알림 */
+  function man(n) { n = Math.round(Math.abs(n)); var m = Math.floor(n / 10000), r = n % 10000, rs = r === 0 ? '' : r % 1000 === 0 ? (r / 1000) + '천' : r.toLocaleString('ko-KR'); return m ? m.toLocaleString('ko-KR') + '만' + (rs ? ' ' + rs : '') + ' 원' : (rs ? rs : '0') + ' 원'; }
+  function ro(w) { var c = w.charCodeAt(w.length - 1); if (c < 0xAC00 || c > 0xD7A3) return '(으)로'; var f = (c - 0xAC00) % 28; return f === 0 || f === 8 ? '로' : '으로'; }
+  function eul(w) { var c = w.charCodeAt(w.length - 1); if (c < 0xAC00 || c > 0xD7A3) return '을(를)'; return (c - 0xAC00) % 28 ? '을' : '를'; }
+  function norm(t, sel) { return W(function () { return OPT.lines(t, sel.slice()).lines.map(function (x) { return x.id; }); }) || sel.slice(); }
   var _o92 = H.v9opt;
   H.v9opt = function (v, el) {
     var t = el && el.dataset && el.dataset.t; if (!t || !optOK()) return _o92.apply(this, arguments);
-    var sel = optSel(t), items = OPT.items(t), x = items.filter(function (y) { return y.id === v; })[0], before = optSum(t), adding = sel.indexOf(v) < 0, gone = [];
-    if (adding && x && x.g) { for (var i = sel.length - 1; i >= 0; i--) { var y = items.filter(function (z) { return z.id === sel[i]; })[0]; if (y && y.g === x.g && y.id !== v) { gone.push(y.n); sel.splice(i, 1); } } }
+    var sel = optSel(t), items = OPT.items(t), byId = function (id) { return items.filter(function (y) { return y.id === id; })[0]; }, x = byId(v);
+    var before = optSum(t), b0 = norm(t, sel), adding = sel.indexOf(v) < 0;
+    /* 자동으로 정해지는 옵션(조명 1안/2안)은 규칙과 다른 안을 누르면 바꾸지 않고 이유를 알려 줌 */
+    if (x && x.auto && adding) {
+      var trial = sel.filter(function (id) { var y = byId(id); return !(y && y.g === x.g); }).concat([v]), tn = norm(t, trial);
+      if (tn.indexOf(v) < 0) { var keep = tn.filter(function (id) { var y = byId(id); return y && y.g === x.g; })[0], ky = keep && byId(keep); toast((ky ? ky.n : '다른 안') + '이 그대로 적용돼요 · 조명은 거실 스타일업을 ' + (sel.indexOf('lv') >= 0 ? '고르면 2안' : '안 고르면 1안') + '으로 자동으로 정해져요'); return; }
+    }
+    if (adding && x && x.g) { for (var i = sel.length - 1; i >= 0; i--) { var y = byId(sel[i]); if (y && y.g === x.g && y.id !== v) sel.splice(i, 1); } }
     var r = _o92.apply(this, arguments);
     W(function () {
-      var after = optSum(t), d = after - before; if (!x) return;
-      var msg = gone.length ? gone.join(' · ') + ' → ' + x.n + '(으)로 바꿨어요' : (adding ? x.n + ' 담았어요' : x.n + ' 뺐어요');
-      toast(t + ' 옵션 · ' + msg + ' · 합계 ' + wonW(d) + ' (옵션 합계 ' + Math.round(after).toLocaleString('ko-KR') + '원)');
+      var after = optSum(t), d = after - before, a0 = norm(t, optSel(t));
+      var add = a0.filter(function (id) { return b0.indexOf(id) < 0; }).map(byId).filter(Boolean), rem = b0.filter(function (id) { return a0.indexOf(id) < 0; }).map(byId).filter(Boolean);
+      var parts = [];
+      var main = add.filter(function (y) { return y.id === v; })[0] || rem.filter(function (y) { return y.id === v; })[0];
+      if (main && add.indexOf(main) >= 0) { var sw = rem.filter(function (y) { return y.g && y.g === main.g; })[0]; parts.push(sw ? main.n + ro(main.n) + ' 변경했습니다' : main.n + eul(main.n) + ' 담았습니다'); }
+      else if (main) parts.push(main.n + eul(main.n) + ' 뺐습니다');
+      add.concat(rem).forEach(function (y) { if (y === main || (main && y.g && y.g === main.g)) return; if (y.auto) { var other = (add.indexOf(y) >= 0 ? rem : add).filter(function (z) { return z.g === y.g; })[0]; if (add.indexOf(y) >= 0) parts.push(other ? '조명은 ' + other.n.replace('조명 스타일업 ', '') + ' → ' + y.n.replace('조명 스타일업 ', '') + ' 자동 변경' : y.n + ' 자동 적용'); } });
+      parts.push(d === 0 ? '금액 변화 없음' : man(d) + (d < 0 ? ' 절감' : ' 추가'));
+      parts.push('변경 후 옵션 합계 ' + man(after));
+      toast(t + ' · ' + parts.join(' · '));
     });
     return r;
   };
