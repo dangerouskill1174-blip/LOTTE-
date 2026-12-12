@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.3</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.4</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -9668,6 +9668,271 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   st.textContent = '#app .v9-unit details.mini83{margin:10px 0}';
   document.head.appendChild(st);
   try { unit83(); } catch (e) { }
+})();
+</script>
+
+<script>
+/* ===== v6.8.4 (Claude) · GPT 시연 검토 반영
+   1) 두 번째 태블릿(고객 보조 화면): 상담이 끝나면 대기 · 다음 상담은 상담사가 '계속 같이 보기'를 눌러야 보임 · 확정 동작(정하기 · 기준 바꾸기 · 견적 담기 · 저장 · 끝내기)은 못 함
+   2) 비교: '이 집 보기'가 정한 집을 지우지 않음 → 3~6단계가 잠기지 않음 · 보기 / 비교 기준으로 / 이 집으로 정하기 분리 · 두 집 나란히 표
+   3) 조건: '집 찾기 조건만 지우기'와 '전체 조건 초기화' 구분 · 예산은 희망 구간으로 (평형을 안 고르면 모든 평형)
+   4) 고객 화면 문구 · 옵션 납부(계약 시 10% · 입주지정일 90%) 금액 · 면적 표기 ===== */
+(function () {
+  var W = function (f) { try { return f(); } catch (e) { } };
+  function mir() { return !!(window.isMir81 && isMir81()); }
+  var DENY84 = { v9fav: '이 집으로 정하기', base84: '비교 기준 바꾸기', alt53: '비교 기준 바꾸기', v9opt: '견적에 담기', restore68: '담은 집으로 돌아가기', reset68: '조건 지우기', resetAll84: '조건 초기화', applyLike68: '관심 타입 담기', navhome: '첫 화면으로', endc: '상담 마치기', newc: '새 상담', start: '상담 시작', v9save: '저장', save68: '저장', mir84ok: '연결 관리', mir84off: '연결 관리', pair58: '연결 관리' };
+
+  /* ---------- 1. 두 번째 태블릿 연결 수명 · 권한 ---------- */
+  var M84 = { app: '', armed: false, last: 0 };
+  function mirOn84() { return Date.now() - M84.last < 15000; }
+  function vid84() { return S.c && S.c.vid ? S.c.vid : ''; }
+  function hold84() { /* '' = 같이 보는 중 · 'wait' = 상담 시작 전 · 'hold' = 다음 상담(승인 필요) */
+    var v = vid84();
+    if (!v) return 'wait';
+    if (M84.armed) { M84.app = v; M84.armed = false; }
+    return v === M84.app ? '' : 'hold';
+  }
+  window.mirState84 = function () { return { on: mirOn84(), mh: hold84() }; };
+  var _ps84 = prState58;
+  prState58 = function () { var m = _ps84.apply(this, arguments); W(function () { if (PR58.role === 'tab') { m.mon = mirOn84() ? 1 : 0; m.mh = hold84(); } }); return m; };
+  var _rv84 = prRecv58;
+  prRecv58 = function (m) {
+    if (m && PR58.role === 'tab' && m.mir) {
+      M84.last = Date.now();
+      if (m.t === 'hello') M84.armed = true;
+      if (m.t === 'req84') { prSend58({ t: 'req84b', a: m.a }); return; }
+      if ((m.t === 'cmd' || m.t === 'det' || m.t === 'inp' || m.t === 'pt') && (hold84() || (m.t === 'cmd' && DENY84[m.a]) || m.t === 'inp')) { if (m.t === 'cmd' && DENY84[m.a]) prSend58({ t: 'req84b', a: m.a }); return; }
+    }
+    if (m && m.t === 'req84b' && PR58.role === 'rem' && !mir()) { toast('🖥 두 번째 태블릿에서 ‘' + (DENY84[m.a] || '누름') + '’을 눌렀어요 · 필요하면 상담사가 진행해 주세요'); return; }
+    if (m && m.t === 'bye84' && PR58.role === 'rem' && mir()) { try { sessionStorage.setItem('dear.beta68.bye64', '상담사가 같이 보기를 끝냈어요'); } catch (e) { } H.mir81off(); return; }
+    if (m && (m.t === 'req84b' || m.t === 'bye84')) return;
+    return _rv84.apply(this, arguments);
+  };
+  H.mir84ok = function () { if (PR58.role !== 'tab') return; M84.armed = true; hold84(); prPush58(); render(); toast('두 번째 태블릿도 이 상담을 같이 봐요'); };
+  H.mir84off = function () { if (PR58.role !== 'tab') return; prSend58({ t: 'bye84' }); M84.last = 0; M84.app = ''; M84.armed = false; prPush58(); render(); toast('두 번째 태블릿 연결을 끝냈어요'); };
+  /* 두 번째 태블릿: 대기 화면 */
+  var WAIT84 = '';
+  function waitHtml84(mh) { return '<section class="wait84"><p class="eyebrow68">상동역 롯데캐슬 시그니처</p><h1>잠시만 기다려 주세요</h1><p>' + (mh === 'hold' ? '상담사가 다음 화면을 준비하고 있어요.' : '상담이 시작되면 이 화면에도 같이 보여요.') + '</p></section>'; }
+  var _ap84 = remApply58;
+  remApply58 = function (m) {
+    if (m && PR58.role === 'rem') PR58.m84 = { on: !!m.mon, mh: m.mh || '' };
+    if (m && mir() && m.mh) { WAIT84 = m.mh; PR58.last = Date.now(); PR58.on = true; PR58.wait = false; W(function () { $('#ovl').innerHTML = ''; }); render(); return; }
+    if (mir()) WAIT84 = '';
+    return _ap84.apply(this, arguments);
+  };
+  var _rd84 = render;
+  render = function () {
+    var r = _rd84.apply(this, arguments);
+    W(function () { document.body.classList.toggle('wait84b', !!(mir() && WAIT84)); if (mir() && WAIT84) { var a = document.getElementById('app'); if (a) a.innerHTML = waitHtml84(WAIT84); } });
+    W(post84);
+    W(top84);
+    return r;
+  };
+  /* 두 번째 태블릿에서 확정 동작을 누르면: 보내지 않고 상담사에게 알림만 */
+  window.addEventListener('click', function (e) {
+    if (!mir()) return;
+    var el = e.target.closest && e.target.closest('[data-a]'); if (!el) return;
+    var a = el.dataset.a;
+    if (DENY84[a] && !(e.target.closest('#views'))) { e.preventDefault(); e.stopImmediatePropagation(); prSend58({ t: 'req84', a: a }); toast('상담사에게 알려 드렸어요'); }
+  }, true);
+  /* 휴대폰 리모컨 막대: 두 번째 태블릿 상태와 버튼 */
+  var _bar84 = remBar58;
+  remBar58 = function () {
+    var r = _bar84.apply(this, arguments);
+    W(function () {
+      if (PR58.role !== 'rem' || mir()) return; var b = document.getElementById('rm58bar'), s = PR58.m84; if (!b || !s || !s.on) return;
+      b.insertAdjacentHTML('afterbegin', '<div class="rm84"><span>🖥 두 번째 태블릿 · <b>' + (s.mh === 'hold' ? '대기 중 (다음 상담)' : s.mh === 'wait' ? '상담 시작을 기다리는 중' : '같이 보는 중') + '</b></span>' + (s.mh === 'hold' ? '<button type="button" class="btn p" data-a="mir84ok">계속 같이 보기</button>' : '') + '<button type="button" class="btn s2" data-a="mir84off">끊기</button></div>');
+    });
+    return r;
+  };
+  /* 첫 번째 태블릿 연결 창 · 위쪽: 연결 상태와 관리 */
+  var _pair84 = H.pair58;
+  H.pair58 = function () {
+    var r = _pair84.apply(this, arguments);
+    W(function () {
+      if (PR58.role !== 'tab' || !prLive58()) return; var box = document.querySelector('#ovl .box'); if (!box || box.querySelector('.st84')) return;
+      var on = mirOn84(), mh = hold84();
+      var html = '<div class="st84"><p><b>연결된 기기</b> · 📱 상담사 휴대폰 ● · 🖥 두 번째 태블릿 ' + (on ? (mh === 'hold' ? '● 대기 중' : mh === 'wait' ? '● 상담 시작 전' : '● 같이 보는 중') : '○ 없음') + '</p>' +
+        (on ? '<div class="v9btns">' + (mh === 'hold' ? '<button type="button" class="btn p" data-a="mir84ok">두 번째 태블릿도 이 상담 같이 보기</button>' : '') + '<button type="button" class="btn s2" data-a="mir84off">두 번째 태블릿 연결 끊기</button></div>' : '') +
+        '<p class="fine">상담이 끝나면 두 번째 태블릿은 대기 화면으로 바뀌어요. 다음 고객은 위 버튼을 눌러야 같이 보여요. 두 번째 태블릿에서는 정하기 · 견적 담기 · 저장을 할 수 없어요.</p></div>';
+      var a = box.querySelector('.mir82') || box.querySelector('h2'); if (a) a.insertAdjacentHTML('afterend', html);
+    });
+    return r;
+  };
+  function top84() {
+    var nav = document.getElementById('views'); if (!nav) return;
+    var b = nav.querySelector('.mir84t'), show = PR58.role === 'tab' && mirOn84() && hold84() === 'hold';
+    if (!show) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'mir84t'; b.setAttribute('data-a', 'mir84ok'); b.textContent = '🖥 두 번째 태블릿 대기 · 같이 보기'; nav.appendChild(b); }
+  }
+  setInterval(function () { W(top84); }, 1500);
+
+  /* ---------- 2. 비교: 보기와 선택 분리 · 두 집 나란히 ---------- */
+  function d84(q, f) { return Math.abs(q) < 0.000001 ? '같음' : (q < 0 ? '−' : '+') + f(Math.abs(q)); }
+  function wonW(n) { return Math.round(n).toLocaleString('ko-KR') + '원'; }
+  function card84(x, i, a) {
+    var c = S.c, base = i === 0, isFav = c.fav === x.key, y = diff68(x), t = x.l.type;
+    var dep = payOf(x.price).dep, other = optSum(t);
+    return '<article class="unit68 ' + (base ? 'on68' : '') + (isFav ? ' fav84' : '') + '"><div class="flag68"><span>' + (base ? '비교 기준' : '비교 ' + (i + 1)) + (isFav ? ' · ✓ 정한 집' : '') + '</span><b>' + esc(t) + ' · ' + py54(t) + '</b></div>' +
+      '<h3>' + x.l.dong + '동 ' + x.l.ho + '호 라인</h3><p>' + bandName(x.l, x.b) + ' · ' + esc(x.l.dir || '') + (x.l.dir ? '향' : '') + '</p>' +
+      '<p>' + esc(FRONTS[x.l.front] || '창 앞 확인 필요') + '</p>' +
+      '<div class="mon68"><small>분양가</small><strong>' + won(x.price) + '</strong><span>' + (base ? '비교 기준' : d84(x.price - a.price, won)) + '</span></div>' +
+      '<div class="mon68"><small>계약금 5%</small><strong>' + won(dep) + '</strong><span>' + (base ? '비교 기준' : d84(dep - payOf(a.price).dep, won)) + '</span></div>' +
+      (other ? '<p class="opt68">담은 옵션 +' + esc(OPT.won(other)) + '</p>' : '') +
+      (y.length ? '<p class="gap68">' + y.join(' · ') + '</p>' : '') +
+      '<div class="foot68">' + button68('ask36u', x.key, '위치 · 장단점 ›', 'quiet68') +
+      (!base ? button68('base84', x.key, '비교 기준으로', 'btn s2') : '') +
+      (isFav ? '<span class="isfav84">✓ 지금 정한 집</span>' : button68('v9fav', x.key, '이 집으로 정하기', base ? 'btn p' : 'btn s2')) + '</div></article>';
+  }
+  function table84(us) {
+    var a = us[0]; if (us.length < 2) return '';
+    var rows = [
+      ['분양가', function (x) { return x.price; }, won],
+      ['계약일 1차', function (x) { return payOf(x.price).c1; }, won],
+      ['30일 안에 내는 2차', function (x) { return payOf(x.price).c2; }, won],
+      ['계약금 합계 (분양가의 5%)', function (x) { return payOf(x.price).dep; }, won],
+      ['담은 옵션 포함 합계', function (x) { return Math.round(x.price * 1e8) + optSum(x.l.type); }, wonW]
+    ];
+    var head = '<tr><th scope="col">항목</th>' + us.map(function (x, i) { return '<th scope="col">' + (i ? '비교 ' + (i + 1) : '비교 기준') + '<small>' + x.l.dong + '동 ' + x.l.ho + '호 · ' + esc(bandName(x.l, x.b)) + (S.c.fav === x.key ? ' · ✓' : '') + '</small></th>'; }).join('') + '</tr>';
+    var body = rows.map(function (r) { var av = r[1](a); return '<tr><th scope="row">' + r[0] + '</th>' + us.map(function (x, i) { var v = r[1](x); return '<td><b>' + r[2](v) + '</b>' + (i ? '<small>' + d84(v - av, r[2]) + '</small>' : '') + '</td>'; }).join('') + '</tr>'; }).join('');
+    var b = us[1], p0 = payOf(a.price), p1 = payOf(b.price);
+    var say = (Math.abs(p1.c1 - p0.c1) < 1e-7 ? '두 집 모두 계약일 1차 금액은 같아요. ' : '계약일 1차에서 ' + won(Math.abs(p1.c1 - p0.c1)) + ' 차이가 나요. ') +
+      (Math.abs(p1.c2 - p0.c2) < 1e-7 ? '30일 안에 내는 2차도 같아요. ' : '30일 안에 내는 2차에서 ' + won(Math.abs(p1.c2 - p0.c2)) + ' 차이가 나고, ') +
+      '전체 분양가 차이는 ' + (Math.abs(b.price - a.price) < 1e-7 ? '없어요.' : won(Math.abs(b.price - a.price)) + '예요.');
+    return '<section class="cmp84"><h3>두 집 나란히 · 언제 얼마 차이가 나는지</h3><div class="scroll84"><table><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
+      '<p class="say84">“' + esc(say) + '”</p><p class="hint68">계약금은 분양가 안에 들어 있어요(따로 더하지 않아요). 공고 층 구간 금액이며 실제 호실은 확인이 필요해요. 취득세 등은 별도예요.</p></section>';
+  }
+  dPick = function () {
+    if (!sales68() || focus1() || S.view !== 'client') return legacyPick68();
+    var c = S.c, z = V(), ts = tps53(), near = z.nm53 === 'near', desc = criteria67();
+    if (!c.fav && (!c.cands.length || z._re)) {
+      var rows = candidates67(ts); z._re = 0; z.rs = ''; z.base84 = ''; c.cands = rows.slice(0, 1).map(function (x) { return x.key; }); z.alt53 = rows.slice(1).map(function (x) { return x.key; });
+    }
+    var all3 = Array.from(new Set([c.fav, c.cands[0]].concat(c.cands, z.alt53 || []))).filter(Boolean);
+    var base = z.base84 && all3.indexOf(z.base84) >= 0 ? z.base84 : (c.fav || c.cands[0]);
+    if (!base) return '<section class="empty68"><p class="eyebrow68">조건 확인</p><h2>이 조건에 맞는 후보를 찾지 못했어요.</h2><p>' + esc(desc || '시연 자료에서 비교할 수 있는 후보가 없습니다.') + '</p><p class="hint68">실제 잔여 세대는 현장 확인이 필요합니다.</p><div class="v9btns">' + button68('v9desk', 'ask', '조건 바꾸기', 'btn p') +
+      (!near ? button68('nm53', 'near', '조건을 넓혀 대안 보기', 'btn s2') : '') + (done54().length ? button68('restore68', '', '담은 집으로 돌아가기', 'btn s2') : '') + '</div></section>';
+    var keys = Array.from(new Set([base].concat(c.fav ? [c.fav] : [], all3))).filter(Boolean).slice(0, 3), us = keys.map(unit), a = us[0];
+    z._pool68 = keys;
+    var shared = [];
+    if (us.length > 1) {
+      if (us.every(function (x) { return x.l.type === a.l.type; })) shared.push(a.l.type + ' 타입');
+      if (us.every(function (x) { return x.l.dir === a.l.dir; }) && a.l.dir) shared.push(a.l.dir + '향');
+      if (us.every(function (x) { return x.l.front === a.l.front; })) shared.push(FRONTS[a.l.front]);
+      if (us.every(function (x) { return x.l.dong === a.l.dong; })) shared.push(a.l.dong + '동');
+    }
+    var gaps = ts.filter(function (t) { return !us.some(function (x) { return x.l.type === t; }); });
+    var nearMsg = near ? '조건을 넓혀 찾은 대안' : desc ? '선택 조건으로 찾은 후보' : '대표 세대 예시';
+    var band = z._band84 === 'low' && BUD[c.budget] ? '<p class="gap68">희망 구간(' + esc(c.budget) + ')에 맞는 후보가 없어 더 낮은 금액의 집을 보여 드려요.</p>' : '';
+    return '<section class="compare68"><div class="summary68"><div><p class="eyebrow68">' + nearMsg + '</p><h2>후보 ' + keys.length + '곳 ' + (keys.length > 1 ? '비교' : '살펴보기') + '</h2></div>' +
+      button68('v9desk', 'ask', '조건 수정', 'quiet68') + '</div><p class="criteria68">' + esc(desc || '선택한 가격·면적 조건이 없어 84㎡ 예시를 보여 드립니다.') + '</p>' +
+      (c.fav ? '<p class="equal68">✓ 정한 집은 그대로예요 · 다른 집을 ‘비교 기준으로’ 봐도 바뀌지 않아요</p>' : '') +
+      (shared.length ? '<p class="equal68">공통점　' + esc(shared.join(' · ')) + '</p>' : '') + band +
+      (gaps.length ? '<p class="gap68">' + esc(gaps.join(' · ')) + '은 현재 조건에서 비교할 후보가 없습니다.</p>' : '') +
+      '<div class="cards68 n' + keys.length + '">' + us.map(function (x, i) { return card84(x, i, a); }).join('') + '</div>' + table84(us) +
+      (done54().length ? button68('restore68', '', '담은 집으로 돌아가기', 'quiet68') : '') + '</section>';
+  };
+  H.base84 = function (k) { var z = V(); if (!k) return; z.base84 = k; if ((z.alt53 || []).indexOf(k) < 0 && S.c.cands.indexOf(k) < 0) { z.alt53 = (z.alt53 || []).concat([k]); } render(); scrollTo(0, 0); };
+  var _alt84 = H.alt53;
+  H.alt53 = function (k) { if (!sales68()) return _alt84.apply(this, arguments); return H.base84(k); };
+
+  /* ---------- 3. 조건 초기화 두 가지 · 예산은 희망 구간 ---------- */
+  function inBand84(p) { var b = BUD[S.c.budget]; return !b || (p >= b[0] && p < b[1]); }
+  candidates67 = function (ts) {
+    var z = V(), c = S.c, seen = done54(), near = z.nm53 === 'near';
+    if (!sales68()) return baseCandidates68(ts);
+    var ar = /^\d+$/.test(c.area) ? c.area : '';
+    var fav = z.front, limit = BUD[c.budget], group = ar || (limit ? '' : '84');
+    c.prio = limit || fav === 'price' ? ['예산'] : [];
+    if (fav === 'stn') c.prio.push('역 가까움');
+    if (fav === 'open') c.prio.push('공원 · 정원');
+    z._u47 = 0; z._band84 = '';
+    var pool = all().filter(function (x) { return x.av === 'y' && tstateL(x.l) === 'open' && !seen.includes(x.key) && x.price > 0; });
+    var sizeOK = function (x) { return ts.length ? ts.includes(x.l.type) : (group ? grp(x.l) === group : true); };
+    var list = pool.filter(function (x) { return sizeOK(x) && inBud(x.price) && okFlr53(x); });
+    if (limit && list.length) { var bd = list.filter(function (x) { return inBand84(x.price); }); if (bd.length) list = bd; else z._band84 = 'low'; }
+    if (near && !list.length) {
+      list = pool.filter(function (x) { return sizeOK(x) && inBud(x.price); });
+      if (!list.length) list = pool.filter(function (x) { return inBud(x.price); });
+      if (!list.length) list = pool.filter(sizeOK);
+      if (!list.length) list = pool;
+    }
+    var wantCost = fav === 'price' || (!fav && (z.key53 || []).includes('가격'));
+    list.forEach(function (x) { x.s9 = v9score(x) + (frontMatch68(x, fav) ? 25 : 0) + (okFlr53(x) ? 20 : 0) + (sizeOK(x) ? 40 : 0) + (inBand84(x.price) ? 30 : 0); });
+    list.sort(function (a, b) { return (wantCost ? a.price - b.price : 0) || b.s9 - a.s9 || a.price - b.price; });
+    if (!list.length) return [];
+    var first = list[0], out = [first];
+    function add(x) { if (x && out.length < 3 && !out.includes(x)) out.push(x); }
+    if (!near && !wantCost && ts.length > 1) { var pk = list.find(function (x) { return x.l.type === ts[0]; }); if (pk && (frontMatch68(pk, fav) || !frontMatch68(first, fav))) { out[0] = first = pk; } }
+    ts.forEach(function (t) { add(list.find(function (x) { return x.l.type === t; })); });
+    if (!ts.length && !ar && limit) { /* 평형 미정 + 예산: 서로 다른 면적을 먼저 섞어 보여 줌 */ ['84', '113', '121'].forEach(function (g) { add(list.find(function (x) { return grp(x.l) === g; })); }); }
+    var same = list.filter(function (x) { return x.l.dong === first.l.dong && x.l.ho === first.l.ho && x.price !== first.price; });
+    same.sort(function (a, b) { return Math.abs(b.price - first.price) - Math.abs(a.price - first.price); });
+    add(same.find(function (x) { return x.price < first.price; }) || same[0]);
+    add(list.find(function (x) { return x.l.dong !== first.l.dong && (x.l.front !== first.l.front || x.price !== first.price || x.l.type !== first.l.type); }));
+    list.forEach(add);
+    return out;
+  };
+  criteria67 = function () {
+    var z = V(), labels = [], ts = tps53(), c = S.c;
+    if (ts.length) labels.push(ts.join(' · ')); else if (c.area && /^\d+$/.test(c.area)) labels.push(c.area + '㎡');
+    if (BUD[c.budget]) { labels.push(c.budget + ' (옵션 제외)'); if (!ts.length && !(c.area && /^\d+$/.test(c.area))) labels.push('모든 평형'); }
+    [[z.flr, FLRQ], [z.front, prior68]].forEach(function (p) { var a = p[1].find(function (d) { return d[0] === p[0]; }); if (a && p[0] !== 'any') labels.push(a[1]); });
+    return labels.join(' · ');
+  };
+  var _ask84 = dAsk;
+  dAsk = function () {
+    var h = _ask84.apply(this, arguments);
+    if (!sales68()) return h;
+    h = h.replace(/옵션 제외 (\d+)억 원 미만의 집을 찾습니다\./, function (all, up) { var b = BUD[S.c.budget]; return b ? '옵션 제외 ' + b[0] + '~' + b[1] + '억 원 구간을 먼저 찾아요. 없으면 더 낮은 금액도 보여 드려요. 평형을 안 고르면 모든 평형에서 찾아요.' : all; })
+      .replace('선택한 금액대보다 저렴한 집도 포함합니다.', '금액대를 고르면 그 구간의 집을 먼저 찾아요.');
+    var two = '<span class="reset84">' + button68('reset68', '', '집 찾기 조건만 지우기', 'quiet68') + button68('resetAll84', '', '전체 조건 초기화', 'quiet68') + '</span>';
+    if (/data-a="reset68"/.test(h)) h = h.replace(/<button[^>]*data-a="reset68"[^>]*>조건 초기화<\/button>/, two);
+    else h = h.replace(/(<div class="paths68[^"]*"[^>]*>[\s\S]*?<\/div>)/, '$1<div class="resetbar84">' + two + '</div>');
+    return h;
+  };
+  H.resetAll84 = function () {
+    H.reset68();
+    var z = V(), c = S.c;
+    ['ppl', 'home42', 'live', 'fam', 'size', 'flr', 'front', 'nm53', 'awAll', 'tp46', 'kids', 'key53', 'base84'].forEach(function (k) {
+      var v = z[k]; if (v == null) return;
+      if (Array.isArray(v)) z[k] = []; else if (typeof v === 'number') z[k] = 0; else if (typeof v === 'object') z[k] = null; else if (typeof v === 'boolean') z[k] = false; else z[k] = '';
+    });
+    if (z.aw62 != null) z.aw62 = 0;
+    c.area = c.typeF = c.budget = ''; c.prio = [];
+    render(); scrollTo(0, 0);
+    toast('모든 조건을 지웠어요 · ♥ 하트와 담은 옵션은 그대로예요');
+  };
+
+  /* ---------- 4. 고객 화면 문구 · 옵션 납부 금액 · 면적 ---------- */
+  function post84() {
+    var app = document.getElementById('app'); if (!app) return;
+    if (clean67()) app.querySelectorAll('.v9opt > p').forEach(function (p) { var b = p.querySelector('b'); if (b && /오해 막는 한 줄/.test(b.textContent)) { b.remove(); p.innerHTML = p.innerHTML.replace('견본주택에는 유상옵션이 함께 설치돼 있어요.', '견본주택에는 유상옵션이 포함되어 있어요.').trim(); } });
+    var t = S.c && S.c.fav && W(function () { return unit(S.c.fav).l.type; }), sum = t ? optSum(t) : 0;
+    if (sum > 0) app.querySelectorAll('p, small, li').forEach(function (el) { if (el.querySelector('.o84') || !/계약 시 10% · 입주지정일 90%/.test(el.textContent) || el.children.length > 3) return; el.insertAdjacentHTML('beforeend', ' <span class="o84">· 지금 담은 옵션 ' + wonW(sum) + ' 기준: 계약 시 ' + wonW(Math.round(sum * 0.1)) + ' · 입주지정일 ' + wonW(sum - Math.round(sum * 0.1)) + '</span>'); });
+    app.querySelectorAll('details.t45mini > summary').forEach(function (s) {
+      if (s.querySelector('.ar84')) return; var bt = s.querySelector('b'), m = bt && /([0-9]{2,3}[A-F]?)/.exec(bt.textContent), d = m && TYP45[m[1]]; if (!d) return;
+      var sp = s.querySelector('span'); if (!sp) return;
+      sp.innerHTML = '<i class="ar84">전용 약 ' + d.exP.toFixed(1) + '평 · 공급 약 ' + d.supP.toFixed(1) + '평 · </i>' + sp.innerHTML.replace(/(실제로 쓰는 넓이 [0-9.]+평)/, '$1<small class="ar84s">(발코니 확장형 · 서비스면적 포함 · 브리핑 자료)</small>');
+    });
+  }
+  var _ms84 = moneyStrip68;
+  moneyStrip68 = function (k) {
+    var h = _ms84.apply(this, arguments);
+    return W(function () { var u = unit(S.c.fav), op = optSum(u.l.type); if (op <= 0) return h; return h.replace('</span><span>옵션 포함 합계', '<small class="o84">계약 시 ' + wonW(Math.round(op * 0.1)) + ' · 입주지정일 ' + wonW(op - Math.round(op * 0.1)) + '</small></span><span>옵션 포함 합계'); }) || h;
+  };
+
+  var st = document.createElement('style');
+  st.textContent = 'body.mir82show.cvmode #mir82f{display:none!important}' +
+    '.wait84{min-height:60vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px}.wait84 h1{font-size:30px;margin:8px 0}.wait84 p{color:var(--sub,#5b6575)}' +
+    '#rm58bar .rm84{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;padding:6px 8px;margin-bottom:6px;border-radius:10px;background:#E6F1FB;color:#0C2D4E;font-size:13px}#rm58bar .rm84 .btn{min-height:34px;padding:0 10px;font-size:13px}' +
+    '#ovl .st84{margin-top:12px;padding:12px;border-radius:14px;background:#F1EFE8}#ovl .st84 p{margin:0 0 8px;line-height:1.5}' +
+    '.views .mir84t{background:#BA7517!important;color:#fff!important;font-weight:700}' +
+    '.unit68.fav84{box-shadow:inset 0 0 0 2px #1D9E75}.isfav84{display:inline-flex;align-items:center;font-weight:800;color:#0F6E56;padding:0 8px}' +
+    '.cmp84{margin-top:16px;padding:14px;border-radius:16px;background:#fff;border:1px solid #e3e6ea}.cmp84 h3{margin:0 0 10px;font-size:17px}.scroll84{overflow-x:auto}.cmp84 table{width:100%;border-collapse:collapse;min-width:420px}.cmp84 th,.cmp84 td{padding:8px 6px;border-bottom:1px solid #eef0f2;text-align:right;vertical-align:top;font-size:14px}.cmp84 th[scope=row],.cmp84 thead th:first-child{text-align:left;font-weight:700;color:#3b4552}.cmp84 thead th small,.cmp84 td small{display:block;font-weight:500;color:#6b7480;font-size:12px}.cmp84 td small{color:#185FA5}.say84{margin:10px 0 4px;font-weight:700;line-height:1.55}' +
+    '.reset84{display:inline-flex;gap:6px;flex-wrap:wrap}.resetbar84{display:flex;justify-content:flex-end;margin:6px 0}' +
+    '.o84{color:#185FA5;font-weight:600}.ar84{font-style:normal}.ar84s{display:inline;margin-left:4px;font-size:12px;color:#6b7480}';
+  document.head.appendChild(st);
 })();
 </script>
 
