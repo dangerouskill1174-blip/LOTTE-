@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.12</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.13</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -10315,7 +10315,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   var _uo89 = uorder;
   uorder = function () { var a = _uo89.apply(this, arguments), t = favT(); if (t && a.indexOf(t) > 0) { a = a.slice(); a.splice(a.indexOf(t), 1); a.unshift(t); } return a; }; /* 견본 유니트가 있는 타입만 (없는 타입은 v6.8.11에서 평면도로 안내) */
   var _fav89 = H.v9fav;
-  H.v9fav = function () { var r = _fav89.apply(this, arguments); W(function () { var t = favT(); if (t && VUNITS.indexOf(t) >= 0) V().ut = t; }); return r; };
+  H.v9fav = function () { var r = _fav89.apply(this, arguments); W(function () { var t = favT(), z = V(), g = function (x) { var m = /^\d+/.exec(x || ''); return m ? m[0] : ''; }; if (!t) return; if (VUNITS.indexOf(t) >= 0) z.ut = t; else if (!z.ut || g(z.ut) !== g(t)) { z.ut = VUNITS.filter(function (x) { return g(x) === g(t); })[0] || ''; } z.ui = 0; }); return r; }; /* 평형을 바꿔 정하면 그 크기의 견본으로 (84C 보다 113B로 정하면 113A) */
   /* 3. 두 번째 태블릿 연결이 끝나면 잠금 화면 */
   var EK = 'dear.beta68.end90';
   function lock89() {
@@ -10397,6 +10397,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
 (function () {
   var W = function (f) { try { return f(); } catch (e) { } };
   function favT() { return W(function () { return S.c && S.c.fav ? unit(S.c.fav).l.type : ''; }) || ''; }
+  function custV() { return W(function () { return clean67() || S.view === 'client' || S.view === 'phone'; }); }
   function grpT(t) { var m = /^\d+/.exec(t || ''); return m ? m[0] : ''; }
   /* 3. 평 반올림 */
   py54 = function (t) { var d = TYP45[t]; return d ? (Math.round(d.supP * 10 + 1e-6) / 10).toFixed(1) + '평' : ''; };
@@ -10404,7 +10405,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   var _go91 = H.v9go;
   H.v9go = function (v, el) {
     var t = favT(), s = V();
-    if (v === 'unit' && t && VUNITS.indexOf(t) < 0 && !(el && el.dataset && el.dataset.u) && !s.ut) { var g = VUNITS.filter(function (x) { return grpT(x) === grpT(t); })[0]; if (g) s.ut = g; }
+    if (v === 'unit' && t && VUNITS.indexOf(t) < 0 && !(el && el.dataset && el.dataset.u) && (!s.ut || grpT(s.ut) !== grpT(t))) { var g = VUNITS.filter(function (x) { return grpT(x) === grpT(t); })[0]; if (g) s.ut = g; }
     return _go91.apply(this, arguments);
   };
   /* 1. 다른 견본을 볼 때 옵션 안내 */
@@ -10418,9 +10419,11 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
       var sel = optSel(ft);
       box.insertAdjacentHTML('afterbegin', '<p class="x91h">지금은 <b>' + esc(cur) + ' 견본</b>을 보고 있어요. 고객님이 정하신 집은 <b>' + esc(ft) + '</b>예요. 견적에는 ' + esc(ft) + ' 기준으로 담아 주세요.</p>');
       box.querySelectorAll('[data-a=v9opt]').forEach(function (b) {
-        var id = b.dataset.v, x = optOf(id, ft), wrap = b.closest('.v9oc') || b;
+        var id = b.dataset.v, x = optOf(id, ft), c0 = optOf(id, cur), wrap = b.closest('.v9oc') || b;
         b.innerHTML = b.innerHTML.replace('견적에 담기', esc(cur) + '(견본) 견적에 담기');
-        var html = x ? '<div class="x91"><span>정하신 <b>' + esc(ft) + '</b>의 같은 품목 · <b>' + Math.round(x.price).toLocaleString('ko-KR') + '원</b></span><button type="button" class="btn s" data-a="v9opt" data-v="' + esc(id) + '" data-t="' + esc(ft) + '" aria-pressed="' + (sel.indexOf(id) >= 0) + '">' + (sel.indexOf(id) >= 0 ? '✓ ' + esc(ft) + ' 견적에 담김 · 빼기' : esc(ft) + ' 견적에 담기') + '</button></div>'
+        if (custV()) b.classList.add('hide91');
+        var diff = x && c0 && (x.d || '') !== (c0.d || '');
+        var html = x ? '<div class="x91' + (diff ? ' dif91' : '') + '"><span>' + (diff ? '⚠️ 지금 보시는 <b>' + esc(cur) + ' 견본과 설치 사양이 달라요</b><br>정하신 <b>' + esc(ft) + '</b> · ' + esc(x.d || '') + ' · <b>' + Math.round(x.price).toLocaleString('ko-KR') + '원</b><br><small>참고 · 지금 보시는 ' + esc(cur) + ' 견본: ' + esc(c0.d || '') + '</small>' : '정하신 <b>' + esc(ft) + '</b>의 같은 품목(같은 사양) · <b>' + Math.round(x.price).toLocaleString('ko-KR') + '원</b>') + '</span><button type="button" class="btn s" data-a="v9opt" data-v="' + esc(id) + '" data-t="' + esc(ft) + '" aria-pressed="' + (sel.indexOf(id) >= 0) + '">' + (sel.indexOf(id) >= 0 ? '✓ ' + esc(ft) + ' 견적에 담김 · 빼기' : esc(ft) + ' 견적에 담기') + '</button></div>'
           : '<div class="x91 no"><span>정하신 ' + esc(ft) + '에는 이 품목이 공고에 없어요</span></div>';
         wrap.insertAdjacentHTML('afterend', html);
       });
@@ -10429,6 +10432,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   };
   var st = document.createElement('style');
   st.textContent = '.v9opt .x91h{margin:0 0 8px;padding:9px 12px;border-radius:10px;background:#FAEEDA;color:#412402;line-height:1.5}' +
+    '.v9opt .hide91{display:none!important}.v9opt .x91.dif91{background:#FCEBEB;color:#501313}' +
     '.v9opt .x91{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;justify-content:space-between;margin:-2px 0 10px;padding:8px 12px;border-radius:10px;background:#E1F5EE;color:#04342C;font-size:14px}.v9opt .x91.no{background:#F1EFE8;color:#5F5E5A}.v9opt .x91 .btn{min-height:36px;font-size:13.5px}';
   document.head.appendChild(st);
 })();
