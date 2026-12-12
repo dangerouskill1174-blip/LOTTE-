@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.8</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.9</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -10196,6 +10196,53 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     '.rbtn87{display:flex;gap:6px;flex-shrink:0}.del87{color:#A32D2D!important}' +
     '#ovl .w87{margin-top:10px;padding:12px 14px;border-radius:14px;background:#F1EFE8}#ovl .w87 p{margin:0 0 4px}#ovl .w87 ul{margin:0 0 10px;padding-left:18px;line-height:1.6}' +
     '#ovl .k87{display:block;margin-top:12px;font-weight:700}#ovl .k87 input{display:block;width:100%;margin-top:6px;min-height:44px;border:1px solid #d3d1c7;border-radius:10px;padding:0 12px;font-size:16px}';
+  document.head.appendChild(st);
+})();
+</script>
+
+<script>
+/* ===== v6.8.9 (Claude) · 같이 보는 태블릿: 연결 번호 자동 입력
+   첫 번째 태블릿이 휴대폰과 연결되면 '상담사 지문(해시) → 연결 번호'를 서버에 알려 둠 (이름 · 연락처는 안 보냄)
+   같은 상담사로 설정된 두 번째 태블릿에서 '🖥 같이 보는 태블릿'을 누르면 번호가 자동으로 채워짐 → '같이 보기 시작'만 누르면 됨 ===== */
+(function () {
+  var W = function (f) { try { return f(); } catch (e) { } };
+  function srv() { return typeof SRV59 === 'string' && SRV59 ? SRV59.replace(/\/$/, '') : ''; }
+  function staff88() { return W(function () { return PEOPLE[S.sid][S.persona]; }) || {}; }
+  function who88() {
+    var p = staff88(), t = 'dear-desk|' + S.sid + '|' + (p.name || '') + '|' + (p.tel || '');
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)).then(function (b) { return Array.prototype.map.call(new Uint8Array(b), function (x) { return x.toString(16).padStart(2, '0'); }).join('').slice(0, 32); });
+  }
+  var last88 = null;
+  function sync88() {
+    if (!srv() || !window.crypto || !crypto.subtle || !window.fetch) return;
+    var room = PR58.role === 'tab' && prLive58() ? PR58.room : '';
+    if (room === last88 || (room === '' && last88 === null)) return;
+    last88 = room;
+    who88().then(function (w) { return fetch(srv() + '/desk', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ site: site65(), who: w, room: room }) }); }).then(function (r) { if (!r.ok) last88 = null; }).catch(function () { last88 = null; });
+  }
+  setInterval(function () { W(sync88); }, 4000);
+  var _m88 = H.mir81;
+  H.mir81 = function () {
+    var r = _m88.apply(this, arguments);
+    W(function () {
+      var inp = document.getElementById('mir81i'); if (!inp || !srv() || !window.crypto || !crypto.subtle) return;
+      var p = staff88(), nm = ((p.title || '') + ' ' + (p.name || '')).trim();
+      inp.insertAdjacentHTML('beforebegin', '<p class="auto88" id="auto88">같은 상담사(' + esc(nm) + ') 태블릿의 연결 번호를 찾는 중…</p>');
+      setTimeout(function () { var i = document.getElementById('mir81i'); if (i && !i.value) i.blur(); }, 80);
+      who88().then(function (w) { return fetch(srv() + '/desk?site=' + encodeURIComponent(site65()) + '&who=' + w); }).then(function (x) { return x.json(); }).then(function (j) {
+        var el = document.getElementById('auto88'), i = document.getElementById('mir81i'); if (!i) return;
+        if (j && /^[a-z0-9]{6}$/.test(j.room || '')) {
+          i.value = code64(j.room); i.blur();
+          if (el) { el.className = 'auto88 ok'; el.innerHTML = '✓ <b>' + esc(nm) + '</b> 상담사 태블릿의 연결 번호를 넣었어요 · 아래 <b>같이 보기 시작</b>을 누르세요'; }
+          var go = document.querySelector('#ovl [data-a=mir81go]'); if (go) { go.classList.add('pulse88'); try { go.focus(); } catch (e) { } }
+        } else if (el) { el.className = 'auto88 no'; el.textContent = '불러올 연결이 없어요 · 첫 번째 태블릿이 휴대폰과 연결돼 있는지, 두 태블릿의 상담사(시연 설정)가 같은지 확인해 주세요. 번호를 직접 넣어도 돼요.'; }
+      }).catch(function () { var el = document.getElementById('auto88'); if (el) { el.className = 'auto88 no'; el.textContent = '서버에 연결하지 못했어요 · 번호를 직접 넣어 주세요.'; } });
+    });
+    return r;
+  };
+  var st = document.createElement('style');
+  st.textContent = '#ovl .auto88{margin:10px 0 6px;padding:10px 12px;border-radius:12px;background:#F1EFE8;color:#444441;font-size:14px;line-height:1.5}#ovl .auto88.ok{background:#E1F5EE;color:#04342C}#ovl .auto88.no{background:#FAEEDA;color:#633806}' +
+    '#ovl .pulse88{box-shadow:0 0 0 0 rgba(29,158,117,.6);animation:p88 1.4s ease-out 3}@keyframes p88{to{box-shadow:0 0 0 14px rgba(29,158,117,0)}}';
   document.head.appendChild(st);
 })();
 </script>

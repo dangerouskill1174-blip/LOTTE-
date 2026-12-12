@@ -2,6 +2,7 @@
 // 1) /pair : 태블릿 ↔ 상담사 휴대폰 짝 연결 (상담 하나 = 방 하나 · 화면 상태만 오감 · 저장 안 함)
 // 2) /ask  : 상담 도우미(AI) — ANTHROPIC_API_KEY · TEAM_KEY 비밀 변수를 넣었을 때만 켜짐
 // 3) /log  : 질문 데이터 쌓기 (이름 · 번호 없음 · 현장별 · 400일 보관)  /stats : 팀 열쇠가 있는 기기만 읽기
+// 5) /desk : 같은 상담사의 두 번째 태블릿이 '같이 보기' 번호를 자동으로 받기 (상담사 지문(해시) → 연결 방 번호만 · 12시간 지나면 무효)
 // 4) /archive : '완전 초기화' 전에 상담 내용 · 질문 기록을 보관 (이름 · 연락처 · 메모 없이 · 팀 열쇠가 있는 기기만 쓰고 읽기 · 지우지 않음)
 //    팀 열쇠 자체는 이 코드에 없음 — 열쇠의 지문(SHA-256)만 아래 TEAM_HASHES 에 둠 (지문으로는 열쇠를 알 수 없음)
 import { DurableObject } from 'cloudflare:workers';
@@ -27,6 +28,7 @@ export class Stats extends DurableObject {
     super(ctx, env); this.hits = new Map();
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS ev (ts INTEGER, site TEXT, k TEXT, a TEXT, b TEXT, dev TEXT)');
     ctx.storage.sql.exec('CREATE INDEX IF NOT EXISTS ev_ts ON ev (site, ts)');
+    ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS desk (site TEXT, who TEXT, room TEXT, ts INTEGER, PRIMARY KEY (site, who))');
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS arch (ts INTEGER, site TEXT, dev TEXT, kind TEXT, batch TEXT, body TEXT)');
   }
   async fetch(req) {
@@ -46,6 +48,23 @@ export class Stats extends DurableObject {
       }
       if (Math.random() < 0.02) this.ctx.storage.sql.exec('DELETE FROM ev WHERE ts < ?', now - KEEP_DAYS * 864e5);
       return Response.json({ ok: n });
+    }
+    if (u.pathname === '/desk') {
+      const ip = req.headers.get('cf-connecting-ip') || 'x', now = Date.now(), h = this.hits.get('d' + ip) || { n: 0, t: now };
+      if (now - h.t > 60000) { h.n = 0; h.t = now; } h.n++; this.hits.set('d' + ip, h);
+      if (h.n > 30) return new Response('slow', { status: 429 });
+      if (req.method === 'POST') {
+        let b; try { b = JSON.parse(await req.text()); } catch (e) { return new Response('body', { status: 400 }); }
+        const site = /^[a-z0-9]{2,8}$/.test(b.site || '') ? b.site : '', who = /^[a-f0-9]{16,64}$/.test(b.who || '') ? b.who : '', room = /^[a-z0-9]{0,12}$/.test(b.room || '') ? (b.room || '') : null;
+        if (!site || !who || room === null) return new Response('bad', { status: 400 });
+        if (!room) this.ctx.storage.sql.exec('DELETE FROM desk WHERE site = ? AND who = ?', site, who);
+        else this.ctx.storage.sql.exec('INSERT OR REPLACE INTO desk VALUES (?,?,?,?)', site, who, room, now);
+        if (Math.random() < 0.05) this.ctx.storage.sql.exec('DELETE FROM desk WHERE ts < ?', now - 12 * 3600e3);
+        return Response.json({ ok: 1 });
+      }
+      const site = u.searchParams.get('site') || '', who = u.searchParams.get('who') || '';
+      const r = this.ctx.storage.sql.exec('SELECT room, ts FROM desk WHERE site = ? AND who = ?', site, who).toArray()[0];
+      return Response.json({ room: r && r.ts > now - 12 * 3600e3 ? r.room : '' });
     }
     if (u.pathname === '/archive') {
       if (req.method === 'POST') {
@@ -133,6 +152,14 @@ export default {
       if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
       if (req.method !== 'POST' || !ORIGINS.includes(origin)) return json({ error: 'no' }, 403, h);
       return ask(req, env, h);
+    }
+    if (u.pathname === '/desk') {
+      const h = cors(origin);
+      if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
+      if (!ORIGINS.includes(origin)) return json({ error: 'origin' }, 403, h);
+      const st = env.STATS.get(env.STATS.idFromName('all')), ip = { 'cf-connecting-ip': req.headers.get('cf-connecting-ip') || '' };
+      const r = req.method === 'POST' ? await st.fetch(new Request('https://do/desk', { method: 'POST', body: (await req.text()).slice(0, 2000), headers: ip })) : await st.fetch(new Request('https://do/desk' + u.search, { headers: ip }));
+      return new Response(r.body, { status: r.status, headers: Object.assign({ 'content-type': 'application/json; charset=utf-8' }, h) });
     }
     if (u.pathname === '/archive') {
       const h = cors(origin);
