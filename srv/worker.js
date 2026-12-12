@@ -49,7 +49,7 @@ export class Stats extends DurableObject {
 
 export class Room extends DurableObject {
   async fetch(req) {
-    const role = new URL(req.url).searchParams.get('role') === 'rem' ? 'rem' : 'tab';
+    const r0 = new URL(req.url).searchParams.get('role'), role = r0 === 'rem' ? 'rem' : r0 === 'mir' ? 'mir' : 'tab';  // mir = 부부용 두 번째 태블릿(같이 보기)
     const old = this.ctx.getWebSockets(role);
     for (const w of old) { try { w.close(4000, 'replaced'); } catch (e) { } } // 같은 역할이 다시 붙으면 앞엣것 정리
     if (this.ctx.getWebSockets().length >= 4) return new Response('full', { status: 429 });

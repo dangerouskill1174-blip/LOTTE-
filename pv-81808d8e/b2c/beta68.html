@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.1</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -9440,5 +9440,93 @@ if (window.MODELV) MODELV.bind($('#app'), function () { var c = S.c; return c.ca
 })();
 window.addEventListener('hashchange', function () { var h = (location.hash || '').replace('#', ''); if (h.indexOf('r=') === 0) { if ('#' + h !== S.snapHash && loadSnap(h)) { render(); scrollTo(0, 0); } return; } if (h !== S.view && ['tablet', 'client', 'phone', 'staff'].indexOf(h) >= 0) { S.view = h; render(); } });
 </script>
+<script>
+/* ===== v6.8.1 (Claude) · 첫 화면 위쪽 '📱 휴대폰 연결' · 상담을 마치거나 처음으로 가도 휴대폰 연결 유지 (끊기는 '연결 끊기'로만) ===== */
+(function () {
+  /* 상담 끝 · 처음부터 · 첫 화면으로: 연결은 그대로 */
+  disconnect67 = function () { };
+  var _home81 = H.navhome;
+  H.navhome = function () { var r = _home81.apply(this, arguments); try { var p = document.querySelector('#ovl .v9p'); if (p) p.innerHTML = p.innerHTML.replace(' 첫 화면으로 돌아가면 휴대폰 연결이 종료됩니다.', ' 휴대폰 연결은 그대로 유지돼요.'); } catch (e) { } return r; };
+  /* 위쪽 탭 줄: 내 휴대폰 옆에 휴대폰 연결 */
+  function topBtn81() {
+    var nav = document.getElementById('views'); if (!nav) return;
+    var b = nav.querySelector('.pair81');
+    if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'pair81'; b.setAttribute('data-a', 'pair58'); nav.appendChild(b); }
+    var live = PR58.role === 'tab' && prLive58();
+    b.textContent = live ? '● 휴대폰 연결됨' : '📱 휴대폰 연결';
+    b.classList.toggle('on81', live);
+    b.style.display = PR58.role === 'rem' ? 'none' : '';
+  }
+  var _render81 = render;
+  render = function () { var r = _render81.apply(this, arguments); try { topBtn81(); } catch (e) { } return r; };
+  setInterval(function () { try { topBtn81(); } catch (e) { } }, 1500);
+  var st = document.createElement('style');
+  st.textContent = '.views .pair81{background:#0F6E56!important;color:#fff!important;font-weight:700}.views .pair81.on81{background:#E1F5EE!important;color:#04342C!important}@media (max-width:699px){.views .pair81{display:none!important}}';
+  document.head.appendChild(st);
+  try { topBtn81(); } catch (e) { }
+})();
+</script>
+
+<script>
+/* ===== v6.8.1 (Claude) · 부부용 두 번째 태블릿: 같은 화면을 같이 보기 (휴대폰 하나로 두 태블릿이 같이 바뀜) ===== */
+(function () {
+  var MIRK = 'dear.beta68.mir81';
+  function isMir() { try { return PR58.role === 'rem' && sessionStorage.getItem(MIRK) === '1'; } catch (e) { return false; } }
+  window.isMir81 = isMir;
+  /* 주소 #mir81=번호 로 들어오면: 두 번째 태블릿(고객 화면)으로 연결 */
+  var m = /[#&]mir81=([a-z0-9]{4,12})/.exec(location.hash || '') || /[#&]mir81=([a-z0-9]{4,12})/.exec((typeof H0_58 === 'string' ? H0_58 : '') || '');
+  if (m) {
+    try { sessionStorage.setItem(MIRK, '1'); } catch (e) { }
+    PR58.role = 'rem'; PR58.room = m[1]; PR58.wait = true; prSave58();
+    try { history.replaceState(null, '', location.pathname + location.search + '#rm'); } catch (e) { }
+    prOpen58(); setTimeout(function () { prSend58({ t: 'hello' }); }, 300);
+  }
+  if (PR58.role !== 'rem') { try { sessionStorage.removeItem(MIRK); } catch (e) { } }
+  /* 서버에는 'mir'(두 번째 태블릿)로 붙어서 상담사 휴대폰 연결을 밀어내지 않음 */
+  if (typeof wsUrl59 === 'function') { var _ws81 = wsUrl59; wsUrl59 = function () { var u = _ws81.apply(this, arguments); return isMir() ? u.replace('role=rem', 'role=mir') : u; }; }
+  /* 두 번째 태블릿은 고객 화면처럼: 상담사 멘트 · 관찰 · 리모컨 막대 숨김 */
+  var _clean81 = clean67; clean67 = function () { return isMir() ? true : _clean81.apply(this, arguments); };
+  cv64 = function () { return clean67(); };
+  var _pt81 = pt58on; pt58on = function () { return isMir() ? (S.view === 'client' && innerWidth >= 700 && innerWidth <= 1100 && innerHeight > innerWidth) : _pt81.apply(this, arguments); };
+  var _apply81 = remApply58; remApply58 = function (msg) { if (isMir()) { REMAPPLY58 = true; } var r = _apply81.apply(this, arguments); if (isMir()) { S.cleanOff = false; render(); } return r; };
+  var _render82 = render;
+  render = function () { var r = _render82.apply(this, arguments); try { if (isMir()) { document.body.classList.add('tb58', 'mir81'); document.body.classList.remove('rm58'); pt58(); } else document.body.classList.remove('mir81'); } catch (e) { } return r; };
+  /* 첫 번째 태블릿이 끝나면(휴대폰이 끊어도) 두 번째 태블릿에도 알려 같이 끝냄 */
+  var _end81 = prEnd64; prEnd64 = function (msg) { if (PR58.role === 'tab') { try { prSend58({ t: 'bye' }); } catch (e) { } } return _end81.apply(this, arguments); };
+  /* 연결 창에 두 번째 태블릿 안내 */
+  var _pair81 = H.pair58;
+  H.pair58 = function () { var r = _pair81.apply(this, arguments); try { var c = document.querySelector('#ovl .pc64c'); if (c && !document.querySelector('#ovl .mir81c')) c.insertAdjacentHTML('afterend', '<div class="pc64c mir81c" style="background:#E6F1FB"><p>👫 부부가 각자 태블릿으로 같이 보려면: <b style="display:inline;font-size:1em;letter-spacing:0;font-family:inherit">두 번째 태블릿 위쪽 🖥 같이 보는 태블릿</b>을 누르고 위 번호를 넣어요</p></div>'); } catch (e) { } return r; };
+  H.mir81 = function () {
+    ov('<p class="k">👫 같이 보는 태블릿</p><h2 style="margin-top:4px">첫 번째 태블릿의 연결 번호를 넣어 주세요</h2><p class="v9p">첫 번째 태블릿에서 📱 휴대폰 연결(또는 ● 휴대폰 연결됨)을 누르면 6글자 번호가 보여요. 넣으면 이 태블릿도 같은 화면으로 바뀌어요.</p>' +
+      '<input id="mir81i" class="pc64in" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="7" placeholder="ABC-DEF" aria-label="연결 번호">' +
+      '<p id="mir81e" class="fine" style="margin-top:6px;color:#A32D2D"></p><div class="v9btns" style="margin-top:10px"><button type="button" class="btn p" data-a="mir81go">같이 보기 시작</button><button type="button" class="btn s2" data-a="close">닫기</button></div>');
+    setTimeout(function () { var i = document.getElementById('mir81i'); if (i) i.focus(); }, 50);
+  };
+  H.mir81go = function () {
+    var i = document.getElementById('mir81i'), c = ((i && i.value) || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (!/^[a-z0-9]{6}$/.test(c)) { var e = document.getElementById('mir81e'); if (e) e.textContent = '6글자를 모두 넣어 주세요 (예: ABC-DEF)'; return; }
+    location.href = location.pathname + '?c=' + Date.now().toString(36) + '#mir81=' + c;
+  };
+  H.mir81off = function () { try { sessionStorage.removeItem(MIRK); sessionStorage.setItem('dear.beta68.bye64', '같이 보기를 끝냈어요'); } catch (e) { } try { PR58.ch && PR58.ch.close(); } catch (e) { } PR58.ch = null; PR58.role = ''; PR58.room = ''; PR58.on = false; prSave58(); location.href = location.pathname + '#tablet'; location.reload(); };
+  ['mir81', 'mir81go', 'mir81off'].forEach(function (k) { LOCAL58[k] = 1; });
+  /* 위쪽 탭 줄: 같이 보는 태블릿 / 같이 보기 끝내기 */
+  function topMir() {
+    var nav = document.getElementById('views'); if (!nav) return;
+    var b = nav.querySelector('.mir81b');
+    if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'mir81b'; nav.appendChild(b); }
+    var mir = isMir(); b.setAttribute('data-a', mir ? 'mir81off' : 'mir81');
+    b.textContent = mir ? '👫 같이 보기 끝내기' : '🖥 같이 보는 태블릿';
+    b.style.display = (PR58.role === 'tab' || (PR58.role === 'rem' && !mir)) ? 'none' : '';
+    var p = nav.querySelector('.pair81'); if (p && mir) p.style.display = 'none';
+  }
+  var _render83 = render; render = function () { var r = _render83.apply(this, arguments); try { topMir(); } catch (e) { } return r; };
+  setInterval(function () { try { topMir(); } catch (e) { } }, 1500);
+  var st = document.createElement('style');
+  st.textContent = 'body.mir81 #rm58bar{display:none!important}body.mir81 .v64ob,body.mir81 .st64{display:none!important}.views .mir81b{background:#185FA5!important;color:#fff!important;font-weight:700}@media (max-width:699px){.views .mir81b{display:none!important}}';
+  document.head.appendChild(st);
+  try { topMir(); if (isMir()) render(); } catch (e) { }
+})();
+</script>
+
 </body>
 </html>
