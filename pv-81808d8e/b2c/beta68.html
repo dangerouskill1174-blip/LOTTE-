@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.17</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.18</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -10461,7 +10461,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
         if (row.nextElementSibling && row.nextElementSibling.classList.contains('sp92')) return;
         var sp = row.querySelector('span'), x = sp && lines.filter(function (y) { return y.n === sp.textContent.trim(); })[0];
         if (!x || !x.d) return;
-        var where = /^ac\d/.test(x.id) ? String(x.d).split(' · ')[0] : '';
+        var where = /^ac\d/.test(x.id) ? String(x.d).split(' · 냉방')[0] : ''; /* 설치 공간 안의 '거실1 · 2' 가운데점에서 자르지 않음 */
         if (where) sp.textContent = x.n + ' · ' + where;
         row.insertAdjacentHTML('afterend', '<details class="sp92"><summary>' + esc(where ? '에어컨 설치 공간 · 사양 보기' : x.n + ' 설치 사양 보기') + '</summary><p>' + esc(x.d) + '</p></details>');
       });
@@ -10490,13 +10490,15 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   function favT() { return W(function () { return S.c && S.c.fav ? unit(S.c.fav).l.type : ''; }) || ''; }
   /* 1 · 2. 같은 묶음 옵션은 교체 + 금액 변화 알림 */
   function man(n) { n = Math.round(Math.abs(n)); var m = Math.floor(n / 10000), r = n % 10000, rs = r === 0 ? '' : r % 1000 === 0 ? (r / 1000) + '천' : r.toLocaleString('ko-KR'); return m ? m.toLocaleString('ko-KR') + '만' + (rs ? ' ' + rs : '') + ' 원' : (rs ? rs : '0') + ' 원'; }
-  function ro(w) { var c = w.charCodeAt(w.length - 1); if (c < 0xAC00 || c > 0xD7A3) return '(으)로'; var f = (c - 0xAC00) % 28; return f === 0 || f === 8 ? '로' : '으로'; }
-  function eul(w) { var c = w.charCodeAt(w.length - 1); if (c < 0xAC00 || c > 0xD7A3) return '을(를)'; return (c - 0xAC00) % 28 ? '을' : '를'; }
+  function lastCh(w) { w = String(w).replace(/[\s)\]』」'"]+$/, ''); return w.charAt(w.length - 1); }
+  function fin(w) { var ch = lastCh(w), D = { '0': 21, '1': 8, '2': 0, '3': 16, '4': 0, '5': 0, '6': 1, '7': 8, '8': 8, '9': 0 }; if (D[ch] != null) return D[ch]; var c = ch.charCodeAt(0); if (c < 0xAC00 || c > 0xD7A3) return -1; return (c - 0xAC00) % 28; }
+  function ro(w) { var f = fin(w); return f < 0 ? '(으)로' : f === 0 || f === 8 ? '로' : '으로'; }
+  function eul(w) { var f = fin(w); return f < 0 ? '을(를)' : f ? '을' : '를'; }
   function norm(t, sel) { return W(function () { return OPT.lines(t, sel.slice()).lines.map(function (x) { return x.id; }); }) || sel.slice(); }
   var _o92 = H.v9opt;
   H.v9opt = function (v, el) {
     var t = el && el.dataset && el.dataset.t; if (!t || !optOK()) return _o92.apply(this, arguments);
-    var sel = optSel(t), items = OPT.items(t), byId = function (id) { var y = items.filter(function (z) { return z.id === id; })[0]; if (y) return y; var l = W(function () { return OPT.lines(t, [id]).lines[0]; }); return l ? { id: l.id, n: /^ac\d/.test(l.id) ? l.n + ' (' + String(l.d).split(' · ')[0] + ')' : l.n, g: /^ac\d/.test(l.id) ? 'ac' : '', price: l.p, d: l.d } : null; }, x = byId(v);
+    var sel = optSel(t), items = OPT.items(t), byId = function (id) { var y = items.filter(function (z) { return z.id === id; })[0]; if (y) return y; var l = W(function () { return OPT.lines(t, [id]).lines[0]; }); return l ? { id: l.id, n: /^ac\d/.test(l.id) ? l.n + ' · ' + String(l.d).split(' · 냉방')[0] + ' 설치' : l.n, g: /^ac\d/.test(l.id) ? 'ac' : '', price: l.p, d: l.d } : null; }, x = byId(v);
     var before = optSum(t), b0 = norm(t, sel), adding = sel.indexOf(v) < 0;
     /* 자동으로 정해지는 옵션(조명 1안/2안)은 규칙과 다른 안을 누르면 바꾸지 않고 이유를 알려 줌 */
     if (x && x.auto && adding) {
@@ -10533,10 +10535,15 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
       var ts = {}; app.querySelectorAll('[data-a=v9opt][data-v^="lt"]').forEach(function (b) { if (b.dataset.t) ts[b.dataset.t] = 1; });
       Object.keys(ts).forEach(function (t) {
         var sel = optSel(t), base = sel.filter(function (id) { return !/^lt\d$/.test(id); }), use = (norm(t, base.concat(['lt1'])).filter(function (id) { return /^lt\d$/.test(id); })[0]) || 'lt1', hide = use === 'lt1' ? 'lt2' : 'lt1';
-        var why = sel.indexOf('lv') >= 0 ? '거실 스타일업을 고르셔서 2안' : '거실 스타일업을 안 고르셔서 1안';
+        var on = norm(t, sel).indexOf(use) >= 0, an = use === 'lt2' ? '2안' : '1안';
+        var why = on ? an + ' 적용 완료' + (sel.indexOf('lv') >= 0 ? ' · 거실 스타일업에 맞춰 2안' : '') : '선택 시 ' + an + ' 적용' + (sel.indexOf('lv') >= 0 ? ' (거실 스타일업을 고르셔서 2안)' : ' (거실 스타일업을 고르면 2안)');
         app.querySelectorAll('[data-a=v9opt][data-t="' + t + '"][data-v="' + hide + '"]').forEach(function (b) { var w = b.closest('.x91') || b; w.classList.add('hide91'); w.style.display = 'none'; });
-        app.querySelectorAll('[data-a=v9opt][data-t="' + t + '"][data-v="' + use + '"]').forEach(function (b) { var host = b.closest('.x91') || b; if (host.querySelector('.lt96')) return; var tgt = host.querySelector('b') || host; tgt.insertAdjacentHTML('afterend', ' <span class="lt96">' + why + ' 자동 적용</span>'); });
+        app.querySelectorAll('[data-a=v9opt][data-t="' + t + '"][data-v="' + use + '"]').forEach(function (b) { var host = b.closest('.x91') || b; if (host.querySelector('.lt96')) return; var tgt = host.querySelector('b') || host; tgt.insertAdjacentHTML('afterend', ' <span class="lt96' + (on ? ' on' : '') + '">' + why + '</span>'); });
       });
+      /* 숨긴 조명 안은 개수에서 빼기 */
+      app.querySelectorAll('details > summary').forEach(function (sm) { var m = /다른 옵션 품목 (\d+)개/.exec(sm.textContent); if (!m) return; var n = Array.prototype.filter.call(sm.parentNode.querySelectorAll('[data-a=v9opt]'), function (b) { var w = b.closest('.x91') || b; return w.style.display !== 'none' && !w.classList.contains('hide91'); }).length; if (n && String(n) !== m[1]) sm.innerHTML = sm.innerHTML.replace(m[0], '다른 옵션 품목 ' + n + '개'); });
+      /* 금액과 '원'이 다른 줄로 갈라지지 않게 */
+      document.querySelectorAll('#app b, #app strong, #app em').forEach(function (e) { if (e.children.length === 0 && /^[−+\-]?[\d,.]+\s*(만\s*)?(천\s*)?원$/.test(e.textContent.trim())) e.style.whiteSpace = 'nowrap'; });
     });
     return r;
   };
@@ -10561,7 +10568,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   };
   var st = document.createElement('style');
   st.textContent = '.sp93t{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#FAC775;color:#412402;font-size:12px;font-weight:800;vertical-align:middle}' +
-    '.lt96{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#E6F1FB;color:#0C447C;font-size:12px;font-weight:800;vertical-align:middle}' +
+    '.lt96.on{background:#E1F5EE;color:#085041}.lt96{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:#E6F1FB;color:#0C447C;font-size:12px;font-weight:800;vertical-align:middle}' +
     '.sp93{margin-top:10px;padding:10px 12px;border-radius:12px;background:#FAEEDA;color:#412402;font-size:14px;line-height:1.55}';
   document.head.appendChild(st);
 })();
