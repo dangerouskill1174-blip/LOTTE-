@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.24</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.25</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -10075,7 +10075,30 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     var row = function (t, s, f, cls) { return '<div class="nr85' + (cls ? ' ' + cls : '') + '"><span><b>' + t + '</b><small>' + s + '</small></span><strong>' + R(f) + '</strong></div>'; };
     var tx = function (p) { return r1(p * taxRate(p, big).sum / 100); }, ins = function (p) { return r1(gIns(p)); };
     var own = function (p) { return r1(p - cap85(p) + tx(p) + ins(p)); };
-    return '<div class="need85"><h3>필요 예산 · 분양가 ' + esc(S.c.budget) + '일 때</h3>' +
+    /* v6.8.25: 보유 주택을 고르기 전에는 무주택으로 가정하지 않음 (공통 납부표만) · 금융위 2025.6.27 · 지방세법 제13조의2 */
+    var hs = S.c.own98 || '';
+    var OWN98 = [['', '아직 몰라요'], ['none', '무주택'], ['sell', '1주택 · 입주 전 팔 예정'], ['keep', '1주택 · 계속 보유'], ['multi', '2주택 이상']];
+    var chips98 = '<div class="own98"><p class="nh85">지금 집이 있으세요? <small>고르시면 대출 · 내 돈을 그 기준으로 계산해요</small></p><div class="v9chips sm">' +
+      OWN98.map(function (x) { return '<button type="button" data-a="own98" data-v="' + x[0] + '" class="' + (hs === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
+    var pay = '<div class="sec85"><p class="nh85">① 언제 얼마를 내나요</p>' +
+      row('계약 때 · 계약금 5%', '계약일 1차 1,000만 원 + 30일 안에 2차', function (p) { return p * 0.05; }) +
+      row('공사 중 · 중도금 60%', '6회 · 2027.10 ~ 2031.04', function (p) { return p * 0.6; }) +
+      row('입주 때 · 잔금 35%', '입주지정일(2032년 3월 예정)', function (p) { return p * 0.35; }) + '</div>';
+    if (!hs) return '<div class="need85"><h3>필요 예산 · 분양가 ' + esc(S.c.budget) + '일 때</h3>' + chips98 + '<div class="g85">' + pay +
+      '<div class="sec85"><p class="nh85">② 대출 · ③ 내 돈</p><p class="hint68" style="margin:6px 0 0">지금 집이 있는지에 따라 대출 가능 여부와 세금이 달라져요. 위에서 골라 주시면 그 기준으로 보여 드려요. 모르셔도 ① 납부 순서는 그대로예요.</p></div></div></div>';
+    if (hs === 'keep' || hs === 'multi') {
+      var cash = function (p) { return r1(p + (hs === 'keep' ? tx(p) : 0)); };
+      return '<div class="need85"><h3>필요 예산 · 분양가 ' + esc(S.c.budget) + '일 때</h3>' + chips98 + '<div class="g85">' + pay +
+        '<div class="sec85"><p class="nh85">② 대출은 (' + (hs === 'keep' ? '1주택 · 계속 보유' : '2주택 이상') + ')</p>' +
+        '<div class="nr85"><span><b>주택 구입 목적 주담대</b><small>수도권에서 ' + (hs === 'keep' ? '1주택자가 기존 집을 팔지 않고' : '2주택 이상 보유자가') + ' 집을 더 사면 금지(LTV 0%) · 금융위원회 2025.6.27 · 중도금 대출도 되는지는 은행에 꼭 확인</small></span><strong>0원 (금지)</strong></div>' +
+        '<div class="nr85"><span><b>기존 집을 6개월 안에 판다면</b><small>‘1주택 · 입주 전 팔 예정’으로 바꿔 보세요 · 무주택과 같은 한도가 적용돼요</small></span><strong></strong></div>' +
+        '</div><div class="sec85"><p class="nh85">③ 대출 없이 낼 때 필요한 내 돈 (대략)</p>' +
+        row('분양가 전부', '계약금 + 중도금 + 잔금 · 날짜는 ① 그대로', function (p) { return p; }) +
+        (hs === 'keep' ? row('취득세 등 (잔금 때)', '부천은 조정대상지역이 아니라 2주택이 돼도 일반 세율 1~3% · 지방세법 제13조의2' + (big ? ' · 농어촌특별세 포함' : ''), tx) + row('합계 · 대략', '분양가 + 취득세 (대출 없음 · 이자 없음)', cash, 'sum85')
+          : '<div class="nr85"><span><b>취득세</b><small>보유 주택 수에 따라 중과 세율(8% 또는 12%)이 적용될 수 있어요 · 지방세법 제13조의2 · 분양권도 주택 수에 들어가요 · 세무사 확인</small></span><strong>세무 확인</strong></div>' + row('합계 · 대략 (취득세 빼고)', '분양가 전부 · 대출 없음', cash, 'sum85')) +
+        '</div></div><p class="hint68">대출 규정은 금융위원회 2025.6.27 · 10.15 발표 기준이에요. 바뀔 수 있어 계약 전에 은행 · 세무사와 꼭 다시 확인해 주세요.</p></div>';
+    }
+    return '<div class="need85"><h3>필요 예산 · 분양가 ' + esc(S.c.budget) + '일 때</h3>' + chips98 +
       '<div class="g85"><div class="sec85"><p class="nh85">① 언제 얼마를 내나요</p>' +
       row('계약 때 · 계약금 5%', '계약일 1차 1,000만 원 + 30일 안에 2차', function (p) { return p * 0.05; }) +
       row('공사 중 · 중도금 60%', '6회 · 2027.10 ~ 2031.04', function (p) { return p * 0.6; }) +
@@ -10083,7 +10106,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
       '</div><div class="sec85"><p class="nh85">② 대출은 얼마까지 (최대 · 참고)</p>' +
       row('중도금 대출', '분양가의 60% · 시행위탁자 알선 · 이자 후불 · 입주 때 잔금 대출로 바뀌어요', function (p) { return p * 0.6; }) +
       row('입주 때 잔금 대출 한도', '수도권 주택 구입 주담대: 시가 15억 원 이하 6억 · 15~25억 4억 · 부천은 비규제(LTV 70%)', cap85) +
-      '</div><div class="sec85"><p class="nh85">③ 실제로 드는 내 돈 (대략 · 무주택 1주택 기준)</p>' +
+      '</div><div class="sec85"><p class="nh85">③ 실제로 드는 내 돈 (대략 · ' + (hs === 'sell' ? '1주택 · 입주 전 팔 예정' : '무주택') + ' 기준)</p>' + (hs === 'sell' ? '<p class="hint68" style="margin:0 0 6px">기존 집을 대출 실행일(중도금 대출은 새 집 소유권 이전 등기일)부터 6개월 안에 팔아 명의를 넘기는 조건이에요. 못 지키면 대출을 바로 갚아야 하고 3년간 주택 대출이 막혀요 (금융위원회 2025.6.27). 취득세는 기존 집을 기한 안에 팔면 1주택 세율이에요.</p>' : '') +
       row('계약 때', '계약금 5%', function (p) { return p * 0.05; }) +
       row('입주 때', '중도금 + 잔금(95%)에서 잔금 대출을 뺀 돈', function (p) { return p * 0.95 - cap85(p); }) +
       row('취득세 등 (잔금 때)', '취득세 3% + 지방교육세' + (big ? ' + 농어촌특별세(85㎡ 초과)' : ''), tx) +
@@ -10677,14 +10700,18 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   /* 열기 · 공간 넘기기 · 닫기 (휴대폰에서 누르면 태블릿에서 실행됨) */
   H.vr94 = function (v) {
     var c = cur94(); if (!c) { toast('이 타입은 공식 VR이 없어요 · 견본 5타입(84A · 84C · 84F · 113A · 121)만 있어요'); return; }
-    var k = v || c.k; S.vr94 = { t: c.t, k: k }; render();
+    var k = v || c.k;
+    /* v6.8.25: 공식 VR이 없는 공간은 다른 공간(거실)으로 대신 열지 않음 */
+    if (!node94(c.t, k)) { toast('이 공간은 공식 VR이 없어요 · 평면도로 같이 볼게요'); return; }
+    S.vr94 = { t: c.t, k: k, r: 0 }; render();
   };
-  H.vr94go = function (k) { if (!S.vr94) return; S.vr94 = { t: S.vr94.t, k: k }; render(); };
+  H.vr94go = function (k) { if (!S.vr94 || !node94(S.vr94.t, k)) return; S.vr94 = { t: S.vr94.t, k: k, r: 0 }; render(); };
+  H.vr94re = function () { if (!S.vr94) return; S.vr94 = { t: S.vr94.t, k: S.vr94.k, r: (S.vr94.r || 0) + 1 }; render(); };
   H.vr94x = function () { S.vr94 = null; render(); };
 
   function src94(o) {
     var s = site94(); if (!s) return '';
-    var n = node94(o.t, o.k) || node94(o.t, 'living');
+    var n = node94(o.t, o.k); if (!n) return '';
     return s.url + '?spaceInfo=' + encodeURIComponent(n);
   }
   function chips94(o) {
@@ -10696,9 +10723,9 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   function sync94() {
     var o = S.vr94, box = document.getElementById('vr94');
     /* 유니트 화면이 아니면 닫기 */
-    if (o && (!site94() || !has94(o.t) || !document.querySelector('#app .v9sheet'))) { S.vr94 = null; o = null; }
+    if (o && (!site94() || !has94(o.t) || !node94(o.t, o.k) || !document.querySelector('#app .v9sheet'))) { S.vr94 = null; o = null; }
     if (!o) { if (box) box.remove(); document.body.classList.remove('vr94on'); return; }
-    var phone = isPhone94(), miss = !node94(o.t, o.k);
+    var phone = isPhone94();
     var head = '<div class="vr94h"><button type="button" class="vr94back" data-a="vr94x">' + (phone ? '태블릿 VR 닫기' : '‹ 상담으로 돌아가기') + '</button>' +
       '<b>' + esc(o.t) + ' 견본 · ' + esc(nm94(o.k)) + ' · 360° VR</b></div>' +
       '<div class="vr94c">' + chips94(o) + '</div>';
@@ -10709,11 +10736,13 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
       box.innerHTML = '<p class="vr94p">태블릿에서 <b>' + esc(o.t) + ' ' + esc(nm94(o.k)) + '</b> VR을 보는 중이에요 · 공간을 누르면 태블릿이 넘어가요</p>' + head;
       return;
     }
-    var want = src94(o), fr = box.querySelector('iframe');
-    if (!fr || box.dataset.h !== head) {
-      var keep = fr && fr.dataset.src === want ? fr : null;
+    var want = src94(o), fr = box.querySelector('iframe'), rr = String(o.r || 0);
+    if (!fr || box.dataset.h !== head || box.dataset.r !== rr) {
+      var keep = fr && fr.dataset.src === want && box.dataset.r === rr ? fr : null;
+      box.dataset.r = rr;
       box.innerHTML = head + '<div class="vr94f"><p class="vr94w">공식 사이버 견본주택을 불러오는 중이에요…</p></div>' +
-        '<p class="vr94n">화면을 손가락으로 밀면 둘러볼 수 있어요 · 가전 · 소품 등 전시품은 분양에 포함되지 않아요 (VR 왼쪽 위 ‘전시품목 리스트’)' + (miss ? ' · 이 공간은 VR 메뉴에서 골라 주세요' : '') + ' · 자료: 롯데캐슬 공식 사이버 견본주택</p>';
+        '<div class="vr94ft"><p class="vr94n">화면을 손가락으로 밀면 둘러볼 수 있어요 · 가전 · 소품 등 전시품은 분양에 포함되지 않아요 (VR 왼쪽 위 ‘전시품목 리스트’) · 자료: 롯데캐슬 공식 사이버 견본주택</p>' +
+        '<span class="vr94fb"><button type="button" data-a="vr94re">VR이 안 보이면 · 다시 불러오기</button><button type="button" data-a="vr94x">평면도로 보기</button></span></div>';
       box.dataset.h = head;
       var f = box.querySelector('.vr94f');
       if (keep) f.appendChild(keep);
@@ -10726,7 +10755,8 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     var sh = document.querySelector('#app .v9sheet'); if (!sh || sh.querySelector('.vr94b')) return;
     var c = cur94(); if (!c) return;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'vr94b'; b.dataset.a = 'vr94'; b.dataset.v = c.k;
-    b.innerHTML = '<span aria-hidden="true">360°</span> ' + esc(nm94(c.k)) + ' VR로 보기' + (node94(c.t, c.k) ? '' : ' (거실부터)');
+    if (!node94(c.t, c.k)) { b.className = 'vr94b no'; b.disabled = true; b.removeAttribute('data-a'); b.innerHTML = '<span aria-hidden="true">360°</span> ' + esc(nm94(c.k)) + '은(는) 공식 VR이 없어요 · 평면도로 봐요'; }
+    else b.innerHTML = '<span aria-hidden="true">360°</span> ' + esc(nm94(c.k)) + ' VR로 보기';
     var h = sh.querySelector('.v9h'); if (h && h.nextSibling) sh.insertBefore(b, h.nextSibling); else sh.appendChild(b);
   }
 
@@ -10743,7 +10773,8 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     '.vr94back{min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#B89B68;color:#10283D;font:inherit;font-size:16px;font-weight:800;cursor:pointer}' +
     '.vr94c{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px}.vr94c button{flex:none;min-height:40px;padding:0 14px;border:1px solid #335069;border-radius:12px;background:transparent;color:#fff;font:inherit;font-size:14px;cursor:pointer}.vr94c button.on{background:#007F73;border-color:#007F73;font-weight:700}' +
     '.vr94f{position:relative;flex:1;min-height:0;background:#000}.vr94f iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vr94w{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;color:#C9D5DE;font-size:15px}' +
-    '.vr94n{margin:0;padding:8px 14px 10px;color:#C9D5DE;font-size:13px;line-height:1.5}' +
+    '.vr94ft{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 14px 10px}.vr94n{flex:1 1 360px;margin:0;color:#C9D5DE;font-size:13px;line-height:1.5}.vr94fb{display:flex;gap:8px}.vr94fb button{min-height:44px;padding:0 14px;border:1px solid #4A6378;border-radius:12px;background:transparent;color:#fff;font:inherit;font-size:14px;cursor:pointer}' +
+    '.vr94b.no{background:#EEF1F4;color:#5B6B78;cursor:default}.vr94b.no span{background:#D5DCE2;color:#5B6B78}' +
     '#vr94.ph94{position:fixed;left:0;right:0;bottom:0;z-index:9000;background:#0E2233;border-top:2px solid #B89B68;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0))}.ph94 .vr94p{margin:0;padding:0 14px 6px;color:#fff;font-size:14px;line-height:1.5}.ph94 .vr94h{padding:4px 14px 8px}.ph94 .vr94h b{font-size:14px}';
   document.head.appendChild(css);
 })();
@@ -10860,6 +10891,78 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
       })
       .catch(function () { P97.busy = false; box97(); toast('서버에 닿지 못했습니다 · 인터넷 연결을 확인하고 다시 눌러 주세요'); });
   };
+})();
+</script>
+
+<script>
+/* v6.8.25 · GPT 7.0 기획서 '먼저 수정' 항목
+   1) 모형도: 사진 방향을 직접 고르면 그대로 유지 (자동 추천은 처음 들어올 때 · ③ 고객님 동 · 전체 보기 때만)
+      - 고른 동이 그 사진에 표시되지 않으면 같은 자리에서 안내 + '○○ 쪽에서 105동 보기' · '105동 가격 보기'
+      - 사진을 바꿔도 고른 동 · 라인 · 층은 그대로
+   2) 상담석에서 모형도로 돌아오면 아까 고른 층 칸이 화면 가운데에 오게
+   3) 필요 예산: 보유 주택 고르기(own98) · 세금 안내 창도 같은 상태로 열기 */
+(function () {
+  if (typeof photoFor !== 'function') return;
+  var _pf98 = photoFor;
+  photoFor = function (dongs) {
+    var v = V(), PH = window.MODELV ? MODELV.PH : [];
+    if (v.mph && v.mphU) { var sel = PH.filter(function (p) { return p.id === v.mph; })[0]; if (sel) return sel; }
+    return _pf98(dongs);
+  };
+  var _ph98 = H.v9ph;
+  H.v9ph = function (v) { V().mphU = true; return _ph98.apply(this, arguments); };
+  H.v9dong = function (v) { var s = V(); s.mdong = s.mdong === v ? '' : v; s.mline = ''; s.mband = ''; if (!s.mphU) s.mph = ''; render(); };
+  var _m52 = H.m52;
+  if (_m52) H.m52 = function (v) {
+    var s = V();
+    if (v === 'ph') {
+      var PH = MODELV.PH, cur = photoFor(s.mdong ? [s.mdong] : []), k = PH.map(function (p) { return p.id; }).indexOf(cur ? cur.id : '');
+      s.mph = PH[(k + 1) % PH.length].id; s.mphU = true; render(); return;
+    }
+    if (v === 'me' || v === 'all') s.mphU = false;
+    return _m52.apply(this, arguments);
+  };
+  var _cl98 = H.v9close;
+  if (_cl98) H.v9close = function () { var s = V(), keep = s.mphU ? s.mph : ''; var r = _cl98.apply(this, arguments); if (keep) { s.mph = keep; render(); } return r; };
+
+  function dname(d) { return d + '동'; }
+  function note98() {
+    var box = document.querySelector('#app .m52ph'); if (!box) return;
+    var old = box.querySelector('.ph98'), v = V(), d = v.mdong;
+    var ph = d ? photoFor([d]) : null;
+    if (!d || !v.mphU || !ph || ph.D[d]) { if (old) old.remove(); return; }
+    var best = _pf98([d]); if (!best || !best.D[d]) best = null;
+    var key = d + '|' + ph.id; if (old && old.dataset.k === key) return; if (old) old.remove();
+    var n = document.createElement('div'); n.className = 'ph98'; n.dataset.k = key;
+    n.innerHTML = '<p><b>' + dname(d) + '</b>을 선택하셨어요. 이 사진(' + esc(ph.n) + ')에는 ' + dname(d) + ' 위치가 표시되지 않아요.</p><div class="ph98b">' +
+      (best ? '<button type="button" class="btn p" data-a="v9ph" data-v="' + best.id + '">' + esc(best.n) + ' ' + dname(d) + ' 보기</button>' : '') +
+      '<button type="button" class="btn s2" data-a="m52" data-v="pr">' + dname(d) + ' 가격 보기</button></div>';
+    box.insertBefore(n, box.firstChild);
+  }
+
+  /* 2) 모형도로 돌아올 때 고른 층 칸을 가운데로 */
+  var last98 = '';
+  function back98() {
+    var st = (S.c && S.c.v9 && V().st) || '';
+    if (st === 'model' && last98 && last98 !== 'model') {
+      var c = document.querySelector('#app .g33cell.on');
+      if (c) requestAnimationFrame(function () { try { c.scrollIntoView({ block: 'center', inline: 'center' }); } catch (e) { c.scrollIntoView(); } c.classList.add('back98'); setTimeout(function () { c.classList.remove('back98'); }, 1600); });
+    }
+    last98 = st;
+  }
+
+  /* 3) 보유 주택 */
+  H.own98 = function (v) { S.c.own98 = v; render(); };
+  if (H.taxov) { var _tx98 = H.taxov; H.taxov = function () { var o = S.c && S.c.own98; if (o) S.taxK = o === 'none' ? 'one' : o === 'multi' ? 'multi' : 'swap'; return _tx98.apply(this, arguments); }; }
+
+  var _r98 = render;
+  render = function () { var r = _r98.apply(this, arguments); try { note98(); back98(); } catch (e) { } return r; };
+
+  var css = document.createElement('style');
+  css.textContent = '.ph98{margin:0 0 10px;padding:12px 14px;border:1px solid #F0C36D;border-radius:14px;background:#FFF7E6}.ph98 p{margin:0 0 8px;font-size:15px;line-height:1.5}.ph98b{display:flex;gap:8px;flex-wrap:wrap}.ph98b .btn{min-height:44px}' +
+    '.g33cell.back98{outline:4px solid #B89B68;outline-offset:1px}' +
+    '.own98{margin:6px 0 12px}.own98 small{font-weight:400;color:#6B6B70;margin-left:6px}.own98 .v9chips button{min-height:44px}';
+  document.head.appendChild(css);
 })();
 </script>
 
