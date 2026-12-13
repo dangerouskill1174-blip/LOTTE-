@@ -435,5 +435,42 @@ SIGP.then(homeState).then(function (h) {
 addEventListener('scroll', function () { var h = $('#hd'); if (h) h.classList.toggle('solid', scrollY > 40 || !!ST.oldPack); }, { passive: true });
 start();
 </script>
+<script>
+/* 견적서에서 온 고객 맞이 (2026-12-13)
+   - 태블릿 결과지의 '김성태 팀장 홈페이지 관람' 버튼은 ?from=quote 로 들어옴
+   - 이름은 고객이 안내서나 여기서 직접 넣은 값만 (이 휴대폰 localStorage 'dear.kst.nm') · 링크 · 서버에는 이름이 없음
+   - 'dear.kst.q' (안내서가 저장한 오늘 견적)가 있으면 '내 견적 · 안내서 다시 보기' */
+(function () {
+  if (typeof MEDIA === 'object') { MEDIA.quote = '상담 견적서'; if (!MEDIA.sms) MEDIA.sms = '팀장 문자 안내'; }
+  function gs(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function ss(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) { } }
+  var F98 = ['quote', 'sms'], fromQ = (typeof Q === 'object' && Q.get && F98.indexOf(Q.get('from')) >= 0) || (typeof store === 'function' && F98.indexOf(store('h-from')) >= 0);
+  function bar() {
+    var n = gs('dear.kst.nm'), q = gs('dear.kst.q');
+    if (!n && !q && !fromQ) return '';
+    var h = '<div class="wb98">';
+    if (n) h += '<p><b>' + esc(n) + ' 고객님</b>, 홈페이지 관람을 환영해요</p>';
+    else h += '<p><b>고객님</b>, 홈페이지 관람을 환영해요</p><div class="wb98f"><input id="wb98n" maxlength="10" autocomplete="name" placeholder="어떻게 불러 드릴까요? (선택)" aria-label="부를 이름 (선택 · 이 휴대폰에만 저장)"><button type="button" data-wb="save">저장</button></div>';
+    h += q ? '<a class="wb98a" href="guide/">내 견적 · 내 집 마련 안내서 다시 보기 ›</a>' : '<a class="wb98a" href="guide/?new=1">내 집 마련 안내서 · 직접 견적 내 보기 ›</a>';
+    if (n) h += '<button type="button" class="wb98x" data-wb="clear">이름 지우기</button>';
+    return h + '</div>';
+  }
+  function put() {
+    var w = document.querySelector('#hero .in .wrap'); if (!w) return;
+    var old = w.querySelector('.wb98'); if (old) old.remove();
+    var h = bar(); if (!h) return;
+    var d = document.createElement('div'); d.innerHTML = h; w.insertBefore(d.firstChild, w.firstChild);
+  }
+  if (typeof render === 'function') { var _r = render; render = function () { var x = _r.apply(this, arguments); try { put(); } catch (e) { } return x; }; }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-wb]'); if (!b) return;
+    if (b.dataset.wb === 'save') { var i = document.getElementById('wb98n'), v = (i && i.value || '').replace(/[<>"'&]/g, '').trim().slice(0, 10); if (!v) { i && i.focus(); return; } ss('dear.kst.nm', v); put(); }
+    if (b.dataset.wb === 'clear') { ss('dear.kst.nm', ''); put(); }
+  });
+  var st = document.createElement('style');
+  st.textContent = '.wb98{margin:0 0 18px;padding:14px 16px;border-radius:14px;background:rgba(16,24,40,.55);border:1px solid rgba(203,174,122,.6);color:#fff;max-width:560px}.wb98 p{margin:0;font-size:18px}.wb98f{display:flex;gap:8px;margin-top:10px}.wb98f input{flex:1;min-height:46px;border-radius:10px;border:0;padding:0 12px;font:inherit;font-size:16px}.wb98f button,.wb98x{min-height:46px;padding:0 14px;border-radius:10px;border:1px solid #CBAE7A;background:#CBAE7A;color:#101828;font:inherit;font-weight:800;cursor:pointer}.wb98x{background:transparent;color:#CBAE7A;margin-top:10px;min-height:40px;font-weight:700}.wb98a{display:inline-flex;align-items:center;min-height:44px;margin-top:10px;color:#E9D7B0;font-weight:800;text-decoration:underline}';
+  document.head.appendChild(st);
+})();
+</script>
 </body>
 </html>

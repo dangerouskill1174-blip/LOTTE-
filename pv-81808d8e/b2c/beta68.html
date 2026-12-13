@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.26</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.28</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -9902,7 +9902,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     var ar = /^\d+$/.test(c.area) ? c.area : '';
     var fav = z.front, limit = BUD[c.budget], group = ar || (limit ? '' : '84');
     c.prio = limit || fav === 'price' ? ['예산'] : [];
-    var PRIO85 = { stn: '역 가까움', open: '공원 · 정원', comm: '커뮤니티 가까움', kid: '아이 키우기', south: '정남향' };
+    var PRIO85 = { stn: '역 가까움', open: '공원 · 정원', comm: '커뮤니티 가까움', kid: '아이 키우기', south: '남향', am: '오전 햇빛', pm: '오후 햇빛', quiet: '조용한 동' };
     if (PRIO85[fav]) c.prio.push(PRIO85[fav]);
     z._u47 = 0; z._band84 = '';
     var pool = all().filter(function (x) { return x.av === 'y' && tstateL(x.l) === 'open' && !seen.includes(x.key) && x.price > 0; });
@@ -10003,7 +10003,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
    1) 고객 질문 데이터: '(주)디어에게 보낼 보완 요청 복사'
    2) 새 고객 상담: 상담 방식을 고르기 전에 고객께 시간을 여쭤보도록 안내
    3) 현장 단계: 선착순 · 중기를 고르면 진행 정도 10%~80% (상담사만 보는 설정)
-   4) 상담석 조건: 평형(공급) · 전용 면적 범위 · '분양가' + 아래 '필요 예산' · 가장 중요한 조건 목록 다시(커뮤니티 · 아이 · 정남향) · 생활에서 중요한 것 3개까지
+   4) 상담석 조건: 평형(공급) · 전용 면적 범위 · '분양가' + 아래 '필요 예산' · 가장 중요한 조건 목록 다시(커뮤니티 · 아이 · 오전/오후 햇빛 · 조용한 동) · 생활에서 중요한 것 3개까지
    (후보 카드의 층 고르기 · '위치 보기 · 장단점'은 v6.8.4 카드에 들어 있음) ===== */
 (function () {
   var W = function (f) { try { return f(); } catch (e) { } };
@@ -10046,15 +10046,17 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   function fx(n, d) { var m = Math.pow(10, d); return (Math.round(n * m + 1e-6) / m).toFixed(d); }
   function rng(a, b, d, u) { return fx(a, d) === fx(b, d) ? fx(a, d) + u : fx(a, d) + '~' + fx(b, d) + u; }
   size68 = function (k) { var z = SZ85[k]; if (!z) return '<b>' + k + '㎡</b>'; return '<b>' + k + '㎡ 타입</b><small>공급 ' + rng(z.s0, z.s1, 1, '평') + ' · 전용 ' + rng(z.e0, z.e1, 2, '㎡') + '</small>'; };
-  prior68 = [['price', '낮은 분양가'], ['stn', '역 가까운 동'], ['open', '정원 · 공원 쪽'], ['comm', '커뮤니티 가까운 동'], ['kid', '아이 키우기 편한 동'], ['south', '정남향'], ['any', '정하지 않았어요']];
-  var FM85 = { stn: ['101', '107'], comm: ['103', '106', '107'], kid: ['103', '104', '106'] };
+  prior68 = [['price', '낮은 분양가'], ['stn', '역 가까운 동'], ['open', '정원 · 공원 쪽'], ['comm', '커뮤니티 가까운 동'], ['kid', '아이 키우기 편한 동'], ['am', '오전 햇빛 (남동향 · 4~6호)'], ['pm', '오후 햇빛 (남서향 · 1~3호)'], ['quiet', '조용한 동 (큰길에서 먼 쪽)'], ['any', '정하지 않았어요']];
+  var FM85 = { stn: ['101', '107'], comm: ['103', '106', '107'], kid: ['103', '104', '106'], quiet: ['103', '105'] };
   frontMatch68 = function (u, p) {
     if (FM85[p]) return FM85[p].indexOf(u.l.dong) >= 0;
     if (p === 'open') return ['garden', 'gdiag', 'park'].indexOf(u.l.front) >= 0;
-    if (p === 'south') return u.l.dir === '남';
+    if (p === 'south') return /남/.test(u.l.dir);
+    if (p === 'am') return u.l.dir === '남동' || u.l.dir === '남';
+    if (p === 'pm') return u.l.dir === '남서' || u.l.dir === '남';
     return true;
   };
-  var GAP85 = { stn: '역 쪽 동 아님', open: '정원·공원 쪽 아님', comm: '커뮤니티 가까운 동 아님', kid: '아이 키우기 편한 동 아님', south: '정남향 아님' };
+  var GAP85 = { stn: '역 쪽 동 아님', open: '정원·공원 쪽 아님', comm: '커뮤니티 가까운 동 아님', kid: '아이 키우기 편한 동 아님', south: '남향 아님', am: '남서향 (오후 햇빛)', pm: '남동향 (오전 햇빛)', quiet: '큰길 쪽 동' };
   diff68 = function (u) {
     var z = V(), c = S.c, ts = tps53(), out = [];
     if (ts.length && !ts.includes(u.l.type)) out.push('다른 타입');
@@ -10127,7 +10129,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     h = h.replace(/(<div class="field68"><h3>분양가<\/h3>[\s\S]*?<\/div><\/div>)/, function (m) { return m + '<p class="needp85">↓ 아래 <b>필요 예산</b>에서 대출 한도와 실제로 드는 돈을 볼 수 있어요</p>'; });
     var nd = need85(), fam = '<div class="block68"><div class="field68"><h3>함께 사실 분</h3>';
     if (h.indexOf(fam) >= 0) h = h.replace(fam, nd + fam); else h = h.replace('</section><div class="nextbar68">', nd + '</section><div class="nextbar68">');
-    h = h.replace(/(<div class="field68"><h3>가장 중요한 조건<\/h3>)/, '$1<p class="hint68">역: 101 · 107동 · 커뮤니티: 103동(컬쳐클럽) · 106동(어린이집 · 돌봄 · 에듀 · 시니어) · 107동 옆(스포츠클럽) · 아이: 103 · 104동(어린이공원) · 106동(돌봄)</p>');
+    h = h.replace(/(<div class="field68"><h3>가장 중요한 조건<\/h3>)/, '$1<p class="hint68">역: 101 · 107동 · 커뮤니티: 103동(컬쳐클럽) · 106동(어린이집 · 돌봄 · 에듀 · 시니어) · 107동 옆(스포츠클럽) · 아이: 103 · 104동(어린이공원) · 106동(돌봄) · 햇빛: 1~3호 남서향(오후) · 4~6호 남동향(오전) · 조용한 동: 103 · 105동(길주로에서 먼 쪽)</p>');
     return h;
   };
   var st = document.createElement('style');
@@ -10976,8 +10978,9 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
 (function () {
   if (typeof site52 !== 'function' || typeof price52 !== 'function' || typeof stModel !== 'function') return;
   var DS98 = ['101', '102', '103', '104', '105', '106', '107'];
-  var STN98 = ['101', '107'], COMM98 = ['103', '106', '107'], KID98 = ['103', '104', '106'];
-  var PR98 = [['price', '낮은 분양가'], ['south', '정남향'], ['open', '앞이 트인 곳 (정원 · 공원 쪽)'], ['stn', '역 가까운 동'], ['comm', '커뮤니티 가까운 동'], ['kid', '아이 키우기 편한 동']];
+  /* 동 특징은 분양 브리핑 자료(DONG) 기준: 101 역 1번 출구 · 107 상동역 쪽 · 스포츠클럽 / 106 어린이집 · 에듀클럽 / 103 · 104 어린이공원 옆 / 103 남측 조용한 동 · 105 길주로에서 먼 동 */
+  var STN98 = ['101', '107'], COMM98 = ['103', '106', '107'], KID98 = ['103', '104', '106'], QUIET98 = ['103', '105'], PARK98 = ['103', '104'], GYM98 = ['107'];
+  var PR98 = [['price', '낮은 분양가'], ['am', '오전 햇빛 (남동향)'], ['pm', '오후 햇빛 (남서향)'], ['open', '앞이 트인 곳 (정원 · 공원 쪽)'], ['stn', '역 가까운 동'], ['quiet', '조용한 동 (큰길에서 먼 쪽)'], ['park', '공원 산책 (어린이공원 옆)'], ['kid', '아이 키우기 편한 동'], ['gym', '수영장 · 운동 시설 가까운 동'], ['comm', '커뮤니티 가까운 동']];
   var FB98 = [[2, '6~9층'], [3, '10~19층'], [4, '20~25층'], [5, '27~39층'], [6, '40층 이상']];
   function on98() { try { return !isGY() && S.c && S.c.v9 && V().st === 'model'; } catch (e) { return false; } }
   function ts98() { try { return isGY() ? [] : mt60(); } catch (e) { return []; } }
@@ -11046,13 +11049,14 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     var ok = rs.filter(function (r) { return r.ok; }), pr = pr98();
     if (!ok.length) return [];
     var pmin = Math.min.apply(null, ok.map(function (r) { return r.p; })), pmax = Math.max.apply(null, ok.map(function (r) { return r.p; }));
-    var w = { price: 1, sun: 1, open: 1, stn: 0.05, comm: 0.05, kid: 0.05, south: 0 }; /* 고객이 고르지 않은 생활 조건은 거의 반영하지 않음 */
-    pr.forEach(function (k) { if (k === 'south') w.south += 2; else w[k] = (w[k] || 0) + 2; });
+    var w = { price: 1, sun: 1, open: 1, stn: 0.05, comm: 0.05, kid: 0.05, quiet: 0.05, park: 0.05, gym: 0.05, am: 0, pm: 0 }; /* 고객이 고르지 않은 생활 조건은 거의 반영하지 않음 */
+    pr.forEach(function (k) { w[k] = (w[k] || 0) + 2; });
     ok.forEach(function (r) {
       var l = r.l, f = {
         price: pmax > pmin ? (pmax - r.p) / (pmax - pmin) : 1,
-        sun: l.dir === '남' ? 1 : l.dir === '남동' ? 0.7 : 0.6, south: l.dir === '남' ? 1 : 0,
-        open: OPEN[l.front] ? 1 : 0, stn: STN98.indexOf(l.dong) >= 0 ? 1 : 0, comm: COMM98.indexOf(l.dong) >= 0 ? 1 : 0, kid: KID98.indexOf(l.dong) >= 0 ? 1 : 0
+        sun: l.dir === '남' ? 1 : l.dir === '남동' ? 0.7 : 0.6, am: (l.dir === '남동' || l.dir === '남') ? 1 : 0, pm: (l.dir === '남서' || l.dir === '남') ? 1 : 0,
+        open: OPEN[l.front] ? 1 : 0, stn: STN98.indexOf(l.dong) >= 0 ? 1 : 0, comm: COMM98.indexOf(l.dong) >= 0 ? 1 : 0, kid: KID98.indexOf(l.dong) >= 0 ? 1 : 0,
+        quiet: QUIET98.indexOf(l.dong) >= 0 ? 1 : 0, park: PARK98.indexOf(l.dong) >= 0 ? 1 : 0, gym: GYM98.indexOf(l.dong) >= 0 ? 1 : 0
       };
       r.f = f; r.s = Object.keys(w).reduce(function (s, k) { return s + w[k] * (f[k] || 0); }, 0);
     });
@@ -11068,11 +11072,11 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     else if (r.p < r.avg - 0.004) good.push(t + ' 평균보다 <b>' + dman(r.avg - r.p) + ' 낮아요</b>');
     else if (r.p === r.max && r.max > r.min) bad.push('가격은 ' + t + ' 중 가장 높은 편이에요 (가장 낮은 곳보다 ' + dman(r.p - r.min) + ')');
     else if (r.p > r.avg + 0.004) bad.push(t + ' 평균보다 ' + dman(r.p - r.avg) + ' 높아요');
-    good.push(l.dir === '남' ? '<b>정남향</b> · 하루 종일 고르게 해가 들어요' : l.dir === '남동' ? '<b>남동향</b> · 오전 햇빛이 좋아요' : '<b>남서향</b> · 오후 햇빛이 들어요');
+    good.push(l.dir === '남' ? '<b>남향</b> · 하루 종일 고르게 해가 들어요' : l.dir === '남동' ? '<b>남동향</b> · 아침 · 오전 햇빛이 잘 들어요' : '<b>남서향</b> · 오후 늦게까지 해가 들어요');
     if (OPEN[l.front]) good.push('창 앞이 <b>' + esc(FRONT[l.front]) + '</b>이라 앞이 트인 편이에요');
     else bad.push('창 앞은 ' + esc(FRONT[l.front] || '확인 필요') + '이에요 · 모형에서 같이 확인해요');
     good.push(esc(DONG[l.dong] || ''));
-    pr.forEach(function (k) { if (r.f && r.f[k === 'south' ? 'south' : k]) good.push('고르신 ‘' + nm(k) + '’에 맞아요'); });
+    pr.forEach(function (k) { if (r.f && r.f[k]) good.push('고르신 ‘' + nm(k) + '’에 맞아요'); });
     return { good: good, bad: bad };
   }
   function cmp98() {
@@ -11126,6 +11130,113 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     '.cm98t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}.cm98t th,.cm98t td{padding:9px 6px;border-bottom:1px solid #E8EDF1;text-align:left;vertical-align:top}.cm98t thead th{font-size:12.5px;color:#5B6B78;font-weight:700}.cm98t .n98{text-align:right;white-space:nowrap}.cm98t tr.top98 th,.cm98t tr.top98 td{background:#FFFBF2}.cm98t tr.no98 td{color:#9AA4AD}' +
     '.lk98{border:0;background:none;padding:0;min-height:44px;font:inherit;font-weight:800;color:#0B5E55;text-align:left;cursor:pointer}.lk98 i{font-style:normal;color:#7A5F30}' +
     '@media (max-width:640px){.rc98{grid-template-columns:1fr}.pr98h{flex-direction:column;align-items:flex-start}}';
+  document.head.appendChild(css);
+})();
+</script>
+
+<script>
+/* v6.8.27 · 고객 결과지(고객 휴대폰) → '우리 가족 내 집 마련 안내서' · '김성태 팀장 홈페이지 관람'
+   - 안내서: p/kst/guide/#q=1~타입~동~호~층구간~옵션.옵션~에어컨~비교한 집 (고른 집 · 옵션만 · 이름 · 연락처 없음)
+   - 홈페이지: p/kst/?from=quote (들어온 길 기록 · 고객 이름은 고객이 휴대폰에서 직접)
+   - 담당 상담사가 김성태 팀장일 때만 (안내서 · 홈페이지가 김성태 팀장용) · 상동(SD) 현장만 */
+(function () {
+  var HOME100 = { '김성태': '../../p/kst/' };
+  function agent100() { try { if (S.snapObj && S.snapObj.a) return S.snapObj.a[1] || ''; var u = (S.c && S.c.owner) || me(); return u ? u.name : ''; } catch (e) { return ''; } }
+  window.q100 = function () {
+    var c = S.c; if (!c || !c.fav) return '';
+    var u = unit(c.fav); if (!u || !u.l || !u.b) return '';
+    var t = u.l.type, v = c.v9 ? V() : null, sel = (v && v.op && v.op[t]) || [];
+    var ac = sel.filter(function (x) { return /^ac\d$/.test(x); })[0] || '', o = sel.filter(function (x) { return !/^ac\d$/.test(x); });
+    var oth = (c.cands || []).filter(function (k) { return k !== c.fav && !/^G\|/.test(k); }).slice(0, 3);
+    return ['1', t, u.l.dong, u.l.ho, u.b.i, o.join('.'), ac, oth.join(',')].join('~');
+  };
+  function card100() {
+    if (S.sid !== 'SD') return '';
+    var base = HOME100[agent100()]; if (!base) return '';
+    var q = q100();
+    return '<div class="card k100"><h3>집에서 가족과 다시 보기</h3>' +
+      (q ? '<a class="btn p w" href="' + base + 'guide/#q=' + encodeURIComponent(q) + '">우리 가족 내 집 마련 안내서 열기</a><p class="fine" style="margin:6px 0 12px">오늘 고른 집 · 옵션 · 금액이 들어 있어요. 다른 조건으로 직접 견적도 내 보실 수 있어요. 이름은 안내서에서 원하실 때만 넣으시면 돼요.</p>' : '') +
+      '<a class="btn s2 w" href="' + base + '?from=quote">' + esc(agent100()) + ' 팀장 홈페이지 관람</a></div>';
+  }
+  if (typeof vPhoneSD === 'function') {
+    var _p100 = vPhoneSD;
+    vPhoneSD = function () { var h = _p100.apply(this, arguments), add = card100(), i = h.indexOf('<div class="card agent">'); return add && i > 0 ? h.slice(0, i) + add + h.slice(i) : (add ? h + add : h); };
+  }
+  /* 결과지 링크로 처음 열릴 때는 이 덧붙임보다 먼저 그려져서 한 번 다시 그림 */
+  setTimeout(function () { try { if (S.view === 'phone' && S.sid === 'SD' && !document.querySelector('.k100') && card100()) render(); } catch (e) { } }, 0);
+  var css = document.createElement('style');
+  css.textContent = '.k100 .btn{min-height:52px;display:flex;align-items:center;justify-content:center;text-decoration:none}';
+  document.head.appendChild(css);
+})();
+</script>
+
+<script>
+/* v6.8.28 · 상담사 휴대폰(첫 화면 · 내 휴대폰)에서 '고객에게 보내기'
+   - 태블릿에서 견적까지 못 간 고객에게 홈페이지 · 안내서(직접 견적 먼저)를 문자로 보내거나 링크 복사
+   - 지금 상담 중인 고객이 고른 집이 있으면 '지금 견적 담은 안내서'도
+   - 링크에는 들어온 길(from=sms)만 · 이름 · 번호 없음 · 담당 상담사가 김성태 팀장일 때만(홈페이지 주인) · 고객 화면에서는 숨김 */
+(function () {
+  var HOME101 = { '김성태': '../../p/kst/' };
+  function nm101() { try { var u = me(); return u ? u.name : ''; } catch (e) { return ''; } }
+  function abs101(rel) { try { return new URL(rel, location.href).href; } catch (e) { return rel; } }
+  function links101() {
+    var base = HOME101[nm101()]; if (!base || S.sid !== 'SD') return null;
+    var q = ''; try { q = (S.c && window.q100) ? q100() : ''; } catch (e) { q = ''; }
+    return {
+      home: abs101(base + '?from=sms'),
+      guide: abs101(base + 'guide/?from=sms&new=1'),
+      quote: q ? abs101(base + 'guide/?from=sms#q=' + encodeURIComponent(q)) : ''
+    };
+  }
+  function msg101(L, withQuote) {
+    var u = me();
+    return '안녕하세요, 상동역 롯데캐슬 시그니처 ' + u.name + ' ' + (u.title || '') + '입니다.\n말씀드린 안내 자료 보내드려요.\n\n' +
+      '· 홈페이지 둘러보기\n' + L.home + '\n\n' +
+      (withQuote && L.quote ? '· 오늘 보신 집 견적 · 내 집 마련 안내서\n' + L.quote : '· 내 집 마련 안내서 (직접 견적 내 보기)\n' + L.guide) +
+      '\n\n천천히 보시고 궁금한 점은 편하게 연락 주세요.';
+  }
+  function card101() {
+    var L = links101(); if (!L) return '';
+    return '<div class="snd101"><div class="snd101h"><b>고객에게 보내기</b><small>견적까지 못 본 고객에게 홈페이지 · 내 집 마련 안내서를 보내요 · <b>받겠다고 한 고객에게만</b> 보내 주세요</small></div>' +
+      '<div class="snd101b">' +
+      '<button type="button" class="btn p" data-a="snd101" data-v="sms">💬 문자로 보내기 <small>홈페이지 + 안내서</small></button>' +
+      (L.quote ? '<button type="button" class="btn p" data-a="snd101" data-v="smsq">💬 지금 견적 담아 보내기 <small>오늘 고른 집 · 옵션 포함</small></button>' : '') +
+      '<button type="button" class="btn s2" data-a="snd101" data-v="home">홈페이지 링크 복사</button>' +
+      '<button type="button" class="btn s2" data-a="snd101" data-v="guide">안내서 링크 복사</button>' +
+      '<button type="button" class="btn s2" data-a="snd101" data-v="all">보낼 문구 전체 복사</button>' +
+      '</div></div>';
+  }
+  function copy101(t, done) {
+    function fb() { try { var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); ta.remove(); toast(ok ? done : '복사가 안 됐어요 · 길게 눌러 직접 복사해 주세요'); } catch (e) { toast('복사가 안 됐어요'); } }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { toast(done); }, fb); else fb(); } catch (e) { fb(); }
+  }
+  H.snd101 = function (v) {
+    var L = links101(); if (!L) return;
+    if (v === 'home') return copy101(L.home, '홈페이지 링크를 복사했어요 · 문자나 카톡에 붙여 넣으세요');
+    if (v === 'guide') return copy101(L.guide, '안내서 링크를 복사했어요 · 문자나 카톡에 붙여 넣으세요');
+    if (v === 'all') return copy101(msg101(L, false), '보낼 문구를 복사했어요');
+    if (v === 'sms' || v === 'smsq') { location.href = 'sms:?body=' + encodeURIComponent(msg101(L, v === 'smsq')); }
+  };
+  window.card101 = card101; window.links101 = links101;
+  function put101() {
+    var app = document.getElementById('app'); if (!app) return;
+    var h = card101(), old = app.querySelector('.snd101');
+    var spot = app.querySelector('.me95') || app.querySelector('.hero67');
+    if (!h || !spot) { if (old && !h) old.remove(); return; }
+    if (old) { if (old.dataset.h === h.length + nm101()) return; old.remove(); }
+    var d = document.createElement('div'); d.innerHTML = h; d.firstChild.dataset.h = h.length + nm101(); spot.after(d.firstChild);
+  }
+  if (typeof vStaff === 'function') {
+    var _s101 = vStaff;
+    vStaff = function () { var h = _s101.apply(this, arguments), add = card101(); if (!add) return h; var i = h.indexOf('<div class="card'); return i >= 0 ? h.slice(0, i) + add + h.slice(i) : add + h; };
+  }
+  var _r101 = render;
+  render = function () { var r = _r101.apply(this, arguments); try { put101(); } catch (e) { } setTimeout(function () { try { put101(); } catch (e) { } }, 80); return r; };
+  var mo101 = new MutationObserver(function () { try { var app = document.getElementById('app'); if (app && app.querySelector('.hero67') && !app.querySelector('.snd101')) put101(); } catch (e) { } });
+  (function st() { var app = document.getElementById('app'); if (app) mo101.observe(app, { childList: true, subtree: true }); else setTimeout(st, 200); })();
+  setTimeout(function () { try { put101(); } catch (e) { } }, 0);
+  var css = document.createElement('style');
+  css.textContent = '.snd101{background:#EEF3FB;border:1px solid #BFD0EC;border-radius:14px;padding:12px 14px;margin:12px 0}.snd101h small{display:block;color:#5A5F6B;margin-top:2px;line-height:1.45}.snd101b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.snd101b .btn{min-height:48px;line-height:1.25}.snd101b .btn small{display:block;font-weight:400;opacity:.85;font-size:12px}.snd101b .btn.p{grid-column:1/-1}@media(max-width:420px){.snd101b{grid-template-columns:1fr}}body.client67 .snd101,body.phone67 #app .snd101{display:none!important}';
   document.head.appendChild(css);
 })();
 </script>
