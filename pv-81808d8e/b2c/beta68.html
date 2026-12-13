@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.21</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.22</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -10745,6 +10745,37 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     '.vr94f{position:relative;flex:1;min-height:0;background:#000}.vr94f iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vr94w{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;color:#C9D5DE;font-size:15px}' +
     '.vr94n{margin:0;padding:8px 14px 10px;color:#C9D5DE;font-size:13px;line-height:1.5}' +
     '#vr94.ph94{position:fixed;left:0;right:0;bottom:0;z-index:9000;background:#0E2233;border-top:2px solid #B89B68;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0))}.ph94 .vr94p{margin:0;padding:0 14px 6px;color:#fff;font-size:14px;line-height:1.5}.ph94 .vr94h{padding:4px 14px 8px}.ph94 .vr94h b{font-size:14px}';
+  document.head.appendChild(css);
+})();
+</script>
+
+<script>
+/* v6.8.22 · 담당 상담사 등록칸 다시 보이기
+   v6.8 첫 화면 정리 때 '내 이름 · 연락처' 줄이 빠져서 등록할 곳이 없었음 → 첫 화면 '상담을 시작할까요?' 바로 아래에 다시 둠
+   (이 태블릿에만 저장 · 고객 결과지 '담당 상담사'와 맞이 인사에 나감 · 고객 화면에서는 숨김) */
+(function () {
+  function line95() {
+    if (typeof ME51 === 'undefined') return '';
+    return ME51
+      ? '<div class="me95 ok"><span>담당 상담사 · <b>' + esc(ME51.title + ' ' + ME51.name) + '</b> ' + esc(ME51.tel) + '<br><small>고객 결과지와 맞이 인사에 이 이름이 나가요 · 이 태블릿에만 저장</small></span><button type="button" class="btn s2" data-a="me51">바꾸기</button></div>'
+      : '<div class="me95"><span><b>담당 상담사 등록</b><br><small>결과지에 나갈 내 이름 · 연락처를 넣어 주세요 · 지금은 시연 이름(' + esc(who(ORIG51[S.sid] || ORIG51.SD)) + ')이 나가요</small></span><button type="button" class="btn p" data-a="me51">등록하기</button></div>';
+  }
+  function put95() {
+    var app = document.getElementById('app'); if (!app) return;
+    var hero = app.querySelector('.hero67'); if (!hero) return;
+    var old = app.querySelector('.me95'); if (old) { if (old.dataset.h === (ME51 ? ME51.name + ME51.tel + ME51.title : '')) return; old.remove(); }
+    var h = line95(); if (!h) return;
+    var d = document.createElement('div'); d.innerHTML = h; d.firstChild.dataset.h = ME51 ? ME51.name + ME51.tel + ME51.title : ''; hero.after(d.firstChild);
+  }
+  var _r95 = render;
+  render = function () { var r = _r95.apply(this, arguments); try { put95(); } catch (e) { } setTimeout(function () { try { if (!document.querySelector('#app .me95')) put95(); } catch (e) { } }, 60); return r; };
+  /* 첫 화면 정리가 조금 늦게 붙는 경우도 있어서 #app 변화도 지켜봄 */
+  var mo95 = new MutationObserver(function () { try { var app = document.getElementById('app'); if (app && app.querySelector('.hero67') && !app.querySelector('.me95')) put95(); } catch (e) { } });
+  (function st() { var app = document.getElementById('app'); if (app) mo95.observe(app, { childList: true, subtree: true }); else setTimeout(st, 200); })();
+  /* 처음 열 때 이미 그려진 첫 화면에도 */
+  setTimeout(function () { try { put95(); } catch (e) { } }, 0);
+  var css = document.createElement('style');
+  css.textContent = '.me95{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#FFF4E0;border:1px solid #F0C36D;border-radius:14px;padding:12px 14px;margin:12px 0}.me95.ok{background:#EEF6F1;border-color:#B9DCC6}.me95 span{min-width:0;flex:1 1 220px}.me95 small{color:#6B6B70}.me95 .btn{min-height:48px}body.client67 .me95,body.phone67 .me95{display:none!important}';
   document.head.appendChild(css);
 })();
 </script>
