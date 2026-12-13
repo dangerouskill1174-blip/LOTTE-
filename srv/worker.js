@@ -4,6 +4,8 @@
 // 3) /log  : 질문 데이터 쌓기 (이름 · 번호 없음 · 현장별 · 400일 보관)  /stats : 팀 열쇠가 있는 기기만 읽기
 // 5) /desk : 같은 상담사의 두 번째 태블릿이 '같이 보기' 번호를 자동으로 받기 (상담사 지문(해시) → 연결 방 번호만 · 12시간 지나면 무효)
 // 6) /home : 상담사 개인 홈페이지의 '지금 공개 현장' (읽기는 누구나 · 바꾸기는 팀 열쇠가 있는 태블릿만 · 날짜 예약 · 이전 현장은 정한 날수 동안 '이전 현장' 띠)
+// 7) /lead : 고객 등록(결과지 QR) — 고객이 이름 · 휴대폰 · [필수] 동의를 직접 넣었을 때만 · 6개월 뒤 자동 삭제 · 팀 열쇠가 있는 태블릿만 읽기 · 지우기
+//    알림 메일은 Cloudflare 비밀 변수 LEAD_HOOK(구글 Apps Script 주소) · LEAD_HOOK_KEY 를 넣었을 때만 보냄 (메일 주소는 이 코드에 없음)
 // 4) /archive : '완전 초기화' 전에 상담 내용 · 질문 기록을 보관 (이름 · 연락처 · 메모 없이 · 팀 열쇠가 있는 기기만 쓰고 읽기 · 지우지 않음)
 //    팀 열쇠 자체는 이 코드에 없음 — 열쇠의 지문(SHA-256)만 아래 TEAM_HASHES 에 둠 (지문으로는 열쇠를 알 수 없음)
 import { DurableObject } from 'cloudflare:workers';
@@ -12,6 +14,7 @@ const ORIGINS = ['https://dangerouskill1174-blip.github.io', 'http://localhost:8
 const MODEL = 'claude-haiku-5-5';
 const TEAM_HASHES = ['f8041949f8af093c78e9cf31647300262315dd61939ed25480a6c081cc330008'];  // 2026-12-11 팀장님 태블릿  // 팀장님 기기에서 만든 '확인 코드'(열쇠 지문)를 여기에 넣음
 const KEEP_DAYS = 400;
+const LEAD_DAYS = 183;  // 등록 고객 보관 6개월
 
 function clean(x, n) { return String(x == null ? '' : x).replace(/[\u0000-\u001f]/g, ' ').replace(/(\d[\d\s-]{6,}\d)/g, '[숫자 가림]').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[메일 가림]').trim().slice(0, n || 120); }
 function scrub(x, d) { /* 보관용: 전화번호 · 긴 숫자 · 메일만 가림 (날짜 · 동호 키는 그대로) */
@@ -32,6 +35,8 @@ export class Stats extends DurableObject {
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS desk (site TEXT, who TEXT, room TEXT, ts INTEGER, PRIMARY KEY (site, who))');
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS home (c TEXT PRIMARY KEY, site TEXT, prev TEXT, prev_until INTEGER, next TEXT, next_at INTEGER, ts INTEGER)');
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS arch (ts INTEGER, site TEXT, dev TEXT, kind TEXT, batch TEXT, body TEXT)');
+    ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS lead (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER, site TEXT, ag TEXT, n TEXT, t TEXT, q TEXT, cv TEXT, ad TEXT, src TEXT, exp INTEGER)');
+    this.lhits = new Map();
   }
   async fetch(req) {
     const u = new URL(req.url);
@@ -87,6 +92,33 @@ export class Stats extends DurableObject {
       const r = read(u.searchParams.get('c') || '');
       if (r && r.next && r.next_at && r.next_at <= now) { if (r.site && r.site !== r.next) { r.prev = r.site; r.prev_until = r.next_at + 30 * 864e5; } r.site = r.next; r.next = ''; r.next_at = 0; save(r); }
       return Response.json(pub(r));
+    }
+    if (u.pathname === '/lead' || u.pathname === '/lead/del') {
+      const now = Date.now();
+      this.ctx.storage.sql.exec('DELETE FROM lead WHERE exp < ?', now);
+      if (u.pathname === '/lead/del') {
+        let b; try { b = JSON.parse(await req.text()); } catch (e) { return new Response('body', { status: 400 }); }
+        const id = Math.floor(+b.id || 0); if (!id) return new Response('bad', { status: 400 });
+        this.ctx.storage.sql.exec('DELETE FROM lead WHERE id = ?', id); return Response.json({ ok: 1 });
+      }
+      if (req.method === 'POST') {
+        const ip = req.headers.get('cf-connecting-ip') || 'x', h = this.lhits.get(ip) || { n: 0, t: now };
+        if (now - h.t > 600000) { h.n = 0; h.t = now; } h.n++; this.lhits.set(ip, h);
+        if (h.n > 5) return Response.json({ error: 'many' }, { status: 429 });
+        const day = this.ctx.storage.sql.exec('SELECT count(*) AS c FROM lead WHERE ts > ?', now - 864e5).one().c;
+        if (day > 300) return Response.json({ error: 'many' }, { status: 429 });
+        let b; try { b = JSON.parse(await req.text()); } catch (e) { return new Response('body', { status: 400 }); }
+        const site = /^[a-z0-9]{2,8}$/.test(b.site || '') ? b.site : '', t = String(b.t || '').replace(/\D/g, ''), n = String(b.n || '').replace(/[\u0000-\u001f<>"'&]/g, '').trim().slice(0, 20);
+        if (!site || !/^01\d{8,9}$/.test(t) || n.length < 1 || b.ok !== true) return Response.json({ error: 'bad' }, { status: 400 });
+        const ad = Array.isArray(b.ad) ? b.ad.filter(x => ['sms', 'call', 'kakao'].includes(x)).join(',') : '';
+        const row = { ts: now, site, ag: String(b.ag || '').replace(/[\u0000-\u001f<>]/g, '').slice(0, 20), n, t, q: String(b.q || '').replace(/[\u0000-\u001f<>]/g, ' ').slice(0, 300), cv: String(b.cv || '').slice(0, 30), ad, src: /^[a-z]{1,8}$/.test(b.src || '') ? b.src : '', exp: now + LEAD_DAYS * 864e5 };
+        this.ctx.storage.sql.exec('INSERT INTO lead (ts, site, ag, n, t, q, cv, ad, src, exp) VALUES (?,?,?,?,?,?,?,?,?,?)', row.ts, row.site, row.ag, row.n, row.t, row.q, row.cv, row.ad, row.src, row.exp);
+        row.id = this.ctx.storage.sql.exec('SELECT last_insert_rowid() AS i').one().i;
+        return Response.json({ ok: 1, row });
+      }
+      const site = u.searchParams.get('site') || 'sd';
+      const rows = this.ctx.storage.sql.exec('SELECT id, ts, ag, n, t, q, cv, ad, src, exp FROM lead WHERE site = ? ORDER BY ts DESC LIMIT 300', site).toArray();
+      return Response.json({ site, rows });
     }
     if (u.pathname === '/archive') {
       if (req.method === 'POST') {
@@ -160,8 +192,29 @@ async function ask(req, env, h) {
 }
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const u = new URL(req.url), origin = req.headers.get('origin') || '';
+    if (u.pathname === '/lead' || u.pathname === '/lead/del') {
+      const h = Object.assign(cors(origin), { 'cache-control': 'no-store' });
+      if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
+      if (!ORIGINS.includes(origin)) return json({ error: 'origin' }, 403, h);
+      const st = env.STATS.get(env.STATS.idFromName('all'));
+      const isAdd = u.pathname === '/lead' && req.method === 'POST';
+      if (!isAdd) {
+        const key = req.headers.get('x-team-key') || '';
+        const hs = TEAM_HASHES.concat(String(env.TEAM_HASHES_EXTRA || '').split(',').map(x => x.trim()).filter(Boolean));
+        if (!key || !hs.includes(await sha256(key))) return json({ error: 'key' }, 401, h);
+      }
+      const r = req.method === 'POST' ? await st.fetch(new Request('https://do' + u.pathname, { method: 'POST', body: (await req.text()).slice(0, 4000), headers: { 'cf-connecting-ip': req.headers.get('cf-connecting-ip') || '' } })) : await st.fetch(new Request('https://do/lead' + u.search));
+      const txt = await r.text();
+      let mail = 'off';
+      if (isAdd && r.status === 200 && env.LEAD_HOOK) {
+        mail = 'sent';
+        try { const row = JSON.parse(txt).row; const p = fetch(env.LEAD_HOOK, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: env.LEAD_HOOK_KEY || '', row }) }).catch(() => { }); if (ctx && ctx.waitUntil) ctx.waitUntil(p); } catch (e) { mail = 'fail'; }
+      }
+      let out = txt; if (isAdd && r.status === 200) { try { const o = JSON.parse(txt); out = JSON.stringify({ ok: 1, id: o.row.id, mail }); } catch (e) { } }
+      return new Response(out, { status: r.status, headers: Object.assign({ 'content-type': 'application/json; charset=utf-8' }, h) });
+    }
     if (u.pathname === '/pair') {
       if (req.headers.get('upgrade') !== 'websocket') return new Response('websocket only', { status: 426 });
       if (!ORIGINS.includes(origin)) return new Response('origin', { status: 403 });

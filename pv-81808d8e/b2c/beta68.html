@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.28</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.29</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -11155,7 +11155,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     var base = HOME100[agent100()]; if (!base) return '';
     var q = q100();
     return '<div class="card k100"><h3>집에서 가족과 다시 보기</h3>' +
-      (q ? '<a class="btn p w" href="' + base + 'guide/#q=' + encodeURIComponent(q) + '">우리 가족 내 집 마련 안내서 열기</a><p class="fine" style="margin:6px 0 12px">오늘 고른 집 · 옵션 · 금액이 들어 있어요. 다른 조건으로 직접 견적도 내 보실 수 있어요. 이름은 안내서에서 원하실 때만 넣으시면 돼요.</p>' : '') +
+      (q ? '<a class="btn p w" href="' + base + 'guide/#q=' + encodeURIComponent(q) + '">우리 가족 내 집 마련 안내서 열기</a><p class="fine" style="margin:6px 0 12px">오늘 함께 본 집 · 옵션 · 금액이 들어 있어요. 다른 조건으로 직접 견적도 내 보실 수 있어요. 이름은 안내서에서 원하실 때만 넣으시면 돼요.</p>' : '') +
       '<a class="btn s2 w" href="' + base + '?from=quote">' + esc(agent100()) + ' 팀장 홈페이지 관람</a></div>';
   }
   if (typeof vPhoneSD === 'function') {
@@ -11237,6 +11237,148 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   setTimeout(function () { try { put101(); } catch (e) { } }, 0);
   var css = document.createElement('style');
   css.textContent = '.snd101{background:#EEF3FB;border:1px solid #BFD0EC;border-radius:14px;padding:12px 14px;margin:12px 0}.snd101h small{display:block;color:#5A5F6B;margin-top:2px;line-height:1.45}.snd101b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.snd101b .btn{min-height:48px;line-height:1.25}.snd101b .btn small{display:block;font-weight:400;opacity:.85;font-size:12px}.snd101b .btn.p{grid-column:1/-1}@media(max-width:420px){.snd101b{grid-template-columns:1fr}}body.client67 .snd101,body.phone67 #app .snd101{display:none!important}';
+  document.head.appendChild(css);
+})();
+</script>
+
+<script>
+/* v6.8.29 · 고객 등록 (결과지 QR) → 서버 /lead → 담당자 메일 알림 → 태블릿 '등록 고객'
+   - 결과지 링크(QR)로 처음 열면 '등록 화면'을 먼저 · 이름 · 휴대폰 · [필수] 수집 · 이용 동의 · [선택] 광고 수신(꺼진 채 시작)
+   - '등록 없이 보기'로 언제든 결과지를 볼 수 있음 (동의하지 않아도 서비스 거부 안 함 · 개인정보보호법 제16조 제3항)
+   - 한 번 등록한 휴대폰은 다시 묻지 않음 (이 휴대폰에만 표시 · 이름 · 번호는 저장하지 않음)
+   - 태블릿 · 상담사 휴대폰: 팀 열쇠가 있는 기기만 '등록 고객' 목록 (서버에서 6개월 뒤 자동 삭제 · 고객 요청 시 지우기) */
+(function () {
+  var CV102 = 'v6.8.29 · 2026-12-13';
+  var LS = { ok: 'dear.beta68.lead.ok' };
+  function gs(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function ss(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) { } }
+  function won(x) { var m = Math.round(x * 1e4), e = Math.floor(m / 1e4), r = m % 1e4; return (e ? e + '억' : '') + (r ? (e ? ' ' : '') + r.toLocaleString('ko-KR') + '만' : '') + ' 원'; }
+  S.lg = S.lg || { n: '', t: '', req: false, ad: false, sms: false, call: false, err: '', busy: false, skip: false, done: null };
+  function jo(w, a, b) { var c = String(w).charCodeAt(String(w).length - 1); return (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28) ? a : b; }
+  function who() { var a = agent(); return (a.name + ' ' + a.title).trim(); }
+  function agent() { var a = S.snapAgent || me(); return { title: a.title || '', name: a.name || '' }; }
+  function favLab() { try { var u = unit(S.c.fav); return u.label + (u.price ? ' · ' + won(u.price) : ''); } catch (e) { return ''; } }
+  function gated() { return S.view === 'phone' && S.sid === 'SD' && !!S.snapHash && !!SRV59 && !gs(LS.ok) && !S.lg.skip && !S.lg.done; }
+  window.gated102 = gated;
+  function notice() {
+    var a = agent();
+    return '<details class="lg102n"><summary>개인정보 수집 · 이용 안내 (눌러서 읽기)</summary><ul>' +
+      '<li><b>받는 사람:</b> 담당 상담사 ' + esc(who()) + '</li>' +
+      '<li><b>목적:</b> 상담 결과 보관 · 요청하신 확인 회신 · 상담 연락</li>' +
+      '<li><b>항목:</b> 성함, 휴대폰 번호, 결과지의 관심 집(동 · 타입 · 층 · 금액), 등록 시각</li>' +
+      '<li><b>보유 기간:</b> 등록일부터 6개월 · 지나면 자동 삭제 · 담당자에게 말씀하시면 바로 지웁니다</li>' +
+      '<li><b>보관 · 알림:</b> 디어 상담 서버(Cloudflare)에 보관하고 담당자 메일(Google Gmail)로 알려요 · 두 회사 서버는 해외에 있을 수 있어요 · 다른 곳에 제공하지 않아요</li>' +
+      '<li><b>동의하지 않으셔도 됩니다.</b> 아래 ‘등록 없이 보기’로 결과지를 그대로 보실 수 있어요 · 다만 담당자 회신 · 보관은 안 돼요</li></ul></details>';
+  }
+  function gateHtml() {
+    var g = S.lg, a = agent(), ok = g.n.trim().length >= 1 && /^01\d{8,9}$/.test(g.t.replace(/\D/g, '')) && g.req;
+    return '<div class="card lg102"><p class="lg102k">' + esc(who()) + jo(who(), '이', '가') + ' 보낸 상담 결과지</p>' +
+      '<h2>결과지를 받아 보관할까요?</h2>' +
+      '<p class="fine">성함과 휴대폰을 남겨 주시면 오늘 결과지를 보관하고, 남은 호수 확인처럼 필요한 연락을 드려요.</p>' +
+      (favLab() ? '<div class="lg102f"><span>오늘 함께 본 집</span><b>' + esc(favLab()) + '</b></div>' : '') +
+      '<label class="ci61l">성함 (호칭도 괜찮아요)<input class="inp" id="lg102n" maxlength="20" autocomplete="name" placeholder="예: 김민지" value="' + esc(g.n) + '"></label>' +
+      '<label class="ci61l">휴대폰 번호<input class="inp" id="lg102t" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" value="' + esc(g.t) + '"></label>' +
+      '<label class="ck ' + (g.req ? 'on' : '') + '"><input type="checkbox" data-a="lg102ck" data-v="req"' + (g.req ? ' checked' : '') + '><span><b>[필수]</b> 개인정보 수집 · 이용 동의</span></label>' + notice() +
+      '<label class="ck ' + (g.ad ? 'on' : '') + '"><input type="checkbox" data-a="lg102ck" data-v="ad"' + (g.ad ? ' checked' : '') + '><span><b>[선택]</b> 분양 소식 · 광고성 정보 받기 <span class="fine">(안 하셔도 돼요)</span></span></label>' +
+      (g.ad ? '<div class="row" style="margin:4px 0 0 36px">' + [['sms', '문자'], ['call', '전화']].map(function (m) { return '<label class="ck" style="margin:0;padding:8px 12px"><input type="checkbox" data-a="lg102ck" data-v="' + m[0] + '"' + (g[m[0]] ? ' checked' : '') + '> ' + m[1] + '</label>'; }).join('') + '</div>' : '') +
+      (g.err ? '<p class="ci61e">' + esc(g.err) + '</p>' : '') +
+      '<button class="btn p big lg102b" data-a="lg102go"' + (g.busy ? ' disabled' : '') + '>' + (g.busy ? '등록하는 중…' : ok ? '등록하고 결과지 보기' : '성함 · 번호 · [필수] 동의 후 등록돼요') + '</button>' +
+      '<button class="lg102s" data-a="lg102skip">등록 없이 결과지 보기 ›</button></div>';
+  }
+  function doneHtml() {
+    var d = S.lg.done; if (!d) return '';
+    return '<div class="card lg102ok"><b>✓ ' + esc(d.n) + ' 고객님, 등록됐어요.</b><br><span class="fine">' + esc(who()) + '에게 ' + (d.mail === 'sent' ? '바로 알림이 갔어요' : '등록이 전달됐어요') + ' · 6개월 보관 · 삭제를 원하시면 담당자에게 말씀해 주세요</span></div>';
+  }
+  if (typeof vPhoneSD === 'function') {
+    var _p102 = vPhoneSD;
+    vPhoneSD = function () {
+      if (gated()) return gateHtml();
+      var h = _p102.apply(this, arguments), d = doneHtml();
+      return d ? d + h : h;
+    };
+  }
+  document.addEventListener('input', function (e) {
+    var t = e.target; if (!t || !t.id) return;
+    if (t.id === 'lg102n') S.lg.n = t.value; if (t.id === 'lg102t') S.lg.t = t.value;
+    if (t.id === 'lg102n' || t.id === 'lg102t') { var b = document.querySelector('.lg102b'), g = S.lg, ok = g.n.trim().length >= 1 && /^01\d{8,9}$/.test(g.t.replace(/\D/g, '')) && g.req; if (b && !g.busy) b.textContent = ok ? '등록하고 결과지 보기' : '성함 · 번호 · [필수] 동의 후 등록돼요'; }
+  }, true);
+  H.lg102ck = function (v, el) { S.lg[v] = !!(el && el.checked); if (v === 'ad' && !S.lg.ad) { S.lg.sms = S.lg.call = false; } S.lg.err = ''; render(); };
+  H.lg102skip = function () { S.lg.skip = true; render(); scrollTo(0, 0); };
+  H.lg102go = function () {
+    var g = S.lg, tel = g.t.replace(/\D/g, '');
+    if (!g.n.trim()) { g.err = '성함을 넣어 주세요'; render(); return; }
+    if (!/^01\d{8,9}$/.test(tel)) { g.err = '휴대폰 번호를 확인해 주세요 (예: 010-1234-5678)'; render(); return; }
+    if (!g.req) { g.err = '[필수] 개인정보 수집 · 이용 동의를 눌러 주세요 · 원하지 않으시면 ‘등록 없이 결과지 보기’를 누르세요'; render(); return; }
+    if (g.ad && !(g.sms || g.call)) { g.err = '광고를 받으실 방법(문자 · 전화)을 골라 주세요 · 원하지 않으시면 광고 동의를 꺼 주세요'; render(); return; }
+    g.err = ''; g.busy = true; render();
+    var body = { site: 'sd', ag: agent().name, n: g.n.trim().slice(0, 20), t: tel, q: favLab(), cv: CV102, ad: g.ad ? ['sms', 'call'].filter(function (k) { return g[k]; }) : [], src: 'qr', ok: true };
+    fetch(SRV59 + '/lead', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+      .then(function (x) {
+        g.busy = false;
+        if (x.s === 200 && x.j && x.j.ok) { g.done = { n: body.n, mail: x.j.mail }; ss(LS.ok, new Date().toISOString().slice(0, 10)); g.n = ''; g.t = ''; render(); scrollTo(0, 0); return; }
+        g.err = x.s === 429 ? '잠시 뒤에 다시 눌러 주세요 · 지금은 ‘등록 없이 결과지 보기’로 보실 수 있어요' : '입력하신 내용을 다시 확인해 주세요'; render();
+      })
+      .catch(function () { g.busy = false; g.err = '지금 등록이 안 돼요 (인터넷 연결 확인) · ‘등록 없이 결과지 보기’로 바로 보실 수 있어요'; render(); });
+  };
+  /* 고객 휴대폰 맨 위 띠: 실제 고객이 받는 결과지라 '연습용' 대신 */
+  function strip() { var p = document.querySelector('#app .preview67'); if (p && S.snapHash && S.sid === 'SD') p.textContent = '상담 참고용 결과지 · 계약서가 아닙니다'; }
+
+  /* ---------- 태블릿 · 상담사 휴대폰: 등록 고객 ---------- */
+  var LD = { rows: null, at: 0, err: '', busy: false, open: false, del: 0 };
+  function key() { try { return typeof key65 === 'function' ? key65() : (localStorage.getItem('dear.beta68.tk65') || ''); } catch (e) { return ''; } }
+  function load(force) {
+    if (!SRV59 || !key() || LD.busy) return; if (!force && Date.now() - LD.at < 60000) return;
+    LD.busy = true;
+    fetch(SRV59 + '/lead?site=sd', { headers: { 'x-team-key': key() } }).then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+      .then(function (x) { LD.busy = false; LD.at = Date.now(); if (x.s === 200) { LD.rows = x.j.rows || []; LD.err = ''; } else LD.err = x.s === 401 ? 'key' : 'net'; put(); })
+      .catch(function () { LD.busy = false; LD.at = Date.now(); LD.err = 'net'; put(); });
+  }
+  function tf(ts) { var d = new Date(ts); return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  function telf(t) { return String(t).replace(/(\d{3})(\d{3,4})(\d{4})/, '$1-$2-$3'); }
+  function rowHtml(r) {
+    return '<li><div class="ld102h"><b>' + esc(r.n) + '</b><a href="tel:' + esc(r.t) + '">' + esc(telf(r.t)) + '</a><span>' + tf(r.ts) + '</span></div>' +
+      (r.q ? '<div class="ld102q">' + esc(r.q) + '</div>' : '') +
+      '<div class="ld102m">' + (r.src === 'qr' ? '결과지 QR' : esc(r.src || '')) + ' · 광고 ' + (r.ad ? '동의(' + esc(r.ad.replace('sms', '문자').replace('call', '전화')) + ')' : '안 함') + ' · 담당 ' + esc(r.ag || '-') +
+      ' <button type="button" data-a="ld102del" data-v="' + r.id + '">' + (LD.del === r.id ? '정말 지울까요? 한 번 더' : '지우기') + '</button></div></li>';
+  }
+  function card() {
+    if (S.sid !== 'SD') return '';
+    if (!key()) return '<div class="ld102"><div class="ld102t"><b>📋 등록 고객</b><small>결과지 QR로 고객이 직접 등록한 명단 · 팀 열쇠가 있는 기기에서만 보여요</small></div></div>';
+    var rows = LD.rows, n = rows ? rows.length : 0, today = rows ? rows.filter(function (r) { return Date.now() - r.ts < 864e5; }).length : 0;
+    var body = LD.err === 'key' ? '<p class="fine">팀 열쇠가 서버에 아직 등록되지 않았어요</p>' : LD.err ? '<p class="fine">불러오지 못했어요 · 인터넷 확인 후 새로고침</p>' : !rows ? '<p class="fine">불러오는 중…</p>' : !n ? '<p class="fine">아직 등록한 고객이 없어요 · 고객이 결과지 QR을 찍고 등록하면 여기에 바로 쌓여요</p>' :
+      '<ul class="ld102l">' + (LD.open ? rows : rows.slice(0, 3)).map(rowHtml).join('') + '</ul>' + (n > 3 ? '<button type="button" class="btn s2" data-a="ld102open">' + (LD.open ? '접기' : '전체 ' + n + '명 보기') + '</button>' : '');
+    return '<div class="ld102"><div class="ld102t"><b>📋 등록 고객 ' + (rows ? n + '명' : '') + (today ? ' <em>오늘 ' + today + '</em>' : '') + '</b><button type="button" class="btn s2" data-a="ld102re">새로고침</button></div>' +
+      '<small class="fine">고객이 결과지 QR로 직접 등록 · 6개월 뒤 자동 삭제 · 고객이 원하면 지우기 · 다른 사람에게 보여 주지 마세요</small>' + body + '</div>';
+  }
+  function put() {
+    var app = document.getElementById('app'); if (!app) return;
+    var old = app.querySelector('.ld102'), spot = app.querySelector('.snd101') || app.querySelector('.me95') || app.querySelector('.hero67');
+    if (!spot || S.view === 'phone') { if (old) old.remove(); return; }
+    var h = card(); if (!h) { if (old) old.remove(); return; }
+    if (old && old.dataset.h === h) return;
+    var d = document.createElement('div'); d.innerHTML = h; d.firstChild.dataset.h = h;
+    if (old) old.replaceWith(d.firstChild); else spot.after(d.firstChild);
+    load(false);
+  }
+  H.ld102re = function () { load(true); };
+  H.ld102open = function () { LD.open = !LD.open; put(); };
+  H.ld102del = function (v) {
+    var id = +v; if (LD.del !== id) { LD.del = id; put(); setTimeout(function () { if (LD.del === id) { LD.del = 0; put(); } }, 4000); return; }
+    LD.del = 0;
+    fetch(SRV59 + '/lead/del', { method: 'POST', headers: { 'content-type': 'application/json', 'x-team-key': key() }, body: JSON.stringify({ id: id }) })
+      .then(function (r) { if (r.status === 200) { LD.rows = (LD.rows || []).filter(function (x) { return x.id !== id; }); toast('지웠어요 · 서버에서도 지워졌어요'); } else toast('지우지 못했어요'); put(); })
+      .catch(function () { toast('지우지 못했어요 · 인터넷 확인'); });
+  };
+  var _r102 = render;
+  render = function () { var r = _r102.apply(this, arguments); try { strip(); put(); } catch (e) { } setTimeout(function () { try { strip(); put(); } catch (e) { } }, 90); return r; };
+  var mo102 = new MutationObserver(function () { try { var app = document.getElementById('app'); if (app && app.querySelector('.hero67') && !app.querySelector('.ld102')) put(); } catch (e) { } });
+  (function st() { var app = document.getElementById('app'); if (app) mo102.observe(app, { childList: true, subtree: true }); else setTimeout(st, 200); })();
+  setTimeout(function () { try { if (gated() && !document.querySelector('.lg102')) render(); strip(); put(); } catch (e) { } }, 0);
+  var css = document.createElement('style');
+  css.textContent = '.lg102 h2{font-size:22px;margin:4px 0 6px}.lg102k{color:#5A5F6B;font-size:14px;margin:0}.lg102f{display:flex;flex-direction:column;gap:2px;background:#EEF3FB;border-radius:12px;padding:10px 12px;margin:10px 0}.lg102f span{font-size:13px;color:#5A5F6B}.lg102 .ci61l{display:block;margin-top:10px;font-weight:700}.lg102 .ci61l .inp{margin-top:4px;width:100%;min-height:52px;font-size:18px}.lg102 .ck{margin-top:10px}.lg102n{margin:6px 0 0 4px;font-size:14px}.lg102n ul{padding-left:18px;margin:6px 0}.lg102n li{margin:4px 0}.lg102b{width:100%;margin-top:14px}.lg102s{display:block;width:100%;margin-top:10px;min-height:48px;border:0;background:transparent;color:#4A5568;text-decoration:underline;font:inherit;font-size:15px;cursor:pointer}.lg102ok{background:#EEF6F1;border-color:#B9DCC6}' +
+    '.ld102{background:#FFFDF5;border:1px solid #E9D9A6;border-radius:14px;padding:12px 14px;margin:12px 0}.ld102t{display:flex;align-items:center;justify-content:space-between;gap:8px}.ld102t small{display:block;font-weight:400;color:#6B6B70}.ld102t em{font-style:normal;background:#E8590C;color:#fff;border-radius:99px;padding:1px 8px;font-size:12px;margin-left:4px}.ld102t .btn{min-height:40px}.ld102l{list-style:none;padding:0;margin:8px 0}.ld102l li{border-top:1px solid #EFE6C8;padding:8px 0}.ld102h{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.ld102h a{font-weight:700;color:#1D4ED8}.ld102h span{color:#6B6B70;font-size:13px}.ld102q{font-size:14px;margin-top:2px}.ld102m{font-size:13px;color:#6B6B70;margin-top:2px}.ld102m button{margin-left:6px;border:1px solid #D7C99A;background:#fff;border-radius:8px;padding:4px 8px;font:inherit;font-size:12px;cursor:pointer}' +
+    'body.client67 .ld102,body.phone67 #app .ld102{display:none!important}';
   document.head.appendChild(css);
 })();
 </script>
