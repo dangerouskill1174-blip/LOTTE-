@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.22</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.23</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -10777,6 +10777,35 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   var css = document.createElement('style');
   css.textContent = '.me95{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#FFF4E0;border:1px solid #F0C36D;border-radius:14px;padding:12px 14px;margin:12px 0}.me95.ok{background:#EEF6F1;border-color:#B9DCC6}.me95 span{min-width:0;flex:1 1 220px}.me95 small{color:#6B6B70}.me95 .btn{min-height:48px}body.client67 .me95,body.phone67 .me95{display:none!important}';
   document.head.appendChild(css);
+})();
+</script>
+
+<script>
+/* v6.8.23 · 전화번호 칸: 숫자만 쳐도 하이픈이 자동으로 (010-1234-5678 처럼)
+   - 담당 상담사 등록(휴대폰) · 고객 연락처 등 전화번호 칸 전부
+   - 치는 동안: 010 → 010-1234 → 010-1234-5678 / 010이 아닌 옛 10자리는 011-123-4567 */
+(function () {
+  function f96(v, done) {
+    var d = String(v || '').replace(/\D/g, '').slice(0, 11);
+    if (d.length <= 3) return d;
+    if (d.length <= 7) return d.slice(0, 3) + '-' + d.slice(3);
+    if (d.length === 10 && d.slice(0, 3) !== '010') return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6); /* 011 · 016 등 옛 10자리 */
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  }
+  try { fmtTel = function (v) { return f96(v, false); }; window.fmtTel = fmtTel; } catch (e) { }
+  window.fmtTel96 = f96;
+  function isTel(el) { return el && el.tagName === 'INPUT' && (el.type === 'tel' || el.getAttribute('inputmode') === 'tel'); }
+  function apply(el, done) {
+    var v = el.value, pos = el.selectionStart == null ? v.length : el.selectionStart;
+    var before = v.slice(0, pos).replace(/\D/g, '').length;
+    var nv = f96(v, done); if (nv === v) return;
+    el.value = nv;
+    if (document.activeElement === el && el.setSelectionRange) {
+      var i = 0, n = 0; while (i < nv.length && n < before) { if (/\d/.test(nv[i])) n++; i++; }
+      try { el.setSelectionRange(i, i); } catch (e) { }
+    }
+  }
+  document.addEventListener('input', function (e) { if (isTel(e.target)) apply(e.target, false); }, true);
 })();
 </script>
 
