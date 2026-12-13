@@ -3,6 +3,7 @@
 // 2) /ask  : 상담 도우미(AI) — ANTHROPIC_API_KEY · TEAM_KEY 비밀 변수를 넣었을 때만 켜짐
 // 3) /log  : 질문 데이터 쌓기 (이름 · 번호 없음 · 현장별 · 400일 보관)  /stats : 팀 열쇠가 있는 기기만 읽기
 // 5) /desk : 같은 상담사의 두 번째 태블릿이 '같이 보기' 번호를 자동으로 받기 (상담사 지문(해시) → 연결 방 번호만 · 12시간 지나면 무효)
+// 6) /home : 상담사 개인 홈페이지의 '지금 공개 현장' (읽기는 누구나 · 바꾸기는 팀 열쇠가 있는 태블릿만 · 날짜 예약 · 이전 현장은 정한 날수 동안 '이전 현장' 띠)
 // 4) /archive : '완전 초기화' 전에 상담 내용 · 질문 기록을 보관 (이름 · 연락처 · 메모 없이 · 팀 열쇠가 있는 기기만 쓰고 읽기 · 지우지 않음)
 //    팀 열쇠 자체는 이 코드에 없음 — 열쇠의 지문(SHA-256)만 아래 TEAM_HASHES 에 둠 (지문으로는 열쇠를 알 수 없음)
 import { DurableObject } from 'cloudflare:workers';
@@ -29,6 +30,7 @@ export class Stats extends DurableObject {
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS ev (ts INTEGER, site TEXT, k TEXT, a TEXT, b TEXT, dev TEXT)');
     ctx.storage.sql.exec('CREATE INDEX IF NOT EXISTS ev_ts ON ev (site, ts)');
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS desk (site TEXT, who TEXT, room TEXT, ts INTEGER, PRIMARY KEY (site, who))');
+    ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS home (c TEXT PRIMARY KEY, site TEXT, prev TEXT, prev_until INTEGER, next TEXT, next_at INTEGER, ts INTEGER)');
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS arch (ts INTEGER, site TEXT, dev TEXT, kind TEXT, batch TEXT, body TEXT)');
   }
   async fetch(req) {
@@ -65,6 +67,26 @@ export class Stats extends DurableObject {
       const site = u.searchParams.get('site') || '', who = u.searchParams.get('who') || '';
       const r = this.ctx.storage.sql.exec('SELECT room, ts FROM desk WHERE site = ? AND who = ?', site, who).toArray()[0];
       return Response.json({ room: r && r.ts > now - 12 * 3600e3 ? r.room : '' });
+    }
+    if (u.pathname === '/home') {
+      const now = Date.now();
+      const read = (c) => this.ctx.storage.sql.exec('SELECT c, site, prev, prev_until, next, next_at FROM home WHERE c = ?', c).toArray()[0] || null;
+      const save = (r) => this.ctx.storage.sql.exec('INSERT OR REPLACE INTO home VALUES (?,?,?,?,?,?,?)', r.c, r.site || '', r.prev || '', r.prev_until || 0, r.next || '', r.next_at || 0, now);
+      const pub = (r) => r ? { site: r.site, prev: r.prev_until > now ? r.prev : '', prevUntil: r.prev_until || 0, next: r.next || '', nextAt: r.next_at || 0 } : { site: '' };
+      if (req.method === 'POST') {
+        let b; try { b = JSON.parse(await req.text()); } catch (e) { return new Response('body', { status: 400 }); }
+        const c = /^[a-z0-9]{2,12}$/.test(b.c || '') ? b.c : '', site = /^[A-Z]{2,4}$/.test(b.site || '') ? b.site : '', mode = ['now', 'at', 'cancel'].includes(b.mode) ? b.mode : '';
+        const days = Math.min(90, Math.max(0, Math.round(+b.days || 30)));
+        if (!c || !mode || (mode !== 'cancel' && !site)) return new Response('bad', { status: 400 });
+        const r = read(c) || { c, site: '', prev: '', prev_until: 0, next: '', next_at: 0 };
+        if (mode === 'now') { if (r.site && r.site !== site) { r.prev = r.site; r.prev_until = now + days * 864e5; } r.site = site; r.next = ''; r.next_at = 0; }
+        else if (mode === 'at') { const at = Math.round(+b.at || 0); if (at < now || at > now + 90 * 864e5) return new Response('at', { status: 400 }); r.next = site; r.next_at = at; }
+        else { r.next = ''; r.next_at = 0; }
+        save(r); return Response.json({ ok: 1, home: pub(r) });
+      }
+      const r = read(u.searchParams.get('c') || '');
+      if (r && r.next && r.next_at && r.next_at <= now) { if (r.site && r.site !== r.next) { r.prev = r.site; r.prev_until = r.next_at + 30 * 864e5; } r.site = r.next; r.next = ''; r.next_at = 0; save(r); }
+      return Response.json(pub(r));
     }
     if (u.pathname === '/archive') {
       if (req.method === 'POST') {
@@ -159,6 +181,21 @@ export default {
       if (!ORIGINS.includes(origin)) return json({ error: 'origin' }, 403, h);
       const st = env.STATS.get(env.STATS.idFromName('all')), ip = { 'cf-connecting-ip': req.headers.get('cf-connecting-ip') || '' };
       const r = req.method === 'POST' ? await st.fetch(new Request('https://do/desk', { method: 'POST', body: (await req.text()).slice(0, 2000), headers: ip })) : await st.fetch(new Request('https://do/desk' + u.search, { headers: ip }));
+      return new Response(r.body, { status: r.status, headers: Object.assign({ 'content-type': 'application/json; charset=utf-8' }, h) });
+    }
+    if (u.pathname === '/home') {
+      const h = Object.assign(cors(origin), { 'cache-control': 'no-store' });
+      if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
+      const st = env.STATS.get(env.STATS.idFromName('all'));
+      if (req.method === 'POST') {
+        if (!ORIGINS.includes(origin)) return json({ error: 'origin' }, 403, h);
+        const key = req.headers.get('x-team-key') || '';
+        const hs = TEAM_HASHES.concat(String(env.TEAM_HASHES_EXTRA || '').split(',').map(x => x.trim()).filter(Boolean));
+        if (!key || !hs.includes(await sha256(key))) return json({ error: 'key' }, 401, h);
+        const r = await st.fetch(new Request('https://do/home', { method: 'POST', body: (await req.text()).slice(0, 2000) }));
+        return new Response(r.body, { status: r.status, headers: Object.assign({ 'content-type': 'application/json; charset=utf-8' }, h) });
+      }
+      const r = await st.fetch(new Request('https://do/home' + u.search));
       return new Response(r.body, { status: r.status, headers: Object.assign({ 'content-type': 'application/json; charset=utf-8' }, h) });
     }
     if (u.pathname === '/archive') {
