@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.25</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.26</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -10962,6 +10962,170 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   css.textContent = '.ph98{margin:0 0 10px;padding:12px 14px;border:1px solid #F0C36D;border-radius:14px;background:#FFF7E6}.ph98 p{margin:0 0 8px;font-size:15px;line-height:1.5}.ph98b{display:flex;gap:8px;flex-wrap:wrap}.ph98b .btn{min-height:44px}' +
     '.g33cell.back98{outline:4px solid #B89B68;outline-offset:1px}' +
     '.own98{margin:6px 0 12px}.own98 small{font-weight:400;color:#6B6B70;margin-left:6px}.own98 .v9chips button{min-height:44px}';
+  document.head.appendChild(css);
+})();
+</script>
+
+<script>
+/* v6.8.26 · 모형도 '타입으로 동 찾기' → 고객이 혼자서 끝까지
+   1) 타입(예: 84C)을 고르면 그 타입이 없는 동은 배치도 · 가격표에서 눌리지 않음 (흐리게)
+   2) 동을 누르면 가격 배치도에 그 타입 라인만 · 동 날개 그림에 그 타입 위치 불
+   3) '84C 동별 비교' 표: 동 · 라인 · 향 · 창 앞 · 동 특징 · 고른 층 구간 가격 · 전체 층 가격 범위
+   4) '추천 3곳'과 이유: 공고 공급금액 · 향 · 창 앞 · 동 위치 + 고객이 고른 중요 조건으로 계산 (참고 순서 · 계약 가능 여부는 담당자 확인)
+   상동(SD) 현장만 · 남은 호실 · 계약률 같은 현황 자료는 쓰지 않음 */
+(function () {
+  if (typeof site52 !== 'function' || typeof price52 !== 'function' || typeof stModel !== 'function') return;
+  var DS98 = ['101', '102', '103', '104', '105', '106', '107'];
+  var STN98 = ['101', '107'], COMM98 = ['103', '106', '107'], KID98 = ['103', '104', '106'];
+  var PR98 = [['price', '낮은 분양가'], ['south', '정남향'], ['open', '앞이 트인 곳 (정원 · 공원 쪽)'], ['stn', '역 가까운 동'], ['comm', '커뮤니티 가까운 동'], ['kid', '아이 키우기 편한 동']];
+  var FB98 = [[2, '6~9층'], [3, '10~19층'], [4, '20~25층'], [5, '27~39층'], [6, '40층 이상']];
+  function on98() { try { return !isGY() && S.c && S.c.v9 && V().st === 'model'; } catch (e) { return false; } }
+  function ts98() { try { return isGY() ? [] : mt60(); } catch (e) { return []; } }
+  function ft98() { var a = ts98(), v = V(); if (!a.length) return ''; return a.indexOf(v.ft98) >= 0 ? v.ft98 : a[a.length - 1]; }
+  function hasT(d, t) { return LN.some(function (l) { return l.dong === d && l.type === t; }); }
+  function okDong(d) { var a = ts98(); return !a.length || a.some(function (t) { return hasT(d, t); }); }
+  function man(x) { var m = Math.round(x * 1e4); var e = Math.floor(m / 1e4), r = m % 1e4; return (e ? e + '억' + (r ? ' ' : '') : '') + (r ? r.toLocaleString('ko-KR') + '만' : '') + ' 원'; }
+  function dman(x) { return man(Math.abs(x)); }
+  function fb98() { var v = V(); return FB98.some(function (x) { return x[0] === v.fb98; }) ? v.fb98 : 3; }
+  function pr98() { var v = V(); if (!v.pr98) v.pr98 = (v.key53 || []).filter(function (k) { return PR98.some(function (x) { return x[0] === k; }); }); return v.pr98; }
+
+  /* 1) 배치도: 그 타입이 없는 동은 눌리지 않게 */
+  var _site98 = site52;
+  site52 = function (ph) {
+    var h = _site98.apply(this, arguments), a = ts98(); if (!a.length || !on98()) return h;
+    return h.replace(/<button type="button" class="m52d([^"]*)"( style="[^"]*") data-a="v9dong" data-v="(\d+)"/g, function (m0, c, st, d) {
+      return okDong(d) ? m0 : '<button type="button" class="m52d' + c + ' off98"' + st + ' disabled aria-disabled="true" data-v="' + d + '"';
+    });
+  };
+  var _dong98 = H.v9dong;
+  H.v9dong = function (v) {
+    if (v && !okDong(v) && V().mdong !== v) { toast(v + '동에는 ' + ts98().join(' · ') + ' 타입이 없어요'); return; }
+    return _dong98.apply(this, arguments);
+  };
+
+  /* 2) 가격 배치도: 고른 타입 라인만 */
+  function wing98(d, t) {
+    var P = { 1: [34, 30, -40], 2: [22, 66, 0], 3: [38, 100, 40], 4: [82, 100, -40], 5: [98, 66, 0], 6: [86, 30, 40] };
+    var s = '<svg class="u35wing w98" viewBox="0 0 120 130" role="img" aria-label="' + d + '동 날개 · ' + t + ' 위치"><rect x="46" y="52" width="28" height="28" rx="5" fill="#E9E9F2" stroke="#B8B8C8"/><text x="60" y="70" text-anchor="middle" font-size="9" fill="#6E6E73">코어</text>';
+    [1, 2, 3, 4, 5, 6].forEach(function (ho) { var l = lineOf(d, ho); if (!l) return; var p = P[ho], on = l.type === t, c = (window.TC35 && TC35[l.type]) || '#999';
+      s += '<g transform="translate(' + p[0] + ',' + p[1] + ') rotate(' + p[2] + ')"><rect x="-17" y="-11" width="34" height="22" rx="5" fill="' + (on ? c : '#D9DDE2') + '" stroke="' + (on ? '#111' : '#fff') + '" stroke-width="' + (on ? 3 : 1) + '"/></g><text x="' + p[0] + '" y="' + (p[1] + 3.5) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + (on ? '#fff' : '#6E6E73') + '">' + ho + '호</text>'; });
+    return s + '<g transform="translate(108,12)"><path d="M0,-8 L4,4 L0,1 L-4,4 Z" fill="#1C1C1E"/><text x="0" y="14" text-anchor="middle" font-size="8" font-weight="800">N</text></g></svg>';
+  }
+  function grid98(d, a) {
+    var m = S.g33 || (S.g33 = {}); if (!m.col) m.col = 'price';
+    var hos = [1, 2, 3, 4, 5, 6].filter(function (h) { var l = lineOf(d, h); return GDH[d + '-' + h] && l && a.indexOf(l.type) >= 0; }), fl = {};
+    hos.forEach(function (h) { GDH[d + '-' + h].forEach(function (f) { fl[f] = 1; }); });
+    var floors = Object.keys(fl).map(Number).sort(function (x, y) { return y - x; }), sel = m.sel;
+    var head = '<tr><th></th>' + hos.map(function (h) { return '<th>' + h + '호<small>' + lineOf(d, h).type + '</small></th>'; }).join('') + '</tr>';
+    var body = floors.map(function (f) { return '<tr><th>' + f + '</th>' + hos.map(function (h) { var k = d + '-' + h; if (GDH[k].indexOf(f) < 0) return '<td class="x"></td>'; var u = gU(k, f); if (!u) return '<td class="x"></td>'; var c = gCol(u), on = sel === k + '-' + f; return '<td><button type="button" class="g33cell' + (on ? ' on' : '') + '" data-a="g33c" data-v="' + k + '-' + f + '" style="background:' + c[0] + ';color:' + c[1] + '" aria-label="' + f + '층 ' + h + '호 ' + u.t + ' ' + gW(u.w) + '">' + (u.bi === 7 ? 'PH' : (u.w / 1e8).toFixed(2)) + '</button></td>'; }).join('') + '</tr>'; }).join('');
+    return '<div class="g33gw g98"><table class="g33grid"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>';
+  }
+  var _price98 = price52;
+  price52 = function (d) {
+    var a = ts98(); if (!a.length || !on98()) return _price98.apply(this, arguments);
+    var dd = okDong(d) ? d : (DS98.filter(okDong)[0] || d), t = a.filter(function (x) { return hasT(dd, x); }), ls = LN.filter(function (l) { return l.dong === dd && t.indexOf(l.type) >= 0; });
+    var chips = '<div class="v9chips sm dong98" role="group" aria-label="동 고르기">' + DS98.map(function (n) {
+      return okDong(n) ? '<button type="button" data-a="v9dong" data-v="' + n + '" class="' + (n === dd ? 'on' : '') + '">' + n + '동</button>' : '<button type="button" class="off98" disabled aria-disabled="true">' + n + '동</button>';
+    }).join('') + '</div>';
+    var info = ls.map(function (l) { return '<li><b>' + l.ho + '호 라인 · ' + esc(l.type) + '</b> · ' + esc(l.dir) + '향 · 창 앞 ' + esc(FRONTS[l.front] || '확인 필요') + ' · ' + l.start + '~' + l.top + '층</li>'; }).join('');
+    return '<div class="m52pr pr98" id="m52pr"><p class="m52k">' + esc(a.join(' · ')) + ' 가격표 · 동을 누르면 그 동의 ' + esc(a.join(' · ')) + ' 라인만 보여요</p>' + chips +
+      '<div class="pr98h"><div class="pr98w">' + t.map(function (x) { return wing98(dd, x); }).join('') + '</div><div><p class="pr98t">' + dd + '동 · ' + esc(t.join(' · ')) + '</p><ul class="pr98l">' + info + '</ul><p class="v9fine">' + esc(DONG[dd] || '') + '</p></div></div>' +
+      grid98(dd, a) + '<p class="v9fine">칸 숫자는 억 원 (14.44 = 14억 4,400만 원) · 입주자모집공고 공급금액 · 칸을 누르면 사진에 그 층이 켜져요 · 계약 가능 여부는 담당자 확인</p>' +
+      '<button type="button" class="linkb" data-a="mt60" data-v="">타입 불 끄고 모든 라인 보기</button></div>';
+  };
+
+  /* 3) · 4) 동별 비교 + 추천 3곳 */
+  function rows98(t, bi) {
+    var b = BANDS[bi];
+    return LN.filter(function (l) { return l.type === t; }).map(function (l) {
+      var ok = P[l.pk] && P[l.pk][bi] != null && b.hi >= l.start && b.lo <= l.top, ps = bandsOf(l).map(function (x) { return P[l.pk][x.i]; });
+      return { l: l, key: kOf(l, b), ok: ok, p: ok ? P[l.pk][bi] : null, lo: Math.min.apply(null, ps), hi: Math.max.apply(null, ps), bn: bandName(l, b) };
+    });
+  }
+  function score98(rs) {
+    var ok = rs.filter(function (r) { return r.ok; }), pr = pr98();
+    if (!ok.length) return [];
+    var pmin = Math.min.apply(null, ok.map(function (r) { return r.p; })), pmax = Math.max.apply(null, ok.map(function (r) { return r.p; }));
+    var w = { price: 1, sun: 1, open: 1, stn: 0.05, comm: 0.05, kid: 0.05, south: 0 }; /* 고객이 고르지 않은 생활 조건은 거의 반영하지 않음 */
+    pr.forEach(function (k) { if (k === 'south') w.south += 2; else w[k] = (w[k] || 0) + 2; });
+    ok.forEach(function (r) {
+      var l = r.l, f = {
+        price: pmax > pmin ? (pmax - r.p) / (pmax - pmin) : 1,
+        sun: l.dir === '남' ? 1 : l.dir === '남동' ? 0.7 : 0.6, south: l.dir === '남' ? 1 : 0,
+        open: OPEN[l.front] ? 1 : 0, stn: STN98.indexOf(l.dong) >= 0 ? 1 : 0, comm: COMM98.indexOf(l.dong) >= 0 ? 1 : 0, kid: KID98.indexOf(l.dong) >= 0 ? 1 : 0
+      };
+      r.f = f; r.s = Object.keys(w).reduce(function (s, k) { return s + w[k] * (f[k] || 0); }, 0);
+    });
+    var avg = ok.reduce(function (s, r) { return s + r.p; }, 0) / ok.length;
+    var nmin = ok.filter(function (r) { return r.p === pmin; }).length;
+    ok.forEach(function (r) { r.avg = avg; r.min = pmin; r.max = pmax; r.nmin = nmin; });
+    return ok.slice().sort(function (x, y) { return y.s - x.s || x.p - y.p; });
+  }
+  function why98(r, t) {
+    var l = r.l, good = [], bad = [], pr = pr98(), nm = function (k) { return (PR98.filter(function (x) { return x[0] === k; })[0] || ['', k])[1]; };
+    if (r.max === r.min) good.push('이 층 구간은 ' + t + ' 모두 같은 가격이에요');
+    else if (r.p === r.min) good.push('이 층 구간 ' + t + ' 중 <b>가장 낮은 가격</b>이에요' + (r.nmin > 1 ? ' (같은 가격 ' + r.nmin + '곳)' : '') + ' · 가장 높은 곳보다 ' + dman(r.max - r.p) + ' 낮아요');
+    else if (r.p < r.avg - 0.004) good.push(t + ' 평균보다 <b>' + dman(r.avg - r.p) + ' 낮아요</b>');
+    else if (r.p === r.max && r.max > r.min) bad.push('가격은 ' + t + ' 중 가장 높은 편이에요 (가장 낮은 곳보다 ' + dman(r.p - r.min) + ')');
+    else if (r.p > r.avg + 0.004) bad.push(t + ' 평균보다 ' + dman(r.p - r.avg) + ' 높아요');
+    good.push(l.dir === '남' ? '<b>정남향</b> · 하루 종일 고르게 해가 들어요' : l.dir === '남동' ? '<b>남동향</b> · 오전 햇빛이 좋아요' : '<b>남서향</b> · 오후 햇빛이 들어요');
+    if (OPEN[l.front]) good.push('창 앞이 <b>' + esc(FRONT[l.front]) + '</b>이라 앞이 트인 편이에요');
+    else bad.push('창 앞은 ' + esc(FRONT[l.front] || '확인 필요') + '이에요 · 모형에서 같이 확인해요');
+    good.push(esc(DONG[l.dong] || ''));
+    pr.forEach(function (k) { if (r.f && r.f[k === 'south' ? 'south' : k]) good.push('고르신 ‘' + nm(k) + '’에 맞아요'); });
+    return { good: good, bad: bad };
+  }
+  function cmp98() {
+    var a = ts98(), t = ft98(); if (!t) return '';
+    var bi = fb98(), rs = rows98(t, bi), rk = score98(rs), top = rk.slice(0, 3), c = S.c, pr = pr98();
+    var rankOf = {}; top.forEach(function (r, i) { rankOf[r.key] = i + 1; });
+    var tabs = a.length > 1 ? '<div class="v9chips sm" role="group" aria-label="비교할 타입">' + a.map(function (x) { return '<button type="button" data-a="ft98" data-v="' + x + '" class="' + (x === t ? 'on' : '') + '">' + x + '</button>'; }).join('') + '</div>' : '';
+    var bands = '<div class="cm98r"><span>몇 층쯤 보세요?</span><div class="v9chips sm">' + FB98.map(function (x) { return '<button type="button" data-a="fb98" data-v="' + x[0] + '" class="' + (x[0] === bi ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
+    var prs = '<div class="cm98r"><span>무엇이 중요하세요? <small>여러 개</small></span><div class="v9chips sm">' + PR98.map(function (x) { return '<button type="button" data-a="pr98" data-v="' + x[0] + '" class="' + (pr.indexOf(x[0]) >= 0 ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
+    var cards = top.length ? '<div class="rc98">' + top.map(function (r, i) {
+      var y = why98(r, t), inC = c.cands.indexOf(r.key) >= 0;
+      return '<div class="rc98c' + (i === 0 ? ' first' : '') + '"><p class="rc98n">' + ['①', '②', '③'][i] + ' 추천</p><p class="rc98h">' + r.l.dong + '동 ' + r.l.ho + '호 라인</p><p class="rc98s">' + esc(t) + ' · ' + esc(r.bn) + ' · ' + esc(r.l.dir) + '향</p><p class="rc98p">' + man(r.p) + '</p>' +
+        '<ul class="rc98g">' + y.good.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' + (y.bad.length ? '<ul class="rc98b">' + y.bad.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '') +
+        '<div class="rc98a"><button type="button" class="btn s2" data-a="go98" data-v="' + r.key + '">모형도 · 가격표에서 보기</button><button type="button" class="btn ' + (inC ? 'p' : 's2') + '" data-a="cand" data-v="' + r.key + '">' + (inC ? '후보에 담음 ✓' : '후보에 담기') + '</button></div></div>';
+    }).join('') + '</div>' : '<p class="v9fine">이 층 구간에는 ' + esc(t) + ' 타입이 없어요. 다른 층을 골라 주세요.</p>';
+    var tb = '<div class="tw98"><table class="cm98t"><thead><tr><th scope="col" style="width:16%">동 · 라인</th><th scope="col" style="width:10%">향</th><th scope="col" style="width:18%">창 앞</th><th scope="col" style="width:22%">동 특징</th><th scope="col" style="width:16%">' + esc(BANDS[bi].n === '40층 이상' ? '40층 이상' : BANDS[bi].n) + '</th><th scope="col" style="width:18%">전체 층 가격</th></tr></thead><tbody>' +
+      rs.slice().sort(function (x, y) { return (rankOf[x.key] || 9) - (rankOf[y.key] || 9) || (x.p || 99) - (y.p || 99); }).map(function (r) {
+        var l = r.l, rk = rankOf[r.key];
+        return '<tr class="' + (rk ? 'top98' : '') + (r.ok ? '' : ' no98') + '"><th scope="row"><button type="button" class="lk98" data-a="go98" data-v="' + r.key + '">' + (rk ? '<i>' + ['①', '②', '③'][rk - 1] + '</i> ' : '') + l.dong + '동 ' + l.ho + '호</button></th><td>' + esc(l.dir) + '</td><td>' + esc(FRONTS[l.front] || '확인 필요') + '</td><td>' + esc(DONG[l.dong] || '') + '</td><td class="n98">' + (r.ok ? man(r.p) : '이 층 없음') + '</td><td class="n98">' + man(r.lo) + ' ~<br>' + man(r.hi) + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+    return '<div class="cm98" id="cm98"><h3>' + esc(t) + ' 한눈에 · 동별 비교와 추천 3곳</h3><p class="v9fine" style="margin-top:2px">' + esc(t) + ' 타입은 ' + Object.keys(tyMap60([t])).map(function (d) { return d + '동 ' + tyMap60([t])[d][0][1]; }).join(' · ') + '에 있어요</p>' +
+      tabs + bands + prs + cards + '<h4 class="cm98s">' + esc(t) + ' 동별 비교 <small>표의 동 · 라인을 누르면 모형도와 가격표가 그 집으로 바뀌어요</small></h4>' + tb +
+      '<p class="v9fine">추천은 입주자모집공고 공급금액 · 향 · 창 앞 · 동 위치와 고르신 조건만으로 계산한 참고 순서예요. 조망 · 햇빛은 모형과 현장에서 같이 확인하고, 계약 가능 여부는 담당자가 확인해요.</p></div>';
+  }
+  var _st98 = stModel;
+  stModel = function () {
+    var h = _st98.apply(this, arguments); if (!ts98().length || isGY()) return h;
+    var i = h.indexOf('<div class="m52pr'); if (i < 0) return h;
+    return h.slice(0, i) + cmp98() + h.slice(i);
+  };
+  H.ft98 = function (v) { V().ft98 = v; render(); };
+  H.fb98 = function (v) { V().fb98 = +v; render(); };
+  H.pr98 = function (v) { var a = pr98(), i = a.indexOf(v); if (i >= 0) a.splice(i, 1); else a.push(v); V().pr98 = a; render(); };
+  H.go98 = function (k) {
+    var p = String(k).split('-'), s = V(); s.mdong = p[0]; s.mline = +p[1]; s.mband = String(p[2]);
+    if (!s.mphU) s.mph = '';
+    S.g33 = S.g33 || {}; var b = BANDS[+p[2]], l = lineOf(p[0], p[1]); var f = Math.max(b.lo, l ? l.start : b.lo); if (GDH[p[0] + '-' + p[1]] && GDH[p[0] + '-' + p[1]].indexOf(f) < 0) f = GDH[p[0] + '-' + p[1]].filter(function (x) { return x >= b.lo && x <= b.hi; })[0] || f; S.g33.sel = p[0] + '-' + p[1] + '-' + f;
+    render();
+    setTimeout(function () { var e = document.querySelector('#app .m52top') || document.getElementById('m52pr'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+  };
+
+  var css = document.createElement('style');
+  css.textContent =
+    '.m52d.off98{opacity:.28;filter:grayscale(1);pointer-events:none}.dong98 button.off98{opacity:.35;text-decoration:line-through}' +
+    '.pr98h{display:flex;gap:14px;align-items:center;margin:10px 0}.pr98w{display:flex;gap:6px;flex:none}.pr98w svg{width:110px;height:auto}.pr98t{margin:0 0 4px;font-size:18px;font-weight:800}.pr98l{margin:0;padding-left:18px;font-size:15px;line-height:1.6}' +
+    '.cm98{margin:16px 0;padding:18px 18px 14px;border:1px solid #D9E3EA;border-radius:18px;background:#fff}.cm98 h3{margin:0;font-size:22px}.cm98r{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 0}.cm98r>span{font-weight:800;font-size:15px;min-width:130px}.cm98r small{font-weight:400;color:#6B6B70}.cm98r .v9chips button{min-height:44px}' +
+    '.rc98{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.rc98c{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid #DCE3E8;border-radius:16px;background:#F8FAFB}.rc98c.first{border:2px solid #B89B68;background:#FFFBF2}' +
+    '.rc98n{margin:0;font-size:13px;font-weight:800;color:#7A5F30}.rc98h{margin:0;font-size:19px;font-weight:800;color:#10283D}.rc98s{margin:0;font-size:13px;color:#4A5560}.rc98p{margin:2px 0;font-size:20px;font-weight:800;color:#10283D}' +
+    '.rc98g,.rc98b{margin:2px 0;padding-left:16px;font-size:13.5px;line-height:1.5}.rc98b{color:#8A4B12}.rc98a{display:flex;flex-direction:column;gap:6px;margin-top:auto;padding-top:6px}.rc98a .btn{min-height:44px;font-size:14px}' +
+    '.cm98s{margin:14px 0 6px;font-size:17px}.cm98s small{font-weight:400;font-size:13px;color:#6B6B70;margin-left:6px}.tw98{overflow-x:auto}' +
+    '.cm98t{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}.cm98t th,.cm98t td{padding:9px 6px;border-bottom:1px solid #E8EDF1;text-align:left;vertical-align:top}.cm98t thead th{font-size:12.5px;color:#5B6B78;font-weight:700}.cm98t .n98{text-align:right;white-space:nowrap}.cm98t tr.top98 th,.cm98t tr.top98 td{background:#FFFBF2}.cm98t tr.no98 td{color:#9AA4AD}' +
+    '.lk98{border:0;background:none;padding:0;min-height:44px;font:inherit;font-weight:800;color:#0B5E55;text-align:left;cursor:pointer}.lk98 i{font-style:normal;color:#7A5F30}' +
+    '@media (max-width:640px){.rc98{grid-template-columns:1fr}.pr98h{flex-direction:column;align-items:flex-start}}';
   document.head.appendChild(css);
 })();
 </script>
