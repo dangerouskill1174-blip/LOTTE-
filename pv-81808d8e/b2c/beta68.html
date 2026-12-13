@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.20</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.21</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -10643,6 +10643,109 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   var mo = new MutationObserver(function () { decorate93(); });
   function start() { var app = document.getElementById('app'); if (app) { mo.observe(app, { childList: true, subtree: true }); decorate93(); } else setTimeout(start, 200); }
   start();
+})();
+</script>
+
+<script>
+/* v6.8.21 · 롯데캐슬 공식 사이버 견본주택(360° VR)을 유니트에서 바로 보기
+   - 공식 VR은 주소 끝 ?spaceInfo=장면 으로 그 공간부터 열림 (2026-12-13 크롬 확인 · 장면 짝은 VR 메뉴 기준)
+   - 태블릿(같이 보는 태블릿 포함): DEAR 화면 위에 VR 창 · '상담으로 돌아가기'로 닫으면 상담 상태 그대로
+   - 상담사 휴대폰: VR 창 대신 조종 막대 (공간 넘기기 · VR 닫기) → 태블릿이 따라감
+   - 상동(SD) 현장 · 견본 5타입(84A · 84C · 84F · 113A · 121)만. VR 그림이나 데이터는 가져오지 않고 공식 주소만 엶 */
+(function () {
+  var VR94 = {
+    SD: {
+      url: 'https://vr.lottecastle.co.kr/2026/260821_%EC%83%81%EB%8F%99%EC%97%AD/',
+      t: {
+        '84A': { living: '84a_1', kitchen: '84a_2', master: '84a_4', bed1: '84a_5', bed2: '84a_6', alpha: '84a_8', dress: '84a_10', bath1: '84a_11', bath2: '84a_12', util: '84a_13', pantry: '84a_18', door: '84a_19' },
+        '84C': { living: '84c_1', kitchen: '84c_2', master: '84c_4', bed1: '84c_5', bed2: '84c_7', dress: '84c_9', bath1: '84c_10', bath2: '84c_11', util: '84c_12', pantry: '84c_16', door: '84c_17' },
+        '84F': { living: '84f_1', kitchen: '84f_2', master: '84f_4', bed1: '84f_5', bed2: '84f_6', dress: '84f_8', bath1: '84f_10', bath2: '84f_11', util: '84f_12', pantry: '84f_17', door: '84f_18' },
+        '113A': { living: '113a_1', kitchen: '113a_2', sub: '113a_15', master: '113a_5', bed1: '113a_6', bed2: '113a_7', alpha: '113a_9', dress: '113a_11', bath1: '113a_13', bath2: '113a_14', pantry: '113a_21', door: '113a_22' },
+        '121': { living: '121_1', kitchen: '121_2', sub: '121_16', master: '121_5', bed1: '121_6', bed2: '121_7', bed3: '121_9', dress: '121_13', bath1: '121_14', bath2: '121_15', pantry: '121_11', door: '121_21' }
+      }
+    }
+  };
+  function site94() { return (window.S && VR94[S.sid]) || null; }
+  function node94(t, k) { var s = site94(); if (!s || !s.t[t]) return ''; return s.t[t][k] || ''; }
+  function has94(t) { var s = site94(); return !!(s && s.t[t]); }
+  function nm94(k) { try { return spn(k); } catch (e) { return k; } }
+  function cur94() {
+    try { if (!S.c || !S.c.v9) return null; var s = V(), t = s.ut; if (!t || !has94(t)) return null; var rt = tourRoute(t), i = +s.ui || 0, sp = rt[i] || rt[0]; return { t: t, k: sp ? sp.k : 'living', rt: rt }; } catch (e) { return null; }
+  }
+  function isPhone94() { try { return PR58.role === 'rem' && !(window.isMir81 && isMir81()); } catch (e) { return false; } }
+
+  /* 열기 · 공간 넘기기 · 닫기 (휴대폰에서 누르면 태블릿에서 실행됨) */
+  H.vr94 = function (v) {
+    var c = cur94(); if (!c) { toast('이 타입은 공식 VR이 없어요 · 견본 5타입(84A · 84C · 84F · 113A · 121)만 있어요'); return; }
+    var k = v || c.k; S.vr94 = { t: c.t, k: k }; render();
+  };
+  H.vr94go = function (k) { if (!S.vr94) return; S.vr94 = { t: S.vr94.t, k: k }; render(); };
+  H.vr94x = function () { S.vr94 = null; render(); };
+
+  function src94(o) {
+    var s = site94(); if (!s) return '';
+    var n = node94(o.t, o.k) || node94(o.t, 'living');
+    return s.url + '?spaceInfo=' + encodeURIComponent(n);
+  }
+  function chips94(o) {
+    var rt = []; try { rt = tourRoute(o.t); } catch (e) { }
+    return rt.filter(function (x) { return node94(o.t, x.k); }).map(function (x) {
+      return '<button type="button" class="' + (x.k === o.k ? 'on' : '') + '" data-a="vr94go" data-v="' + x.k + '">' + esc(nm94(x.k)) + '</button>';
+    }).join('');
+  }
+  function sync94() {
+    var o = S.vr94, box = document.getElementById('vr94');
+    /* 유니트 화면이 아니면 닫기 */
+    if (o && (!site94() || !has94(o.t) || !document.querySelector('#app .v9sheet'))) { S.vr94 = null; o = null; }
+    if (!o) { if (box) box.remove(); document.body.classList.remove('vr94on'); return; }
+    var phone = isPhone94(), miss = !node94(o.t, o.k);
+    var head = '<div class="vr94h"><button type="button" class="vr94back" data-a="vr94x">' + (phone ? '태블릿 VR 닫기' : '‹ 상담으로 돌아가기') + '</button>' +
+      '<b>' + esc(o.t) + ' 견본 · ' + esc(nm94(o.k)) + ' · 360° VR</b></div>' +
+      '<div class="vr94c">' + chips94(o) + '</div>';
+    if (!box) { box = document.createElement('div'); box.id = 'vr94'; document.body.appendChild(box); }
+    box.className = phone ? 'ph94' : 'tb94';
+    document.body.classList.toggle('vr94on', !phone);
+    if (phone) {
+      box.innerHTML = '<p class="vr94p">태블릿에서 <b>' + esc(o.t) + ' ' + esc(nm94(o.k)) + '</b> VR을 보는 중이에요 · 공간을 누르면 태블릿이 넘어가요</p>' + head;
+      return;
+    }
+    var want = src94(o), fr = box.querySelector('iframe');
+    if (!fr || box.dataset.h !== head) {
+      var keep = fr && fr.dataset.src === want ? fr : null;
+      box.innerHTML = head + '<div class="vr94f"><p class="vr94w">공식 사이버 견본주택을 불러오는 중이에요…</p></div>' +
+        '<p class="vr94n">화면을 손가락으로 밀면 둘러볼 수 있어요 · 가전 · 소품 등 전시품은 분양에 포함되지 않아요 (VR 왼쪽 위 ‘전시품목 리스트’)' + (miss ? ' · 이 공간은 VR 메뉴에서 골라 주세요' : '') + ' · 자료: 롯데캐슬 공식 사이버 견본주택</p>';
+      box.dataset.h = head;
+      var f = box.querySelector('.vr94f');
+      if (keep) f.appendChild(keep);
+      else { fr = document.createElement('iframe'); fr.src = want; fr.dataset.src = want; fr.title = '롯데캐슬 공식 사이버 견본주택'; fr.setAttribute('allow', 'fullscreen; gyroscope; accelerometer; xr-spatial-tracking'); fr.setAttribute('allowfullscreen', ''); fr.setAttribute('referrerpolicy', 'no-referrer'); f.appendChild(fr); }
+    }
+  }
+
+  /* 유니트 공간 설명 위에 'VR로 보기' 버튼 */
+  function btn94() {
+    var sh = document.querySelector('#app .v9sheet'); if (!sh || sh.querySelector('.vr94b')) return;
+    var c = cur94(); if (!c) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'vr94b'; b.dataset.a = 'vr94'; b.dataset.v = c.k;
+    b.innerHTML = '<span aria-hidden="true">360°</span> ' + esc(nm94(c.k)) + ' VR로 보기' + (node94(c.t, c.k) ? '' : ' (거실부터)');
+    var h = sh.querySelector('.v9h'); if (h && h.nextSibling) sh.insertBefore(b, h.nextSibling); else sh.appendChild(b);
+  }
+
+  var _r94 = render;
+  render = function () { var r = _r94.apply(this, arguments); try { btn94(); sync94(); } catch (e) { } return r; };
+  try { S.vr94 = null; } catch (e) { }
+
+  var css = document.createElement('style');
+  css.textContent =
+    '.vr94b{display:flex;align-items:center;gap:8px;margin:8px 0 4px;min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#10283D;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.vr94b span{padding:2px 8px;border-radius:8px;background:#B89B68;color:#10283D;font-size:13px;font-weight:800}' +
+    '#vr94.tb94{position:fixed;inset:0;z-index:9000;background:#0E2233;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}' +
+    'body.vr94on{overflow:hidden}' +
+    '.vr94h{display:flex;align-items:center;gap:14px;padding:10px 14px;color:#fff}.vr94h b{font-size:17px}' +
+    '.vr94back{min-height:48px;padding:0 18px;border:0;border-radius:14px;background:#B89B68;color:#10283D;font:inherit;font-size:16px;font-weight:800;cursor:pointer}' +
+    '.vr94c{display:flex;gap:6px;overflow-x:auto;padding:0 14px 10px}.vr94c button{flex:none;min-height:40px;padding:0 14px;border:1px solid #335069;border-radius:12px;background:transparent;color:#fff;font:inherit;font-size:14px;cursor:pointer}.vr94c button.on{background:#007F73;border-color:#007F73;font-weight:700}' +
+    '.vr94f{position:relative;flex:1;min-height:0;background:#000}.vr94f iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vr94w{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;color:#C9D5DE;font-size:15px}' +
+    '.vr94n{margin:0;padding:8px 14px 10px;color:#C9D5DE;font-size:13px;line-height:1.5}' +
+    '#vr94.ph94{position:fixed;left:0;right:0;bottom:0;z-index:9000;background:#0E2233;border-top:2px solid #B89B68;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0))}.ph94 .vr94p{margin:0;padding:0 14px 6px;color:#fff;font-size:14px;line-height:1.5}.ph94 .vr94h{padding:4px 14px 8px}.ph94 .vr94h b{font-size:14px}';
+  document.head.appendChild(css);
 })();
 </script>
 
