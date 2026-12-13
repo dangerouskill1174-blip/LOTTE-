@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.23</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.24</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -10806,6 +10806,60 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     }
   }
   document.addEventListener('input', function (e) { if (isTel(e.target)) apply(e.target, false); }, true);
+})();
+</script>
+
+<script>
+/* v6.8.24 · 현장을 바꾸면 '내 홈페이지에도 적용할까요?' 묻기
+   - 상담사 개인 홈페이지(p/kst/)는 dear-desk 서버 /home 에서 '지금 공개 현장'을 읽어 그 현장 자료(b2c/sites/현장.json)로 그림
+   - 기본은 [태블릿만 바꾸기] · 고르기 전에는 홈페이지 그대로 (잠깐 자료만 보려고 바꾼 것이 고객 화면에 새지 않게)
+   - [지금 홈페이지도 바꾸기] / [날짜 정해 바꾸기(그날 오전 9시)] → 팀 열쇠가 있는 태블릿만 서버에 기록
+   - 이전 현장은 30일 동안 홈페이지에 '이전 현장 고객님' 띠 · 예전 광고 링크(s=이전 현장)는 이전 현장 문의 화면으로 */
+(function () {
+  if (typeof H !== 'object' || !H.site) return;
+  var CODE97 = 'kst', HOME97 = '../../p/kst/', NAME97 = { SD: '상동역 롯데캐슬 시그니처', GY: '고양 한신더휴 퍼스트원' };
+  var P97 = { from: '', to: '', opt: 'tab', at: '', busy: false };
+  function nm(x) { return NAME97[x] || x; }
+  function tmr() { return new Date(Date.now() + 9 * 3600e3 + 864e5).toISOString().slice(0, 10); }
+  var _site97 = H.site;
+  H.site = function (v, el, e) {
+    var from = S.sid; _site97(v, el, e);
+    if (from !== S.sid) { P97 = { from: from, to: S.sid, opt: 'tab', at: '', busy: false }; setTimeout(box97, 250); }
+  };
+  function msg97() {
+    if (P97.opt === 'tab') return '홈페이지는 ' + nm(P97.from) + ' 안내 그대로입니다. 고객에게는 아무것도 바뀌지 않습니다.';
+    var tail = nm(P97.from) + '은 30일 동안 홈페이지에 ‘이전 현장 고객님’ 띠로 남고, 예전 ' + nm(P97.from) + ' 광고 · 문자 링크로 오는 고객은 이전 현장 문의 화면으로 연결됩니다. 주소 · 명함 QR은 그대로입니다.';
+    if (P97.opt === 'now') return '저장하면 다음에 홈페이지를 여는 고객부터 ' + nm(P97.to) + ' 안내가 보입니다. ' + tail;
+    return '정한 날 오전 9시에 ' + nm(P97.to) + ' 안내로 바뀌고, 3일 전부터 홈페이지 첫 화면 아래에 예고가 뜹니다. ' + tail;
+  }
+  function box97() {
+    var o = [['tab', '태블릿만 바꾸기', '자료만 잠깐 볼 때'], ['now', '지금 홈페이지도 바꾸기', '다음 고객부터 새 현장'], ['at', '날짜 정해 바꾸기', '그날 오전 9시에']];
+    var go = P97.opt === 'tab' ? '태블릿만 바꾸기' : P97.opt === 'now' ? '홈페이지도 바꾸기' : '날짜 예약하기';
+    ov('<p class="k">현장 바꾸기 · ' + esc(nm(P97.from)) + ' → ' + esc(nm(P97.to)) + '</p><h2 style="margin-top:4px">내 홈페이지에도 적용할까요?</h2>' +
+      '<div class="pick" style="margin-top:12px">' + o.map(function (x) { return '<button type="button" class="' + (P97.opt === x[0] ? 'on' : '') + '" data-a="home97" data-v="' + x[0] + '">' + x[1] + '<small>' + x[2] + '</small></button>'; }).join('') + '</div>' +
+      (P97.opt === 'at' ? '<label style="display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:700">바꿀 날짜 <input type="date" id="home97d" value="' + (P97.at || tmr()) + '" min="' + tmr() + '" style="min-height:46px;font-size:17px;padding:0 10px"></label>' : '') +
+      '<p class="fine" style="margin-top:12px">' + esc(msg97()) + '</p>' +
+      '<div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px"><a class="btn s2" href="' + HOME97 + '" target="_blank" rel="noopener">내 홈페이지 열어 보기</a><button type="button" class="btn p" data-a="home97go"' + (P97.busy ? ' disabled' : '') + '>' + (P97.busy ? '저장하는 중…' : go) + '</button></div>');
+  }
+  H.home97 = function (v) { var d = document.getElementById('home97d'); if (d && d.value) P97.at = d.value; P97.opt = v; box97(); };
+  H.home97go = function () {
+    var d = document.getElementById('home97d'); if (d && d.value) P97.at = d.value;
+    if (P97.opt === 'tab') { close(); toast('태블릿만 ' + nm(P97.to) + '(으)로 바꿨습니다 · 홈페이지는 그대로'); return; }
+    var k = (typeof key65 === 'function' ? key65() : ''), base = (typeof SRV59 === 'string' && SRV59) ? SRV59.replace(/\/$/, '') : '';
+    if (!k || !base) { toast('이 태블릿에는 팀 열쇠가 없어 홈페이지를 바꿀 수 없습니다 · 팀장님 태블릿에서 해 주세요'); return; }
+    var body = { c: CODE97, site: P97.to, mode: P97.opt, days: 30 };
+    if (P97.opt === 'at') { var at = new Date((P97.at || tmr()) + 'T09:00:00+09:00').getTime(); if (!(at > Date.now())) { toast('내일 이후 날짜를 골라 주세요'); return; } body.at = at; }
+    P97.busy = true; box97();
+    fetch(base + '/home', { method: 'POST', headers: { 'content-type': 'application/json', 'x-team-key': k }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { return [r.status, j]; }); })
+      .then(function (x) {
+        P97.busy = false;
+        if (x[0] === 401) { box97(); toast('팀 열쇠가 서버에 등록되지 않았습니다 · 내 정보의 확인 코드를 Claude에게 보내 주세요'); return; }
+        if (x[0] !== 200 || !x[1].ok) { box97(); toast('홈페이지에 적용하지 못했습니다 · 잠시 뒤 다시 눌러 주세요'); return; }
+        close(); toast(P97.opt === 'now' ? '홈페이지도 ' + nm(P97.to) + '(으)로 바꿨습니다' : P97.at + ' 오전 9시에 홈페이지가 ' + nm(P97.to) + '(으)로 바뀝니다');
+      })
+      .catch(function () { P97.busy = false; box97(); toast('서버에 닿지 못했습니다 · 인터넷 연결을 확인하고 다시 눌러 주세요'); });
+  };
 })();
 </script>
 
