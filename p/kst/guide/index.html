@@ -156,6 +156,7 @@ ul.pt{padding-left:20px;margin:8px 0}ul.pt li{margin:4px 0}
 .mph img{aspect-ratio:3/4;object-fit:cover;width:100%}.mph .tabs{margin:10px 0 0}
 .minfo{background:var(--soft);border-radius:14px;padding:14px;margin-top:12px}
 </style>
+<div class="w" style="padding-top:8px"><a class="hp105" href="../"><i>🌐</i><span>입지 · 교통 · 단지 환경<small>홈페이지에서 사진 · 지도와 함께 볼 수 있어요</small></span>›</a></div>
 <section class="sec" id="model"><div class="w">
 <h2>모형도 · 동 위치</h2>
 <p class="lead">타입을 고르면 그 타입이 있는 동만 켜져요. 동을 누르면 위치 · 특징 · 모형 사진이 나와요.</p>
@@ -212,7 +213,9 @@ table{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}td,th{pa
 .wzn .wb{border:2px solid var(--line);background:var(--card);color:var(--ink)}
 .wzn .wf{border:2px solid var(--main);background:var(--main);color:#fff}
 .wzn .wr{grid-column:1/-1;min-height:44px;border:0;background:transparent;color:var(--sub);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer}
-body.new98 #tab,body.new98 .nav a[href="#tab"]{display:none}
+#tab,#loc,#env,.nav a[href="#tab"],.nav a[href="#loc"],.nav a[href="#env"]{display:none!important}
+.hp105{display:flex;align-items:center;gap:12px;margin:0 auto;max-width:960px;padding:14px 18px;border-radius:16px;background:#EEF3FB;color:#1F3A5F;text-decoration:none;font-weight:700}.hp105 small{display:block;font-weight:500;color:#4A5A70;font-size:14px}.hp105 i{font-style:normal;font-size:26px}.hp105 span{flex:1}
+.sq105{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#FFF0E6;font-size:15px}.sq105 input{width:22px;height:22px}
 </style>
 <section class="sec" id="calc"><div class="w">
 <h2>직접 견적 내 보기</h2>
@@ -225,7 +228,7 @@ body.new98 #tab,body.new98 .nav a[href="#tab"]{display:none}
 <div class="step"><h3><span class="n">5</span>돈은 언제 내나요</h3><table id="cPay"></table>
 <p class="fine" style="margin-top:6px">대출 가능 금액은 소득 · 보유 주택에 따라 달라 은행 심사로 정해져요. 방문하시면 공식 기준으로 같이 계산해 드려요. 취득세 별도.</p></div>
 <div class="sum"><div><div style="font-size:14px;opacity:.85" id="cLab"></div><div class="t" id="cTot"></div></div><button class="btn" id="cSave" style="background:#ff6b4a;border-color:#ff6b4a">이 견적 담기</button></div>
-<h3 style="margin-top:24px">집에서 계산한 견적 <small class="fine">(3개까지 · 현장 견적은 그대로 남아요)</small></h3><div class="sv" id="saved"></div>
+<h3 style="margin-top:24px">집에서 계산한 견적 <small class="fine">(3개까지 · 현장 견적은 그대로 남아요)</small></h3><div class="sv" id="saved"></div><label class="sq105" id="sqBox" hidden><input type="checkbox" id="sqOn"><span>담은 견적을 <b>김성태 팀장</b>에게 자동으로 보내기 <small class="fine">(결과지에서 등록하신 분만 · 언제든 끌 수 있어요)</small></span></label>
 </div></section>
 
 <style>
@@ -331,8 +334,15 @@ $('#cOpt').onchange=e=>{const id=e.target.dataset.o;if(!id)return;WZC.t[3]=1;con
   if(e.target.checked){if(g&&g!=='lt')Q.sel=Q.sel.filter(s=>(O.items(Q.t).find(x=>x.id===s)||{}).g!==g);Q.sel.push(id)}else Q.sel=Q.sel.filter(s=>s!==id);drawC()};
 $('#cAc').onchange=e=>{WZC.t[3]=1;Q.ac=e.target.value;drawC()};
 function store(){try{localStorage.setItem('sig-quotes',JSON.stringify(saved))}catch(e){}}
+const SRVG=(()=>{try{const v=localStorage.getItem('dear.beta68.srv59');if(v&&/^https?:/.test(v))return v}catch(e){}return 'https://dear-desk.dangerouskill1174.workers.dev'})();
+function leadG(){const m=(getS('dear.beta68.lead.id')||'').match(/^(\d+)\.([0-9a-f]{16,40})$/);return m?{id:+m[1],tk:m[2]}:null}
+function sendOn(){return getS('dear.kst.sendq')!=='off'}
+function drawSq(){const L=leadG(),b=$('#sqBox');if(!b)return;b.hidden=!L;$('#sqOn').checked=sendOn()}
+$('#sqOn').onchange=e=>{setS('dear.kst.sendq',e.target.checked?'':'off');toast(e.target.checked?'담은 견적을 팀장에게 보내요':'이제 담은 견적은 이 휴대폰에만 남아요')};
+function sendQ(c){const L=leadG();if(!L||!sendOn())return Promise.resolve(false);return fetch(SRVG+'/lead/q',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:L.id,tk:L.tk,q:c.lab+' · '+man(c.tot)+(c.o.lines.length?' · 옵션 '+c.o.lines.length+'개':''),ok:true})}).then(r=>r.ok).catch(()=>false)}
+drawSq();
 $('#cSave').onclick=()=>{const c=calc();if(saved.some(x=>x.lab===c.lab&&x.tot===c.tot)){toast('이미 담은 견적이에요');return}if(saved.length>=3){toast('3개까지 담을 수 있어요. 아래에서 하나를 빼 주세요');return}
-  saved.push({lab:c.lab,p:c.p,o:c.o.lines.map(x=>x.n),os:c.o.sum,tot:c.tot});store();V.q['s'+(saved.length-1)]=true;drawHeroNew();drawC();drawV();toast('담았어요. 방문 예약 보낼 견적에도 체크해 뒀어요')};
+  saved.push({lab:c.lab,p:c.p,o:c.o.lines.map(x=>x.n),os:c.o.sum,tot:c.tot});store();V.q['s'+(saved.length-1)]=true;drawHeroNew();drawC();drawV();toast('담았어요. 방문 예약 보낼 견적에도 체크해 뒀어요');sendQ(c).then(ok=>{if(ok)toast('담았어요 · 김성태 팀장에게도 전달했어요')})};
 function drawSaved(){$('#saved').innerHTML=saved.length?saved.map((s,i)=>'<div><span><b>'+'①②③'[i]+' '+esc(s.lab)+'</b><br><span class="fine">분양가 '+man(s.p)+' + 옵션 '+man(s.os)+' = <b>'+man(s.tot)+'</b></span></span><button data-x="'+i+'">빼기</button></div>').join(''):'<p class="fine">아직 담은 견적이 없어요. 위에서 고른 뒤 ‘이 견적 담기’를 눌러 주세요.</p>'}
 $('#saved').onclick=e=>{const b=e.target.closest('[data-x]');if(b){saved.splice(+b.dataset.x,1);store();V.q={};if(!NEWM)V.q.today=true;drawHeroNew();drawC();drawV()}};
 
