@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.34</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.35</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -12295,6 +12295,294 @@ flow49 = function () { var h = _flow110(); return h.replace('</details>', '<butt
     '.hv110t .open,.hg110 td.open,.lgd.open{background:#DFF3E7;color:#18794E}.hv110t .hold,.hg110 td.hold,.lgd.hold{background:#FFE8A3;color:#8A5A00}.hv110t .sold,.hg110 td.sold,.lgd.sold{background:#C7C7CC;color:#3A3A3C}' +
     '.lgd{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 3px 0 8px;vertical-align:-1px}' +
     '.hg110w{max-height:46vh;overflow:auto;margin-top:8px;border:1px solid #E5E5EA;border-radius:10px}.hg110{border-collapse:separate;border-spacing:2px;width:100%;font-size:11px}.hg110 th{font-size:11px;color:#6B6B70;position:sticky;top:0;background:#fff}.hg110 th small{display:block;font-weight:500}.hg110 tbody th{position:static;width:30px;white-space:nowrap}.hg110 td{height:16px;border-radius:3px;text-align:center;font-size:9.5px;font-weight:800}';
+  document.head.appendChild(st);
+})();
+</script>
+
+<script>
+/* ===== v6.8.35 · 정식 상담 전환 (가상 · 시연 · 테스트 문구 정리 · 가짜 이름 · 기록 · 수수료 지움 · 현황 기본 끔) =====
+   - 문구: 화면이 그려질 때마다 글자를 바꿈(TX111) · 시연 전용 버튼은 숨김
+   - 내 정보 등록 전: 이름은 '담당 상담사' · 결과지 QR은 내 정보를 넣은 뒤에 보임
+   - 현황: 현황판 링크를 열기 전에는 모든 호실을 남은 것으로 봄 (예상 현황은 🔒 현황판 창에서 켤 수 있음 · 연습용) */
+(function () {
+  if (ORIG51 && ORIG51.SD) ORIG51.SD = { title: '담당', name: '상담사', tel: '' };
+  if (typeof me51Apply === 'function') me51Apply();
+  try { if (MEMBERS && MEMBERS.SD) MEMBERS.SD = []; } catch (e) { }
+  try { if (CONTRACTS && CONTRACTS.SD) CONTRACTS.SD = []; } catch (e) { }
+  S.notices = []; S.reports = []; S.alerts = [];
+  S.cust = (S.cust || []).filter(function (c) { return !/^c[1-6]$/.test(c.id); });
+  if (S.sp) S.sp.tally = {};
+  try { RECS = RECS.filter(function (r) { return !r.demo; }); recSave(); } catch (e) { }
+  seedRecs = function () { RECS = RECS.filter(function (r) { return !r.demo; }); };
+})();
+H.recclearok = function () { RECS = []; try { recSave(); } catch (e) { } close(); render(); toast('이 태블릿의 상담 기록을 지웠어요'); };
+/* 현황 기본 끔: 현황판 링크가 없으면 예상 현황을 쓰지 않음 */
+var EST111 = false; try { EST111 = localStorage.getItem('dear.beta68.est111') === '1'; } catch (e) { }
+var _av111 = av;
+av = function (l, b) {
+  if (isGY() || EST111 || hbOn49()) return _av111(l, b);
+  var k = kOf(l, b); if (S.soldOut[k]) return 'n';
+  var st = S.subx[l.type] || S.types[grp(l)]; return st === 'check' ? 'u' : 'y';
+};
+if (S.types && S.types['121'] === 'check') { S.types['121'] = 'open'; if (S.tnote) S.tnote['121'] = ''; }
+H.est111 = function () { EST111 = !EST111; try { localStorage.setItem('dear.beta68.est111', EST111 ? '1' : '0'); } catch (e) { } render(); if (H.hb110) ov(hbView110()); };
+var _hbView111 = hbView110;
+hbView110 = function () {
+  var h = _hbView111();
+  if (hbOn49()) return h;
+  var msg = EST111 ? '⚠ 예상 현황(판매 50% 무렵 가정 · 연습용)을 쓰고 있어요 · 실제 상담 전에 끄거나 현황판 링크를 열어 주세요' : '현황판 링크를 아직 열지 않았어요 · 지금은 모든 호실을 남은 것으로 보고 있어요 · 현장 현황판 링크를 이 태블릿에서 한 번 열면 반영돼요';
+  h = h.replace(/<p class="hv110s est">[\s\S]*?<\/p>/, '<p class="hv110s est">' + msg + '</p>');
+  return h.replace('<div class="hv110o">', '<div class="hv110o"><button type="button" data-a="est111" class="' + (EST111 ? 'on' : '') + '">' + (EST111 ? '● 예상 현황(연습용) · 켜짐' : '○ 예상 현황(연습용) · 꺼짐') + '</button>');
+};
+/* 글자 바꾸기 */
+var TX111 = [
+  [/^BETA (6\.8\.\d+)$/, 'v$1'],
+  ['직원 테스트용 · 가상 고객만 사용하세요', '상동역 롯데캐슬 시그니처 상담'],
+  ['직원용 베타 · 가상 고객만 사용하세요', '상담 기록은 이 태블릿에만 저장돼요'],
+  [/DEAR\s+\/\s+FIELD TEST/, 'DEAR / 상담 데스크'],
+  ['테스트 의견', '의견 보내기'],
+  ['시연 설정', '설정'],
+  ['시연 기록 지우기', '이 태블릿 기록 지우기'],
+  ['시연 기록을 지울까요?', '이 태블릿의 상담 기록을 지울까요?'],
+  [/지금은 시연 이름\([^)]*\)이 나가요/, '등록 전에는 결과지를 보낼 수 없어요'],
+  ['결과지에 시연 이름이 나가요', '결과지에 담당자 이름이 비어 있어요'],
+  ['결과지 링크를 가진 분은 누구나 볼 수 있습니다. 시연용이며 실제 계약이나 결제는 진행되지 않습니다.', '결과지는 링크를 가진 분이 열 수 있어요 · 고객과 가족에게만 보내 주세요 · 상담 참고용이며 계약서가 아니에요.'],
+  ['📲 고객 휴대폰 화면 보기 (시연)', '📲 고객 휴대폰 화면 미리 보기'],
+  ['베타에서는 QR과 미리보기로 결과를 확인하세요. 실제 문자 전송은 꺼져 있습니다.', '고객이 QR을 찍으면 휴대폰에서 결과지가 열려요.'],
+  [/ ?\(시연용\)/, ''],
+  ['계약 준비물 · 연습용', '계약 준비물'],
+  ['DEAR v6.8 · 연습용 견적서', '상담 참고용 견적서'],
+  ['가상 상담용 예시입니다.', '상담 참고용이며 계약서가 아닙니다.'],
+  ['실제 계약이나 납부에 사용할 수 없습니다.', '최종 금액과 사양은 옵션 공급계약서 기준입니다.'],
+  ['조건이 없으면 84㎡ 예시를 보여 드립니다.', '조건을 고르시면 맞는 집을 찾아 드려요 · 조건 없이 보면 84㎡ 대표 세대예요.'],
+  ['선택한 가격·면적 조건이 없어 84㎡ 예시를 보여 드립니다.', '가격 · 면적 조건이 없어 84㎡ 대표 세대를 보여 드려요.'],
+  ['조건을 입력하지 않은 상태에서 고른 예시입니다.', '조건 없이 고른 대표 세대예요.'],
+  ['대표 세대 예시 보기 →', '대표 세대 보기 →'],
+  ['대표 세대 예시', '대표 세대'],
+  ['상담 전략 · 공부방 · 시연 자료', '상담 전략 · 공부방 · 연습 자료'],
+  ['규정 변경 시연 자료 · 실제 적용 여부 미검증', '규정 변경 알림 · 정책 파일 기준'],
+  [/(지금 )?시연판의 현황판은 가상값\)?/, '현황판 링크를 열면 반영돼요'],
+  [/이 시연판의 현황판은\s*$/, '현황판 링크를 열면 실제 현황으로 바뀌어요.'],
+  [/^\s*가상값\s*$/, ''],
+  [/^입니다\. 개별 호실은/, ' 개별 호실은'],
+  ['시연판은 가상값', '현황판 링크를 열면 반영'],
+  ['가상값 · 운영판에서 실제 연결', '현황판 링크 기준'],
+  ['디어 상담 데스크 · 운영 디어 에듀테크 · 이 시연판의 고객 · 현황판 · 수수료 정보는 가상이며 분양 조건은 입주자모집공고 원문이 기준입니다.', '디어 상담 데스크 · 분양 조건은 입주자모집공고 원문이 기준입니다.'],
+  [/^\s*시연\s*$/, '연습']
+];
+var HIDE111 = ['.tag67', '[data-a="guide67"]', 'button.scene', '.demopill', '.persona-w', '#review', '[data-a="tab"][data-v="perf"]', '[data-a="claim"]'];
+function tx111(root) {
+  if (!root || isGY()) return;
+  var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n, list = [];
+  while ((n = tw.nextNode())) list.push(n);
+  list.forEach(function (n) {
+    var t = n.nodeValue; if (!t || !/[가-힣A-Z]/.test(t)) return; var o = t;
+    TX111.forEach(function (r) { if (typeof r[0] === 'string') { if (t.indexOf(r[0]) >= 0) t = t.split(r[0]).join(r[1]); } else t = t.replace(r[0], r[1]); });
+    if (t !== o) n.nodeValue = t;
+  });
+  HIDE111.forEach(function (s) { [].forEach.call(root.querySelectorAll ? root.querySelectorAll(s) : [], function (e) { e.style.display = 'none'; }); });
+  [].forEach.call(root.querySelectorAll ? root.querySelectorAll('section, .card') : [], function (e) { if (/수수료 청구서 · 예시 양식|청구서 · 지급 승인/.test(e.firstElementChild && e.firstElementChild.textContent || '')) e.style.display = 'none'; });
+}
+function gate111() {
+  if (ME51 || isGY()) return;
+  var d = document.querySelector('#app .v9-desk'); if (!d || V().dk !== 'send') return;
+  [].forEach.call(d.querySelectorAll('.v9qr, [data-a="openphone"]'), function (e) { e.style.display = 'none'; });
+}
+function all111() { try { tx111(document.body); gate111(); } catch (e) { } }
+var _render111 = render;
+render = function () { var r = _render111.apply(this, arguments); all111(); return r; };
+var _ov111 = ov;
+ov = function () { var r = _ov111.apply(this, arguments); try { tx111(document.getElementById('ovl')); } catch (e) { } return r; };
+var _toast111 = typeof toast === 'function' ? toast : null;
+if (_toast111) toast = function (m) { return _toast111.call(this, String(m || '').replace('시연 기록만 남겼습니다', '이 태블릿의 상담 기록을 지웠어요')); };
+document.title = document.title.replace(/v6\.8 현장 상담/, '상동역 롯데캐슬 시그니처 상담');
+setTimeout(function () { try { if (S.tab === 'perf') S.tab = 'today'; render(); } catch (e) { } }, 0);
+new MutationObserver(function (ms) { ms.forEach(function (m) { [].forEach.call(m.addedNodes, function (x) { if (x.nodeType === 1) { try { tx111(x); } catch (e) { } } }); }); }).observe(document.body, { childList: true, subtree: true });
+</script>
+
+<script>
+/* ===== v6.8.35 · 시각화 9곳 =====
+   ★★★ ④ 대출 · 세금 칸 = 입지와 같은 그림(대출 6억/4억 · 집 팔 때 A/B/C · 취득세 3.3/3.5%) · 세금 한눈에 창도 같은 그림 · 숫자로 맞춰 보기 = 막대
+   ★★ 계약 조건 = 상동 vs 규제지역 비교 · ③ 집 확인 = 단지도 · 향 · 층 위치 · 넓이 막대 · ① 가장 중요한 조건 = 단지도에 동 켜기
+   ★ 유니트 넓이 3단 막대 · 교통 역 · 도로 막대 · 고객 휴대폰 결과지 '입주 때까지 드는 돈' 쌓은 막대 */
+var POS112 = { '101': [78, 46], '107': [206, 46], '102': [78, 104], '106': [206, 104], '103': [96, 160], '105': [214, 160], '104': [150, 206] };
+function map112(on, tags, lab) {
+  var g = Object.keys(POS112).map(function (d) {
+    var p = POS112[d], m = on[d], fill = m === 'f' ? '#E8590C' : m ? '#2563EB' : '#E5E7EB', tc = m ? '#fff' : '#6B7280', t = (tags && tags[d]) || '';
+    return '<g><rect x="' + (p[0] - 30) + '" y="' + (p[1] - 16) + '" width="60" height="32" rx="9" fill="' + fill + '"/><text x="' + p[0] + '" y="' + (p[1] + 6) + '" text-anchor="middle" font-size="16" font-weight="800" fill="' + tc + '">' + d + '</text>' +
+      (t ? '<text x="' + p[0] + '" y="' + (p[1] + 30) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + (m ? (m === 'f' ? '#E8590C' : '#1D4ED8') : '#6B7280') + '">' + esc(t) + '</text>' : '') + '</g>';
+  }).join('');
+  return '<svg class="map112" viewBox="0 0 290 236" role="img" aria-label="' + esc(lab || '단지 속 동 위치') + '"><rect x="2" y="2" width="286" height="232" rx="16" fill="#F3F6F4"/>' +
+    '<text x="14" y="22" font-size="12" font-weight="700" fill="#0F6E56">↖ 상동역 1번 출구</text><text x="14" y="226" font-size="12" font-weight="700" fill="#0F6E56">어린이공원 ↙</text><text x="276" y="226" text-anchor="end" font-size="12" font-weight="700" fill="#6B7280">터미널 쪽 →</text>' + g + '</svg>';
+}
+/* ---------- ★★★ 1 · ④ 대출 · 세금 칸 ---------- */
+function reg112() {
+  var v = V(), r = v.home42 && REGBY42[v.home42];
+  if (r) return r;
+  return v.rg112 === 'y' ? { id: '', nm: '지금 사시는 곳(규제지역)', g: '서울' } : { id: '', nm: '지금 사시는 곳', g: '' };
+}
+function pane112(tabs, cust, cls) {
+  var r = reg112(), rg = reg109(r), own = own109(), u = pick109(), tab = S.sw109 || tabs[0];
+  if (tabs.indexOf(tab) < 0) tab = tabs[0]; if (tab === 'sell' && own === 'none') tab = tabs.filter(function (t) { return t !== 'sell'; })[0];
+  var lt = own === 'keep' || own === 'multi' ? ['0%', '구입 대출 안 돼요'] : u ? ['최대 ' + capOf109(u.price) + '억', '고르신 집 기준'] : ['6억 · 4억', '집값 15억 기준으로'];
+  var st = own === 'none' ? ['—', '팔 집 없음'] : own === 'keep' ? (rg ? ['중과', '2채일 때 팔면'] : ['기본 세율', '중과 없어요']) : ['6개월', '대출 받으면 등기 후'];
+  var at = own === 'multi' ? ['8.4%', '3채째 · 113·121은 9.0%'] : u ? [(big109(u.l.type) ? 3.5 : 3.3) + '%', u.l.type + ' 고르신 집'] : ['3.3%', '84 · 113·121은 3.5%'];
+  var T = { loan: ['🏦 대출', lt], sell: ['🧾 지금 집 팔 때', st], acq: ['🏠 취득세', at] };
+  var chips = '<div class="own109"><p>지금 집이 있으세요? <small>고르시면 맞는 내용만 크게 보여요</small></p><div>' + OWN109.map(function (x) { return '<button type="button" data-a="own109" data-v="' + x[0] + '" class="' + (own === x[0] ? 'on' : '') + '">' + x[1] + (x[2] ? '<small>' + x[2] + '</small>' : '') + '</button>'; }).join('') + '</div></div>';
+  var rgc = V().home42 ? '<p class="rg112">지금 사시는 곳 · <b>' + esc(r.nm) + '</b> · ' + (rg ? '규제지역' : '비규제') + ' <small>(입지에서 고른 곳)</small></p>' :
+    (own === 'sell' || own === 'keep' ? '<div class="rg112"><span>지금 집이 규제지역(서울 전역 · 경기 15곳)에 있나요?</span><button type="button" data-a="rg112" data-v="y" class="' + (V().rg112 === 'y' ? 'on' : '') + '">예</button><button type="button" data-a="rg112" data-v="n" class="' + (V().rg112 === 'n' ? 'on' : '') + '">아니요</button></div>' : '');
+  var tiles = '<div class="tiles109" style="grid-template-columns:repeat(' + tabs.length + ',1fr)">' + tabs.map(function (k) { return '<button type="button" data-a="sw109" data-v="' + k + '" class="t109 ' + (tab === k ? 'on' : '') + (k === 'sell' && own === 'none' ? ' off' : '') + '"><span>' + T[k][0] + '</span><b>' + T[k][1][0] + '</b><small>' + T[k][1][1] + '</small></button>'; }).join('') + '</div>';
+  var body = tab === 'sell' ? sell109(r, own, cust) : tab === 'acq' ? acq109(r, own, cust) : loan109(r, own, cust);
+  return '<div class="sw109 ' + (cls || '') + '">' + chips + rgc + tiles + '<div class="pn109">' + body + '</div><p class="v9fine fn109">참고용 안내예요 · 대출은 은행 심사, 세금은 국세청(126) · 세무사에게 꼭 확인하세요 · 규정은 ' + dot39(today39()) + ' 정책 파일 기준</p></div>';
+}
+var _cases112 = cases54;
+cases54 = function (u) {
+  var h = _cases112(u); if (isGY()) return h;
+  var qs = h.replace(/^<div class="v9card l54">/, '').replace(/<\/div>$/, '');
+  return '<div class="v9card l54"><p class="v9ql">대출 · 세금 · 고객님 상황에 맞춰 그림으로</p>' + pane112(['loan', 'sell', 'acq'], cv64(), 'in112') +
+    '<details class="faq112"><summary>자주 묻는 질문으로 보기</summary>' + qs + '</details></div>';
+};
+H.rg112 = function (v) { var z = V(); z.rg112 = z.rg112 === v ? '' : v; keep109(); ref112(); };
+/* 대출 · 세금 고른 것 ↔ 숫자로 맞춰 보기(집 수) 같이 */
+var _own112 = H.own109;
+H.own109 = function (v) { _own112.apply(this, arguments); try { var o = own109(); if (S.sig) { S.sig.house = o === 'multi' ? 2 : (o === 'sell' || o === 'keep') ? 1 : 0; } } catch (e) { } ref112(); };
+var _sw112 = H.sw109;
+H.sw109 = function (v) { _sw112.apply(this, arguments); ref112(); };
+if (H.s32h) { var _s32h112 = H.s32h; H.s32h = function (v) { var r = _s32h112.apply(this, arguments); try { if (S.c) { var n = +v; S.c.own98 = n >= 2 ? 'multi' : n === 1 ? 'sell' : 'none'; } } catch (e) { } return r; }; }
+/* ---------- ★★★ 2 · 세금 한눈에 창 ---------- */
+function ref112() { var b = document.querySelector('#ovl .tax112'); if (!b) return; var box = document.querySelector('#ovl .box'), y = box ? box.scrollTop : 0; taxModal(); box = document.querySelector('#ovl .box'); if (box) box.scrollTop = y; }
+var _taxModal112 = taxModal;
+taxModal = function () {
+  if (isGY()) return _taxModal112.apply(this, arguments);
+  if (S.taxK && !own109() && S.c) S.c.own98 = S.taxK === 'one' ? 'none' : S.taxK === 'multi' ? 'multi' : 'sell';
+  if (S.sw109 !== 'sell' && S.sw109 !== 'acq') S.sw109 = 'acq';
+  ov('<div class="tax112"><p class="k">세금 한눈에 · 참고용 · 세무 상담이 아닙니다</p><h2 style="margin-top:4px">취득세는 잔금 때 · 지금 집은 기한 안에</h2><p class="v9p">분양 아파트 취득세는 계약할 때가 아니라 <b>잔금(입주 · 2032년 3월 예정) 때</b> 냅니다. 아래는 지금(' + dot39(today39()) + ') 법 기준이고, 그 사이 바뀔 수 있어요.</p>' + pane112(['acq', 'sell'], cv64(), 'ov112') + '</div>', true);
+};
+/* ---------- ★★★ 3 · 고객님 숫자로 맞춰 보기 = 막대 ---------- */
+function seg112(parts, base) {
+  return '<div class="sg112">' + parts.filter(function (p) { return p[1] > 0.0001; }).map(function (p) { return '<i class="' + p[2] + '" style="flex:' + p[1] + '" title="' + esc(p[0]) + '"><em>' + esc(p[0]) + '</em></i>'; }).join('') + '</div>' +
+    '<div class="sg112k">' + parts.filter(function (p) { return p[1] > 0.0001; }).map(function (p) { return '<span><i class="' + p[2] + '"></i>' + esc(p[0]) + ' <b>' + won(p[1]) + '</b></span>'; }).join('') + '</div>';
+}
+var _sigRes112 = sigRes32;
+sigRes32 = function (u) {
+  var h = _sigRes112(u); if (isGY() || !S.c) return h;
+  var r; try { r = sigCalc32(u); } catch (e) { return h; }
+  var top = '<div class="sv112"><p class="sv112h">입주 때 드는 돈 <b>' + won(r.tot) + '</b></p>' + seg112([['분양가', r.p, 'p'], ['옵션', r.op || 0, 'o'], ['취득세', r.tx || 0, 't'], ['중도금 이자', r.ins || 0, 'i']]);
+  if (S.c.sigT) {
+    var my = Math.min(S.sig.cash, r.tot), ln = Math.min(r.loan, Math.max(0, r.tot - my)), sh = Math.max(0, r.tot - my - ln), ex = Math.max(0, S.sig.cash - r.tot);
+    top += '<p class="sv112h" style="margin-top:10px">어떻게 채우나요?</p>' + seg112([['고객님 돈', my, 'm'], ['대출', ln, 'l'], ['부족', sh, 's']]) +
+      '<p class="sv112n">대출 최대 <b>' + (r.cap > 0 ? won(r.cap) : '0원') + '</b> · ' + esc(r.why) + (ex > 0 ? ' · 여유 <b>' + won(ex) + '</b>' : '') + '</p>';
+  }
+  return top + '</div>' + h;
+};
+/* ---------- ★★ 4 · 계약 조건 = 상동 vs 규제지역 ---------- */
+var _terms112 = terms54;
+terms54 = function () {
+  var h = _terms112(); if (isGY()) return h;
+  var rows = [['대출 (집값의 몇 %)', '70%', '40%'], ['2채째 살 때 취득세', '3.3% (113 · 121은 3.5%)', '8.4% (기한 안에 팔면 일반 세율)'], ['갈아탈 때 지금 집 팔 기한 (세금)', '3년', '2년 (규제 → 규제)'], ['살 때 구청 허가 · 2년 실거주', '없음', '있음 (토지거래허가)'], ['전매 · 거주의무 (이 현장 공고)', '전매 1년 · 거주의무 없음', '—']];
+  var t = '<div class="cm112"><p class="cm112h">상동(비규제)과 규제지역(서울 전역 · 경기 15곳) 한눈에</p><div class="cm112t"><div class="cm112r hd"><span></span><b class="g">상동 · 비규제</b><b class="r">규제지역</b></div>' +
+    rows.map(function (x) { return '<div class="cm112r"><span>' + esc(x[0]) + '</span><b class="g">✓ ' + esc(x[1]) + '</b><b class="r">' + esc(x[2]) + '</b></div>'; }).join('') + '</div><p class="v9fine">금융위 · 국토부 발표와 지방세법 · 소득세법 시행령 기준 (' + dot39(today39()) + ') · 전매 · 거주의무는 입주자모집공고(2026.08.14)</p></div>';
+  return h.replace('<div class="t54g">', t + '<div class="t54g">');
+};
+/* ---------- ★★ 5 · ③ 집 확인 = 단지도 · 향 · 층 위치 · 넓이 ---------- */
+var DIRDEG112 = { '남향': 180, '남동향': 135, '남서향': 225, '동향': 90, '서향': 270, '북향': 0, '북동향': 45, '북서향': 315 };
+function compass112(dir) {
+  var d = DIRDEG112[dir] == null ? 180 : DIRDEG112[dir], a = (d - 90) * Math.PI / 180, x = 60 + Math.cos(a) * 34, y = 60 + Math.sin(a) * 34;
+  return '<svg class="cp112" viewBox="0 0 120 120" role="img" aria-label="' + esc(dir) + '"><circle cx="60" cy="60" r="48" fill="#F3F6F4" stroke="#C7D3CC"/>' + ['북', '동', '남', '서'].map(function (t, i) { var b = (i * 90 - 90) * Math.PI / 180; return '<text x="' + (60 + Math.cos(b) * 40) + '" y="' + (64 + Math.sin(b) * 40) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#6B7280">' + t + '</text>'; }).join('') +
+    '<line x1="60" y1="60" x2="' + x + '" y2="' + y + '" stroke="#E8590C" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="60" r="6" fill="#E8590C"/></svg>';
+}
+function good112(u) {
+  var l = u.l, bs = bandsOf(l), ps = bs.map(function (b) { return P[l.pk][b.i]; }), mn = Math.min.apply(null, ps), mx = Math.max.apply(null, ps);
+  var on = {}; on[l.dong] = 'f'; var tags = {}; tags[l.dong] = l.ho + '호 라인';
+  var fl = '<div class="fl112">' + bs.slice().reverse().map(function (b) { var p = P[l.pk][b.i], w = mx > mn ? 30 + (p - mn) / (mx - mn) * 70 : 100, me = b.i === u.b.i; return '<div class="' + (me ? 'on' : '') + '"><span>' + esc(b.n) + '</span><i><s style="width:' + w + '%"></s></i><b>' + won(p).replace(' 원', '') + '</b>' + (me ? '<em>이 집</em>' : '') + '</div>'; }).join('') + '</div>';
+  var T = TYP45 || {}, me = T[l.type], best = Object.keys(T).filter(function (k) { return k.indexOf(l.type.slice(0, 2)) === 0 || (l.type.indexOf('84') < 0 && k.indexOf('84') < 0); }).sort(function (a, b) { return T[b].use - T[a].use; })[0];
+  var area = me ? '<div class="ar112">' + [[l.type + ' (이 집)', me.use, 'f']].concat(best && best !== l.type ? [[best + ' (같은 크기 중 가장 넓음)', T[best].use, 'b']] : []).map(function (x) { return '<div><span>' + esc(x[0]) + '</span><i><s class="' + x[2] + '" style="width:' + Math.round(x[1] / 52 * 100) + '%"></s></i><b>' + x[1].toFixed(2) + '평</b></div>'; }).join('') + '<small>실제로 쓰는 넓이 (전용 + 서비스면적 · 브리핑 자료)</small></div>' : '';
+  return '<div class="v9card gd112"><p class="v9ql">이 집 한눈에</p><div class="gd112g"><div>' + map112(on, tags, l.dong + '동 위치') + '</div><div class="gd112c">' + compass112(l.dir) + '<b>' + esc(l.dir) + '</b><small>창이 향하는 방향</small></div></div>' +
+    '<p class="s109h">이 라인 층별 분양가 · <b>' + esc(bandName(l, u.b)) + '</b></p>' + fl + (area ? '<p class="s109h">실제로 쓰는 넓이</p>' + area : '') + '</div>';
+}
+var _dGood112 = dGood;
+dGood = function () {
+  var h = _dGood112(), c = S.c; if (isGY() || !c.fav) return h; var u; try { u = unit(c.fav); } catch (e) { return h; }
+  var v; try { v = good112(u); } catch (e) { return h; }
+  var i = h.indexOf('<div class="v9btns">'); return i >= 0 ? h.slice(0, i) + v + h.slice(i) : h + v;
+};
+/* ---------- ★★ 6 · ① 가장 중요한 조건 = 단지도 ---------- */
+var FD112 = { stn: [['101', '역'], ['107', '역']], comm: [['103', '컬쳐클럽'], ['106', '어린이집 · 돌봄'], ['107', '스포츠클럽']], kid: [['103', '어린이공원'], ['104', '어린이공원'], ['106', '돌봄']], quiet: [['103', '조용'], ['105', '조용']] };
+function fronts112() {
+  var z = V(), fs = (z.fronts && z.fronts.length ? z.fronts : z.front ? [z.front] : []).filter(function (f) { return f !== 'any' && f !== 'price'; });
+  var on = {}, tags = {}, extra = [];
+  fs.forEach(function (f) {
+    if (FD112[f]) FD112[f].forEach(function (x) { on[x[0]] = '1'; tags[x[0]] = tags[x[0]] ? tags[x[0]] + ' · ' + x[1] : x[1]; });
+    else if (f === 'open') LN.forEach(function (l) { if (/park|garden|gdiag/.test(l.front)) { on[l.dong] = '1'; tags[l.dong] = tags[l.dong] || '정원 · 공원 쪽'; } });
+    else if (f === 'am') extra.push('오전 햇빛: 모든 동의 4~6호 (남동향)'); else if (f === 'pm') extra.push('오후 햇빛: 모든 동의 1~3호 (남서향)');
+  });
+  return { on: on, tags: tags, extra: extra, n: fs.length };
+}
+function ask112() {
+  if (isGY() || V().st !== 'desk' || V().dk !== 'ask') return;
+  [].forEach.call(document.querySelectorAll('#app .field68 p.hint68'), function (p) {
+    if (!/^역: 101/.test(p.textContent) || p.previousElementSibling && p.previousElementSibling.classList.contains('fm112')) return;
+    var r = fronts112(), d = document.createElement('div'); d.className = 'fm112';
+    d.innerHTML = (r.n ? '' : '<p class="fm112h">조건을 고르면 단지도에서 그 동이 켜져요</p>') + map112(r.on, r.tags, '고른 조건에 맞는 동') + r.extra.map(function (t) { return '<p class="fm112x">☀ ' + esc(t) + '</p>'; }).join('');
+    p.before(d); p.classList.add('fm112t');
+  });
+}
+/* ---------- ★ 7 · 유니트 넓이 3단 막대 ---------- */
+function unit112() {
+  if (isGY()) return;
+  [].forEach.call(document.querySelectorAll('#app .t45mini'), function (m) {
+    if (m.querySelector('.ua112')) return; var t = (m.textContent.match(/(84[A-F]|113[AB]|121)/) || [])[1], x = t && TYP45[t]; if (!x) return;
+    var rows = [['전용', x.exP, 'e'], ['공급', x.supP, 's'], ['실제로 쓰는 넓이', x.use, 'u']];
+    var d = document.createElement('div'); d.className = 'ua112';
+    d.innerHTML = rows.map(function (r) { return '<div><span>' + r[0] + '</span><i><s class="' + r[2] + '" style="width:' + Math.round(r[1] / 52 * 100) + '%"></s></i><b>' + r[1].toFixed(1) + '평</b></div>'; }).join('') + '<small>실제로 쓰는 넓이 = 전용 + 발코니 확장 서비스면적 (브리핑 자료)</small>';
+    var sm = m.querySelector('summary'); (sm || m.firstElementChild || m).after(d);
+  });
+}
+/* ---------- ★ 8 · 교통 역 · 도로 막대 ---------- */
+var TR112 = [['상동역 1번 출구 (7호선)', '걸어서 1분', 1, '단지 바로 앞'], ['부천시청역', '1정거장', 1, '7호선'], ['부천종합운동장역', '4정거장', 4, '7호선 · 서해선 환승'], ['가산디지털단지역', '10정거장', 10, '7호선 한 줄']];
+function tr112() {
+  if (isGY()) return;
+  [].forEach.call(document.querySelectorAll('.l37sec'), function (sec) {
+    var h3 = sec.querySelector('h3'); if (!h3 || h3.textContent.trim() !== '역 · 도로') return;
+    if (sec.previousElementSibling && sec.previousElementSibling.classList.contains('tr112')) return;
+    var d = document.createElement('div'); d.innerHTML = tr112h(); sec.before(d.firstChild);
+  });
+}
+function tr112h() {
+  return '<div class="tr112"><p class="s109h">상동역에서 · 걸어서 · 정거장 수</p>' + TR112.map(function (x) { return '<div><span>' + esc(x[0]) + '<small>' + esc(x[3]) + '</small></span><i><s style="width:' + Math.max(8, x[2] / 10 * 100) + '%"></s></i><b>' + esc(x[1]) + '</b></div>'; }).join('') + '<small>정거장 수는 노선도 기준 · 걸리는 시간은 네이버 지도로 확인</small></div>';
+}
+/* ---------- ★ 9 · 고객 휴대폰 결과지 · 입주 때까지 드는 돈 ---------- */
+function n112(t) { var m = String(t).replace(/[약\s원]/g, ''), e = /(\d+)억/.exec(m), w = /([\d,]+)만/.exec(m); return (e ? +e[1] : 0) + (w ? +w[1].replace(/,/g, '') / 1e4 : 0); }
+function res112() {
+  [].forEach.call(document.querySelectorAll('.r36'), function (c) {
+    if (c.querySelector('.sg112')) return; var rows = [].slice.call(c.querySelectorAll('.mrows > div:not(.t)'));
+    var cls = ['p', 't', 'i', 'o'], parts = rows.map(function (r, i) { var s = r.querySelector('span'), b = r.querySelector('b'); return [(s ? s.firstChild.textContent : '').replace(/\s*\(.*$/, '').trim(), n112(b ? b.textContent : ''), cls[i] || 'o']; }).filter(function (p) { return p[1] > 0; });
+    if (parts.length < 2) return; var d = document.createElement('div'); d.innerHTML = seg112(parts);
+    var mr = c.querySelector('.mrows'); while (d.firstChild) mr.before(d.firstChild);
+  });
+}
+function post112() { try { ask112(); unit112(); res112(); tr112(); } catch (e) { } }
+var _render112 = render;
+render = function () { var r = _render112.apply(this, arguments); post112(); return r; };
+setTimeout(post112, 400);
+(function () {
+  var st = document.createElement('style');
+  st.textContent =
+    '.map112{width:100%;max-width:340px;display:block}' +
+    '.in112{margin:6px 0 0;background:#F7F9FC}.ov112{margin-top:10px}.faq112{margin-top:10px}.faq112>summary{cursor:pointer;font-weight:800;font-size:14px;color:#0052A3;min-height:44px;display:flex;align-items:center}' +
+    '.rg112{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;font-size:14px}.rg112 span{font-weight:700}.rg112 small{color:#6B6B70}.rg112 button{border:1.5px solid #D1D1D6;background:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;min-height:40px;cursor:pointer}.rg112 button.on{background:#0066CC;color:#fff;border-color:#0066CC}' +
+    '.sv112{margin:10px 0 4px;padding:10px 12px;border-radius:12px;background:#F7F9FC}.sv112h{margin:0 0 6px;font-weight:800;font-size:14px}.sv112h b{font-size:17px;color:#0052A3}.sv112n{margin:6px 0 0;font-size:13px;color:#3A3A3C}' +
+    '.sg112{display:flex;height:30px;border-radius:8px;overflow:hidden;gap:2px}.sg112 i{display:flex;align-items:center;justify-content:center;min-width:6px;overflow:hidden}.sg112 em{font-style:normal;font-size:11.5px;font-weight:800;color:#fff;white-space:nowrap;padding:0 4px}' +
+    '.sg112 .p,.sg112k .p{background:#2563EB}.sg112 .o,.sg112k .o{background:#0EA5A4}.sg112 .t,.sg112k .t{background:#7C3AED}.sg112 .i,.sg112k .i{background:#C96A1F}.sg112 .m,.sg112k .m{background:#2E9E62}.sg112 .l,.sg112k .l{background:#2563EB}.sg112 .s,.sg112k .s{background:#D92D20}' +
+    '.sg112k{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:12.5px}.sg112k span{display:flex;align-items:center;gap:5px}.sg112k i{width:10px;height:10px;border-radius:3px;display:inline-block}' +
+    '.cm112{margin:6px 0 12px}.cm112h{margin:0 0 6px;font-weight:800;font-size:14.5px}.cm112t{border:1.5px solid #E5E5EA;border-radius:12px;overflow:hidden}.cm112r{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:8px;padding:8px 10px;border-top:1px solid #EFEFF4;font-size:13.5px;align-items:center}.cm112r:first-child{border-top:0}.cm112r.hd{background:#F7F9FC;font-size:12.5px}.cm112r b.g{color:#18794E}.cm112r b.r{color:#B42318;font-weight:700}.cm112r span{font-weight:700}' +
+    '.gd112g{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:12px;align-items:center}.gd112c{display:flex;flex-direction:column;align-items:center;gap:2px}.gd112c b{font-size:17px}.gd112c small{font-size:12px;color:#6B6B70}.cp112{width:120px;height:120px}' +
+    '.fl112{display:flex;flex-direction:column;gap:4px}.fl112>div{display:grid;grid-template-columns:78px 1fr 92px 44px;align-items:center;gap:6px;font-size:13px}.fl112 i{height:18px;background:#F2F2F7;border-radius:5px;overflow:hidden;display:block}.fl112 s{display:block;height:100%;background:#9CC5EE;border-radius:5px}.fl112 .on s{background:#E8590C}.fl112 .on{font-weight:800}.fl112 b{text-align:right;font-variant-numeric:tabular-nums}.fl112 em{font-style:normal;font-size:11.5px;font-weight:800;color:#E8590C}' +
+    '.ar112,.ua112,.tr112{display:flex;flex-direction:column;gap:5px}.ar112>div,.ua112>div,.tr112>div{display:grid;grid-template-columns:150px 1fr 76px;align-items:center;gap:8px;font-size:13.5px}.ar112 i,.ua112 i,.tr112 i{height:20px;background:#F2F2F7;border-radius:6px;overflow:hidden;display:block}.ar112 s,.ua112 s,.tr112 s{display:block;height:100%;border-radius:6px;background:#2563EB}.ar112 s.f{background:#E8590C}.ar112 small,.ua112 small,.tr112>small{font-size:12px;color:#6B6B70}' +
+    '.ua112{margin:8px 0}.ua112 s.e{background:#9CC5EE}.ua112 s.s{background:#6AA6E0}.ua112 s.u{background:#2E9E62}.ua112 b,.ar112 b,.tr112 b{text-align:right}' +
+    '.tr112{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#F7F9FC}.tr112 span small{display:block;font-size:11.5px;color:#6B6B70;font-weight:500}.tr112 span{font-weight:700}.tr112 s{background:#5E8E3E}' +
+    '.fm112{margin:6px 0}.fm112h{margin:0 0 4px;font-size:13px;color:#6B6B70}.fm112x{margin:4px 0 0;font-size:13.5px;font-weight:700;color:#B54708}.fm112t{font-size:12px!important;color:#6B6B70!important}' +
+    '@media (max-width:560px){.gd112g{grid-template-columns:1fr}.fl112>div{grid-template-columns:64px 1fr 80px 38px}.ar112>div,.ua112>div,.tr112>div{grid-template-columns:110px 1fr 64px}.cm112r{grid-template-columns:1fr 1fr 1fr;font-size:12px}}';
   document.head.appendChild(st);
 })();
 </script>
