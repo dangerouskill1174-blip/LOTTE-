@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.31</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.32</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -9849,7 +9849,18 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     var c2d = others.map(function (x) { return Math.round((payOf(x.price).c2 - payOf(a.price).c2) * 1e8); });
     if (c2d.every(function (d) { return d === 0; })) say += '30일 안에 내는 2차도 ' + all + ' 같아요.';
     else say += '30일 안에 내는 2차는 ' + end(others.map(function (x, k) { var d = c2d[k]; return x.l.dong + '동 ' + bandName(x.l, x.b) + '은 ' + (d === 0 ? '기준과 같고' : won(Math.abs(d) / 1e8) + (d < 0 ? ' 적고' : ' 많고')); }).join(', ')) + '.';
-    return '<section class="cmp84' + (two ? ' two89' : '') + '"><h3>' + (two ? '두 집' : us.length === 3 ? '세 집' : us.length + '곳') + ' 나란히 · 언제 얼마 차이가 나는지</h3>' + pickRow + modeRow + '<div class="scroll84"><table><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
+    /* v6.8.32: 언제 얼마를 내는지 막대로 (집마다 색 · 기준과 차이) */
+    var COL106 = ['#E8590C', '#2563EB', '#7C3AED'];
+    var STG106 = [['계약일', '계약할 때 1차', function (x) { return payOf(x.price).c1; }], ['30일 안', '계약금 2차', function (x) { return payOf(x.price).c2; }], ['중도금', '공사 중 6회 · 60% · 대출 별도 심사', function (x) { return x.price * 0.6; }], ['잔금', '입주 때 · 35%', function (x) { return x.price * 0.35; }], ['분양가', '모두 합치면', function (x) { return x.price; }]];
+    var viz106 = '<div class="vz106"><p class="vz106h">언제 얼마를 내나요 · 막대로 보기</p><div class="vz106l">' + us.map(function (x, i) { return '<span><i style="background:' + COL106[i] + '"></i>' + (i ? '비교 ' + (all3.indexOf(x) + 1) : '기준') + ' · ' + x.l.dong + '동 ' + x.l.ho + '호 · ' + esc(bandName(x.l, x.b)) + '</span>'; }).join('') + '</div>' +
+      STG106.map(function (st) {
+        var vs = us.map(st[2]), mx = Math.max.apply(null, vs), mn = Math.min.apply(null, vs);
+        return '<div class="vz106r"><p><b>' + st[0] + '</b><small>' + st[1] + '</small></p><div>' + us.map(function (x, i) {
+          var v = vs[i], d = v - vs[0], w = mx - mn > 1e-9 ? Math.round(45 + (v - mn) / (mx - mn) * 55) : 100;
+          return '<div class="vz106b"><span style="width:' + Math.round(w * 0.6) + '%;background:' + COL106[i] + '"></span><em>' + won(v) + (i ? (Math.abs(d) < 1e-9 ? ' <u class="s">같음</u>' : ' <u class="' + (d > 0 ? 'p' : 'm') + '">' + (d > 0 ? '+' : '−') + won(Math.abs(d)) + '</u>') : '') + '</em></div>';
+        }).join('') + '</div></div>';
+      }).join('') + '<p class="hint68">막대 길이는 집끼리 차이를 보기 쉽게 늘린 것이에요 · 공고 층 구간 공급금액 기준 · 옵션 · 취득세 별도</p></div>';
+    return '<section class="cmp84' + (two ? ' two89' : '') + '"><h3>' + (two ? '두 집' : us.length === 3 ? '세 집' : us.length + '곳') + ' 나란히 · 언제 얼마 차이가 나는지</h3>' + pickRow + modeRow + viz106 + '<details class="tb106"><summary>표로 자세히 보기</summary><div class="scroll84"><table><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div></details>' +
       '<p class="say84">“' + esc(say) + '”</p><p class="hint68">계약금은 분양가 안에 들어 있어요(따로 더하지 않아요). 공고 층 구간 금액이며 실제 호실은 확인이 필요해요. 취득세 등은 별도예요.</p></section>';
   }
   dPick = function () {
@@ -9982,7 +9993,11 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   };
 
   var st = document.createElement('style');
-  st.textContent = 'body.mir82show.cvmode #mir82f{display:none!important}' +
+  st.textContent = '.vz106{margin:12px 0;padding:14px 16px;border:1px solid #DCE5EA;border-radius:16px;background:#fff}.vz106h{margin:0 0 8px;font-size:19px;font-weight:800}.vz106l{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:8px;font-size:14px}.vz106l i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}' +
+    '.vz106r{display:grid;grid-template-columns:120px 1fr;gap:10px;padding:10px 0;border-top:1px solid #EEF2F5}.vz106r p{margin:0;display:flex;flex-direction:column}.vz106r p b{font-size:18px}.vz106r p small{font-size:12.5px;color:#5A6472}' +
+    '.vz106b{display:flex;align-items:center;gap:8px;margin:3px 0}.vz106b span{display:block;height:18px;border-radius:9px;flex:none}.vz106b em{font-style:normal;font-size:15px;font-weight:700;white-space:nowrap}.vz106b u{text-decoration:none;font-size:13px;padding:1px 7px;border-radius:8px;margin-left:4px}.vz106b u.p{background:#FDECEC;color:#B42318}.vz106b u.m{background:#E7F6EE;color:#0F6E56}.vz106b u.s{background:#EEF2F5;color:#5A6472}' +
+    '.tb106>summary{min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:700;color:#0F6E56;cursor:pointer}' +
+    'body.mir82show.cvmode #mir82f{display:none!important}' +
     '.wait84{min-height:60vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px}.wait84 h1{font-size:30px;margin:8px 0}.wait84 p{color:var(--sub,#5b6575)}' +
     '#rm58bar .rm84{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;padding:6px 8px;margin-bottom:6px;border-radius:10px;background:#E6F1FB;color:#0C2D4E;font-size:13px}#rm58bar .rm84 .btn{min-height:34px;padding:0 10px;font-size:13px}' +
     '#ovl .st84{margin-top:12px;padding:12px;border-radius:14px;background:#F1EFE8}#ovl .st84 p{margin:0 0 8px;line-height:1.5}' +
@@ -10948,7 +10963,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   function back98() {
     var st = (S.c && S.c.v9 && V().st) || '';
     if (st === 'model' && last98 && last98 !== 'model') {
-      var c = document.querySelector('#app .g33cell.on');
+      var c = (document.querySelector('#app .g33cell.on') || document.querySelector('#app .b98c.on'));
       if (c) requestAnimationFrame(function () { try { c.scrollIntoView({ block: 'center', inline: 'center' }); } catch (e) { c.scrollIntoView(); } c.classList.add('back98'); setTimeout(function () { c.classList.remove('back98'); }, 1600); });
     }
     last98 = st;
@@ -11015,14 +11030,25 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
       s += '<g transform="translate(' + p[0] + ',' + p[1] + ') rotate(' + p[2] + ')"><rect x="-17" y="-11" width="34" height="22" rx="5" fill="' + (on ? c : '#D9DDE2') + '" stroke="' + (on ? '#111' : '#fff') + '" stroke-width="' + (on ? 3 : 1) + '"/></g><text x="' + p[0] + '" y="' + (p[1] + 3.5) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="' + (on ? '#fff' : '#6E6E73') + '">' + ho + '호</text>'; });
     return s + '<g transform="translate(108,12)"><path d="M0,-8 L4,4 L0,1 L-4,4 Z" fill="#1C1C1E"/><text x="0" y="14" text-anchor="middle" font-size="8" font-weight="800">N</text></g></svg>';
   }
+  /* v6.8.32: 층마다 한 줄 → '같은 금액 층 구간'마다 한 줄 (가로로 긴 막대 대신 구간 · 금액 막대 · 가장 낮은 곳과 차이) */
   function grid98(d, a) {
     var m = S.g33 || (S.g33 = {}); if (!m.col) m.col = 'price';
-    var hos = [1, 2, 3, 4, 5, 6].filter(function (h) { var l = lineOf(d, h); return GDH[d + '-' + h] && l && a.indexOf(l.type) >= 0; }), fl = {};
-    hos.forEach(function (h) { GDH[d + '-' + h].forEach(function (f) { fl[f] = 1; }); });
-    var floors = Object.keys(fl).map(Number).sort(function (x, y) { return y - x; }), sel = m.sel;
-    var head = '<tr><th></th>' + hos.map(function (h) { return '<th>' + h + '호<small>' + lineOf(d, h).type + '</small></th>'; }).join('') + '</tr>';
-    var body = floors.map(function (f) { return '<tr><th>' + f + '</th>' + hos.map(function (h) { var k = d + '-' + h; if (GDH[k].indexOf(f) < 0) return '<td class="x"></td>'; var u = gU(k, f); if (!u) return '<td class="x"></td>'; var c = gCol(u), on = sel === k + '-' + f; return '<td><button type="button" class="g33cell' + (on ? ' on' : '') + '" data-a="g33c" data-v="' + k + '-' + f + '" style="background:' + c[0] + ';color:' + c[1] + '" aria-label="' + f + '층 ' + h + '호 ' + u.t + ' ' + gW(u.w) + '">' + (u.bi === 7 ? 'PH' : (u.w / 1e8).toFixed(2)) + '</button></td>'; }).join('') + '</tr>'; }).join('');
-    return '<div class="g33gw g98"><table class="g33grid"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>';
+    var hos = [1, 2, 3, 4, 5, 6].filter(function (h) { var l = lineOf(d, h); return GDH[d + '-' + h] && l && a.indexOf(l.type) >= 0; });
+    var bands = {}, all = [];
+    hos.forEach(function (h) { var k = d + '-' + h; GDH[k].forEach(function (f) { var u = gU(k, f); if (!u) return; var b = bands[u.bi] || (bands[u.bi] = { bi: u.bi, lo: f, hi: f, c: {} }); b.lo = Math.min(b.lo, f); b.hi = Math.max(b.hi, f); var c = b.c[h] || (b.c[h] = { w: u.w, fs: [] }); c.fs.push(f); all.push(u.w); }); });
+    var rows = Object.keys(bands).map(function (x) { return bands[x]; }).sort(function (x, y) { return y.hi - x.hi; });
+    var mn = Math.min.apply(null, all), mx = Math.max.apply(null, all), sel = m.sel || '';
+    var man = function (w) { var v = Math.round(w / 1e4), e = Math.floor(v / 1e4), r = v % 1e4; return (e ? e + '억' : '') + (r ? (e ? ' ' : '') + r.toLocaleString('ko-KR') + '만' : '') + ' 원'; };
+    var head = '<div class="b98r b98h"><span>층 구간</span>' + hos.map(function (h) { return '<span>' + h + '호 <small>' + lineOf(d, h).type + '</small></span>'; }).join('') + '</div>';
+    var body = rows.map(function (b) {
+      return '<div class="b98r"><span class="b98f"><b>' + (b.bi === 7 ? 'PH' : (b.lo === b.hi ? b.lo + '층' : b.lo + '~' + b.hi + '층')) + '</b></span>' + hos.map(function (h) {
+        var c = b.c[h]; if (!c) return '<span class="b98x">—</span>';
+        var k = d + '-' + h, f = c.fs.slice().sort(function (x, y) { return x - y; })[Math.floor(c.fs.length / 2)], on = sel.indexOf(k + '-') === 0 && c.fs.indexOf(+sel.split('-')[2]) >= 0;
+        var w = mx > mn ? Math.round(25 + (c.w - mn) / (mx - mn) * 75) : 100, dif = c.w - mn;
+        return '<button type="button" class="b98c' + (on ? ' on' : '') + '" data-a="g33c" data-v="' + k + '-' + f + '" aria-label="' + h + '호 ' + b.lo + '~' + b.hi + '층 ' + man(c.w) + '"><i style="width:' + w + '%"></i><b>' + man(c.w) + '</b><small>' + (dif > 0 ? '+' + man(dif) : '가장 낮아요') + '</small></button>';
+      }).join('') + '</div>';
+    }).join('');
+    return '<div class="b98" style="--n:' + hos.length + '">' + head + body + '</div>';
   }
   var _price98 = price52;
   price52 = function (d) {
@@ -11034,7 +11060,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     var info = ls.map(function (l) { return '<li><b>' + l.ho + '호 라인 · ' + esc(l.type) + '</b> · ' + esc(l.dir) + '향 · 창 앞 ' + esc(FRONTS[l.front] || '확인 필요') + ' · ' + l.start + '~' + l.top + '층</li>'; }).join('');
     return '<div class="m52pr pr98" id="m52pr"><p class="m52k">' + esc(a.join(' · ')) + ' 가격표 · 동을 누르면 그 동의 ' + esc(a.join(' · ')) + ' 라인만 보여요</p>' + chips +
       '<div class="pr98h"><div class="pr98w">' + t.map(function (x) { return wing98(dd, x); }).join('') + '</div><div><p class="pr98t">' + dd + '동 · ' + esc(t.join(' · ')) + '</p><ul class="pr98l">' + info + '</ul><p class="v9fine">' + esc(DONG[dd] || '') + '</p></div></div>' +
-      grid98(dd, a) + '<p class="v9fine">칸 숫자는 억 원 (14.44 = 14억 4,400만 원) · 입주자모집공고 공급금액 · 칸을 누르면 사진에 그 층이 켜져요 · 계약 가능 여부는 담당자 확인</p>' +
+      grid98(dd, a) + '<p class="v9fine">같은 금액인 층끼리 묶었어요 · 막대가 길수록 비싸요 · 입주자모집공고 공급금액 · 칸을 누르면 사진에 그 층 구간이 켜져요 · 계약 가능 여부는 담당자 확인</p>' +
       '<button type="button" class="linkb" data-a="mt60" data-v="">타입 불 끄고 모든 라인 보기</button></div>';
   };
 
@@ -11120,8 +11146,11 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   };
 
   var css = document.createElement('style');
-  css.textContent =
-    '.m52d.off98{opacity:.28;filter:grayscale(1);pointer-events:none}.dong98 button.off98{opacity:.35;text-decoration:line-through}' +
+  css.textContent = '.b98{display:grid;gap:6px;margin-top:10px}.b98r{display:grid;grid-template-columns:96px repeat(var(--n),minmax(0,1fr));gap:8px;align-items:stretch}.b98h span{font-size:14px;font-weight:700;color:#5A6472;padding:0 4px}.b98h small{font-weight:600;color:#0F6E56}' +
+    '.b98f{display:flex;align-items:center;font-size:17px;background:#F1F5F3;border-radius:10px;padding:0 10px}.b98x{display:flex;align-items:center;justify-content:center;color:#B0B7C0}' +
+    '.b98c{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:62px;padding:8px 10px;border:1.5px solid #D8E2EC;border-radius:12px;background:#fff;font:inherit;text-align:left;cursor:pointer;overflow:hidden}.b98c i{position:absolute;left:0;bottom:0;height:6px;background:#2F6FD6;border-radius:0 6px 6px 0}.b98c b{font-size:17px;white-space:nowrap}.b98c small{font-size:13px;color:#5A6472}.b98c.on{border-color:#E8590C;background:#FFF4EC;box-shadow:0 0 0 2px #E8590C inset}.b98c.on i{background:#E8590C}' +
+    '@media(max-width:520px){.b98r{grid-template-columns:72px repeat(var(--n),minmax(0,1fr))}.b98c b{font-size:15px}}' +
+'.m52d.off98{opacity:.28;filter:grayscale(1);pointer-events:none}.dong98 button.off98{opacity:.35;text-decoration:line-through}' +
     '.pr98h{display:flex;gap:14px;align-items:center;margin:10px 0}.pr98w{display:flex;gap:6px;flex:none}.pr98w svg{width:110px;height:auto}.pr98t{margin:0 0 4px;font-size:18px;font-weight:800}.pr98l{margin:0;padding-left:18px;font-size:15px;line-height:1.6}' +
     '.cm98{margin:16px 0;padding:18px 18px 14px;border:1px solid #D9E3EA;border-radius:18px;background:#fff}.cm98 h3{margin:0;font-size:22px}.cm98r{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 0}.cm98r>span{font-weight:800;font-size:15px;min-width:130px}.cm98r small{font-weight:400;color:#6B6B70}.cm98r .v9chips button{min-height:44px}' +
     '.rc98{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}.rc98c{display:flex;flex-direction:column;gap:4px;padding:14px;border:1px solid #DCE3E8;border-radius:16px;background:#F8FAFB}.rc98c.first{border:2px solid #B89B68;background:#FFFBF2}' +
@@ -11704,6 +11733,124 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     '.cb105t{display:flex;align-items:center;gap:8px}.cb105t span{display:block;height:16px;border-radius:8px;background:#93B4EA}.cb105r.f .cb105t span{background:#E8590C}.cb105t strong{font-size:16px;white-space:nowrap}' +
     '.cb105r em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:800;color:#1D4ED8;background:#EEF3FB;border-radius:8px;padding:2px 8px}.cb105r em.f{color:#C2410C;background:#FFF0E6}' +
     '.old105{display:none!important}';
+  document.head.appendChild(css);
+})();
+</script>
+
+<script>
+/* v6.8.32 · '동 위치 · 층별 가격'(집 한 장)에서 같은 층 다른 라인을 볼 때
+   - 내가 고른 집(후보 카드에서 연 집)을 기준으로 막대 비교 · 차이 금액
+   - 다른 라인으로 옮겨 가면 맨 위에 '↩ 내가 고른 ○○동 ○호 ○층으로 돌아가기' */
+(function () {
+  if (typeof unitSheet35 !== 'function') return;
+  function man(w) { var v = Math.round(Math.abs(w) / 1e4), e = Math.floor(v / 1e4), r = v % 1e4; return (e ? e + '억' : '') + (r ? (e ? ' ' : '') + r.toLocaleString('ko-KR') + '만' : '') + ' 원'; }
+  function grp(t) { return String(t).slice(0, 2) === '84' ? '84' : String(t).slice(0, 3); }
+  var _ask106 = H.ask36u;
+  H.ask36u = function (v) { try { var p = keyFloor36(v); S.home106 = { k: p.k, f: p.f }; S.home106n = true; } catch (e) { } return _ask106.apply(this, arguments); };
+  var _side106 = sideBySide35;
+  sideBySide35 = function (k, f) {
+    try {
+      var d = k.split('-')[0], home = S.home106, hu = home ? gU(home.k, home.f) : null, base = hu && home.f === f ? hu : gU(k, f);
+      var hs = [1, 2, 3, 4, 5, 6].filter(function (h) { return GDH[d + '-' + h] && GDH[d + '-' + h].indexOf(f) >= 0; });
+      var us = hs.map(function (h) { return { h: h, u: gU(d + '-' + h, f) }; }).filter(function (x) { return x.u; });
+      if (!us.length || !base) return _side106.apply(this, arguments);
+      var ws = us.map(function (x) { return x.u.w; }), mx = Math.max.apply(null, ws), mn = Math.min.apply(null, ws);
+      return '<div class="sb106">' + (hu && home.f === f ? '<p class="sb106n">주황 = 내가 고른 집 · 다른 라인은 그 집과 비교한 금액이에요</p>' : '') + us.map(function (x) {
+        var kk = d + '-' + x.h, isHome = home && home.k === kk && home.f === f, isCur = kk === k, dd = x.u.w - base.w, w = mx > mn ? Math.round(30 + (x.u.w - mn) / (mx - mn) * 70) : 100;
+        return '<button type="button" class="sb106r' + (isHome ? ' home' : '') + (isCur ? ' cur' : '') + '" data-a="u35go" data-v="' + kk + '-' + f + '"><span class="sb106h"><b>' + x.h + '호</b><small>' + esc(x.u.t) + (isHome ? ' · 내가 고른 집' : isCur ? ' · 지금 보는 집' : '') + '</small></span>' +
+          '<span class="sb106t"><i style="width:' + w + '%"></i></span><span class="sb106p"><b>' + gW(x.u.w) + '</b><small>' + (isHome || (!hu && isCur) ? '기준' : dd === 0 ? '같은 금액' : (dd > 0 ? '+' : '−') + man(dd)) + (grp(x.u.t) !== grp(base.t) ? ' · 다른 평형' : '') + '</small></span></button>';
+      }).join('') + '</div>';
+    } catch (e) { return _side106.apply(this, arguments); }
+  };
+  var _us106 = unitSheet35;
+  unitSheet35 = function (k, f) {
+    /* 다른 길(가격 배치도 칸 등)로 새로 연 '집 한 장'이면 기준 집 없음 */
+    if (!S.home106n && !document.querySelector('#ovl .box')) S.home106 = null;
+    S.home106n = false;
+    var r = _us106.apply(this, arguments);
+    try {
+      var home = S.home106, box = document.querySelector('#ovl .box');
+      if (box && home && !(home.k === k && home.f === f)) {
+        var a = home.k.split('-'), hu = gU(home.k, home.f), cu = gU(k, f), dd = cu && hu ? cu.w - hu.w : 0;
+        var bar = document.createElement('div'); bar.className = 'bk106';
+        bar.innerHTML = '<p>지금 보는 집' + (cu && hu && grp(cu.t) !== grp(hu.t) ? '(' + esc(cu.t) + ' · 다른 평형)' : '') + '은 내가 고른 집보다 <b>' + (dd === 0 ? '같은 금액' : man(dd) + (dd > 0 ? ' 비싸요' : ' 싸요')) + '</b></p><button type="button" data-a="u35go" data-v="' + home.k + '-' + home.f + '">↩ 내가 고른 ' + a[0] + '동 ' + a[1] + '호 ' + home.f + '층으로 돌아가기</button>';
+        box.insertBefore(bar, box.firstChild);
+      }
+    } catch (e) { }
+    return r;
+  };
+  var css = document.createElement('style');
+  css.textContent = '.sb106{display:grid;gap:8px}.sb106n{margin:0 0 2px;font-size:14px;color:#5A6472}.sb106r{display:grid;grid-template-columns:110px 1fr 150px;align-items:center;gap:10px;min-height:58px;padding:8px 12px;border:1.5px solid #D8E2EC;border-radius:12px;background:#fff;font:inherit;text-align:left;cursor:pointer}' +
+    '.sb106h{display:flex;flex-direction:column}.sb106h b{font-size:18px}.sb106h small{font-size:12.5px;color:#5A6472}.sb106t{height:16px;background:#F1F4F7;border-radius:8px;overflow:hidden}.sb106t i{display:block;height:100%;background:#93B4EA;border-radius:8px}' +
+    '.sb106p{display:flex;flex-direction:column;align-items:flex-end}.sb106p b{font-size:17px}.sb106p small{font-size:13px;font-weight:700;color:#1D4ED8}' +
+    '.sb106r.home{border-color:#E8590C;background:#FFF4EC}.sb106r.home .sb106t i{background:#E8590C}.sb106r.home .sb106p small{color:#C2410C}.sb106r.cur:not(.home){box-shadow:0 0 0 2px #2563EB inset}' +
+    '.bk106{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:-4px -4px 12px;padding:12px 14px;border-radius:14px;background:#1F3A5F;color:#fff}.bk106 p{margin:0;font-size:16px}.bk106 button{min-height:48px;padding:0 16px;border:0;border-radius:12px;background:#E8590C;color:#fff;font:inherit;font-size:16px;font-weight:800;cursor:pointer}' +
+    '@media(max-width:560px){.sb106r{grid-template-columns:80px 1fr 120px}}';
+  document.head.appendChild(css);
+})();
+</script>
+
+<script>
+/* v6.8.32 · 디지털 명함 (태블릿 · 상담사 휴대폰 첫 화면)
+   - 광고 전화 · 문의 고객에게 보내는 명함: 이름 · 번호(이 기기에 등록한 내 정보) · 견본주택 주소 · 운영 · 주차 · 지도
+   - '방문 예약제 · 담당자 지정제 · 인포메이션에 이 문자를 보여 주세요' · 개인 홈페이지 주소(미리 보고 오시게)
+   - 상담 중 입지 화면의 '견본주택 찾아오는 길'은 뺌 (이미 와 계신 고객)
+   - 대표번호 넣지 않음 · 번호는 공개 파일에 없고 이 기기 '내 정보'에서만 가져옴 */
+(function () {
+  var HOME107 = { '김성태': '../../p/kst/' };
+  function abs(rel) { try { return new URL(rel, location.href).href; } catch (e) { return rel; } }
+  function info() {
+    try { if (S.sid !== 'SD' || !window.MH40) return null; var u = me(); if (!u || !u.name || !u.tel || /홍길동/.test(u.name)) return null;
+      return { name: u.name, title: u.title || '', tel: u.tel, home: HOME107[u.name] ? abs(HOME107[u.name] + '?from=card') : '', map: 'https://map.naver.com/p/search/' + encodeURIComponent(MH40.addr) }; } catch (e) { return null; }
+  }
+  function msg(x) {
+    return '[상동역 롯데캐슬 시그니처 · 디지털 명함]\n' + x.name + ' ' + x.title + ' (분양 상담)\n☎ ' + x.tel + '\n\n' +
+      '📍 견본주택: ' + MH40.addr + '\n🕙 ' + MH40.open + '\n🅿 ' + MH40.park + '\n🗺 지도: ' + x.map + '\n\n' +
+      '✔ 방문 예약제 · 담당자 지정제로 상담해요.\n도착하시면 인포메이션에 이 문자를 보여 주시고 ‘' + x.name + ' ' + x.title + '’을 찾아 주세요.\n' +
+      (x.home ? '\n🌐 오시기 전에 미리 보세요 (평면 · 가격 · 입지)\n' + x.home + '\n' : '') +
+      '\n편하신 날과 시간을 답장으로 알려 주시면 예약해 둘게요.';
+  }
+  function card() {
+    var x = info();
+    if (!x) { try { if (S.sid === 'SD') return '<div class="dc107"><div class="dc107e"><b>📇 디지털 명함</b><small>위 ‘담당 상담사 등록’에 내 이름 · 번호를 넣으면 고객에게 보낼 명함이 만들어져요</small></div></div>'; } catch (e) { } return ''; }
+    return '<div class="dc107"><div class="dc107c"><p class="dc107s">상동역 롯데캐슬 시그니처 · 분양 상담</p><p class="dc107n"><b>' + esc(x.name) + '</b> ' + esc(x.title) + '</p><p class="dc107t">☎ ' + esc(x.tel) + '</p>' +
+      '<dl><dt>📍</dt><dd>' + esc(MH40.addr) + '</dd><dt>🕙</dt><dd>' + esc(MH40.open) + '</dd><dt>🅿</dt><dd>' + esc(MH40.park) + '</dd>' + (x.home ? '<dt>🌐</dt><dd>' + esc(x.home.replace(/^https?:\/\//, '').replace(/\?from=card$/, '')) + '</dd>' : '') + '</dl>' +
+      '<p class="dc107r">✔ 방문 예약제 · 담당자 지정제 · 도착하시면 <b>인포메이션에 이 문자를 보여 주세요</b></p></div>' +
+      '<div class="dc107b"><button type="button" class="btn p" data-a="dc107" data-v="sms">💬 문자로 명함 보내기</button><button type="button" class="btn s2" data-a="dc107" data-v="copy">명함 문구 복사</button>' + (x.home ? '<button type="button" class="btn s2" data-a="dc107" data-v="home">홈페이지 주소 복사</button>' : '') + '</div>' +
+      '<p class="fine">광고 전화 · 문의 고객에게 보내세요 · 받겠다고 한 분에게만 · 대표번호는 넣지 않아요</p></div>';
+  }
+  function copy(t, done) {
+    function fb() { try { var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); var ok = document.execCommand('copy'); ta.remove(); toast(ok ? done : '복사가 안 됐어요 · 길게 눌러 직접 복사해 주세요'); } catch (e) { toast('복사가 안 됐어요'); } }
+    try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { toast(done); }, fb); else fb(); } catch (e) { fb(); }
+  }
+  H.dc107 = function (v) {
+    var x = info(); if (!x) return;
+    if (v === 'copy') return copy(msg(x), '명함 문구를 복사했어요 · 문자나 카톡에 붙여 넣으세요');
+    if (v === 'home') return copy(x.home, '홈페이지 주소를 복사했어요');
+    if (v === 'sms') location.href = 'sms:?body=' + encodeURIComponent(msg(x));
+  };
+  window.card107 = card; window.msg107 = function () { var x = info(); return x ? msg(x) : ''; };
+  function put() {
+    var app = document.getElementById('app'); if (!app) return;
+    var old = app.querySelector('.dc107'), spot = app.querySelector('.me95') || app.querySelector('.hero67');
+    if (!spot || !app.querySelector('.hero67')) { if (old) old.remove(); return; }
+    var h = card(); if (!h) { if (old) old.remove(); return; }
+    if (old && old.dataset.h === h) return;
+    var d = document.createElement('div'); d.innerHTML = h; d.firstChild.dataset.h = h;
+    if (old) old.replaceWith(d.firstChild); else spot.after(d.firstChild);
+  }
+  var _r107 = render;
+  render = function () { var r = _r107.apply(this, arguments); try { put(); } catch (e) { } setTimeout(function () { try { put(); } catch (e) { } }, 100); return r; };
+  var mo = new MutationObserver(function () { try { var app = document.getElementById('app'); if (app && app.querySelector('.hero67') && !app.querySelector('.dc107')) put(); } catch (e) { } });
+  (function st() { var app = document.getElementById('app'); if (app) mo.observe(app, { childList: true, subtree: true }); else setTimeout(st, 200); })();
+  setTimeout(function () { try { put(); } catch (e) { } }, 0);
+  var css = document.createElement('style');
+  css.textContent = '.dc107{margin:12px 0;padding:14px;border-radius:16px;background:#F4F6FA;border:1px solid #DCE3EE}.dc107e small{display:block;color:#5A6472;margin-top:2px}' +
+    '.dc107c{padding:16px 18px;border-radius:14px;background:linear-gradient(135deg,#1F3A5F,#2B4E7E);color:#fff;box-shadow:0 6px 16px rgba(31,58,95,.25)}.dc107s{margin:0;font-size:13px;opacity:.85}.dc107n{margin:6px 0 0;font-size:16px}.dc107n b{font-size:24px}.dc107t{margin:2px 0 10px;font-size:18px;font-weight:700}' +
+    '.dc107c dl{display:grid;grid-template-columns:22px 1fr;gap:4px 8px;margin:0;font-size:14.5px}.dc107c dd{margin:0}.dc107r{margin:10px 0 0;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.14);font-size:14.5px}' +
+    '.dc107b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.dc107b .btn{min-height:48px}.dc107b .btn.p{grid-column:1/-1}.dc107 .fine{margin-top:6px}' +
+    'body.client67 .dc107,body.phone67 #app .dc107{display:none!important}' +
+    '.v9-loc .mh40{display:none!important}';
   document.head.appendChild(css);
 })();
 </script>
