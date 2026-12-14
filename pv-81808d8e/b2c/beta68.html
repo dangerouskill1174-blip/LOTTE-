@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.32</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.33</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -10725,7 +10725,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   };
   H.vr94go = function (k) { if (!S.vr94 || !node94(S.vr94.t, k)) return; S.vr94 = { t: S.vr94.t, k: k, r: 0 }; render(); };
   H.vr94re = function () { if (!S.vr94) return; S.vr94 = { t: S.vr94.t, k: S.vr94.k, r: (S.vr94.r || 0) + 1 }; render(); };
-  H.vr94x = function () { S.vr94 = null; render(); };
+  H.vr94x = function () { S.vr94 = null; S.vr94desk = false; render(); };
 
   function src94(o) {
     var s = site94(); if (!s) return '';
@@ -10741,7 +10741,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   function sync94() {
     var o = S.vr94, box = document.getElementById('vr94');
     /* 유니트 화면이 아니면 닫기 */
-    if (o && (!site94() || !has94(o.t) || !node94(o.t, o.k) || !document.querySelector('#app .v9sheet'))) { S.vr94 = null; o = null; }
+    if (o && (!site94() || !has94(o.t) || !node94(o.t, o.k) || (!document.querySelector('#app .v9sheet') && !S.vr94desk))) { S.vr94 = null; S.vr94desk = false; o = null; }
     if (!o) { if (box) box.remove(); document.body.classList.remove('vr94on'); return; }
     var phone = isPhone94();
     var head = '<div class="vr94h"><button type="button" class="vr94back" data-a="vr94x">' + (phone ? '태블릿 VR 닫기' : '‹ 상담으로 돌아가기') + '</button>' +
@@ -11851,6 +11851,157 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     '.dc107b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.dc107b .btn{min-height:48px}.dc107b .btn.p{grid-column:1/-1}.dc107 .fine{margin-top:6px}' +
     'body.client67 .dc107,body.phone67 #app .dc107{display:none!important}' +
     '.v9-loc .mh40{display:none!important}';
+  document.head.appendChild(css);
+})();
+</script>
+
+<script>
+/* v6.8.33 · 유니트 다시 짜기 (팀장님 2026-12-14)
+   1) '미리 알고 보기'에서 '이 타입이 있는 동' 빼고 → 핵심 장점을 크게 (평면도 위 한 줄)
+   2) 평면도 크게: 평면 오른쪽 위 [🔍 크게] · 크게 본 화면에서 누르면 2배 · 손가락으로 밀기
+   3) 방 이동 버튼 줄: 현관 · 팬트리 · 거실 … 스크롤 없이 바로 (위에 붙어 있음)
+   4) VR은 공간 설명 맨 아래로 (투어 중에는 눈으로 보고 있으니까) · 상담석 '3 집 확인'에서도 열기
+   5) 스타일업(유상옵션)은 공간 설명 안에서 접어 두고, 투어 끝 화면에 '이 타입 스타일업 모아 보기'
+   6) 견본 없는 타입(84B · 84D · 84E · 113B): 투어 끝 화면에 '비슷한 견본 타입과 비교' 카드 (세대수 · 공급 · 실사용 · 방 · 특징 · 평면도)
+      · 견본에 넣지 않은 이유는 공식 자료가 없어서 쓰지 않음 → '견본주택에는 5개 타입만 지어져 있어요'
+   7) '타입 전체 한눈에'는 유니트 투어에서 빼고 상담석 '2 비교'로 */
+(function () {
+  if (typeof stUnit !== 'function' || !window.TYP45) return;
+  function f2(x) { return (Math.round(x * 100) / 100).toFixed(2).replace(/\.?0+$/, ''); }
+  function grp(t) { return t.indexOf('84') === 0 ? '84' : t.indexOf('113') === 0 ? '113' : t; }
+
+  /* 1) 미리 알고 보기: 동 목록 · 타입 전체 한눈에 버튼 빼기 · 특징은 위로 크게 */
+  if (typeof mini45 === 'function') {
+    var _m108 = mini45;
+    mini45 = function (t) {
+      var h = _m108.apply(this, arguments); if (!h) return h;
+      h = h.replace(/<p class="t45l">이 타입이 있는 동<\/p><div class="t45d">[\s\S]*?<\/div>(?=<\/div><\/div>)/, '');
+      h = h.replace('<button type="button" class="btn s2" data-a="pv45">타입 전체 한눈에 ›</button>', '');
+      h = h.replace(/<p class="t45l">이 타입의 특징<\/p><ul class="t45k">[\s\S]*?<\/ul>/, '');
+      return h;
+    };
+  }
+  function keyStrip(t) {
+    var d = TYP45[t]; if (!d || !d.key) return '';
+    return '<div class="key108"><p>' + t + ' 핵심 장점</p><ol>' + d.key.slice(0, 3).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol></div>';
+  }
+  /* 6) 견본 없는 타입 비교 카드 */
+  function noshowCards(t) {
+    var g = grp(t), ns = (window.NOSHOW_T || ['84B', '84D', '84E', '113B']).filter(function (x) { return grp(x) === g && TYP45[x]; });
+    if (!ns.length) return '';
+    return '<section class="ns108"><h3>견본에 없는 ' + g + '㎡ 타입도 보고 가세요</h3><p class="v9fine">견본주택에는 5개 타입(84A · 84C · 84F · 113A · 121)만 지어져 있어요. 아래 타입은 비슷한 견본 타입과 평면도로 비교해 드려요.</p>' +
+      ns.map(function (x) {
+        var d = TYP45[x], lk = d.like && TYP45[d.like] ? d.like : '', l = lk ? TYP45[lk] : null, du = l ? d.use - l.use : 0;
+        var row = function (k, a, b) { return '<tr><th>' + k + '</th><td><b>' + a + '</b></td>' + (l ? '<td>' + b + '</td>' : '') + '</tr>'; };
+        return '<article class="ns108c"><div class="ns108h"><b>' + x + '</b><span>' + esc((TYPE[x] || '').split(' (')[0]) + '</span></div>' +
+          '<table><tr><th></th><th>' + x + '</th>' + (l ? '<th>견본 ' + lk + '</th>' : '') + '</tr>' +
+          row('세대수', d.n + '세대', l.n + '세대') + row('공급', f2(d.supP) + '평', f2(l.supP) + '평') +
+          row('실제로 쓰는 넓이', f2(d.use) + '평' + (l && Math.abs(du) >= 0.01 ? ' <em class="' + (du > 0 ? 'p' : 'm') + '">' + (du > 0 ? '+' : '−') + f2(Math.abs(du)) + '평</em>' : ''), f2(l.use) + '평') +
+          row('방 · 욕실', esc(d.rooms), esc(l.rooms)) + '</table>' +
+          '<ul class="ns108k">' + d.key.map(function (k) { return '<li>' + esc(k) + '</li>'; }).join('') + '</ul>' +
+          (d.fit && d.fit.length ? '<p class="ns108f"><b>이런 가족에게 잘 맞아요 ·</b> ' + d.fit.map(esc).join(' · ') + '</p>' : '') +
+          (window.NOSHOW && NOSHOW[x] ? '<p class="ns108s">“' + esc(NOSHOW[x]) + '”</p>' : '') +
+          '<div class="ns108b"><button type="button" class="btn s2" data-a="fp45" data-v="' + x + '">' + x + ' 평면도 크게</button>' + (lk ? '<button type="button" class="btn s2" data-a="fp45" data-v="' + lk + '">견본 ' + lk + ' 평면도</button>' : '') + '<button type="button" class="btn s2" data-a="ns108dong" data-v="' + x + '">' + x + '가 있는 동 · 모형도</button></div></article>';
+      }).join('') + '<p class="v9fine">면적 · 세대수는 입주자모집공고 · 분양 브리핑 자료 기준 · 실제로 쓰는 넓이는 발코니 확장 · 서비스면적 포함</p></section>';
+  }
+  /* 5) 이 타입 스타일업(유상옵션) 모아 보기 */
+  function styleAll(t) {
+    try {
+      if (!window.OPT || !optOK()) return '';
+      var items = OPT.items(t).filter(function (x) { return /스타일업/.test(x.n || x.kind || ''); }), sel = optSel(t);
+      if (!items.length) return '';
+      return '<section class="st108"><h3>🎨 ' + t + ' 스타일업 · 견본에 설치된 유상옵션 모아 보기</h3><p class="v9fine">견본주택에는 유상옵션이 함께 설치돼 있어요 · 입주자모집공고 금액 · 누르면 견적에 담겨요</p>' +
+        items.map(function (x) { var on = sel.indexOf(x.id) >= 0; return '<button type="button" class="v9oc' + (on ? ' on' : '') + '" data-a="v9opt" data-v="' + x.id + '" data-t="' + t + '"><span><b>' + esc(x.n || x.kind) + '</b><small>' + esc(x.d || x.room || '') + '</small></span><em>' + manw(x.price) + (on ? ' · 담음 ✓' : ' · + 견적에 담기') + '</em></button>'; }).join('') + '</section>';
+    } catch (e) { return ''; }
+  }
+  H.ns108dong = function (t) { var v = V(); v.st = 'model'; v.mt60 = [t]; v.ft98 = t; v.mdong = ''; render(); scrollTo(0, 0); };
+
+  /* 유니트 화면: 견본 없는 타입 접기 칸을 짧게 · 핵심 장점 · 방 이동 줄 */
+  var _su108 = stUnit;
+  stUnit = function () {
+    var h = _su108.apply(this, arguments), t = curType(), v = V();
+    if (v.ex === t) return h;
+    h = h.replace(/<details class="v9more"><summary>견본이 없는 타입 \(84B · 84D · 84E · 113B\)<\/summary>[\s\S]*?<\/details>/, '<p class="ns108l">견본에 없는 타입(84B · 84D · 84E · 113B)은 <b>' + t + ' 다 봤어요</b>를 누르면 비교해 드려요</p>');
+    var rt = route9(t), i = Math.max(0, Math.min(+v.ui || 0, rt.length - 1));
+    var jump = '<nav class="rj108" aria-label="공간 바로 가기">' + rt.map(function (p, j) { return '<button type="button" data-a="v9sp" data-v="' + j + '" class="' + (j === i ? 'on' : '') + '">' + esc(spShort(p.k)) + '</button>'; }).join('') + '</nav>';
+    var mark = '<div style="margin-top:10px">';
+    var k = h.indexOf(mark);
+    return k > 0 ? h.slice(0, k) + keyStrip(t) + jump + h.slice(k) : h;
+  };
+  /* 투어 끝 화면: 견본 없는 타입 비교 + 스타일업 모아 보기 */
+  if (typeof stExit === 'function') {
+    var _se108 = stExit;
+    stExit = function (t) { var h = _se108.apply(this, arguments); return h + noshowCards(t) + styleAll(t); };
+  }
+  /* 2) 평면도 크게: 누르면 2배 · 밀어서 보기 */
+  var _fp108 = H.fp45;
+  H.fp45 = function (t) {
+    var r = _fp108.apply(this, arguments);
+    try {
+      var img = document.querySelector('#ovl .box img[alt$="평면도"]');
+      if (img && !img.closest('.zm108')) {
+        var w = document.createElement('div'); w.className = 'zm108'; img.parentNode.insertBefore(w, img); w.appendChild(img);
+        var hint = document.createElement('p'); hint.className = 'v9fine'; hint.textContent = '평면도를 누르면 2배로 커져요 · 손가락으로 밀어서 보세요 · 한 번 더 누르면 원래대로'; w.after(hint);
+        img.style.cursor = 'zoom-in'; img.addEventListener('click', function () { var z = w.classList.toggle('z'); img.style.width = z ? '220%' : '100%'; img.style.maxWidth = z ? 'none' : ''; img.style.cursor = z ? 'zoom-out' : 'zoom-in'; });
+      }
+    } catch (e) { }
+    return r;
+  };
+  /* 평면 위 [🔍 크게] · VR 버튼을 맨 아래로 · 스타일업 접기 */
+  function post() {
+    var app = document.getElementById('app'); if (!app) return;
+    var t; try { if (!S.c || !S.c.v9 || V().st !== 'unit') return; t = curType(); } catch (e) { return; }
+    var plan = app.querySelector('.v9-unit .v9plan, .v9b .v9ug .v9plan');
+    if (plan && !plan.querySelector('.zb108')) { var zb = document.createElement('button'); zb.type = 'button'; zb.className = 'zb108'; zb.dataset.a = 'fp45'; zb.dataset.v = t; zb.textContent = '🔍 크게'; plan.appendChild(zb); }
+    var sh = app.querySelector('.v9sheet');
+    if (sh) {
+      var vr = sh.querySelector('.vr94b'), nav = sh.querySelector('.v9navs');
+      if (vr && nav && vr.nextSibling !== null && !vr.classList.contains('lo108')) { vr.classList.add('lo108'); nav.after(vr); var sp = vr.querySelector('span'); if (!vr.disabled && sp && sp.nextSibling) sp.nextSibling.textContent = ' ' + sp.nextSibling.textContent.trim().replace(/ VR로 보기$/, '') + ' · 공식 VR로 다시 보기'; }
+      var op = sh.querySelector('.v9opt');
+      if (op && !op.closest('details.op108')) {
+        var n = op.querySelectorAll('.v9oc').length, on = op.querySelectorAll('.v9oc.on').length;
+        var d = document.createElement('details'); d.className = 'op108'; d.innerHTML = '<summary>🎨 이 공간 스타일업 옵션 ' + n + '개' + (on ? ' · 담음 ' + on : '') + ' <small>펼쳐 보기 · 투어 끝에 모아서도 볼 수 있어요</small></summary>';
+        op.parentNode.insertBefore(d, op); d.appendChild(op);
+      }
+    }
+  }
+  /* 4) 상담석 '3 집 확인': 공식 VR로 집 안 다시 보기 · 7) '2 비교': 타입 전체 한눈에 */
+  if (typeof dGood === 'function') {
+    var _dg108 = dGood;
+    dGood = function () {
+      var h = _dg108.apply(this, arguments);
+      try {
+        var c = S.c; if (!c.fav) return h; var t = unit(c.fav).l.type; if (VUNITS.indexOf(t) < 0) return h;
+        var sp = route9(t).map(function (p) { return '<button type="button" data-a="vr108" data-v="' + t + '|' + p.k + '">' + esc(spShort(p.k)) + '</button>'; }).join('');
+        var b = '<div class="v9card vr108"><p class="v9ql">🏠 ' + t + ' 집 안 다시 보기 · 롯데캐슬 공식 VR</p><div class="v9chips sm">' + sp + '</div><p class="v9fine">투어 때 본 공간을 상담석에서 다시 보여 드려요 · 공식 VR이 없는 공간은 평면도로 봐요</p></div>';
+        var i = h.indexOf('<div class="v9btns">'); return i > 0 ? h.slice(0, i) + b + h.slice(i) : h + b;
+      } catch (e) { return h; }
+    };
+  }
+  H.vr108 = function (v) { var a = String(v).split('|'); var s = V(); s.ut = a[0]; var rt = route9(a[0]); s.ui = Math.max(0, rt.map(function (p) { return p.k; }).indexOf(a[1])); S.vr94desk = true; H.vr94(a[1]); if (!S.vr94) S.vr94desk = false; };
+  if (typeof dPick === 'function') {
+    var _dp108 = dPick;
+    dPick = function () {
+      var h = _dp108.apply(this, arguments);
+      return '<div class="pv108"><button type="button" class="btn s2" data-a="pv45">📐 타입 전체 한눈에 · 9개 타입 넓이 · 방 · 특징 비교 ›</button></div>' + h;
+    };
+  }
+  var _r108 = render;
+  render = function () { var r = _r108.apply(this, arguments); try { post(); } catch (e) { } return r; };
+  setTimeout(function () { try { post(); } catch (e) { } }, 0);
+  var css = document.createElement('style');
+  css.textContent = '.key108{margin:10px 0 0;padding:12px 16px;border-radius:14px;background:#0F2E4A;color:#fff}.key108 p{margin:0 0 6px;font-size:14px;color:#BFD3E6;font-weight:700}.key108 ol{margin:0;padding-left:22px;display:grid;gap:4px}.key108 li{font-size:19px;font-weight:700;line-height:1.4}' +
+    '.rj108{position:sticky;top:0;z-index:12;display:flex;gap:6px;overflow-x:auto;margin:10px 0 0;padding:8px 4px;background:rgba(243,246,248,.97);border-radius:12px;scrollbar-width:none}.rj108::-webkit-scrollbar{display:none}.rj108 button{flex:none;min-height:48px;padding:0 16px;border:1.5px solid #CFD8E3;border-radius:24px;background:#fff;font:inherit;font-size:16px;font-weight:700;color:#1F3A5F;cursor:pointer}.rj108 button.on{background:#0F6E56;border-color:#0F6E56;color:#fff}' +
+    '.v9plan{position:relative}.zb108{position:absolute;right:10px;top:10px;z-index:3;min-height:44px;padding:0 14px;border:0;border-radius:22px;background:rgba(16,40,61,.85);color:#fff;font:inherit;font-size:15px;font-weight:800;cursor:pointer}' +
+    '.zm108{overflow:auto;-webkit-overflow-scrolling:touch;border-radius:12px;margin-top:8px;max-height:70vh}.zm108 img{display:block;width:100%;margin:0!important}.zm108.z img{width:220%;max-width:none}' +
+    '.vr94b.lo108{margin-top:14px;background:#E7EDF3;color:#10283D;font-size:15px;min-height:44px}' +
+    'details.op108{margin:10px 0;border:1px dashed #E2C58A;border-radius:12px;background:#FFFBF2}details.op108>summary{min-height:48px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 12px;font-size:16px;font-weight:700;color:#8A5A14;cursor:pointer}details.op108>summary small{font-weight:500;color:#8A7A5A;font-size:13px}details.op108 .v9opt{margin:0 10px 10px}' +
+    '.ns108l{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#F4F6FA;font-size:15px;color:#3E4C5E}' +
+    '.ns108{margin:16px 0}.ns108 h3{font-size:21px;margin:0 0 4px}.ns108c{margin-top:12px;padding:14px 16px;border:1px solid #DCE3EE;border-radius:16px;background:#fff}.ns108h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.ns108h b{font-size:24px}.ns108h span{color:#4A5A70;font-size:15px}' +
+    '.ns108c table{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}.ns108c th,.ns108c td{padding:7px 6px;border-bottom:1px solid #EEF2F5;text-align:left}.ns108c th{color:#5A6472;font-weight:600;width:30%}.ns108c em{font-style:normal;font-size:13px;padding:1px 6px;border-radius:6px;margin-left:4px}.ns108c em.p{background:#E7F6EE;color:#0F6E56}.ns108c em.m{background:#FDECEC;color:#B42318}' +
+    '.ns108k{margin:8px 0 0;padding-left:20px;font-size:16px;font-weight:600}.ns108f{margin:6px 0 0;font-size:15px}.ns108s{margin:8px 0 0;padding:8px 10px;border-radius:10px;background:#F4F6FA;font-size:15px}.ns108b{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.ns108b .btn{min-height:44px}' +
+    '.st108{margin:16px 0}.st108 h3{font-size:20px;margin:0 0 4px}.st108 .v9oc{margin-top:8px}' +
+    '.vr108 .v9chips button{min-height:44px}.pv108{margin:0 0 10px}.pv108 .btn{width:100%;min-height:52px;font-size:16px}';
   document.head.appendChild(css);
 })();
 </script>
