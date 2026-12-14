@@ -36,6 +36,7 @@ export class Stats extends DurableObject {
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS home (c TEXT PRIMARY KEY, site TEXT, prev TEXT, prev_until INTEGER, next TEXT, next_at INTEGER, ts INTEGER)');
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS arch (ts INTEGER, site TEXT, dev TEXT, kind TEXT, batch TEXT, body TEXT)');
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS lead (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER, site TEXT, ag TEXT, n TEXT, t TEXT, q TEXT, cv TEXT, ad TEXT, src TEXT, exp INTEGER)');
+    ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS leadx (id INTEGER PRIMARY KEY, tk TEXT, qs TEXT)');
     this.lhits = new Map();
   }
   async fetch(req) {
@@ -93,9 +94,26 @@ export class Stats extends DurableObject {
       if (r && r.next && r.next_at && r.next_at <= now) { if (r.site && r.site !== r.next) { r.prev = r.site; r.prev_until = r.next_at + 30 * 864e5; } r.site = r.next; r.next = ''; r.next_at = 0; save(r); }
       return Response.json(pub(r));
     }
-    if (u.pathname === '/lead' || u.pathname === '/lead/del') {
+    if (u.pathname === '/lead' || u.pathname === '/lead/del' || u.pathname === '/lead/q') {
       const now = Date.now();
       this.ctx.storage.sql.exec('DELETE FROM lead WHERE exp < ?', now);
+      this.ctx.storage.sql.exec('DELETE FROM leadx WHERE id NOT IN (SELECT id FROM lead)');
+      if (u.pathname === '/lead/q') {
+        const ip = req.headers.get('cf-connecting-ip') || 'x', h = this.lhits.get('q' + ip) || { n: 0, t: now };
+        if (now - h.t > 600000) { h.n = 0; h.t = now; } h.n++; this.lhits.set('q' + ip, h);
+        if (h.n > 10) return Response.json({ error: 'many' }, { status: 429 });
+        let b; try { b = JSON.parse(await req.text()); } catch (e) { return new Response('body', { status: 400 }); }
+        const id = Math.floor(+b.id || 0), tk = String(b.tk || ''), q = String(b.q || '').replace(/[\u0000-\u001f<>]/g, ' ').slice(0, 300);
+        if (!id || !/^[0-9a-f]{16,40}$/.test(tk) || !q || b.ok !== true) return Response.json({ error: 'bad' }, { status: 400 });
+        const x = this.ctx.storage.sql.exec('SELECT tk, qs FROM leadx WHERE id = ?', id).toArray()[0];
+        if (!x || x.tk !== tk) return Response.json({ error: 'nolead' }, { status: 404 });
+        let qs = []; try { qs = JSON.parse(x.qs || '[]'); } catch (e) { }
+        if (qs.length && qs[qs.length - 1].q === q) return Response.json({ ok: 1, dup: 1 });
+        qs.push({ ts: now, q }); qs = qs.slice(-10);
+        this.ctx.storage.sql.exec('UPDATE leadx SET qs = ? WHERE id = ?', JSON.stringify(qs), id);
+        const L = this.ctx.storage.sql.exec('SELECT id, ts, ag, n, t, ad FROM lead WHERE id = ?', id).toArray()[0];
+        return Response.json({ ok: 1, row: { id, ts: now, ag: L.ag, n: L.n + ' · 집에서 새 견적', t: L.t, q: '나만의 집에서 담은 견적 ' + qs.length + '번째: ' + q, ad: L.ad, src: 'guide' } });
+      }
       if (u.pathname === '/lead/del') {
         let b; try { b = JSON.parse(await req.text()); } catch (e) { return new Response('body', { status: 400 }); }
         const id = Math.floor(+b.id || 0); if (!id) return new Response('bad', { status: 400 });
@@ -114,10 +132,12 @@ export class Stats extends DurableObject {
         const row = { ts: now, site, ag: String(b.ag || '').replace(/[\u0000-\u001f<>]/g, '').slice(0, 20), n, t, q: String(b.q || '').replace(/[\u0000-\u001f<>]/g, ' ').slice(0, 300), cv: String(b.cv || '').slice(0, 30), ad, src: /^[a-z]{1,8}$/.test(b.src || '') ? b.src : '', exp: now + LEAD_DAYS * 864e5 };
         this.ctx.storage.sql.exec('INSERT INTO lead (ts, site, ag, n, t, q, cv, ad, src, exp) VALUES (?,?,?,?,?,?,?,?,?,?)', row.ts, row.site, row.ag, row.n, row.t, row.q, row.cv, row.ad, row.src, row.exp);
         row.id = this.ctx.storage.sql.exec('SELECT last_insert_rowid() AS i').one().i;
-        return Response.json({ ok: 1, row });
+        const tk = [...crypto.getRandomValues(new Uint8Array(12))].map(x => x.toString(16).padStart(2, '0')).join('');
+        this.ctx.storage.sql.exec('INSERT OR REPLACE INTO leadx (id, tk, qs) VALUES (?,?,?)', row.id, tk, '[]');
+        return Response.json({ ok: 1, row, tk });
       }
       const site = u.searchParams.get('site') || 'sd';
-      const rows = this.ctx.storage.sql.exec('SELECT id, ts, ag, n, t, q, cv, ad, src, exp FROM lead WHERE site = ? ORDER BY ts DESC LIMIT 300', site).toArray();
+      const rows = this.ctx.storage.sql.exec('SELECT lead.id, ts, ag, n, t, q, cv, ad, src, exp, leadx.qs AS qs FROM lead LEFT JOIN leadx ON leadx.id = lead.id WHERE site = ? ORDER BY ts DESC LIMIT 300', site).toArray();
       return Response.json({ site, rows });
     }
     if (u.pathname === '/archive') {
@@ -194,12 +214,12 @@ async function ask(req, env, h) {
 export default {
   async fetch(req, env, ctx) {
     const u = new URL(req.url), origin = req.headers.get('origin') || '';
-    if (u.pathname === '/lead' || u.pathname === '/lead/del') {
+    if (u.pathname === '/lead' || u.pathname === '/lead/del' || u.pathname === '/lead/q') {
       const h = Object.assign(cors(origin), { 'cache-control': 'no-store' });
       if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
       if (!ORIGINS.includes(origin)) return json({ error: 'origin' }, 403, h);
       const st = env.STATS.get(env.STATS.idFromName('all'));
-      const isAdd = u.pathname === '/lead' && req.method === 'POST';
+      const isAdd = (u.pathname === '/lead' || u.pathname === '/lead/q') && req.method === 'POST';
       if (!isAdd) {
         const key = req.headers.get('x-team-key') || '';
         const hs = TEAM_HASHES.concat(String(env.TEAM_HASHES_EXTRA || '').split(',').map(x => x.trim()).filter(Boolean));
@@ -210,9 +230,9 @@ export default {
       let mail = 'off';
       if (isAdd && r.status === 200 && env.LEAD_HOOK) {
         mail = 'sent';
-        try { const row = JSON.parse(txt).row; const p = fetch(env.LEAD_HOOK, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: env.LEAD_HOOK_KEY || '', row }) }).catch(() => { }); if (ctx && ctx.waitUntil) ctx.waitUntil(p); } catch (e) { mail = 'fail'; }
+        try { const row = JSON.parse(txt).row; if (!row) throw 0; const p = fetch(env.LEAD_HOOK, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: env.LEAD_HOOK_KEY || '', row }) }).catch(() => { }); if (ctx && ctx.waitUntil) ctx.waitUntil(p); } catch (e) { mail = 'fail'; }
       }
-      let out = txt; if (isAdd && r.status === 200) { try { const o = JSON.parse(txt); out = JSON.stringify({ ok: 1, id: o.row.id, mail }); } catch (e) { } }
+      let out = txt; if (isAdd && r.status === 200) { try { const o = JSON.parse(txt); out = JSON.stringify(o.dup ? { ok: 1, dup: 1 } : { ok: 1, id: o.row.id, tk: o.tk, mail }); } catch (e) { } }
       return new Response(out, { status: r.status, headers: Object.assign({ 'content-type': 'application/json; charset=utf-8' }, h) });
     }
     if (u.pathname === '/pair') {
