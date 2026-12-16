@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 7.0.4</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 7.0.5</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -13387,6 +13387,117 @@ window.COL719 = {
     if (m.length) h = h.replace('</p><div style="overflow-x:auto"><table class="ad718t">', ' · ⚠ 납부 조건이 앱과 달라요 (새 현장이면 문장 손질 필요)</p><div style="overflow-x:auto"><table class="ad718t">');
     return h;
   };
+})();
+</script>
+
+<script>
+/* ===== v7.0.5 · 3단계 ① 끊겨도 쓰기 + ② 자동 백업 =====
+   ① 태블릿에 앱 · 현장 자료 · 그림을 미리 저장 (sw68.js · 이 시연판에만) → 인터넷이 끊겨도 앱이 열리고 상담 계속
+      - 고객 휴대폰 결과지 · 상담사 휴대폰 리모컨에서는 저장하지 않음
+      - 끊기면 위에 '인터넷 끊김' 띠 · 다시 연결되면 밀린 질문 기록 · 백업을 바로 보냄
+   ② 상담 기록 자동 백업 (팀 열쇠가 있는 태블릿만): 바뀐 상담만 1시간마다 서버에 보관
+      - 이름 · 연락처 · 메모 · 별칭은 빼고 (상담사가 별칭에 이름을 적었을 수 있어서) · 시연용 기록은 안 보냄
+      - 보관이 확인된 것만 '보냄'으로 표시 · 실패하면 다음에 다시 */
+var OFF721 = { sw: 'wait', n: 0, all: 0, on: navigator.onLine !== false };
+var BK721 = { last: '', n: 0, err: '', busy: false };
+(function () {
+  var W = function (f) { try { return f(); } catch (e) { } };
+  var LS = function (k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
+  /* ① 끊겨도 쓰기 */
+  function phoneish() { return S.view === 'phone' || !!S.snapObj || (window.PR58 && PR58.role === 'rem'); }
+  function count() { W(function () { var c = navigator.serviceWorker.controller; if (c) c.postMessage({ q: 'count' }); }); }
+  function reg() {
+    if (!('serviceWorker' in navigator) || !window.caches) { OFF721.sw = 'no'; return; }
+    if (phoneish()) { OFF721.sw = 'phone'; return; }
+    navigator.serviceWorker.register('sw68.js', { scope: './beta68.html' }).then(function () {
+      OFF721.sw = 'on';
+      navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.q === 'count') { OFF721.n = e.data.n; OFF721.all = e.data.all; } });
+      navigator.serviceWorker.ready.then(function () { setTimeout(count, 800); setTimeout(count, 6000); });
+    }).catch(function () { OFF721.sw = 'no'; });
+  }
+  window.OFFCNT721 = count;
+  function band() {
+    var b = document.getElementById('off721');
+    if (OFF721.on) { if (b) b.remove(); return; }
+    if (b || phoneish()) return;
+    document.body.insertAdjacentHTML('beforeend', '<div id="off721" role="status">📴 인터넷이 끊겼어요 · 저장해 둔 자료로 상담은 그대로 할 수 있어요 <small>(결과지 문자 · 서버 기록은 다시 연결되면 보내요)</small></div>');
+  }
+  window.addEventListener('offline', function () { OFF721.on = false; band(); });
+  window.addEventListener('online', function () {
+    OFF721.on = true; band();
+    W(function () { if (typeof flush65 === 'function') flush65(); });
+    setTimeout(function () { backup721(false); }, 1500);
+    W(function () { toast('인터넷이 다시 연결됐어요'); });
+  });
+  if (document.readyState === 'complete') setTimeout(reg, 300); else window.addEventListener('load', function () { setTimeout(reg, 300); });
+  setTimeout(band, 500);
+
+  /* ② 자동 백업 */
+  var HKEY = 'dear.beta68.bk72', LKEY = 'dear.beta68.bk72last';
+  function key() { try { return localStorage.getItem('dear.tk65') || localStorage.getItem('dear.beta68.tk65') || ''; } catch (e) { return ''; } }
+  function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + s.length.toString(36); }
+  function sent() { try { return JSON.parse(LS(HKEY) || '{}') || {}; } catch (e) { return {}; } }
+  function todo() {
+    var got = sent(), out = [];
+    if (typeof data87 !== 'function') return out;
+    (data87().recs || []).forEach(function (r0) { var r = Object.assign({}, r0, { alias: '' }), j = JSON.stringify(r), h = hash(j); if (got[r.id] !== h) out.push({ r: r, h: h }); });
+    return out;
+  }
+  window.todo721 = todo;
+  function stamp() { var d = new Date(), p = function (n) { return ('0' + n).slice(-2); }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  function ymd() { var d = new Date(); return d.getFullYear() + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + ('0' + d.getDate()).slice(-2); } /* 서버가 8자리 넘는 숫자를 가리므로 점으로 나눔 */
+  W(function () { var l = JSON.parse(LS(LKEY) || 'null'); if (l) { BK721.last = l.at || ''; BK721.n = l.n || 0; } });
+  function backup721(force) {
+    var k = key();
+    if (!k || !SRV59 || !window.fetch || phoneish() || BK721.busy) return Promise.resolve('skip');
+    if (!OFF721.on) return Promise.resolve('off');
+    var t = todo(); if (!t.length) return Promise.resolve('none');
+    if (!force) { var la = +(LS('dear.beta68.bk72try') || 0); if (Date.now() - la < 55 * 60 * 1000) return Promise.resolve('wait'); }
+    LS('dear.beta68.bk72try', String(Date.now()));
+    BK721.busy = true; BK721.err = '';
+    var dev = (LS('dear.beta68.dev65') || 'tab').slice(0, 12), batch = 'D' + ymd() + '-' + dev, url = SRV59.replace(/\/$/, '') + '/archive';
+    var parts = []; for (var i = 0; i < t.length; i += 40) parts.push(t.slice(i, i + 40));
+    var done = 0, chain = Promise.resolve();
+    parts.forEach(function (p) {
+      chain = chain.then(function () {
+        return fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', 'x-team-key': k }, body: JSON.stringify({ site: site65(), dev: dev, batch: batch.slice(0, 24), kind: 'consult', items: p.map(function (x) { return x.r; }) }) })
+          .then(function (r) { if (r.status === 401) throw new Error('key'); if (!r.ok) throw new Error('net'); return r.json(); })
+          .then(function (j) { if (!j || j.ok !== p.length) throw new Error('verify'); var g = sent(); p.forEach(function (x) { g[x.r.id] = x.h; }); LS(HKEY, JSON.stringify(g)); done += p.length; });
+      });
+    });
+    return chain.then(function () {
+      BK721.last = stamp(); BK721.n = done; LS(LKEY, JSON.stringify({ at: BK721.last, n: done }));
+      W(function () { log65('bk', 'ok', String(done)); });
+      return 'ok';
+    }).catch(function (e) { BK721.err = e && e.message === 'key' ? '팀 열쇠가 서버에서 확인되지 않아요' : '서버에 닿지 않아요 · 1시간 뒤 다시 해요'; return 'err'; })
+      .then(function (x) { BK721.busy = false; W(function () { var o = document.querySelector('#ovl .bk721'); if (o) o.outerHTML = box(); }); return x; });
+  }
+  window.backup721 = backup721;
+  setTimeout(function () { backup721(false); }, 20000);
+  setInterval(function () { backup721(false); }, 10 * 60 * 1000);
+  H.bk721 = function () { backup721(true); W(function () { var o = document.querySelector('#ovl .bk721'); if (o) o.innerHTML = '<p>☁️ 백업하는 중…</p>'; }); };
+
+  /* 현장 관리에 두 줄 */
+  function box() {
+    var t = W(todo) || [], k = !!key();
+    var sw = OFF721.sw === 'on' ? (OFF721.n ? '준비됨 · 파일 ' + OFF721.n + ' / ' + OFF721.all + '개 저장' : '준비하는 중') : OFF721.sw === 'no' ? '이 기기는 지원 안 함' : OFF721.sw === 'phone' ? '휴대폰 화면이라 안 씀' : '준비하는 중';
+    var bk = !k ? '팀 열쇠가 있는 태블릿만 해요' : !SRV59 ? '서버 연결이 꺼져 있어요' : BK721.busy ? '백업하는 중…' : BK721.err ? '⚠ ' + BK721.err : BK721.last ? '마지막 ' + BK721.last + ' · ' + BK721.n + '건 보냄' : '아직 보낸 적 없음';
+    return '<div class="bk721"><p>📴 <b>끊겨도 쓰기</b> · ' + esc(sw) + (OFF721.on ? '' : ' · <b class="w">지금 인터넷 끊김</b>') + '</p>' +
+      '<p>☁️ <b>상담 기록 자동 백업</b> · ' + esc(bk) + (k ? ' · 보낼 상담 <b>' + t.length + '건</b>' : '') + '</p>' +
+      (k && SRV59 && t.length && !BK721.busy ? '<button type="button" class="btn s" data-a="bk721">지금 백업</button>' : '') +
+      '<p class="fine">이름 · 연락처 · 메모 · 별칭은 빼고 보내요 · 바뀐 상담만 1시간마다 · 시연용 기록은 안 보내요</p></div>';
+  }
+  window.box721 = box;
+  var _a = admBody718;
+  admBody718 = function () {
+    var h = _a.apply(this, arguments); W(count);
+    var i = h.indexOf('<div style="overflow-x:auto"><table class="ad718t">');
+    return i < 0 ? h + box() : h.slice(0, i) + box() + h.slice(i);
+  };
+  var css = document.createElement('style'); css.id = 'v705css';
+  css.textContent = '#off721{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9999;max-width:92vw;background:#3B2A10;color:#FFF4E0;border-radius:14px;padding:10px 16px;font-size:15px;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,.25);text-align:center}#off721 small{display:block;font-weight:500;font-size:13px;opacity:.85;margin-top:2px}' +
+    '.bk721{margin:8px 0;padding:10px 12px;border:1px solid #E5E0D6;border-radius:12px;background:#FBFAF7}.bk721 p{margin:2px 0;font-size:14px}.bk721 b.w{color:#A35200}.bk721 .btn{margin:6px 0 2px;min-height:44px}';
+  document.head.appendChild(css);
 })();
 </script>
 
