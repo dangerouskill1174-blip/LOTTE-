@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.38</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.39</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -12951,6 +12951,96 @@ function qs115() {
     '.v9-desk:has(.qs115) .total68{display:none}.sn115{margin:0 0 8px;padding:8px 12px;border-radius:10px;background:#F2F8F4;color:#1F5B3A;font-size:14px}' +
     '.qs115{margin:10px 0 14px;padding:14px 16px;border:2px solid #0052A3;border-radius:16px;background:#fff}.q115r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid #EFEFF4;font-size:15.5px}' +
     '.q115r small{display:block;font-size:13px;color:#6B6B70;font-weight:500}.q115r b{white-space:nowrap;font-size:17px}.q115r.tot b{color:#0052A3;font-size:20px}.q115k{margin:12px 0 2px;font-weight:800;color:#1F3B63;font-size:14px}';
+  document.head.appendChild(css);
+})();
+</script>
+
+<script>
+/* ===== v6.8.39 · 입지 더 짧게 · 마무리 두 단계 표시 · 이번 주 보완할 답 3개 =====
+   ① 입지: '지금 어디 사세요' · '매일 어디로' 칩은 고른 뒤 한 줄로 접힘(다시 누르면 펼침) · 갈아타기 요약 칸의 긴 안내는 펼쳤을 때만
+   ② 상담 마치기: 창 맨 위 '마무리 ① 오늘 결과 → ② 질문 30초 정리' + 결과지 전했는지 표시 (안 전했으면 결과지로 바로)
+   ③ 첫 화면: 이 태블릿 최근 7일 '답이 없던 말 · 못 답한 질문' 3개 → 순위판 · 보완 요청 */
+
+/* ① 입지 칩 접기 */
+function fold116() {
+  try {
+    if (!S.c || !S.c.v9 || V().st !== 'loc' || isGY()) return;
+    var v = V(), app = document.getElementById('app');
+    [['home', v.home42, '.r42box:not(.d52) > .r42chips', function () { var r = REGBY42[v.home42]; return r ? r.nm : ''; }, '📍 지금 사시는 곳'],
+     ['dest', v.d52, '.r42box.d52 > .r42chips', function () { var d = (DEST52 || []).filter(function (x) { return x.id === v.d52; })[0]; return d ? d.tr : ''; }, '🚇 매일 다니시는 곳']].forEach(function (x) {
+      var el = app.querySelector(x[2]); if (!el) return;
+      var old = el.parentNode.querySelector('.f116'); if (old) old.remove();
+      if (!x[1] || (v.f116 || {})[x[0]]) { el.style.display = ''; return; }
+      var nm = x[3](); if (!nm) return;
+      el.style.display = 'none';
+      el.insertAdjacentHTML('beforebegin', '<button type="button" class="f116" data-a="f116" data-v="' + x[0] + '"><span>' + x[4] + '</span><b>' + esc(nm) + ' ✓</b><em>다른 곳 고르기 ›</em></button>');
+    });
+  } catch (e) { }
+}
+H.f116 = function (k) { var v = V(); v.f116 = v.f116 || {}; v.f116[k] = 1; render(); };
+(function () {
+  var _r = H.reg42; if (_r) H.reg42 = function () { var v = V(); if (v.f116) v.f116.home = 0; return _r.apply(this, arguments); };
+  var _d = H.d52; if (_d) H.d52 = function () { var v = V(); if (v.f116) v.f116.dest = 0; return _d.apply(this, arguments); };
+})();
+
+/* ② 마무리 두 단계 */
+function end116(step) {
+  var sent = !!(S.c && (S.c.sent87 || S.c.sn));
+  return '<div class="e116"><p class="e116t">상담 마무리</p><ol><li class="' + (step === 1 ? 'on' : 'ok') + '">① 오늘 결과 · 다음 약속</li><li class="' + (step === 2 ? 'on' : '') + '">② 질문 30초 정리</li></ol>' +
+    (step === 1 ? '<p class="e116s ' + (sent ? 'ok' : 'no') + '">' + (sent ? '✓ 결과지 화면까지 보여 드렸어요' : '⚠ 결과지를 아직 안 보여 드렸어요') + (sent ? '' : ' <button type="button" data-a="e116go">결과지 QR 보여 주기 ›</button>') + '</p>' : '') + '</div>';
+}
+H.e116go = function () { try { close(); } catch (e) { } if (S.c && S.c.v9) { V().st = 'desk'; V().dk = 'send'; } render(); scrollTo(0, 0); };
+(function () {
+  var _ov = ov;
+  ov = function (h) {
+    var r = _ov.apply(this, arguments);
+    try {
+      var box = document.querySelector('#ovl .box'); if (!box || box.querySelector('.e116') || isGY()) return r;
+      var step = box.querySelector('[data-a="savenext"]') ? 1 : box.querySelector('.p65') ? 2 : 0; if (!step) return r;
+      var at = box.querySelector('.p65') || box.firstElementChild; var cl = box.querySelector(':scope > [data-a="close"]');
+      (step === 2 ? box.querySelector('.p65') : box).insertAdjacentHTML('afterbegin', end116(step));
+    } catch (e) { }
+    return r;
+  };
+})();
+
+/* ③ 이번 주 보완할 답 3개 (이 태블릿 기록) */
+function fix116() {
+  var rows = []; try { rows = rowsLocal65(7); } catch (e) { return ''; }
+  var g = {};
+  rows.forEach(function (r) {
+    var t = '';
+    if (r.k === 'q' && !r.b && r.a) t = r.a; else if (r.k === 'pm' && r.a) t = r.a; else return;
+    t = String(t).trim(); if (t.length < 2) return;
+    var x = g[t] || (g[t] = { t: t, n: 0, s: 0, pm: false }); x.n += r.n; x.s += r.n * (r.k === 'pm' ? 2 : 1); if (r.k === 'pm') x.pm = true;
+  });
+  var L = Object.keys(g).map(function (k) { return g[k]; }).sort(function (a, b) { return b.s - a.s; }).slice(0, 3);
+  if (!L.length) return '';
+  return '<section class="x116"><div class="x116h"><b>🛠 이번 주 보완할 답 ' + L.length + '개</b><small>이 태블릿 최근 7일 · 이름 · 번호 없음</small></div><ol>' +
+    L.map(function (x) { return '<li><span>“' + esc(x.t.slice(0, 60)) + '”</span><em>' + x.n + '번 · ' + (x.pm ? '상담사가 못 답함' : '찾았는데 답 없음') + '</em></li>'; }).join('') + '</ol>' +
+    '<div class="x116b"><button type="button" class="btn s2" data-a="st65">📊 질문 순위판</button><button type="button" class="btn s2" data-a="st65req">보완 요청 복사 · (주)디어에게</button></div></section>';
+}
+function home116() {
+  try {
+    var app = document.getElementById('app'), hero = app && app.querySelector('.hero67'); if (!hero || isGY() || cv64()) return;
+    var old = app.querySelector('.x116'); if (old) old.remove();
+    var h = fix116(); if (h) hero.insertAdjacentHTML('afterend', h);
+  } catch (e) { }
+}
+(function () { var _r = render; render = function () { var x = _r.apply(this, arguments); fold116(); home116(); return x; }; })();
+setTimeout(function () { home116(); }, 0);
+
+(function () {
+  var css = document.createElement('style'); css.id = 'v6839css';
+  css.textContent =
+    '.f116{display:flex;width:100%;align-items:center;gap:10px;min-height:52px;margin:6px 0;padding:8px 14px;border:2px solid #B7D0F2;border-radius:14px;background:#EEF3FB;text-align:left}' +
+    '.f116 span{font-size:13.5px;color:#5A5F6B;font-weight:700}.f116 b{font-size:17px;color:#1F3B63}.f116 em{margin-left:auto;font-style:normal;font-size:14px;color:#0052A3;font-weight:800}' +
+    '.sw109:has(.cl115) .fn109,.sw109:has(.cl115) .tip109,.sw109:has(.cl115) .cl115 small{display:none}.sw109 .cl115{padding:10px}' +
+    '.e116{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#F5F8FD}.e116t{margin:0 0 4px;font-size:13px;font-weight:800;color:#1F3B63}.e116 ol{display:flex;gap:8px;list-style:none;margin:0;padding:0}' +
+    '.e116 li{flex:1;padding:6px 10px;border-radius:999px;background:#fff;border:1.5px solid #D1D1D6;font-size:14px;font-weight:700;color:#8E8E93;text-align:center}.e116 li.on{border-color:#0052A3;color:#0052A3}.e116 li.ok{border-color:#1F7A4D;color:#1F7A4D}' +
+    '.e116s{margin:8px 0 0;font-size:14.5px;font-weight:700}.e116s.ok{color:#1F7A4D}.e116s.no{color:#B54708}.e116s button{margin-left:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:none;background:#B54708;color:#fff;font-weight:800}' +
+    '.x116{margin-top:12px;padding:14px 16px;border-radius:16px;background:#FFF8EC;border:1.5px solid #F3D9A4}.x116h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.x116h b{font-size:16px;color:#7A4A00}.x116h small{font-size:13px;color:#8A6D3B}' +
+    '.x116 ol{margin:8px 0;padding-left:20px}.x116 li{margin:6px 0;font-size:15px}.x116 li em{display:block;font-style:normal;font-size:13px;color:#8A6D3B}.x116b{display:flex;gap:8px;flex-wrap:wrap}';
   document.head.appendChild(css);
 })();
 </script>
