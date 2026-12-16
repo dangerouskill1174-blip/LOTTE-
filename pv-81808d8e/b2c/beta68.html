@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 7.0.2</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 7.0.3</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -13224,6 +13224,110 @@ function adm718home() {
     '.ad718t{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.ad718t th,.ad718t td{padding:7px 6px;border-bottom:1px solid #E5E5EA;text-align:left;vertical-align:top}.ad718t small{display:block;font-size:12.5px;color:#6B6B70}.ad718t small.w,.ad718 .w{color:#B54708;font-weight:700}' +
     '.ad718t tr.warn{background:#FFF8EC}.ad718t tr.no{background:#FFF1F0}.ad718 h3{margin:14px 0 6px;font-size:16px}.ad718p{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}.ad718p li{padding:6px 10px;border-radius:10px;background:#F2F2F7;font-size:14px}.ad718p li.ok{background:#E8F5EC;color:#1F7A4D}' +
     '.ad718h{margin:6px 0;padding-left:18px;color:#B54708;font-size:14px}.ok718{color:#1F7A4D;font-weight:800}.ad718 .btn{margin:6px 0}';
+  document.head.appendChild(css);
+})();
+</script>
+
+<script>
+/* ===== v7.0 2단계-나 · 앱이 현장 자료 파일(sites/SD/*.json)을 읽어 씀 =====
+   - 시작할 때 pack.json + 묶음 파일을 읽어 코드 안 자료 위에 덮어씀 → 화면 다시 그림
+   - 덮어쓰기 규칙: 파일에 있는 값만 · 함수(계산식)는 절대 안 바꿈 · 못 읽으면 코드 안 자료 그대로 (인터넷 끊겨도 동작)
+   - 연결된 묶음: 현장 기본 · 견본주택 · 호실 가격 · 타입 · 평면 투어 · 단지 배치 · 입지 · 비교 · 규제 세금 · 상담 문구
+   - 아직 코드 자료: 납부 조건 비율 · 옵션 (다음 단계) · 사람 연결(태블릿마다) */
+var DATA719 = { state: 'wait', applied: {}, changed: {}, err: '', at: '' };
+function isFn719(x) { return typeof x === 'function'; }
+function hasFn719(x) { if (isFn719(x)) return true; if (x && typeof x === 'object') { for (var k in x) { if (Object.prototype.hasOwnProperty.call(x, k) && hasFn719(x[k])) return true; } } return false; }
+function merge719(dst, src, path, cnt) {
+  if (src == null || dst == null || typeof dst !== 'object') return dst;
+  if (Array.isArray(dst) && Array.isArray(src)) {
+    for (var i = 0; i < src.length; i++) {
+      if (i < dst.length) {
+        if (dst[i] instanceof RegExp) continue;
+        if (dst[i] && typeof dst[i] === 'object' && src[i] && typeof src[i] === 'object') merge719(dst[i], src[i], path, cnt);
+        else if (!isFn719(dst[i]) && JSON.stringify(dst[i]) !== JSON.stringify(src[i]) && !(src[i] === null && dst[i] !== null)) { dst[i] = src[i]; cnt.n++; }
+      } else { dst.push(src[i]); cnt.n++; }
+    }
+    if (src.length < dst.length && !dst.slice(src.length).some(hasFn719)) { cnt.n += dst.length - src.length; dst.length = src.length; }
+    return dst;
+  }
+  Object.keys(src).forEach(function (k) {
+    var a = dst[k], b = src[k];
+    if (isFn719(a) || a instanceof RegExp || (a && typeof a === 'object' && !Array.isArray(a) && b && typeof b !== 'object')) return;
+    if (a && typeof a === 'object' && b && typeof b === 'object') merge719(a, b, path + '.' + k, cnt);
+    else if (b !== null && b !== undefined && JSON.stringify(a) !== JSON.stringify(b)) { dst[k] = b; cnt.n++; }
+  });
+  return dst;
+}
+function glob719(n) { try { return window[n] !== undefined ? window[n] : eval(n); } catch (e) { return undefined; } }
+var MAP719 = {
+  basic: function (d, c) { if (d.site && SITES && SITES.SD && SITES.SD.org) merge719(SITES.SD.org, d.site, 'org', c); },
+  gallery: function (d, c) { merge719(MH40, d, 'MH40', c); },
+  types: function (d, c) { ['TYP45', 'GTY', 'TYPE', 'SIM46'].forEach(function (n) { var g = glob719(n); if (g && d[n]) merge719(g, d[n], n, c); }); },
+  tour: function (d, c) { ['SCR', 'TOUR', 'ROOM54'].forEach(function (n) { var g = glob719(n); if (g && d[n]) merge719(g, d[n], n, c); }); if (d.VR && window.VR94 && VR94.SD) merge719(VR94.SD, d.VR, 'VR', c); },
+  layout: function (d, c) { ['DST', 'ENV35', 'POS112', 'MODELV'].forEach(function (n) { var g = glob719(n); if (g && d[n]) merge719(g, d[n], n, c); }); },
+  location: function (d, c) { ['LST', 'DEST52', 'TR33', 'BUS37', 'DV37', 'TR112'].forEach(function (n) { var g = glob719(n); if (g && d[n]) merge719(g, d[n], n, c); }); if (d.LIB && LIB && LIB.SD) merge719(LIB.SD, d.LIB, 'LIB', c); },
+  compare: function (d, c) { ['TR', 'RD43', 'RT43', 'CP33', 'CMP'].forEach(function (n) { var g = glob719(n); if (g && d[n]) merge719(g, d[n], n, c); }); },
+  policy: function (d, c) { if (d.VAT109 && window.VAT109) merge719(VAT109, d.VAT109, 'VAT', c); if (d.POL39 && window.POL39) merge719(POL39, d.POL39, 'POL', c); if (d.checked && typeof CHK109 !== 'undefined' && d.checked !== CHK109) { CHK109 = d.checked; c.n++; } },
+  scripts: function (d, c) { ['CASE38', 'OBJ32', 'G66', 'INT41'].forEach(function (n) { var g = glob719(n); if (g && d[n]) merge719(g, d[n], n, c); }); },
+  units: function (d, c) {
+    var want = {}, conf = 0;
+    (d || []).forEach(function (u) {
+      if (!u || !u.price || /P$/.test(u.type)) return;
+      try {
+        var l = lineOf(u.dong, String(u.line)); if (!l || !P[l.pk]) return;
+        var b = bandsOf(l).filter(function (x) { return u.floor >= x.lo && u.floor <= x.hi; })[0]; if (!b) return;
+        var k = l.pk + '|' + b.i, v = Math.round(u.price / 1e4) / 1e4;
+        if (want[k] && want[k].v !== v) { want[k].bad = true; } else if (!want[k]) want[k] = { pk: l.pk, i: b.i, v: v, vat: u.vat };
+      } catch (e) { }
+    });
+    Object.keys(want).forEach(function (k) {
+      var w = want[k]; if (w.bad) { conf++; return; }
+      if (Math.abs((P[w.pk][w.i] || 0) - w.v) > 1e-9) { P[w.pk][w.i] = w.v; c.n++; }
+      if (w.vat && window.VAT109) { var vk = String(Math.round(w.v * 1e4)); if (VAT109[vk] !== w.vat) { VAT109[vk] = w.vat; c.n++; } }
+    });
+    DATA719.conf = conf;
+  }
+};
+function load719() {
+  if (isGY()) return;
+  var base = 'sites/SD/';
+  fetch(base + 'pack.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('pack ' + r.status); return r.json(); }).then(function (pk) {
+    if (typeof PACK718 !== 'undefined' && !PACK718) PACK718 = pk;
+    var list = (pk.bundles || []).filter(function (b) { return b.file && MAP719[b.k]; });
+    return Promise.all(list.map(function (b) {
+      return fetch(base + b.file, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(b.file + ' ' + r.status); return r.json(); }).then(function (d) {
+        var c = { n: 0 }; try { MAP719[b.k](d, c); DATA719.applied[b.k] = true; DATA719.changed[b.k] = c.n; } catch (e) { DATA719.applied[b.k] = false; DATA719.err += b.k + ' '; }
+      }).catch(function () { DATA719.applied[b.k] = false; });
+    }));
+  }).then(function () {
+    DATA719.state = 'ok'; var d = new Date(); DATA719.at = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+    var any = Object.keys(DATA719.changed).some(function (k) { return DATA719.changed[k] > 0; });
+    if (any) { try { render(); } catch (e) { } }
+  }).catch(function (e) { DATA719.state = 'code'; DATA719.err = String(e && e.message || e).slice(0, 60); });
+}
+load719();
+
+/* 현장 관리 표에 '파일 적용' 칸 */
+(function () {
+  var _a = admBody718;
+  admBody718 = function () {
+    var h = _a.apply(this, arguments);
+    var head = '<p class="dt719 ' + (DATA719.state === 'ok' ? 'ok' : 'no') + '">' + (DATA719.state === 'ok' ? '📂 자료 파일을 읽어 쓰는 중 (' + DATA719.at + ') · 연결된 묶음 ' + Object.keys(DATA719.applied).filter(function (k) { return DATA719.applied[k]; }).length + '개 · 코드와 다른 값 ' + Object.keys(DATA719.changed).reduce(function (s, k) { return s + DATA719.changed[k]; }, 0) + '개 반영' : DATA719.state === 'wait' ? '📂 자료 파일 읽는 중…' : '⚠ 자료 파일을 못 읽어 코드 안 자료로 동작 중' + (DATA719.err ? ' (' + esc(DATA719.err) + ')' : '')) + '</p>';
+    h = h.replace('<div style="overflow-x:auto"><table class="ad718t">', head + '<div style="overflow-x:auto"><table class="ad718t">');
+    h = h.replace('<th>확인 날짜</th></tr>', '<th>확인 날짜</th><th>앱 연결</th></tr>');
+    var P = (typeof PACK718 !== 'undefined' && PACK718) ? PACK718.bundles : [];
+    var i = 0;
+    h = h.replace(/(<tr class="(?:ok|warn|no)">[\s\S]*?)(<\/tr>)/g, function (m, a, b) {
+      var bd = P[i++]; if (!bd) return m;
+      var k = bd.k, t = !MAP719[k] ? (k === 'people' ? '태블릿마다' : '다음 단계') : DATA719.applied[k] ? '✓ 파일' + (DATA719.changed[k] ? ' · ' + DATA719.changed[k] + '개 반영' : '') : DATA719.state === 'wait' ? '…' : '코드 자료';
+      return a + '<td><small class="' + (DATA719.applied[k] ? 'f' : '') + '">' + t + '</small></td>' + b;
+    });
+    return h;
+  };
+})();
+(function () {
+  var css = document.createElement('style'); css.id = 'v703css';
+  css.textContent = '.dt719{margin:6px 0;padding:8px 12px;border-radius:10px;font-size:14px;font-weight:700}.dt719.ok{background:#E8F5EC;color:#1F5B3A}.dt719.no{background:#FFF4E5;color:#8A4B00}.ad718t small.f{color:#1F7A4D;font-weight:800}';
   document.head.appendChild(css);
 })();
 </script>
