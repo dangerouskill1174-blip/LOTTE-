@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 6.8.37</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 6.8.38</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -12832,6 +12832,125 @@ H.hh114set = function (v) { try { close(); } catch (e) { } if (H.own109) H.own10
     '.hh114t{margin:12px 0 4px;font-size:17px}.hh114x{font-size:16px;line-height:1.5;margin:6px 0 10px}.hh114b2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hh114d{margin-top:10px;font-size:14px}' +
     '.tg114{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 8px}.tg114 span{padding:5px 10px;border-radius:999px;font-size:13px;font-weight:700}.tg114 .b{background:#E8F5EC;color:#1F7A4D}.tg114 .p{background:#EEF3FB;color:#1F3B63}.tg114 .e{background:#FFF4E5;color:#8A4B00}' +
     '.ck114{margin:8px 0;padding:10px 12px;border:2px solid #E5E5EA;border-radius:12px;background:#fff}.ck114 summary{font-weight:800;font-size:15px;cursor:pointer;min-height:32px}.ck114 ol{margin:6px 0 4px;padding-left:20px;font-size:14.5px;line-height:1.55}.ck114 li{margin:4px 0}';
+  document.head.appendChild(css);
+})();
+</script>
+
+<script>
+/* ===== v6.8.38 · 상담 흐름 다듬기 =====
+   ① '오늘 정한 것' 띠: 가족 · 지금 집 · 사는 곳 · 예산 · 관심 타입 · 고른 집 · 옵션이 쌓이고 '다음' 한 줄 (누르면 그 화면으로)
+   ② 입지의 '이사 오시면 달라지는 것'은 처음엔 접어 둠 (3칸 요약만) → 누르면 펼침
+   ③ 입지에서 본 대출 · 세금은 상담석 ④에서 '아까 보신 내용 · 고르신 집으로 다시 계산' 한 줄로 이어 줌
+   ④ 견적서 맨 위 '한눈에 보는 우리 집 견적' (언제 얼마) · A4 미리보기는 늘 접기 · A4 안 계약 전 4가지 중복 빼기 */
+
+/* ① 오늘 정한 것 */
+var NEXT115 = { greet: ['loc', '', '동네부터 보기'], loc: ['unit', '', '집 안(유니트) 보기'], unit: ['model', '', '모형도에서 동 · 층 보기'], model: ['desk', 'ask', '상담석에서 조건 정리'],
+  'desk:ask': ['desk', 'pick', '맞는 집 찾기'], 'desk:pick': ['desk', 'good', '고른 집 한눈에'], 'desk:good': ['desk', 'money', '언제 얼마 · 대출 · 세금'], 'desk:money': ['desk', 'quote', '옵션 견적'], 'desk:quote': ['desk', 'send', '결과지 전하기'], 'desk:send': ['', '', '마무리 · 다음 방문 약속'] };
+function day115() {
+  var c = S.c || {}, v = V(), it = [];
+  var own = { none: '집 없음', sell: '1채 · 팔 예정', keep: '1채 · 계속', multi: '2채 이상' }[c.own98] || '';
+  var home = '';
+  try { var r = v.home42 && REGBY42[v.home42]; home = r ? r.nm.split(' · ')[0] : ''; } catch (e) { }
+  var ts = []; try { ts = tps53() || []; } catch (e) { }
+  var bud = c.budget || (v.budAny ? '상관없음' : '');
+  var fav = ''; try { if (c.fav) { var u = unit(c.fav); fav = u.l.dong + '동 ' + u.l.ho + '호 · ' + u.l.type; } } catch (e) { }
+  var on = 0; try { if (c.fav) { var t = unit(c.fav).l.type; on = optOK() ? OPT.lines(t, optSel(t)).lines.length : 0; } } catch (e) { }
+  it.push(['fam', '👪', v.fam || '', '가족', 'desk:ask']);
+  it.push(['own', '🏠', own, '지금 집', 'loc']);
+  it.push(['home', '📍', home, '사는 곳', 'loc']);
+  it.push(['bud', '💰', bud, '예산', 'desk:ask']);
+  it.push(['type', '📐', ts.join(' · '), '관심 타입', 'desk:ask']);
+  it.push(['fav', '⭐', fav, '고른 집', 'desk:good']);
+  if (c.fav) it.push(['opt', '🧾', on ? '옵션 ' + on + '개' : '옵션 없음', '옵션', 'desk:quote']);
+  var k = v.st === 'desk' ? 'desk:' + (v.dk || 'ask') : v.st, nx = NEXT115[k];
+  var done = it.filter(function (x) { return x[2]; }).length;
+  return '<div class="day115" role="region" aria-label="오늘 정한 것"><span class="d115h">오늘 정한 것 <b>' + done + '/' + it.length + '</b></span>' +
+    it.map(function (x) { return '<button type="button" class="d115c' + (x[2] ? ' on' : '') + '" data-a="day115" data-v="' + x[4] + '">' + x[1] + ' ' + esc(x[2] || x[3] + ' ?') + '</button>'; }).join('') +
+    (nx && nx[2] ? '<button type="button" class="d115n" data-a="day115" data-v="' + (nx[0] ? nx[0] + (nx[1] ? ':' + nx[1] : '') : 'desk:send') + '">다음 · ' + nx[2] + ' ›</button>' : '') + '</div>';
+}
+H.day115 = function (v) { var p = String(v || '').split(':'); if (!p[0]) return; V().st = p[0]; if (p[1]) V().dk = p[1]; render(); scrollTo(0, 0); };
+function putDay115() {
+  try {
+    var app = document.getElementById('app'); if (!app || !S.c || !S.c.v9 || isGY()) return;
+    var v9 = app.querySelector('.v9'), seg = v9 && v9.querySelector('.v9seg'); if (!seg) return;
+    var old = v9.querySelector('.day115'); if (old) old.remove();
+    seg.insertAdjacentHTML('afterend', day115());
+    var d = v9.querySelector('.day115'), nb = document.querySelector('#app .navb');
+    var top = (parseFloat(getComputedStyle(seg).top) || 0) + seg.getBoundingClientRect().height;
+    if (d) d.style.top = Math.round(top) + 'px';
+  } catch (e) { }
+}
+(function () { var _r = render; render = function () { var x = _r.apply(this, arguments); putDay115(); return x; }; })();
+
+/* ② 입지 '이사 오시면 달라지는 것' 처음엔 접기 · ③ 본 것 기억 */
+function seen115() { var v = V(); return v.seen115 || (v.seen115 = {}); }
+(function () {
+  var _s = sw109;
+  sw109 = function (id, cust) {
+    var h = _s.apply(this, arguments); if (!h) return h;
+    var v = V(), open = !!(v.sw115 || S.sw109);
+    if (open) { if (v.st === 'loc') seen115()[S.sw109 || 'loan'] = 1; return h; }
+    var a = h.indexOf('<div class="pn109">'), b = h.indexOf('<p class="v9fine fn109">'); if (a < 0 || b < 0) return h;
+    return h.slice(0, a).replace(/ t109 on/g, ' t109') + '<div class="pn109 cl115"><p>👆 위 세 칸 중 궁금한 것을 누르면 자세히 보여요</p><small>고르신 집이 생기면 상담석 ④에서 그 집 금액으로 다시 계산해 드려요</small></div>' + h.slice(b);
+  };
+  var _h = H.sw109;
+  H.sw109 = function (k) { if (V().st === 'loc') { V().sw115 = 1; seen115()[k] = 1; } return _h.apply(this, arguments); };
+  var _nc = newC; newC = function () { try { S.sw109 = null; } catch (e) { } return _nc.apply(this, arguments); };
+  var _p = pane112;
+  pane112 = function (tabs, cust, cls) {
+    var h = _p.apply(this, arguments); var s = seen115(), ks = Object.keys(s); if (!ks.length || V().st === 'loc') return h;
+    var u = null; try { u = pick109(); } catch (e) { }
+    var nm = { loan: '대출', sell: '지금 집 팔 때', acq: '취득세' };
+    var note = '<p class="sn115">👀 아까 입지에서 보신 <b>' + ks.map(function (k) { return nm[k] || k; }).join(' · ') + '</b> 내용이에요' + (u ? ' · 이번엔 <b>' + esc(u.l.dong + '동 ' + u.l.ho + '호 · ' + u.l.type) + '</b> 금액으로 다시 계산했어요' : '') + '</p>';
+    var i = h.indexOf('<div class="sw109'); if (i < 0) return note + h; var e = h.indexOf('>', i) + 1; return h.slice(0, e) + note + h.slice(e);
+  };
+})();
+
+/* ④ 견적서 한눈에 · A4 늘 접기 */
+function mw115(n) { n = Math.round(n); var m = Math.floor(n / 1e4), r = n % 1e4; return m && r ? m.toLocaleString() + '만 ' + r.toLocaleString() + '원' : m ? m.toLocaleString() + '만 원' : r.toLocaleString() + '원'; }
+function qs115() {
+  var c = S.c; if (!c.fav) return ''; var u = unit(c.fav), t = u.l.type, R = optOK() ? OPT.lines(t, optSel(t)) : { lines: [], sum: 0 }, op = (R.sum || 0) / 1e8, p = u.price;
+  var tx = 0; try { tx = taxOf(u).amt / 1e8; } catch (e) { }
+  var row = function (a, b, s, cls) { return '<div class="q115r' + (cls ? ' ' + cls : '') + '"><span>' + a + (s ? '<small>' + s + '</small>' : '') + '</span><b>' + b + '</b></div>'; };
+  var W = function (x) { return won(Math.round(x * 1e4) / 1e4); };
+  return '<section class="qs115" aria-label="한눈에 보는 우리 집 견적"><p class="v9ql">한눈에 보는 우리 집 견적 · ' + esc(u.l.dong + '동 ' + u.l.ho + '호 · ' + t) + '</p>' +
+    row('분양가', W(p), '입주자모집공고 공급금액') + row('옵션 ' + R.lines.length + '개', R.lines.length ? mw115(R.sum) : '0원', '부가세 포함 · 분양과 따로 계약') + row('합계', W(p + op), '', 'tot') +
+    '<p class="q115k">언제 얼마 내나요</p>' +
+    row('계약할 때', W(p * 0.05), '계약금 5% (1차 1,000만 원 + 30일 안 2차)') +
+    (R.lines.length ? row('옵션 계약할 때', mw115(R.sum * 0.1), '옵션 계약금 10%') : '') +
+    row('중도금 6회', W(p * 0.6), '2027.10 ~ 2031.04 · 대출 알선') +
+    row('입주 때', W(p * 0.35 + op * 0.9), '잔금 35%' + (R.lines.length ? ' + 옵션 잔금 90%' : '')) +
+    (tx ? row('취득세 (대략)', W(tx), '입주 때 잔금 낸 날부터 60일 안') : '') +
+    '<p class="fine">상담 참고용 · 최종 금액은 공급계약서 · 옵션 계약서 기준 · 자세한 A4 견적서는 아래 ‘견적서 자세히’에서</p></section>';
+}
+(function () {
+  var _q = dQuote;
+  dQuote = function () {
+    var h = _q.apply(this, arguments), c = S.c; if (isGY() || !c.fav) return h;
+    var A = '<p class="v9k" style="margin-top:14px">견적서 미리보기 (A4)</p><div class="a4w">';
+    if (h.indexOf(A) >= 0) {
+      h = h.replace(A, '<details class="v9more a4d115" style="margin-top:14px"><summary>📄 견적서 자세히 (A4 · 인쇄용) · 펼쳐 보기</summary><div class="a4w">');
+      var k = h.indexOf('<div class="v9btns"><button class="btn p v9big" data-a="v9desk" data-v="send">'); if (k > 0) h = h.slice(0, k) + '</details>' + h.slice(k);
+    }
+    h = h.replace('<summary>견적서 미리보기 (A4) · 옵션을 담으면 펼쳐 보세요</summary>', '<summary>📄 견적서 자세히 (A4 · 인쇄용) · 펼쳐 보기</summary>');
+    try { var i = h.indexOf('</h1>'); if (i > 0) h = h.slice(0, i + 5) + qs115() + h.slice(i + 5); } catch (e) { }
+    return h;
+  };
+  var _dc = docsCard62;
+  docsCard62 = function (u, mode) { var h = _dc.apply(this, arguments); if (mode === 'a4') h = h.replace(/<details class="ck114"[\s\S]*?<\/details>/, ''); return h; };
+})();
+
+(function () {
+  var css = document.createElement('style'); css.id = 'v6838css';
+  css.textContent =
+    '.day115{position:sticky;z-index:5;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;align-items:center;padding:8px 12px;margin:0 0 6px;background:rgba(255,255,255,.97);border-bottom:1px solid #E5E5EA;box-shadow:0 2px 6px rgba(0,0,0,.04)}' +
+    '.day115::-webkit-scrollbar{display:none}.day115>*{flex:none;white-space:nowrap}.d115h{font-size:13px;font-weight:800;color:#1F3B63;margin-right:2px}.d115h b{color:#0052A3}' +
+    '.d115c{min-height:36px;padding:4px 10px;border-radius:999px;border:1.5px dashed #C7C7CC;background:#fff;color:#8E8E93;font-size:13.5px;font-weight:700}.d115c.on{border:1.5px solid #B7D0F2;background:#EEF3FB;color:#1F3B63}' +
+    '.d115n{position:sticky;right:0;box-shadow:-12px 0 10px #fff,14px 0 0 #fff;margin-left:auto;min-height:40px;padding:4px 14px;border-radius:999px;border:none;background:#0B6E4F;color:#fff;font-weight:800;font-size:14px}' +
+    '.cl115{padding:14px;border-radius:12px;background:#F5F8FD;text-align:center}.cl115 p{margin:0;font-weight:800;color:#1F3B63;font-size:15px}.cl115 small{display:block;margin-top:4px;color:#5A5F6B;font-size:13px}' +
+    '.v9-desk:has(.qs115) .total68{display:none}.sn115{margin:0 0 8px;padding:8px 12px;border-radius:10px;background:#F2F8F4;color:#1F5B3A;font-size:14px}' +
+    '.qs115{margin:10px 0 14px;padding:14px 16px;border:2px solid #0052A3;border-radius:16px;background:#fff}.q115r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 0;border-bottom:1px solid #EFEFF4;font-size:15.5px}' +
+    '.q115r small{display:block;font-size:13px;color:#6B6B70;font-weight:500}.q115r b{white-space:nowrap;font-size:17px}.q115r.tot b{color:#0052A3;font-size:20px}.q115k{margin:12px 0 2px;font-weight:800;color:#1F3B63;font-size:14px}';
   document.head.appendChild(css);
 })();
 </script>
