@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 7.0.1</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 7.0.2</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -13138,6 +13138,92 @@ function putNext717() {
     '.pm717h button{min-height:48px;padding:6px 16px;border-radius:999px;border:none;background:#1F3B63;color:#fff;font-weight:800;font-size:16px}.pm717c{zoom:1.3;pointer-events:none}.pm717c > *{margin:0!important;max-width:none!important}.pm717f{margin:12px 0 0;text-align:center;color:#8E8E93;font-size:14px}body.pm717on{overflow:hidden}' +
     '.nx717{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin:0 0 8px;padding:8px 12px;border-radius:12px;background:#FFF8EC;border:1.5px dashed #E8B04A}.nx717k{align-self:center;font-size:13px;font-weight:800;color:#8A4B00}' +
     '.nx717 button{flex:1 1 220px;text-align:left;min-height:48px;padding:6px 12px;border-radius:12px;border:1.5px solid #F3D9A4;background:#fff}.nx717 button b{display:block;font-size:15px;color:#5C3A00}.nx717 button small{display:block;font-size:13px;color:#8A6D3B;margin-top:2px}';
+  document.head.appendChild(css);
+})();
+</script>
+
+<script>
+/* ===== v7.0 2단계-가 · 🔒 현장 관리 (팀 열쇠가 있는 태블릿만) =====
+   - 현장 자료 13묶음 파일(sites/SD/*.json · pack.json)을 읽어 묶음별 채움 · 출처 · 확인 날짜 · 30일 지나면 '다시 확인'
+   - 앱 안 자료와 파일 개수가 같은지 대조 (호실 · 타입)
+   - 사람 · 연결: 이 태블릿 상태(내 정보 · 팀 열쇠 · 현황판 링크 · 계약률)
+   - 고객 화면 점검: 고객 화면 10곳을 자동으로 그려 보고 금지 문구 · 대표번호 · 남은 호실 · 판매율이 있는지 찾기
+   - 새 현장 추가 순서 (구글 시트 '새 현장 자료 목록' → 꾸러미 → 점검 → 켜기) */
+var PACK718 = null, CHK718 = null;
+function key718() { try { return !!(typeof key65 === 'function' && key65()); } catch (e) { return false; } }
+function days718(d) { if (!d) return null; var t = new Date(d.replace(/\./g, '-') + 'T00:00:00'), n = new Date(today39() + 'T00:00:00'); return Math.round((n - t) / 864e5); }
+function live718() {
+  var o = {};
+  try { var g = GDH, n = 0; Object.keys(g).forEach(function (k) { n += g[k].length; }); o.units = n; } catch (e) { }
+  try { o.types = Object.keys(TYP45).length; } catch (e) { }
+  try { var m = 0; ['84A', '84B', '84C', '84D', '84E', '84F', '113A', '113B', '121'].forEach(function (t) { m += OPT.items(t).length; }); o.options = m; } catch (e) { }
+  return o;
+}
+function people718() {
+  var hb = false; try { hb = !!localStorage.getItem('dear.beta68.hb49'); } catch (e) { }
+  return [['내 정보(이름 · 연락처) 등록', !!(typeof ME51 !== 'undefined' && ME51)], ['팀 열쇠', key718()], ['현황판 링크 열기', hb], ['현장 단계 · 계약률 입력', !!(window.rateSet113 && rateSet113())]];
+}
+function admBody718() {
+  var P = PACK718, L = live718(), ppl = people718();
+  var rows = (P && P.bundles || []).map(function (b) {
+    var d = days718(b.date), lv = L[b.k], mis = lv != null && lv !== b.count;
+    var st = b.k === 'people' ? (ppl.every(function (x) { return x[1]; }) ? 'ok' : 'warn') : !b.count ? 'no' : d != null && d > 30 ? 'warn' : mis ? 'warn' : 'ok';
+    var ic = { ok: '✅', warn: '⚠️', no: '❌' }[st];
+    var cnt = b.k === 'people' ? ppl.filter(function (x) { return x[1]; }).length + ' / ' + ppl.length : b.count.toLocaleString() + (mis ? ' <small class="w">앱 안 ' + lv + '</small>' : lv != null ? ' <small>앱과 같음</small>' : '');
+    return '<tr class="' + st + '"><td>' + ic + '</td><td><b>' + esc(b.n) + '</b></td><td>' + cnt + '</td><td>' + esc(b.src) + '</td><td>' + (b.date ? esc(b.date) + (d != null ? '<small>' + (d > 30 ? '⚠ ' + d + '일 지남 · 다시 확인' : d + '일 전') + '</small>' : '') : '—') + '</td></tr>';
+  }).join('');
+  var ok = P ? P.bundles.filter(function (b) { return b.count || b.k === 'people'; }).length : 0;
+  var chk = CHK718 ? (CHK718.err ? '<p class="w">' + esc(CHK718.err) + '</p>' : CHK718.hits.length ? '<ul class="ad718h">' + CHK718.hits.map(function (h) { return '<li><b>' + esc(h.scr) + '</b> · “' + esc(h.t) + '”</li>'; }).join('') + '</ul>' : '<p class="ok718">✅ 고객 화면 ' + CHK718.n + '곳 · 금지 문구 · 대표번호 · 남은 호실 · 판매율 0건 (' + esc(CHK718.at) + ')</p>') : '<p class="fine">아직 점검 안 함</p>';
+  return '<div class="ad718"><p class="k">🔒 팀 열쇠가 있는 태블릿만 · 고객 화면에는 나오지 않아요</p><h2 style="margin-top:4px">현장 관리 · ' + esc(P ? P.name : '상동역 롯데캐슬 시그니처') + '</h2>' +
+    (P ? '<p class="fine">현장 코드 ' + esc(P.site) + ' · 자료 묶음 파일 ' + esc(P.made) + ' · 채워진 묶음 ' + ok + ' / ' + P.bundles.length + '</p>' : '<p class="w">자료 묶음 파일(sites/SD/pack.json)을 읽지 못했어요 · 인터넷 연결을 확인해 주세요</p>') +
+    '<div style="overflow-x:auto"><table class="ad718t"><thead><tr><th></th><th>묶음</th><th>채움</th><th>출처</th><th>확인 날짜</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+    '<h3>사람 · 연결 (이 태블릿)</h3><ul class="ad718p">' + ppl.map(function (x) { return '<li class="' + (x[1] ? 'ok' : 'no') + '">' + (x[1] ? '✓ ' : '○ ') + x[0] + '</li>'; }).join('') + '</ul>' +
+    '<h3>고객 화면 점검</h3>' + chk + '<button type="button" class="btn p" data-a="chk718">🔍 고객 화면 10곳 자동 점검</button>' +
+    '<details class="u7fold"><summary>새 현장을 추가하려면</summary><div><ol><li>구글 드라이브의 ‘새 현장 자료 목록 · 디어 상담 데스크’ 시트를 복사해 현장 담당에게 주기</li><li>13묶음이 ‘확인 완료’가 되면 디어가 현장 꾸러미(sites/현장코드/)로 옮기기</li><li>이 화면에서 묶음 상태 · 고객 화면 점검이 모두 ✅인지 보기</li><li>현장 켜기 (현장 바꾸기 메뉴)</li></ol></div></details></div>';
+}
+H.adm718 = function () {
+  if (!key718()) { toast('팀 열쇠가 있는 태블릿에서만 열 수 있어요'); return; }
+  ov(admBody718());
+  if (!PACK718) fetch('sites/SD/pack.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j) { PACK718 = j; if (document.querySelector('#ovl .ad718')) ov(admBody718()); } }).catch(function () { });
+};
+var BAN718 = new RegExp(['15' + '51-35' + '55', '대표번호', '남은 호실', '잔여 ?세대 ?\\d+', '\\d+ ?세대 남', '판매율', '계약률', '분양률', '프리미엄 보장', '무조건 오른', '마감 임박', '시연', '가상 ', '테스트', '홍길동'].join('|'));
+H.chk718 = function () {
+  if (!key718()) return;
+  try { if (typeof prLive58 === 'function' && prLive58()) { CHK718 = { err: '휴대폰이 연결돼 있어요 · 연결을 끊고 점검해 주세요 (화면이 휴대폰에도 바뀌어 보여요)' }; ov(admBody718()); return; } } catch (e) { }
+  var keepC = S.c, keepV = S.view, keepClean = window.clean67, hits = [], n = 0, test = !(S.c && S.c.v9 && S.c.start);
+  try {
+    if (test) { S.c = newC(); S.c.v9 = { st: 'greet', fam: '', live: '', size: '', ut: '', ui: 0, ex: '', seen: [], lk: {}, op: {}, pw: {}, mph: '', mdong: '', mline: '', mband: '', loc: 'tr', dk: 'ask', front: '', flr: '', rs: '', req: '', lq: '', path68: 'base' }; S.c.cands = ['102-5-3']; S.c.fav = '102-5-3'; }
+    var save = JSON.stringify(S.c.v9);
+    window.clean67 = function () { return true; };
+    [['맞이', 'greet'], ['입지', 'loc'], ['유니트', 'unit'], ['모형도', 'model'], ['① 정리', 'desk', 'ask'], ['② 비교', 'desk', 'pick'], ['③ 집 확인', 'desk', 'good'], ['④ 금액', 'desk', 'money'], ['⑤ 견적서', 'desk', 'quote'], ['⑥ 결과지', 'desk', 'send']].forEach(function (s) {
+      var v = V(); v.st = s[1]; if (s[2]) v.dk = s[2]; if (s[1] === 'unit' && !v.ut) v.ut = '84A';
+      try { render(); } catch (e) { }
+      var t = (document.getElementById('app') || {}).innerText || ''; n++;
+      t.split('\n').forEach(function (line) { if (BAN718.test(line) && hits.length < 20) hits.push({ scr: s[0], t: line.trim().slice(0, 80) }); });
+    });
+    S.c.v9 = JSON.parse(save);
+  } catch (e) { hits.push({ scr: '점검 오류', t: String(e).slice(0, 60) }); }
+  window.clean67 = keepClean; if (test) S.c = keepC; S.view = keepV;
+  try { render(); } catch (e) { }
+  var d = new Date(); CHK718 = { hits: hits, n: n, at: today39() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2) };
+  ov(admBody718());
+};
+function adm718home() {
+  try {
+    var app = document.getElementById('app'), hero = app && app.querySelector('.hero67'); if (!hero || !key718() || cv64() || isGY()) return;
+    if (app.querySelector('.ad718o')) return;
+    hero.insertAdjacentHTML('afterend', '<button type="button" class="ad718o" data-a="adm718"><b>🔒 현장 관리</b><span>자료 13묶음 · 확인 날짜 · 고객 화면 점검 ›</span></button>');
+  } catch (e) { }
+}
+(function () { var _r = render; render = function () { var x = _r.apply(this, arguments); adm718home(); return x; }; setTimeout(adm718home, 0); ['adm718', 'chk718'].forEach(function (k) { LOCAL58[k] = 1; }); })();
+
+(function () {
+  var css = document.createElement('style'); css.id = 'v702css';
+  css.textContent =
+    '.ad718o{display:flex;width:100%;align-items:center;gap:10px;margin-top:12px;min-height:52px;padding:10px 16px;border-radius:16px;border:1.5px solid #C7D3E6;background:#F5F8FD;text-align:left}.ad718o b{font-size:16px;color:#1F3B63}.ad718o span{margin-left:auto;font-size:14px;color:#0052A3;font-weight:700}' +
+    '.ad718t{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.ad718t th,.ad718t td{padding:7px 6px;border-bottom:1px solid #E5E5EA;text-align:left;vertical-align:top}.ad718t small{display:block;font-size:12.5px;color:#6B6B70}.ad718t small.w,.ad718 .w{color:#B54708;font-weight:700}' +
+    '.ad718t tr.warn{background:#FFF8EC}.ad718t tr.no{background:#FFF1F0}.ad718 h3{margin:14px 0 6px;font-size:16px}.ad718p{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:6px}.ad718p li{padding:6px 10px;border-radius:10px;background:#F2F2F7;font-size:14px}.ad718p li.ok{background:#E8F5EC;color:#1F7A4D}' +
+    '.ad718h{margin:6px 0;padding-left:18px;color:#B54708;font-size:14px}.ok718{color:#1F7A4D;font-weight:800}.ad718 .btn{margin:6px 0}';
   document.head.appendChild(css);
 })();
 </script>

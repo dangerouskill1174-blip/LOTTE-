@@ -1,0 +1,111 @@
+{
+ "site": "SD",
+ "name": "상동역 롯데캐슬 시그니처",
+ "made": "2026-12-16",
+ "bundles": [
+  {
+   "k": "basic",
+   "n": "현장 기본",
+   "src": "입주자모집공고(2026.08.14)",
+   "date": "2026-12-16",
+   "count": 1,
+   "file": "basic.json"
+  },
+  {
+   "k": "gallery",
+   "n": "견본주택",
+   "src": "현장 안내문",
+   "date": "2026-12-05",
+   "count": 3,
+   "file": "gallery.json"
+  },
+  {
+   "k": "units",
+   "n": "호실 · 가격표",
+   "src": "입주자모집공고 공급금액표",
+   "date": "2026-12-16",
+   "count": 1859,
+   "file": "units.json"
+  },
+  {
+   "k": "types",
+   "n": "타입",
+   "src": "입주자모집공고 · 브로셔",
+   "date": "2026-12-14",
+   "count": 9,
+   "file": "types.json"
+  },
+  {
+   "k": "tour",
+   "n": "평면 · 투어",
+   "src": "브로셔 · 견본 (치수는 자료 대기)",
+   "date": "2026-12-14",
+   "count": 59,
+   "file": "tour.json"
+  },
+  {
+   "k": "pay",
+   "n": "납부 · 계약 조건",
+   "src": "입주자모집공고",
+   "date": "2026-12-16",
+   "count": 7,
+   "file": "pay.json"
+  },
+  {
+   "k": "options",
+   "n": "옵션",
+   "src": "입주자모집공고 추가선택품목표",
+   "date": "2026-12-13",
+   "count": 162,
+   "file": "options.json"
+  },
+  {
+   "k": "layout",
+   "n": "단지 배치 · 모형",
+   "src": "배치도 · 현장 촬영",
+   "date": "2026-12-14",
+   "count": 7,
+   "file": "layout.json"
+  },
+  {
+   "k": "location",
+   "n": "입지",
+   "src": "지자체 · 학교알리미 · 브리핑 자료",
+   "date": "2026-12-14",
+   "count": 25,
+   "file": "location.json"
+  },
+  {
+   "k": "compare",
+   "n": "비교",
+   "src": "국토교통부 실거래가 (조회 2026-12-05)",
+   "date": "2026-12-05",
+   "count": 14,
+   "file": "compare.json"
+  },
+  {
+   "k": "policy",
+   "n": "현장 규제 · 세금",
+   "src": "금융위 · 국토부 · 지방세법 · 공고",
+   "date": "2026-12-16",
+   "count": 26,
+   "file": "policy.json"
+  },
+  {
+   "k": "scripts",
+   "n": "상담 문구",
+   "src": "팀장 작성 · 공식 자료 카드",
+   "date": "2026-12-16",
+   "count": 87,
+   "file": "scripts.json"
+  },
+  {
+   "k": "people",
+   "n": "사람 · 연결",
+   "src": "태블릿마다 등록 (파일에 안 넣음)",
+   "date": "",
+   "count": 0,
+   "file": ""
+  }
+ ]
+}
