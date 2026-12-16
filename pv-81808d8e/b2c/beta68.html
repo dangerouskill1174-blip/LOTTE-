@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 7.0.3</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 7.0.4</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -1956,7 +1956,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
   var man = function (v) { var m = v / 10000; return (Math.round(m * 10) / 10).toLocaleString('ko-KR') + '만원'; };
 
   var O = window.OPT = {
-    TYPES: T,
+    TYPES: T, _D: D, _AC: AC, _ORDER: ORDER,
     has: function (t, id) { return !!(D[id] && D[id].p[t]); },
     items: function (t) { return ORDER.filter(function (id) { return D[id].p[t]; }).map(function (id) { var x = D[id]; return { id: id, sp: x.sp, n: x.n, g: x.g || '', auto: !!x.auto, price: x.p[t], d: x.d[t] || '' }; }); },
     ac: function (t) { return acList(t).map(function (a) { return { id: a[0], kind: a[1], room: a[2], price: a[3] }; }); },
@@ -11170,7 +11170,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
    - 홈페이지: p/kst/?from=quote (들어온 길 기록 · 고객 이름은 고객이 휴대폰에서 직접)
    - 담당 상담사가 김성태 팀장일 때만 (안내서 · 홈페이지가 김성태 팀장용) · 상동(SD) 현장만 */
 (function () {
-  var HOME100 = { '김성태': '../../p/kst/' };
+  var HOME100 = window.HOME7 = window.HOME7 || { '김성태': '../../p/kst/' }; /* 상담사 이름 → 홈페이지 주소 · 현장 자료 파일(basic.json homes)에서 덮어씀 */
   function agent100() { try { if (S.snapObj && S.snapObj.a) return S.snapObj.a[1] || ''; var u = (S.c && S.c.owner) || me(); return u ? u.name : ''; } catch (e) { return ''; } }
   window.q100 = function () {
     var c = S.c; if (!c || !c.fav) return '';
@@ -11206,7 +11206,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
    - 지금 상담 중인 고객이 고른 집이 있으면 '지금 견적 담은 안내서'도
    - 링크에는 들어온 길(from=sms)만 · 이름 · 번호 없음 · 담당 상담사가 김성태 팀장일 때만(홈페이지 주인) · 고객 화면에서는 숨김 */
 (function () {
-  var HOME101 = { '김성태': '../../p/kst/' };
+  var HOME101 = window.HOME7 = window.HOME7 || { '김성태': '../../p/kst/' }; /* 상담사 이름 → 홈페이지 주소 · 현장 자료 파일(basic.json homes)에서 덮어씀 */
   function nm101() { try { var u = me(); return u ? u.name : ''; } catch (e) { return ''; } }
   function abs101(rel) { try { return new URL(rel, location.href).href; } catch (e) { return rel; } }
   function links101() {
@@ -11803,7 +11803,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
    - 상담 중 입지 화면의 '견본주택 찾아오는 길'은 뺌 (이미 와 계신 고객)
    - 대표번호 넣지 않음 · 번호는 공개 파일에 없고 이 기기 '내 정보'에서만 가져옴 */
 (function () {
-  var HOME107 = { '김성태': '../../p/kst/' };
+  var HOME107 = window.HOME7 = window.HOME7 || { '김성태': '../../p/kst/' }; /* 상담사 이름 → 홈페이지 주소 · 현장 자료 파일(basic.json homes)에서 덮어씀 */
   function abs(rel) { try { return new URL(rel, location.href).href; } catch (e) { return rel; } }
   function info() {
     try { if (S.sid !== 'SD' || !window.MH40) return null; var u = me(); if (!u || !u.name || !u.tel || /홍길동/.test(u.name)) return null;
@@ -13260,7 +13260,7 @@ function merge719(dst, src, path, cnt) {
 }
 function glob719(n) { try { return window[n] !== undefined ? window[n] : eval(n); } catch (e) { return undefined; } }
 var MAP719 = {
-  basic: function (d, c) { if (d.site && SITES && SITES.SD && SITES.SD.org) merge719(SITES.SD.org, d.site, 'org', c); },
+  basic: function (d, c) { if (d.site && SITES && SITES.SD && SITES.SD.org) merge719(SITES.SD.org, d.site, 'org', c); if (d.homes && window.HOME7) merge719(HOME7, d.homes, 'homes', c); },
   gallery: function (d, c) { merge719(MH40, d, 'MH40', c); },
   types: function (d, c) { ['TYP45', 'GTY', 'TYPE', 'SIM46'].forEach(function (n) { var g = glob719(n); if (g && d[n]) merge719(g, d[n], n, c); }); },
   tour: function (d, c) { ['SCR', 'TOUR', 'ROOM54'].forEach(function (n) { var g = glob719(n); if (g && d[n]) merge719(g, d[n], n, c); }); if (d.VR && window.VR94 && VR94.SD) merge719(VR94.SD, d.VR, 'VR', c); },
@@ -13319,8 +13319,8 @@ load719();
     var i = 0;
     h = h.replace(/(<tr class="(?:ok|warn|no)">[\s\S]*?)(<\/tr>)/g, function (m, a, b) {
       var bd = P[i++]; if (!bd) return m;
-      var k = bd.k, t = !MAP719[k] ? (k === 'people' ? '태블릿마다' : '다음 단계') : DATA719.applied[k] ? '✓ 파일' + (DATA719.changed[k] ? ' · ' + DATA719.changed[k] + '개 반영' : '') : DATA719.state === 'wait' ? '…' : '코드 자료';
-      return a + '<td><small class="' + (DATA719.applied[k] ? 'f' : '') + '">' + t + '</small></td>' + b;
+      var k = bd.k, t = window.COL719 && COL719[k] ? COL719[k]() : !MAP719[k] ? (k === 'people' ? '태블릿마다' : '다음 단계') : DATA719.applied[k] ? '✓ 파일' + (DATA719.changed[k] ? ' · ' + DATA719.changed[k] + '개 반영' : '') : DATA719.state === 'wait' ? '…' : '코드 자료';
+      return a + '<td><small class="' + (/⚠/.test(t) ? 'w' : DATA719.applied[k] ? 'f' : '') + '">' + t + '</small></td>' + b;
     });
     return h;
   };
@@ -13329,6 +13329,64 @@ load719();
   var css = document.createElement('style'); css.id = 'v703css';
   css.textContent = '.dt719{margin:6px 0;padding:8px 12px;border-radius:10px;font-size:14px;font-weight:700}.dt719.ok{background:#E8F5EC;color:#1F5B3A}.dt719.no{background:#FFF4E5;color:#8A4B00}.ad718t small.f{color:#1F7A4D;font-weight:800}';
   document.head.appendChild(css);
+})();
+</script>
+
+<script>
+/* ===== v7.0.4 · 옵션 · 납부 조건도 자료 파일과 연결 · 홈페이지 주소 고정 풀기 =====
+   - 옵션(options.json): 품목 · 가격 · 설명 · 에어컨 표를 파일 값으로 (없어진 품목은 빠지고, 새 품목은 뒤에 붙음)
+   - 납부 조건(pay.json): 비율 · 날짜가 문장 곳곳에 들어 있어 이번엔 '앱과 같은지 확인'만 → 다르면 ⚠ 표시
+   - 홈페이지: 상담사 이름 → 주소 표(HOME7)를 basic.json homes에서 덮어씀 */
+var PAYBASE720 = { dep: 0.05, c1: 10000000, mid: 0.6, midN: 6, bal: 0.35, optDep: 0.1, optBal: 0.9 };
+MAP719.options = function (d, c) {
+  var D = OPT._D, AC = OPT._AC, OR = OPT._ORDER; if (!D || !AC || !OR) throw new Error('opt');
+  Object.keys(d.items || {}).forEach(function (t) {
+    var seen = {};
+    (d.items[t] || []).forEach(function (x) {
+      if (!x || !x.id || typeof x.price !== 'number') return; seen[x.id] = 1;
+      var o = D[x.id];
+      if (!o) { o = D[x.id] = { sp: x.sp || '', n: x.n || x.id, g: x.g || '', auto: !!x.auto, p: {}, d: {} }; OR.push(x.id); c.n++; }
+      ['sp', 'n'].forEach(function (k) { if (x[k] && o[k] !== x[k]) { o[k] = x[k]; c.n++; } });
+      if ((o.g || '') !== (x.g || '')) { o.g = x.g || ''; c.n++; }
+      if (o.p[t] !== x.price) { o.p[t] = x.price; c.n++; }
+      if ((o.d[t] || '') !== (x.d || '')) { o.d[t] = x.d || ''; c.n++; }
+    });
+    Object.keys(D).forEach(function (id) { if (D[id].p[t] != null && !seen[id]) { delete D[id].p[t]; c.n++; } });
+  });
+  Object.keys(d.ac || {}).forEach(function (t) {
+    var arr = (d.ac[t] || []).filter(function (a) { return a && a.id && typeof a.price === 'number'; }).map(function (a) { return [a.id, a.kind || '', a.room || '', a.price]; });
+    if (!arr.length) return;
+    var cur = typeof AC[t] === 'string' ? AC[AC[t]] : AC[t];
+    if (JSON.stringify(cur) !== JSON.stringify(arr)) { AC[t] = arr; c.n++; }
+  });
+};
+MAP719.pay = function (d, c) {
+  var mis = [], r = d.rate || {};
+  Object.keys(PAYBASE720).forEach(function (k) { if (r[k] != null && r[k] !== PAYBASE720[k]) mis.push(k); });
+  try { if (d.dates && JSON.stringify(d.dates) !== JSON.stringify(MID)) mis.push('dates'); } catch (e) { }
+  try { if (d.move && d.move !== MOVE33) mis.push('move'); } catch (e) { }
+  DATA719.payMis = mis;
+};
+var PAYN720 = { dep: '계약금 비율', c1: '1차 계약금', mid: '중도금 비율', midN: '중도금 횟수', bal: '잔금 비율', optDep: '옵션 계약금', optBal: '옵션 잔금', dates: '중도금 날짜', move: '입주 시기' };
+window.COL719 = {
+  pay: function () {
+    if (!DATA719.applied.pay) return DATA719.state === 'wait' ? '…' : '코드 자료';
+    var m = DATA719.payMis || []; return m.length ? '⚠ 앱과 다름 · ' + m.map(function (k) { return PAYN720[k] || k; }).join(', ') : '✓ 파일 · 앱과 같음';
+  }
+};
+(function () {
+  var _p = people718;
+  people718 = function () {
+    var a = _p.apply(this, arguments), nm = ''; try { var u = me(); nm = u && u.name || ''; } catch (e) { }
+    a.splice(1, 0, ['내 홈페이지 주소 연결', !!(nm && window.HOME7 && HOME7[nm])]);
+    return a;
+  };
+  var _a = admBody718;
+  admBody718 = function () {
+    var h = _a.apply(this, arguments), m = DATA719.payMis || [];
+    if (m.length) h = h.replace('</p><div style="overflow-x:auto"><table class="ad718t">', ' · ⚠ 납부 조건이 앱과 달라요 (새 현장이면 문장 손질 필요)</p><div style="overflow-x:auto"><table class="ad718t">');
+    return h;
+  };
 })();
 </script>
 
