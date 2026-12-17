@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 7.3.0</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 7.4.0</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -14085,6 +14085,182 @@ document.head.insertAdjacentHTML('beforeend', '<style>' +
   '.cp725{margin-top:12px;background:#fff;border:1px solid #E5E2DA;border-radius:14px;padding:14px 16px;overflow-x:auto}.cp725 table{width:100%;border-collapse:collapse;font-size:15px}.cp725 th{text-align:left;color:#55534E;font-weight:600;padding:8px 8px 8px 0;border-bottom:1px solid #F0EEE8}.cp725 td{text-align:right;font-weight:700;color:#1F2A44;padding:8px 0 8px 8px;border-bottom:1px solid #F0EEE8;white-space:nowrap}.cp725 thead td{font-size:13px;color:#8A6D3B}' +
   '@media (max-width:600px){.ld725 li{grid-template-columns:1fr auto}.ld725 .w725{grid-column:1/-1}}' +
   '.rcp725{border:2px solid #8A6D3B}.pw725{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.6}.pw725 b{color:#8A6D3B;margin-right:4px}' +
+  '</style>');
+</script>
+
+<script>
+/* ===== v7.4 · 고객 질문 22 · 마무리 모드 · 오늘 계약 체크 · 재방문 =====
+   - 고객 질문 답 22개(SCN723.faq): 대본(휴대폰 · 서랍)에서 [❓ 고객 질문] → 분야별 → 한 문장 답 + 근거 + 상태
+     '확인 필요'는 상담사 화면에만 노랗게 + [결과지에 적기] → 고객 결과지 '상담사가 확인해서 알려 드릴 것'
+   - 마무리 모드(v9.fin726): 고른 집 다시(유니트) → 모형도 다시 → 정리 → 오늘 계약 체크 5 → 결정 → 망설임 → 다시 오실 날
+   - 오늘 계약 체크(v9.ok726): 5개가 다 맞을 때만 '오늘 진행 여쭤보기' + 이유 5 · 말 순서
+   - 재방문: 상담 기록에 맞이 답 · 추천 · 확인할 것 · 약속을 함께 저장(o.c.g7 · QR 링크엔 안 넣음) → 다시 오시면 대본 맨 위 '다시 오신 고객' */
+SCN723.faq = [
+  ['입지', '역까지 몇 분 걸려요?', '입지 화면의 시간 원으로 보여 드려요. 걸어서 걸리는 시간은 지도 기준이에요.', '앱 입지 칸', 1],
+  ['입지', '학교는 어디로 가요?', '가까운 학교까지 가는 길을 보여 드려요. 배정은 교육청이 정해서 입주 때 확인해요.', '앱 입지 · 교육청', 1],
+  ['입지', '개발 호재 있어요?', '확정된 것과 “예정”을 나눠서 보여 드려요. 예정은 날짜가 바뀔 수 있어요.', '공식 발표만', 1],
+  ['분양가', '주변보다 비싼 거 아니에요?', '주변 단지 거래가를 나란히 보여 드릴게요. 같이 보시고 판단하세요.', '앱 비교 화면 · 국토교통부 실거래가', 0],
+  ['분양가', '계약금은 언제 얼마예요?', '분양가의 5%예요. 1차 1,000만 원부터 날짜별로 견적서에 적혀 있어요.', '입주자모집공고', 1],
+  ['대출', '중도금 대출 돼요?', '은행 대출을 연결해 드려요. 한도 · 승인은 은행이 개인 조건으로 정하고, 이자는 입주 때 내는 후불제예요.', '입주자모집공고 중도금 조항', 1],
+  ['대출', '잔금 대출은 얼마까지 돼요?', '입주 때 집을 담보로 빌리실 수 있는 돈은 최대 6억 원이에요. 그 안에서 집값과 버시는 돈을 보고 은행이 정해요.', '금융위원회 2025.6.27', 1],
+  ['대출', '대출받으면 꼭 들어가 살아야 해요?', '대출을 받아 사시면 6개월 안에 직접 이사 들어가 사셔야 해요.', '금융위원회 2025.6.27', 1],
+  ['대출', '스트레스 DSR이 뭐예요?', '나중에 금리가 올라도 갚을 수 있는지 미리 따져서 빌려주는 금액을 정하는 방식이에요. 정확한 한도는 은행 상담으로 확인해요.', '금융위원회 발표 (최신 확인)', 0],
+  ['자격 · 집 수', '우리 집이 몇 채로 쳐져요?', '[우리 집 몇 채?]에서 5가지만 눌러 보면 돼요.', '지방세법 시행령 제28조의3 · 제28조의4', 1],
+  ['자격', '청약통장이 있어야 해요?', '지금 계약 단계에 필요한지는 이 현장 공고로 답해요.', '입주자모집공고', 0],
+  ['평면 · 옵션', '이거 다 기본으로 들어가요?', '기본 제공 · 유상옵션 · 전시품을 나눠서 보여 드려요.', '앱 타입 칸 · 옵션 표', 1],
+  ['평면', '실제 넓이는 얼마예요?', '공고의 전용 · 공급 면적표로 보여 드려요.', '입주자모집공고 면적표', 1],
+  ['브랜드 · 하자', '하자 생기면 어떻게 해요?', '입주 전 미리 가 보는 날(사전방문)에 먼저 점검하고, 입주 뒤에는 법에 정한 기간 동안 보수를 받아요.', '주택법 · 공동주택관리법 (조항 원문)', 0],
+  ['세금', '취득세는 얼마예요?', '견적서에 대략 금액이 있어요. 113 · 121 타입은 부가세 뺀 금액에 매겨요. 정확한 세액은 위택스에서 확인해요.', '지방세법 · 공고 공급금액표', 1],
+  ['전매', '분양권 팔 수 있어요?', '전매 가능 시기는 이 현장 공고 원문으로 답해요.', '입주자모집공고', 0],
+  ['규제', '토지거래허가 대상이에요?', '앱 정책 칸 기준으로 답해요 (2026.12.16 기준 아직 발표 전). 발표되면 날짜와 함께 바꿔요.', '국토교통부 발표', 0],
+  ['절차', '오늘 계약할 수 있어요? 뭐 가져와요?', '견적서 아래 “계약 전 확인”에서 준비물과 순서를 보여 드려요.', '앱 계약 전 확인 · 입주자모집공고', 0],
+  ['절차', '계약금은 어디로 보내요?', '공고에 적힌 계좌만 써요. 문자 · 전화로 받은 다른 계좌는 쓰지 마세요.', '공고 원문 (상담사만 사진)', 1],
+  ['주차', '주차는 몇 대예요?', '공고 · 단지 안내의 주차 대수로 답해요.', '입주자모집공고', 0],
+  ['계약', '계약하고 마음이 바뀌면요?', '공급계약서의 해제 · 위약금 조항으로 답해요.', '공급계약서 (사진 받으면 채움)', 0],
+  ['광고', '들은 거랑 다르면요?', '공고와 공급계약서에 적힌 내용이 기준이에요. 다르게 들으신 게 있으면 지금 같이 확인해요.', '입주자모집공고 · 공급계약서', 0]
+];
+SCN723.st.desk.push({ id: 'fin0', t: 'say', x: '견적서까지 보셨으면, 고르신 집을 한 번 더 눈으로 보고 정리할게요.', tip: '마무리 모드: 고른 집 다시(유니트) → 모형도 다시 → 정리 → 결정. 대본이 마무리 순서로 바뀌어요.', fin: 1 });
+SCN723.st.fin = [
+  { id: 'f1', t: 'say', x: '고르신 집, 한 번 더 보러 가실까요? 이번엔 여기서 사신다고 생각하고 보세요.', gos: [['고른 집 평면 다시 (유니트)', 'unit', '{favT}']] },
+  { id: 'f2', t: 'ask', k: 'fn1', q: '직접 다시 보시니까 어떠세요?', o: [['good', '좋아요', '소파는 어디 두실 것 같아요? 아이 방은 어느 쪽이에요?'], ['small', '생각보다 좁아요', '가구를 넣으면 이 정도예요. 한 단계 넓은 타입도 바로 보여 드릴까요?'], ['other', '다른 타입이 궁금해요', '제가 추천드린 {recT}이(가) 있어요. 같이 가 봐요.']], gos: [['추천 집 평면 ({recT})', 'unit', '{recT}']] },
+  { id: 'f3', t: 'ask', k: 'fn2', q: '처음 보셨을 때랑 생각이 바뀐 게 있으세요?', o: [['no', '없어요', '그럼 마음이 정해지신 거예요. 모형도에서 위치만 한 번 더 확인해요.'], ['yes', '있어요', '어떤 부분이에요? (바뀐 점을 듣고 상담석 “비교”에서 집을 다시 고르세요)']] },
+  { id: 'f4', t: 'ask', k: 'fn3', q: '두 곳 다 보시니 어느 쪽이 사시는 모습이 더 그려지세요?', o: [['fav', '처음 고른 집', '그럼 처음 마음이 맞았네요. 이 집으로 정리해 드릴게요.'], ['rec', '추천 집', '가격 차이가 얼마였는지 다시 보여 드릴게요. (금액 탭 · 두 집 나란히)'], ['undec', '잘 모르겠어요', '가장 중요한 게 가격이에요, 공간이에요?']], tip: '추천 집이 고른 집과 같으면 건너뛰세요.' },
+  { id: 'f5', t: 'say', x: '견적서에 쓰신 집이 바로 여기예요.', gos: [['모형도에서 위치 보기', 'model', '']], tip: '모형에서 동 · 층을 손으로 짚고, 태블릿에도 같은 위치를 띄워요.' },
+  { id: 'f6', t: 'ask', k: 'fn4', q: '직접 위치 보시니 어떠세요?', o: [['low', '생각보다 낮네요', '같은 줄 바로 윗 구간은 {up}이에요.'], ['high', '너무 높아요', '낮은 구간은 출입이 편하고 가격도 낮아요. 대신 햇빛 · 시야를 같이 보세요.'], ['mid', '중간이 나을 것 같아요', '가격과 시야 균형이 좋은 구간이에요.'], ['dong', '동을 바꾸고 싶어요', '역 쪽이 좋으세요, 조용한 쪽이 좋으세요? 같은 예산에서 지금 상담 가능한 곳을 보여 드릴게요.'], ['ok', '여기가 맞아요', '그럼 이 집으로 정하시면 돼요. 오늘 보신 것 한 번만 정리해 드릴게요.']], tip: '동을 바꿀 땐 현황판은 상담사 휴대폰에서만 봐요.' },
+  { id: 'f7', t: 'sumfin' },
+  { id: 'f8', t: 'today' },
+  { id: 'f9', t: 'ask', k: 'fn5', q: '오늘 이 집으로 진행해 볼까요?', o: [['yes', '네, 할게요', '계약 전에 꼭 볼 4가지와 준비물을 같이 볼게요. 계약금은 공고에 적힌 계좌로만 보내세요.'], ['fam', '가족과 상의할게요', '견적서를 휴대폰으로 보내 드릴게요. 지금 통화 한 번 해 보시겠어요? 아니면 언제 같이 오실 수 있어요?'], ['think', '조금 더 고민할게요', '어떤 부분이 제일 걸리세요? (❓ 고객 질문에서 그 분야 답으로)'], ['other', '다른 데도 볼게요', '좋아요. 비교하실 때 보실 세 가지를 결과지에 적어 드릴게요. 궁금한 거 생기면 바로 연락 주세요.']], tip: '할지 말지 대신 어느 쪽인지 물어요: “10층대로 하실래요, 20층대로 하실래요?”' },
+  { id: 'f10', t: 'hes' },
+  { id: 'f11', t: 'rv' }
+];
+if (typeof MAP719 !== 'undefined' && MAP719.scenario) { var _map726 = MAP719.scenario; MAP719.scenario = function (d, c) { _map726(d, c); var x = d && d.SCN; if (x && Array.isArray(x.faq) && JSON.stringify(x.faq) !== JSON.stringify(SCN723.faq)) { SCN723.faq = x.faq; c.n++; } }; }
+var HES726 = [
+  ['남편(아내)랑 얘기해 볼게요', '지금 통화 한번 해 보시겠어요? 견적서 화면 그대로 보내 드릴게요. (둘이 왔으면) 두 분이 10분만 편하게 얘기 나누세요. 저는 잠깐 자리 비켜 드릴게요.'],
+  ['하루만 생각해 볼게요', '그럼요. 어떤 부분을 더 생각해 보시려는지 여쭤봐도 될까요? (지금 풀 수 있으면 풀고) 내일 현황 다시 확인해서 먼저 연락드릴게요. 몇 시가 괜찮으세요?'],
+  ['너무 빨리 정하는 것 같아서요', '충분히 그러실 수 있어요. 오늘 보신 것 중에 아직 확신이 안 서는 게 어떤 거예요?'],
+  ['다른 데도 보고 올게요', '좋아요. 비교하실 때 보실 세 가지를 결과지에 적어 드릴게요. 보시고 궁금한 거 생기면 바로 전화 주세요.'],
+  ['돈이 좀 빠듯해요', '그럼 한 번 더 같이 따져 볼게요. 무리하시는 것보다 한 단계 편한 집이 나을 수도 있어요. (금액 탭 돈 계단으로)']
+];
+var OK726 = ['고객이 고른 이유를 자기 말로 말했어요', '입주 때까지 준비할 돈을 숫자로 보고 “이 정도면 되겠다”고 했어요', '궁금한 게 다 풀렸어요 (확인할 것은 답할 날을 약속)', '같이 정할 사람이 함께 있거나 통화로 동의했어요', '현황판에서 그 집이 “지금 고를 수 있음”이에요'];
+var WHY726 = [
+  '오늘 이 집이 되는 건 제가 방금 확인했어요. 그런데 내일은 제가 약속드릴 수가 없어요.',
+  '오늘처럼 다 보시고 돈 계산까지 해 보신 날이 제일 정하기 좋은 날이에요.',
+  '오늘 필요한 건 계약금이에요. 나머지는 언제 얼마인지 날짜별로 다 적어 드렸어요.',
+  '두 분이 같이 보시고 같은 집에 마음이 가셨잖아요. 이런 날이 생각보다 드물어요.',
+  '오늘 정하시면 입주까지 5년 넘게 계획을 일찍 세우실 수 있어요.'
+];
+var ORD726 = ['정리하고 확인 — “오늘 보신 것 정리해 볼게요… 맞으세요?”', '마음에 걸리는 것 찾기 — “혹시 마음에 걸리는 게 하나라도 있으세요?”', '고르는 질문 — 할지 말지 말고 어느 쪽인지', '오늘 할 일을 작게 — 고른 집 다시 확인 · 계약 전 4가지 · 계약금은 공고 계좌로만', '계약하면 — “축하드려요” + 다음 일정을 휴대폰으로'];
+var RVD726 = [['d1', '내일', 1], ['d2', '모레', 2], ['we', '이번 주말', -1], ['nw', '다음 주', -2], ['un', '날짜 미정', -3]], RVT726 = [['am', '오전'], ['pm', '오후'], ['ev', '저녁']];
+function rvText726(rv, base) { if (!rv || !rv.d) return ''; var d = RVD726.filter(function (x) { return x[0] === rv.d; })[0]; if (!d) return ''; var t = RVT726.filter(function (x) { return x[0] === rv.t; })[0]; return (d[2] > 0 ? dd725(base || NOW, d[2]) : d[1]) + (t ? ' ' + t[1] : ''); }
+/* 마무리 모드: 대본 카드 목록 · 위치를 'fin'으로 */
+var _cards726 = card723s; card723s = function (st) { try { if (S.c && S.c.v9 && S.c.v9.fin726) return SCN723.st.fin; } catch (e) { } return _cards726.apply(this, arguments); };
+var _idx726 = idx723; idx723 = function (st) { try { if (S.c && S.c.v9 && S.c.v9.fin726) st = 'fin'; } catch (e) { } return _idx726.call(this, st); };
+var _scn726 = H.sc723n; H.sc723n = function (v) { var s = V(); if (!s.fin726) return _scn726.apply(this, arguments); var n = SCN723.st.fin.length, i = Math.max(0, Math.min(+v || 0, n - 1)); s.sc723 = s.sc723 || {}; s.sc723.fin = i; render(); var b = document.querySelector('#dw723 .bd723,#pm723 .bd723'); if (b) b.scrollTop = 0; };
+H.fin726 = function (v) { var s = V(); s.fin726 = v === '1' ? 1 : 0; if (s.fin726) { s.sc723 = s.sc723 || {}; s.sc723.fin = 0; } render(); };
+var _fill726 = fill723; fill723 = function (t) {
+  t = String(t || ''); try {
+    var c = S.c; if (/\{(favT|recT|up)\}/.test(t) && c && c.fav) {
+      var f = unit(c.fav), rk = typeof rec725 === 'function' ? rec725() : '', r = rk ? unit(rk) : f;
+      t = t.replace(/\{favT\}/g, f.l.type).replace(/\{recT\}/g, r.l.type).replace(/\{up\}/g, function () { var bs = bandsOf(f.l) || [], i = bs.map(function (b) { return b.i; }).indexOf(f.b.i), nb = bs[i + 1]; if (!nb || !P[f.l.pk][nb.i]) return '더 높은 구간이 없어요'; return bandName(f.l, nb) + ' · ' + won(P[f.l.pk][nb.i]) + ' (지금보다 ' + won(P[f.l.pk][nb.i] - f.price) + ' 더)'; });
+    }
+  } catch (e) { } return _fill726(t);
+};
+/* 카드 그리기 */
+var _card726 = cardHtml723; cardHtml723 = function (c, st) {
+  var v = V(), cc = S.c;
+  if (c.t === 'sumfin') {
+    var s = sumTxt723(), f = cc.fav ? unit(cc.fav) : null, rk = cc.fav && typeof rec725 === 'function' ? rec725() : '', r = rk && rk !== cc.fav ? unit(rk) : null;
+    return '<p class="k723">정리 · 고객이 한 말 그대로 돌려주기</p><p class="ln723">“오늘 보신 걸 정리하면, ' + esc(s.length ? s.join(', ') : '말씀하신 기준') + '으로 보셨고요, ' + esc(f ? '고르신 집은 ' + f.l.dong + '동 ' + f.l.ho + '호 줄 ' + f.l.type + ' ' + bandName(f.l, f.b) : '고르신 집') + (r ? ', 제가 추천드린 집은 ' + r.l.type + ' ' + bandName(r.l, r.b) : '') + '이에요. 맞으세요?”</p>' +
+      '<p class="tip723">💡 결정 여유는 현황판이 받쳐 줄 때만: “고르신 집과 추천 집은 ' + esc(dd725(NOW, 2)) + '까지, 다른 타입은 ' + esc(dd725(NOW, 7)) + '까지 여유를 두고 보세요.”</p>';
+  }
+  if (c.t === 'today') {
+    var ok = v.ok726 || [], n = OK726.filter(function (x, i) { return ok[i]; }).length, all = n === OK726.length;
+    return '<p class="k723">오늘 계약 체크 · 상담사만 · ' + n + ' / 5</p><div class="ok726">' + OK726.map(function (x, i) { return '<button type="button" data-a="ok726" data-v="' + i + '" class="' + (ok[i] ? 'on' : '') + '" aria-pressed="' + !!ok[i] + '"><i>' + (ok[i] ? '✓' : '') + '</i>' + esc(x) + '</button>'; }).join('') + '</div>' +
+      (all ? '<div class="fo723"><span>다섯 가지가 다 맞아요 → 오늘 진행을 여쭤봐도 돼요. 이유는 사실만</span>' + WHY726.map(function (w) { return '“' + esc(w) + '”'; }).join('<br>') + '</div><details class="cs723" open><summary>말의 순서</summary>' + ORD726.map(function (o, i) { return '<p>' + (i + 1) + '. ' + esc(o) + '</p>'; }).join('') + '</details>'
+        : '<p class="nt726">하나라도 빠지면 오늘은 결과지와 다시 오실 날 약속으로 끝내요. 이해가 덜 된 채로 밀면 나중에 해약 · 민원으로 돌아와요.</p>');
+  }
+  if (c.t === 'hes') return '<p class="k723">망설일 때 · 고객 말 → 이어 말하기</p>' + HES726.map(function (h) { return '<details class="cs723"><summary>“' + esc(h[0]) + '”</summary><p>“' + esc(h[1]) + '”</p></details>'; }).join('') + '<p class="tip723">💡 하지 않는 말: 근거 없는 “오늘 아니면 없어요”, 값에 대한 약속.</p>';
+  if (c.t === 'rv') {
+    var rv = v.rv726 || {};
+    return '<p class="k723">다시 오실 날 · 결과지에 같이 나가요</p><p class="ln723 sm">“' + (rv.d ? esc(rvText726(rv)) + '에 뵐게요. 그 전에 현황 다시 확인해서 먼저 연락드릴게요.' : '언제 다시 오실 수 있으세요?') + '”</p>' +
+      '<div class="ch723">' + RVD726.map(function (d) { return '<button type="button" data-a="rv726" data-k="d" data-v="' + d[0] + '" class="' + (rv.d === d[0] ? 'on' : '') + '">' + esc(d[1]) + (d[2] > 0 ? ' · ' + esc(dd725(NOW, d[2])) : '') + '</button>'; }).join('') + '</div>' +
+      (rv.d && rv.d !== 'un' ? '<div class="ch723">' + RVT726.map(function (t) { return '<button type="button" data-a="rv726" data-k="t" data-v="' + t[0] + '" class="' + (rv.t === t[0] ? 'on' : '') + '">' + t[1] + '</button>'; }).join('') + '</div>' : '') +
+      '<div class="go723"><button type="button" class="btn s2" data-a="v9go" data-v="desk">결과지 화면으로 (상담석)</button><button type="button" class="btn s" data-a="fin726" data-v="0">마무리 끝내기</button></div>';
+  }
+  var h = _card726.apply(this, arguments);
+  if (c.fin) h += '<div class="go723"><button type="button" class="btn p" data-a="fin726" data-v="1">🏁 마무리 모드 시작</button></div>';
+  if (c.gos && cc.fav) h += '<div class="go723">' + c.gos.map(function (g) { var u = fill723(g[2]); return '<button type="button" class="btn s2" data-a="v9go" data-v="' + g[1] + '"' + (u ? ' data-u="' + esc(u) + '"' : '') + '>' + esc(fill723(g[0])) + '</button>'; }).join('') + '</div>';
+  return h;
+};
+var _short726 = short723; short723 = function (c) { return c.t === 'sumfin' ? '정리 · 고객 말 그대로' : c.t === 'today' ? '오늘 계약 체크 5' : c.t === 'hes' ? '망설일 때' : c.t === 'rv' ? '다시 오실 날' : _short726.apply(this, arguments); };
+H.ok726 = function (v) { var s = V(), i = +v; s.ok726 = (s.ok726 || [0, 0, 0, 0, 0]).slice(); s.ok726[i] = s.ok726[i] ? 0 : 1; render(); };
+H.rv726 = function (v, el) { var s = V(), k = el && el.dataset ? el.dataset.k : 'd'; s.rv726 = s.rv726 || {}; s.rv726[k] = s.rv726[k] === v ? '' : v; if (k === 'd' && (!s.rv726.d || s.rv726.d === 'un')) s.rv726.t = ''; render(); };
+/* 고객 질문 답 (휴대폰 · 서랍마다 따로 여닫음) */
+var FQ726 = false, FQS726 = -1;
+H.fq726 = function (v) { if (v === 'open') { FQ726 = !FQ726; FQS726 = -1; } else FQS726 = FQS726 === +v ? -1 : +v; draw723(); var b = document.querySelector('#dw723 .bd723,#pm723 .bd723'); if (b && v === 'open') b.scrollTop = 0; };
+H.td726 = function (v) { var s = V(); s.td726 = (s.td726 || []).slice(); var i = s.td726.indexOf(+v); if (i >= 0) s.td726.splice(i, 1); else s.td726.push(+v); render(); };
+LOCAL58.fq726 = 1;
+function faqHtml726() {
+  var td = V().td726 || [], last = '';
+  return '<div class="cd723"><p class="k723">❓ 고객 질문 · 분야별 22개 · 근거 있음 ' + SCN723.faq.filter(function (f) { return f[4]; }).length + '</p><p class="nt723" style="margin:0 0 8px">머뭇거리시면 먼저: “보통 이쯤에서 대출이랑 세금을 많이 물어보세요. 한번 같이 보실래요?”</p>' +
+    SCN723.faq.map(function (f, i) {
+      var g = f[0] !== last ? '<p class="fg726">' + esc(f[0]) + '</p>' : ''; last = f[0];
+      var open = FQS726 === i, on = td.indexOf(i) >= 0;
+      return g + '<button type="button" class="fq726' + (open ? ' on' : '') + (f[4] ? '' : ' nk726') + '" data-a="fq726" data-v="' + i + '"><span>' + esc(f[1]) + '</span><i>' + (f[4] ? '근거 있음' : '확인 필요') + '</i></button>' +
+        (open ? '<div class="fa726' + (f[4] ? '' : ' nk726') + '"><p class="ln723 sm">“' + esc(f[2]) + '”</p>' + (f[4] ? '' : '<p class="yl726">⚠ 아직 확인 필요 · 이렇게 답해요: “정확한 건 확인해서 바로 알려 드릴게요.”</p><button type="button" class="btn ' + (on ? 's' : 'p') + '" data-a="td726" data-v="' + i + '">' + (on ? '✓ 결과지에 적음 (누르면 빼기)' : '결과지에 “확인해서 알려 드릴 것”으로 적기') + '</button>') + '<p class="src723">근거 · ' + esc(f[3]) + '</p></div>' : '');
+    }).join('') + (td.length ? '<p class="nt723">결과지에 적은 것 ' + td.length + '개 · 다시 오시면 대본 맨 위에 나와요.</p>' : '') + '</div>';
+}
+var _body726 = body723; body723 = function () {
+  var v = V(), top = '';
+  if (v.fin726) top += '<div class="fn726"><b>🏁 마무리 모드</b><span>고른 집 다시 → 모형도 → 정리 → 결정</span><button type="button" class="btn s" data-a="fin726" data-v="0">끝내기</button></div>';
+  var rv = rvCard726(); if (rv) top += rv;
+  var bar = '<div class="fqb726"><button type="button" class="btn ' + (FQ726 ? 'p' : 's2') + '" data-a="fq726" data-v="open">' + (FQ726 ? '← 대본으로' : '❓ 고객 질문 답 (22)') + '</button></div>';
+  return top + bar + (FQ726 ? faqHtml726() : _body726.apply(this, arguments));
+};
+/* 재방문: 상담 기록엔 답 · 추천 · 확인할 것 · 약속 저장 / QR 링크엔 확인할 것 · 약속만 */
+var _snap726 = snapObj; snapObj = function () {
+  var o = _snap726.apply(this, arguments); try {
+    var c = S.c, v = c.v9; if (v) {
+      if ((v.td726 || []).length) o.c.t7 = v.td726.slice(); if (v.rv726 && v.rv726.d) o.c.v7 = v.rv726.d + (v.rv726.t ? '|' + v.rv726.t : '');
+      o.c.g7 = { g: v.g723 || {}, f: v.fam || '', z: v.size || '', h: v.home42 || '', rc: v.rc725 || '', td: v.td726 || [], ck: v.ck724 || {} };
+    }
+  } catch (e) { } return o;
+};
+var _link726 = linkOf; linkOf = function (o) { try { if (o && o.c && o.c.g7) { o = JSON.parse(JSON.stringify(o)); delete o.c.g7; } } catch (e) { } return _link726.call(this, o); };
+var _apply726 = applySnap; applySnap = function (o, stage) {
+  var r = _apply726.apply(this, arguments); try {
+    var g = o && o.c && o.c.g7; if (g && S.c) { var v = V(); v.g723 = JSON.parse(JSON.stringify(g.g || {})); if (g.f) v.fam = g.f; if (g.z) v.size = g.z; if (g.h) v.home42 = g.h; if (g.rc) v.rc725 = g.rc; v.td726 = (g.td || []).slice(); v.ck724 = g.ck || {}; S.c.pv726 = { at: o.vd || '', n: o.n || 1, fav: o.c.fa || '', rc: g.rc || '', td: (g.td || []).slice(), rv: o.c.v7 || '' }; }
+  } catch (e) { } return r;
+};
+function rvCard726() {
+  var c = S.c, p = c.pv726, v = V(); if (!p || !(c.n > 1) || v.rvok726) return '';
+  var fav = p.fav && p.fav.indexOf('G|') !== 0 ? unit(p.fav) : null, rc = p.rc && p.rc !== p.fav ? unit(p.rc) : null, s = sumTxt723();
+  return '<div class="cd723 rv726"><p class="k723">🔄 다시 오신 고객 · ' + c.n + '차 상담 · 지난번 ' + esc(p.at) + '</p>' +
+    '<p class="ln723 sm">“다시 와 주셔서 감사해요. 지난번에 ' + esc(fav ? fav.l.type + ' ' + bandName(fav.l, fav.b) : '보신 집') + ' 보셨죠. 그 사이 궁금하신 거 생기셨어요?”</p>' +
+    '<dl class="wy725" style="margin-top:10px;font-size:14px">' + (fav ? '<dt>고르신 집</dt><dd>' + esc(fav.label) + '</dd>' : '') + (rc ? '<dt>상담사 추천</dt><dd>' + esc(rc.label) + '</dd>' : '') + (s.length ? '<dt>고객님 기준</dt><dd>' + esc(s.join(' · ')) + '</dd>' : '') + '</dl>' +
+    (p.td.length ? '<div class="fo723"><span>지난번 “확인해서 알려 드릴 것” → 오늘 먼저 답하세요</span>' + p.td.map(function (i) { var f = SCN723.faq[i]; return f ? esc(f[1]) + (f[4] ? ' · ✓ 지금은 근거 있음: ' + esc(f[2]) : ' · ⚠ 아직 확인 필요') : ''; }).join('<br>') + '</div>' : '') +
+    '<div class="go723"><button type="button" class="btn s" data-a="rvok726">확인했어요 · 접기</button></div></div>';
+}
+H.rvok726 = function () { V().rvok726 = 1; render(); };
+/* 고객 휴대폰 결과지: 확인해서 알려 드릴 것 · 다시 오실 날 */
+var _phone726 = vPhoneSD; vPhoneSD = function () {
+  var h = _phone726.apply(this, arguments); try {
+    var o = S.snapObj, d = o && o.c; if (!d) return h; var add = '';
+    if ((d.t7 || []).length) add += '<div class="card"><p class="k">상담사가 확인해서 알려 드릴 것</p><ul class="pw725">' + d.t7.map(function (i) { var f = SCN723.faq[i]; return f ? '<li>' + esc(f[1]) + '</li>' : ''; }).join('') + '</ul><p class="fine">공고 · 계약서 원문을 확인해서 담당 상담사가 알려 드려요.</p></div>';
+    if (d.v7) { var p = d.v7.split('|'), t = rvText726({ d: p[0], t: p[1] || '' }, base725(o.vd)); if (t) add += '<div class="card"><p class="k">다시 오시기로 한 날</p><h3 style="margin-top:4px">' + esc(t) + '</h3><p class="fine">그 전에 담당 상담사가 현황을 확인해서 먼저 연락드려요.</p></div>'; }
+    if (add) { var i = h.indexOf('<div class="card agent">'); h = i >= 0 ? h.slice(0, i) + add + h.slice(i) : h + add; }
+  } catch (e) { } return h;
+};
+document.head.insertAdjacentHTML('beforeend', '<style>' +
+  '.fqb726{margin:0 0 10px}.fqb726 .btn{width:100%;min-height:44px;font-size:15px}' +
+  '.fg726{font-size:12px;font-weight:800;color:#8A6D3B;margin:12px 0 4px;letter-spacing:.02em}' +
+  '.fq726{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;text-align:left;min-height:44px;border:1px solid #ECEAE4;border-radius:10px;background:#fff;font:inherit;font-size:15px;color:#33312C;padding:6px 12px;margin:0 0 6px}.fq726.on{border-color:#1F2A44;background:#F4F6FA;font-weight:700}' +
+  '.fq726 i{flex:none;font-style:normal;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:#E7F2E9;color:#2E6B3B}.fq726.nk726 i{background:#FFF3CD;color:#8A5A00}' +
+  '.fa726{border-left:3px solid #2E6B3B;padding:6px 0 10px 12px;margin:0 0 10px}.fa726.nk726{border-left-color:#E0B000}.yl726{background:#FFF3CD;color:#6B4A00;border-radius:8px;padding:8px 10px;font-size:14px;margin:8px 0}.fa726 .btn{width:100%;min-height:44px}' +
+  '.fn726{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#1F2A44;color:#fff;border-radius:12px;padding:10px 12px;margin:0 0 10px}.fn726 span{flex:1;font-size:13px;opacity:.85}.fn726 .btn{min-height:36px}' +
+  '.ok726{display:flex;flex-direction:column;gap:6px;margin-top:8px}.ok726 button{display:flex;gap:10px;align-items:center;text-align:left;min-height:46px;border:1.5px solid #D9D6CE;border-radius:12px;background:#fff;font:inherit;font-size:15px;color:#33312C;padding:6px 12px}.ok726 button.on{border-color:#2E6B3B;background:#EEF6F0}' +
+  '.ok726 i{flex:none;width:24px;height:24px;border-radius:6px;border:2px solid #B9B5AA;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}.ok726 .on i{background:#2E6B3B;border-color:#2E6B3B}.nt726{font-size:14px;line-height:1.55;color:#8A5A00;background:#FFF8E5;border-radius:10px;padding:10px 12px;margin:10px 0 0}' +
+  '.rv726{border:2px solid #1F2A44;margin-bottom:12px}' +
   '</style>');
 </script>
 
