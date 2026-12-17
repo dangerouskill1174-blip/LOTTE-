@@ -1,7 +1,7 @@
 {
  "site": "SD",
  "name": "상동역 롯데캐슬 시그니처",
- "made": "2026-12-16",
+ "made": "2026-12-17",
  "bundles": [
   {
    "k": "basic",
@@ -98,6 +98,14 @@
    "date": "2026-12-16",
    "count": 87,
    "file": "scripts.json"
+  },
+  {
+   "k": "scenario",
+   "n": "상담 시나리오",
+   "src": "팀장 기획 · 공고 · 금융위 · 국세청",
+   "date": "2026-12-17",
+   "count": 32,
+   "file": "scenario.json"
   },
   {
    "k": "people",

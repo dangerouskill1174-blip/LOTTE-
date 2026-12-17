@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 7.0.5</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 7.1.0</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -13499,6 +13499,372 @@ var BK721 = { last: '', n: 0, err: '', busy: false };
     '.bk721{margin:8px 0;padding:10px 12px;border:1px solid #E5E0D6;border-radius:12px;background:#FBFAF7}.bk721 p{margin:2px 0;font-size:14px}.bk721 b.w{color:#A35200}.bk721 .btn{margin:6px 0 2px;min-height:44px}';
   document.head.appendChild(css);
 })();
+</script>
+
+<script>
+/* ===== v7.0.6 · 3단계 ③ 현황판을 서버 한 곳에 =====
+   - 팀장 태블릿에서 현황 링크(#hb=…)를 열면 → '서버에도 올릴까요?' (한 번만 물음) → 올리면 팀 열쇠가 있는 다른 태블릿이 자동으로 받음
+   - 받기: 켤 때 · 10분마다 · 인터넷 다시 연결될 때 (서버 것이 더 새것일 때만 바꿈)
+   - 고객 결과지: 보낼 때 그 고객이 고른 집 구간만 확인할 표를 서버에 만들고, 고객 휴대폰은 '상담 가능 · 확인 필요 · 계약 끝' 세 가지만 받음
+     (층 · 남은 개수 · 판매율은 고객 화면에 없음 · 팀 열쇠 · 서버 · 현황판이 없으면 이 칸은 안 나옴) */
+var BD722 = { srv: null, err: '', busy: false };
+(function () {
+  var W = function (f) { try { return f(); } catch (e) { } };
+  function key() { try { return localStorage.getItem('dear.tk65') || localStorage.getItem('dear.beta68.tk65') || ''; } catch (e) { return ''; } }
+  function url(p) { return SRV59.replace(/\/$/, '') + p; }
+  function staff() { return !!key() && !!SRV59 && S.view !== 'phone' && !S.snapObj && !(window.PR58 && PR58.role === 'rem') && !isGY(); }
+  function saveHB(d) { HB49 = d; try { localStorage.setItem('dear.beta68.hb49', JSON.stringify(d)); } catch (e) { } }
+  function pack(h) { return { d: h.d, L: h.L, lab: h.lab || {} }; }
+  /* 받기 */
+  function pull(quiet) {
+    if (!staff() || BD722.busy || navigator.onLine === false) return Promise.resolve('skip');
+    return fetch(url('/board?site=sd'), { headers: { 'x-team-key': key() }, cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status === 401 ? 'key' : 'net'); return r.json(); }).then(function (j) {
+      BD722.srv = j && j.d ? { d: j.d, ts: j.ts } : { d: '' }; BD722.err = '';
+      if (!j || !j.d || !j.hb) return 'none';
+      var mine = HB49 && HB49.L ? HB49 : null;
+      if (mine && mine.ts722 === j.ts) return 'same';
+      if (mine && !mine.ts722 && mine.d > j.d) return 'mine-newer';   /* 이 태블릿에만 있는 현황이 더 새것 · 같은 날이면 그대로 둠 */
+      if (mine && !mine.ts722 && mine.d === j.d) return 'mine-unsent';
+      saveHB({ d: j.hb.d, L: j.hb.L, lab: j.hb.lab || {}, at: hm(), ts722: j.ts, src722: 'srv' });
+      W(render); if (!quiet) W(function () { toast('현황판 ' + j.hb.d + ' 기준을 서버에서 받았어요 · 고객 화면에는 숫자가 나오지 않아요'); });
+      return 'got';
+    }).catch(function (e) { BD722.err = e && e.message === 'key' ? '팀 열쇠가 서버에서 확인되지 않아요' : '서버에 닿지 않아요'; return 'err'; });
+  }
+  window.pull722 = pull;
+  /* 올리기 */
+  function push() {
+    if (!staff() || !HB49 || !HB49.L) return Promise.resolve('skip');
+    BD722.busy = true;
+    return fetch(url('/board'), { method: 'POST', headers: { 'content-type': 'application/json', 'x-team-key': key() }, body: JSON.stringify({ site: 'sd', dev: (W(function () { return localStorage.getItem('dear.beta68.dev65'); }) || 'tab').slice(0, 12), hb: pack(HB49) }) })
+      .then(function (r) { if (!r.ok) throw new Error(r.status === 401 ? 'key' : 'net'); return r.json(); })
+      .then(function (j) { var h = Object.assign({}, HB49, { ts722: j.ts, up722: 1, src722: 'me' }); delete h.ask722; saveHB(h); BD722.srv = { d: j.d, ts: j.ts }; BD722.err = ''; return 'ok'; })
+      .catch(function (e) { BD722.err = e && e.message === 'key' ? '팀 열쇠가 서버에서 확인되지 않아요' : '서버에 닿지 않아요'; return 'err'; })
+      .then(function (x) { BD722.busy = false; return x; });
+  }
+  window.push722 = push;
+  H.bd722up = function () {
+    ov('<p class="k">🔒 팀 열쇠 태블릿만</p><h2 style="margin-top:4px">이 현황을 서버에 올릴까요?</h2><p class="sub" style="margin-top:6px">현황판 <b>' + esc(HB49 && HB49.d || '') + '</b> 기준<br>팀 열쇠가 있는 다른 태블릿도 이 현황으로 바뀌어요. 고객 화면에는 층 · 개수가 나오지 않아요.</p>' +
+      '<div class="grid2" style="margin-top:12px"><button class="btn p" data-a="bd722go">서버에 올리기</button><button class="btn s" data-a="bd722no">이 태블릿만 쓰기</button></div>');
+  };
+  H.bd722go = function () { var b = document.querySelector('#ovl [data-a=bd722go]'); if (b) { b.disabled = true; b.textContent = '올리는 중…'; } push().then(function (x) { close(); render(); toast(x === 'ok' ? '서버에 올렸어요 · 다른 태블릿은 10분 안에 받아요' : '올리지 못했어요 · ' + (BD722.err || '다시 해 주세요')); }); };
+  H.bd722no = function () { if (HB49) { var h = Object.assign({}, HB49, { ask722: 1 }); saveHB(h); } close(); render(); };
+  H.bd722pull = function () { pull(false).then(function (x) { if (x === 'same' || x === 'none') toast(x === 'same' ? '이미 서버와 같은 현황이에요' : '서버에 올라온 현황이 아직 없어요'); else if (x === 'err') toast(BD722.err); else if (x === 'mine-newer' || x === 'mine-unsent') toast('이 태블릿 현황이 더 새것이에요 · 서버에 올려 주세요'); W(function () { var o = document.querySelector('#ovl .bd722'); if (o) o.outerHTML = box(); }); }); };
+  /* 새 현황 링크를 연 태블릿 → 한 번 묻기 */
+  function askIfNew() { if (!staff() || !HB49 || !HB49.L || HB49.ts722 || HB49.ask722 || document.getElementById('ovl') && document.getElementById('ovl').innerHTML.trim()) return; pull(true).then(function (x) { if (x === 'mine-newer' || x === 'mine-unsent' || x === 'none') H.bd722up(); }); }
+  window.addEventListener('hashchange', function () { setTimeout(askIfNew, 900); });
+  setTimeout(function () { if (HB49 && !HB49.ts722 && !HB49.ask722) askIfNew(); else pull(true); }, 3000);
+  setInterval(function () { pull(false); }, 10 * 60 * 1000);
+  window.addEventListener('online', function () { setTimeout(function () { pull(false); }, 2000); });
+
+  /* 현장 관리 한 줄 */
+  function box() {
+    if (!key()) return '<div class="bd722"><p>📋 <b>현황판 공유</b> · 팀 열쇠가 있는 태블릿만 써요</p></div>';
+    var me = HB49 && HB49.L ? (HB49.ts722 ? (HB49.src722 === 'me' ? '이 태블릿이 올린 것' : '서버에서 받은 것') : '이 태블릿에만 있음') + ' · ' + HB49.d + ' 기준' : '없음 (예상 현황으로 상담 중)';
+    var sv = BD722.srv ? (BD722.srv.d ? BD722.srv.d + ' 기준' : '아직 없음') : '확인 전';
+    return '<div class="bd722"><p>📋 <b>현황판 공유</b> · 서버: ' + esc(sv) + ' · 이 태블릿: ' + esc(me) + (BD722.err ? ' · <b class="w">⚠ ' + esc(BD722.err) + '</b>' : '') + '</p>' +
+      '<div class="bd722b">' + (HB49 && HB49.L && !HB49.ts722 ? '<button type="button" class="btn s" data-a="bd722up">이 현황 서버에 올리기</button>' : '') + '<button type="button" class="btn s" data-a="bd722pull">서버에서 받기</button></div>' +
+      '<p class="fine">현황 링크를 연 태블릿에서 한 번 올리면 다른 태블릿은 10분 안에 받아요 · 고객 결과지에는 고른 집이 ‘상담 가능 · 확인 필요 · 계약 끝’인지만 나가요</p></div>';
+  }
+  window.box722 = box;
+  var _a = admBody718;
+  admBody718 = function () { var h = _a.apply(this, arguments), i = h.indexOf('<div style="overflow-x:auto"><table class="ad718t">'); if (key() && SRV59) setTimeout(function () { pull(true).then(function () { var o = document.querySelector('#ovl .bd722'); if (o) o.outerHTML = box(); }); }, 50); return i < 0 ? h + box() : h.slice(0, i) + box() + h.slice(i); };
+
+  /* 결과지: 고른 집 구간 확인표 */
+  function tkNew() { var a = new Uint8Array(12); crypto.getRandomValues(a); return Array.prototype.map.call(a, function (x) { return (x % 36).toString(36); }).join('') + Date.now().toString(36).slice(-6); }
+  function itemOf(k) { var u = W(function () { return unit(k); }); if (!u || !u.l || !u.b) return null; return { l: u.l.dong + '-' + u.l.ho, lo: Math.max(u.b.lo, u.l.start), hi: Math.min(u.b.hi, u.l.top) }; }
+  function reg(c) {
+    var b = c.bt722; if (!b || b.reg || b.pend) return; b.pend = 1;
+    var it = itemOf(b.fav); if (!it) { b.pend = 0; return; }
+    fetch(url('/board/tk'), { method: 'POST', headers: { 'content-type': 'application/json', 'x-team-key': key() }, body: JSON.stringify({ site: 'sd', tk: b.tk, items: [it] }) })
+      .then(function (r) { if (r.ok) b.reg = 1; }).catch(function () { }).then(function () { b.pend = 0; });
+  }
+  var _snap = snapObj;
+  snapObj = function () {
+    var o = _snap.apply(this, arguments);
+    W(function () {
+      var c = S.c; if (!staff() || S.sid !== 'SD' || !c || !c.fav || /^G\|/.test(c.fav) || !itemOf(c.fav)) return;
+      if (!c.bt722 || c.bt722.fav !== c.fav) c.bt722 = { fav: c.fav, tk: tkNew() };
+      o.bt = c.bt722.tk; reg(c);
+    });
+    return o;
+  };
+  /* 고객 휴대폰 */
+  var RES722 = null;
+  function check() {
+    var o = S.snapObj; if (!o || !o.bt || !SRV59 || RES722) return;
+    RES722 = { st: 'wait' };
+    fetch(url('/board/ok?tk=' + encodeURIComponent(o.bt)), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : { r: [] }; }).then(function (j) { RES722 = { st: (j.r || [])[0] || '', d: j.d || '' }; W(render); }).catch(function () { RES722 = { st: '' }; });
+  }
+  function card() {
+    if (!RES722 || !RES722.st || RES722.st === 'wait') return '';
+    var dd = /^\d{4}-(\d\d)-(\d\d)$/.exec(RES722.d || ''), day = dd ? (+dd[1]) + '월 ' + (+dd[2]) + '일' : '최근';
+    var t = RES722.st === 'y' ? ['ok', '✅', '고르신 집 구간은 지금도 상담할 수 있어요', day + ' 현장 확인 기준 · 정확한 호수는 담당자가 다시 확인해 드려요']
+      : RES722.st === 'n' ? ['no', 'ℹ️', '고르신 집 구간은 계약이 끝났어요', '담당자에게 연락 주시면 비슷한 조건의 집을 다시 찾아 드려요']
+        : ['chk', '🔎', '고르신 집 구간은 담당자 확인이 필요해요', '아래 담당자에게 물어보시면 바로 확인해 드려요'];
+    return '<div class="card bt722 ' + t[0] + '"><b>' + t[1] + ' ' + t[2] + '</b><small>' + esc(t[3]) + '</small></div>';
+  }
+  if (typeof vPhoneSD === 'function') {
+    var _p = vPhoneSD;
+    vPhoneSD = function () { var h = _p.apply(this, arguments); W(check); var add = card(); if (!add) return h; var i = h.indexOf('<div class="card agent">'); return i > 0 ? h.slice(0, i) + add + h.slice(i) : h + add; };
+  }
+  setTimeout(function () { W(function () { if (S.view === 'phone' && S.snapObj && S.snapObj.bt) { check(); } }); }, 0);
+  var css = document.createElement('style'); css.id = 'v706css';
+  css.textContent = '.bd722{margin:8px 0;padding:10px 12px;border:1px solid #E5E0D6;border-radius:12px;background:#FBFAF7}.bd722 p{margin:2px 0;font-size:14px}.bd722 b.w{color:#A35200}.bd722b{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 2px}.bd722b .btn{min-height:44px}' +
+    '.bt722{padding:14px 16px;border-radius:16px}.bt722 b{display:block;font-size:17px;line-height:1.4}.bt722 small{display:block;margin-top:4px;font-size:14px;opacity:.85}.bt722.ok{background:#E8F5EC;color:#1F5B3A}.bt722.no{background:#F4F1EA;color:#4A4033}.bt722.chk{background:#FFF4E5;color:#7A4600}';
+  document.head.appendChild(css);
+})();
+</script>
+
+<script>
+/* ===== v7.1 · 상담 시나리오 1단계 =====
+   - SCN723: 단계별 대본 카드(말 · 질문 · 해설 · 숫자 · 고객님 기준) — sites/SD/scenario.json 으로 덮어씀
+   - 상담사 휴대폰(리모컨) = '대본' 화면이 기본, '태블릿 화면'으로 바꿔 볼 수 있음
+   - 태블릿 서랍: 휴대폰 없이 혼자 상담할 때만 (고객 화면 · 휴대폰 연결 중엔 숨김)
+   - 맞이 질문 답: 보통 답 → 상담 기록(v9.g723) / 민감한 답(명의 · 자금) → 이 상담 동안 메모리에만 ('지금 집 몇 채'는 원래 있던 own98 칸 · 대출 · 세금 계산용)
+     (저장 · 백업 · 결과지 · 기록 어디에도 안 남음. 휴대폰엔 짝 연결 통로로만 잠깐 보냄 — 서버 저장 없음)
+   - 상담석 맨 위 '고객님 기준' 한 줄 (민감한 답은 빼고) */
+var SCN723 = {
+  ver: '2026-12-17',
+  dic: [
+    ['전용면적', '우리 집 문 안에서 실제로 쓰는 넓이'], ['공급면적', '집 안 + 계단 · 복도처럼 같이 쓰는 곳까지 합친 넓이'],
+    ['4Bay', '거실과 방 3개가 모두 앞쪽 창을 보고 나란히 있는 구조'], ['판상형', '앞뒤로 창이 있어 바람이 앞뒤로 통하는 일자 구조'],
+    ['타워형', '창이 여러 방향으로 난 구조 (전망 · 햇빛 방향이 다양)'], ['알파룸', '작은 방 하나 더 (서재 · 놀이방 · 옷방)'],
+    ['팬트리', '식료품 · 살림을 넣는 작은 수납 창고'], ['발코니 확장', '베란다를 방 · 거실로 넓혀 쓰는 것'],
+    ['유상옵션', '돈을 내고 추가하는 선택 품목 (견본주택엔 함께 설치돼 있음)'], ['동 · 라인', '몇 동, 몇 호 줄인지 (같은 줄은 구조 · 방향이 같음)'],
+    ['계약금', '계약할 때 내는 돈 · 분양가의 5% (처음 1천만 원, 30일 안에 나머지)'], ['중도금', '짓는 동안 6번 나눠 내는 돈 · 60% (대출 알선)'],
+    ['이자 후불제', '중도금 대출 이자를 지금 안 내고 입주 때 한 번에 내는 것'], ['잔금', '입주 때 내는 마지막 돈 · 35%'],
+    ['LTV', '집값 대비 빌릴 수 있는 비율'], ['DSR', '내 1년 소득 대비 1년에 갚는 대출 원리금 비율'],
+    ['예정', '계획은 있지만 날짜 · 내용이 바뀔 수 있다는 뜻'], ['입주자모집공고', '분양 조건을 공식으로 알리는 안내문 (가장 정확한 근거)']
+  ],
+  dk: { greet: ['전용면적', '공급면적', '알파룸', '4Bay'], unit: ['판상형', '타워형', '4Bay', '알파룸', '팬트리', '발코니 확장', '유상옵션'], model: ['동 · 라인', '판상형', '타워형'], loc: ['예정'], desk: ['계약금', '중도금', '이자 후불제', '잔금', 'LTV', 'DSR', '입주자모집공고'] },
+  st: {
+    greet: [
+      { id: 'g1', t: 'say', x: '안녕하세요, 오늘 상담 도와드릴 {me}입니다. 오시는 길 괜찮으셨어요?', alt: ['주차는 편하셨어요? 날이 추운데 따뜻한 차 한 잔 드릴까요?'], tip: '첫 1분은 집 얘기보다 사람 얘기. 긴장이 풀리면 뒤 질문이 쉬워져요.' },
+      { id: 'why', t: 'ask', k: 'why', q: '오늘은 어떻게 오시게 됐어요? 편하게 구경 오신 거예요, 집을 알아보시는 중이세요?', o: [['look', '편하게 구경', '부담 없이 보세요. 오늘은 기준만 잡아 가셔도 충분해요.'], ['find', '집 알아보는 중', '다른 곳도 보셨어요? 보시면서 제일 마음에 걸렸던 게 뭐였어요?'], ['ad', '광고 · 문자 보고', '어떤 내용 보고 오셨어요? 궁금하셨던 것부터 먼저 풀어 드릴게요.'], ['ref', '아는 분 소개', '어떤 얘기 듣고 오셨어요? 들으신 내용이 맞는지 같이 확인해 드릴게요.']], tip: '답에 따라 속도를 정해요. 구경이면 천천히, 비교 중이면 차이 위주로.' },
+      { id: 'pur', t: 'ask', k: 'pur', q: '직접 사실 집으로 보세요, 아니면 투자나 자녀분 집으로 보세요?', o: [['live', '직접 살 집', '그럼 생활 동선 위주로 보여 드릴게요. 하루를 어떻게 보내시는지 떠올리면서 보시면 좋아요.'], ['inv', '투자', '투자로 보시면 대출 · 세금 조건을 꼭 같이 보셔야 해요. 값이 오를지는 누구도 약속할 수 없어서, 확인된 숫자만 보여 드릴게요.'], ['kid', '자녀 집', '자녀분 집이면 명의와 자금 마련 방법에 따라 세금이 달라져요. 큰 틀만 같이 보고, 정확한 세금은 세무사 확인을 권해 드려요.'], ['undec', '아직 몰라요', '괜찮아요. 보시다 보면 정해져요. 우선 직접 사신다고 생각하고 볼게요.']] },
+      { id: 'fam', t: 'ask', k: 'fam', q: '함께 사실 분은 어떻게 되세요?', o: [['부부 둘이', '부부 둘이', '두 분이면 남는 방 하나를 서재나 취미방으로 쓰시는 분이 많아요.'], ['아이와 함께', '아이와 함께', '아이가 몇 살이에요? 학교 가는 길도 지도에서 같이 볼게요.'], ['부모님 모시고', '부모님 모시고', '부모님 방은 거실과 조금 떨어진 게 편하실 수 있어요. 그런 구조도 보여 드릴게요.'], ['혼자', '혼자', '혼자 사시면 수납과 관리가 편한 게 중요하죠. 그 기준으로 볼게요.']] },
+      { id: 'size', t: 'ask', k: 'size', q: '생각해 두신 크기 있으세요? 여기는 84가 제일 작고, 113과 121이 있어요.', note: '59는 없어요. 84(전용 약 25평)가 제일 작은 타입이에요. 더 작은 집을 찾으시면 → “입주까지 5년 넘게 남아서, 그 사이 자금을 나눠 준비하시는 분이 많아요.”', o: [['84', '84', '84는 구조가 6가지라 생활에 맞게 고르실 수 있어요.'], ['113', '113', '113은 방이 넓고 보조주방이 있어요. 입주가 2032년 3월 예정이라 준비 기간이 긴 편이에요.'], ['121', '121', '121은 방이 4개(안방 포함)이고 남향이에요.'], ['아직 몰라요', '아직 몰라요', '가족 수와 예산을 보고 같이 정해요. 우선 제일 많이 찾으시는 84부터 볼게요.']] },
+      { id: 'town', t: 'ask', k: 'town', q: '지금은 어느 동네 사세요?', o: 'REG42', fo: '지금 동네에서 제일 좋은 점, 불편한 점이 뭐예요? 입지에서 {town}과 비교해서 보여 드릴게요.', tip: '겪어 본 것 → 좋았던 점 · 불편했던 점 → 바라는 것 → “여기서는 이래요” 순서로. 고른 동네는 입지의 “이사 오시면 달라지는 것”에 그대로 쓰여요.' },
+      { id: 'flx', t: 'ask', k: 'flx', q: '지금 사시는 집은 몇 층이에요? 살아 보니 어떠세요?', o: [['low', '낮은 층 (1~5층)', '낮은 층 살아 보시니 좋았던 점, 아쉬웠던 점이 뭐였어요?'], ['mid', '중간층', '중간층 어떠셨어요? 이번에도 비슷한 높이가 좋으세요?'], ['high', '높은 층', '높은 층 전망이 좋으셨어요? 엘리베이터 기다리는 건 괜찮으셨어요?'], ['house', '주택 · 빌라', '아파트로 오시면 관리와 보안이 달라져요. 그 점도 같이 보여 드릴게요.']] },
+      { id: 'flw', t: 'ask', k: 'flw', q: '이번에는 몇 층쯤 생각하세요?', o: [['low', '낮은 층', '아이나 어르신이 계시면 낮은 층을 찾는 분도 많아요. 층마다 가격도 달라서 같이 볼게요.'], ['mid', '중간층', '모형도에서 우리 동 높이를 같이 보면서 정해요.'], ['high', '높은 층', '높은 층은 모형도에서 방향과 전망을 같이 보여 드릴게요.'], ['any', '상관없어요', '그럼 마음에 드는 구조부터 고르고, 층은 상담석에서 계약 가능한 호실 보면서 정해요.']] },
+      { id: 'str', t: 'ask', k: 'str', q: '집 안에 바람이 앞뒤로 시원하게 통하는 게 좋으세요, 아니면 방끼리 떨어져서 조용한 게 좋으세요?', o: [['wind', '앞뒤로 바람 통하는 집', '그럼 {type}부터 보여 드릴게요. 거실 창과 뒤쪽 창이 마주 보는 구조예요.'], ['quiet', '방끼리 떨어진 조용한 집', '그럼 {type}부터 보여 드릴게요. 방이 거실 양쪽으로 떨어져 있어요.'], ['view', '넓은 거실 · 여러 방향 창', '그럼 {type}부터 보여 드릴게요. 거실 창이 여러 방향으로 나 있어요.'], ['store', '수납 많은 집', '그럼 {type}부터 보여 드릴게요. 드레스룸 · 팬트리가 넉넉해요.']], tip: '“판상형 · 타워형” 같은 말 대신 이렇게 물어요. 답에 맞는 타입이 아래에 나와요.', go: 1 },
+      { id: 'when', t: 'ask', k: 'when', q: '이사는 언제쯤 생각하세요? 여기는 2032년 3월 입주 예정이에요.', o: [['ok', '그때쯤 괜찮아요', '입주까지 시간이 있어서 자금을 나눠 준비하시기 좋아요.'], ['soon', '더 빨리 필요해요', '솔직히 말씀드리면 여기는 2032년 3월 입주 예정이라, 그동안 지내실 곳도 같이 생각하셔야 해요.'], ['lease', '지금 집 계약 끝날 때 맞춰', '지금 집 계약이 언제 끝나세요? 입주 때까지 기간을 같이 맞춰 볼게요.']] },
+      { id: 'dec', t: 'ask', k: 'dec', q: '오늘 같이 정하실 분은 다 오셨어요?', o: [['all', '다 왔어요', '그럼 보시면서 바로바로 의견 나누시면 돼요.'], ['spouse', '배우자가 안 왔어요', '오늘 보신 걸 그대로 보여 드릴 수 있게 결과지를 휴대폰으로 보내 드릴게요.'], ['parent', '부모님과 상의해요', '상의하실 때 쓰시게 핵심만 정리해서 보내 드릴게요.']] },
+      { id: 'own', t: 'ask', k: 'own', opt: 1, q: '지금 갖고 계신 집이 있으세요? 대출 조건이 달라져서 여쭤봐요.', o: [['none', '집 없어요', '지금 규정에서 대출 조건이 가장 좋은 경우예요. 한도는 소득과 은행 심사로 정해져요.'], ['sell', '1채 · 입주 전 팔 예정', '정해진 기간(6개월) 안에 지금 집을 파는 조건이면 대출을 받을 수 있어요. 은행 확인이 꼭 필요해요.'], ['keep', '1채 · 계속 갖고 있을 예정', '지금 집을 계속 갖고 계시면 지금 규정으로는 수도권에서 이 집 주택담보대출을 받기 어려워요. 자금 계획을 먼저 같이 볼게요.'], ['multi', '2채 이상', '지금 규정(2025.6.28부터)으로는 수도권에서 주택담보대출을 받기 어려워요. 자금 계획을 먼저 같이 볼게요.']], note: '이 답은 원래 있던 “지금 집” 칸에 들어가 대출 · 세금 계산에 쓰여요.', src: '금융위원회 가계부채 관리 강화 방안 (2025.6.27 발표)' },
+      { id: 'name', t: 'ask', k: 'name', opt: 1, q: '명의는 어느 분으로 생각하세요?', o: [['me', '본인', '본인 명의면 대출을 본인 소득 기준으로 봐요.'], ['joint', '부부 공동', '공동 명의는 각자 지분만큼 세금을 따로 봐요. 자세한 건 세무사 확인을 권해 드려요.'], ['kid', '자녀', '자녀 명의면 자녀가 받는 돈에 증여세가 붙을 수 있어요. 성인 자녀는 10년간 5천만 원까지 공제, 결혼 · 출산 때 1억 원 추가 공제가 있어요. 정확한 세금은 세무사 확인이 필요해요.'], ['undec', '아직 몰라요', '계약 전에 정하시면 돼요. 명의에 따라 대출과 세금이 달라져서 미리 상의해 두시면 좋아요.']], src: '국세청 상속 · 증여 세금상식' },
+      { id: 'bud', t: 'ask', k: 'bud', opt: 1, f: 'bud', q: '대출 빼고, 입주 때까지 준비하실 수 있는 돈은 대략 얼마쯤이세요?', o: [['3', '3억 안쪽', ''], ['5', '3억~5억', ''], ['8', '5억~8억', ''], ['9', '8억 넘게', ''], ['?', '아직 몰라요', '괜찮아요. 상담석에서 분양가 기준으로 입주 때까지 필요한 돈을 같이 계산해 볼게요.']] },
+      { id: 'g9', t: 'say', x: '말씀 들어 보니 {type}부터 보시면 좋겠어요. 집 안부터 보실래요, 단지부터 보실래요?', tip: '고른 답은 상담 기록에 남아 상담석 맨 위 “고객님 기준”에 나와요. 🔒 표시 답(명의 · 자금)은 저장하지 않아요.', go: 1 }
+    ],
+    unit: [
+      { id: 'u1', t: 'pref' },
+      { id: 'u2', t: 'space' },
+      { id: 'u3', t: 'say', x: '견본주택에는 돈을 내고 추가하는 선택 품목(유상옵션)이 같이 설치돼 있어요. 기본으로 들어가는 것과 구분해서 보여 드릴게요.', tip: '오해를 미리 막는 한 줄. 옵션 가격은 공고 금액으로만 말해요.' },
+      { id: 'u4', t: 'say', x: '여기까지 보시니 어떠세요? 지금 사시는 집과 비교하면 제일 달라 보이는 게 뭐예요?', alt: ['혹시 불편해 보이는 곳 있으셨어요? 솔직하게 말씀해 주시면 다른 타입과 비교해 드릴게요.'] }
+    ],
+    model: [
+      { id: 'm1', t: 'say', x: '이제 모형도로 단지 전체를 보실게요. 고객님 집이 될 동을 같이 찾아볼게요.', tip: '맞이에서 들은 희망 층({flw})부터 꺼내요.' },
+      { id: 'm2', t: 'say', x: '같은 동이라도 층마다 햇빛, 전망, 가격이 달라요. 말씀하신 {flw} 기준으로 보여 드릴게요.' },
+      { id: 'm3', t: 'say', x: '지금 고르시는 동 · 층은 확정이 아니에요. 마지막에 상담석에서 계약 가능한 호실을 같이 확인하고 정해요.', tip: '현황판 숫자는 고객에게 말하지 않아요 (상담사만 봐요).' }
+    ],
+    loc: [
+      { id: 'l1', t: 'say', x: '지금 사시는 {town}과 비교해 볼게요. 출퇴근, 학교, 장보기 세 가지만 보시면 돼요.' },
+      { id: 'life', t: 'ask', k: 'life', q: '생활에서 제일 중요한 게 뭐예요?', o: [['work', '출퇴근', '어디로 출근하세요? 지도에서 가는 길과 시간을 같이 볼게요.'], ['school', '아이 학교', '가까운 학교를 지도에서 보여 드릴게요. 실제 배정은 교육청 기준이라 따로 확인이 필요해요.'], ['shop', '장보기 · 병원', '자주 가시는 곳이 어디예요? 여기서 가까운 곳과 비교해 볼게요.'], ['park', '공원 · 산책', '산책하실 곳을 지도에서 같이 볼게요.']] },
+      { id: 'l2', t: 'exp', h: '개발 소식은 이렇게 말해요', was: '“곧 생긴다”, “확정됐다”처럼 말하는 경우가 많았어요.', now: '개발 계획은 모두 “예정”이에요. 날짜와 내용은 바뀔 수 있어요.', so: '“○○ 예정이에요. 발표 원문으로 보여 드릴게요”라고 말해요. 값이 오를 거라는 약속은 하지 않아요.' },
+      { id: 'l3', t: 'say', x: '오늘 동네 보신 것 중에 지금 사시는 곳보다 나은 게 있었어요? 아쉬운 건요?', tip: '좋은 점은 “여기서도 돼요”, 불편한 점은 “여기선 이래요”로 짝지어 말해요.' }
+    ],
+    desk: [
+      { id: 'd0', t: 'sum' },
+      { id: 'd1', t: 'say', x: '오늘 보신 것 중에 제일 마음에 남는 게 뭐였어요?', alt: ['처음 오실 때 생각하신 것과 비교하면 어떠세요?'] },
+      { id: 'd2', t: 'num', f: 'ladder' },
+      { id: 'd3', t: 'exp', f: 'intr', h: '중도금 이자 (이자 후불제)', was: '보통은 짓는 동안 중도금 대출 이자를 매달 냈어요.', now: '여기는 중도금 이자를 입주 때 한 번에 내요.', so: '짓는 동안 매달 나가는 이자가 없어요. 대신 입주 때 이자를 같이 준비하셔야 해요.', src: '입주자모집공고 (2026.8.14)' },
+      { id: 'd4', t: 'exp', h: '입주 때 잔금 대출', was: '예전에는 집값과 지역에 따라 대출 한도가 달랐어요.', now: '2025년 6월 28일부터 수도권 주택담보대출은 최대 6억 원이에요. 받으면 6개월 안에 전입해야 해요.', so: '중도금 대출은 이 한도에서 빠지지만, 입주 때 잔금 대출로 바뀌면 6억 한도가 적용돼요. 실제 한도는 소득(DSR)과 은행 심사로 정해져요.', src: '금융위원회 (2025.6.27 발표)' },
+      { id: 'd5', t: 'say', x: '오늘 고르신 집이 마음에 드시면 1~2일 안에 알려 주세요. 다른 분도 보실 수 있어서, 연락 주시면 계약 가능한지 바로 확인해 드릴게요.', tip: '“곧 끝나요” 같은 말은 현황판에서 사실일 때만. 결정은 고객이 해요.' }
+    ]
+  }
+};
+var SEC723 = { name: 1, bud: 1 };
+var MEMW723 = typeof WeakMap !== 'undefined' ? new WeakMap() : null, PHMEM723 = {}, PMTAB723 = 's', DW723 = false;
+function mem723() { if (PR58.role === 'rem') return PHMEM723; var c = S.c; if (!c || !MEMW723) return {}; var m = MEMW723.get(c); if (!m) { m = {}; MEMW723.set(c, m); } return m; }
+function on723() { return S.view === 'client' && S.c && S.c.v9 && !(typeof isGY === 'function' && isGY()); }
+function ans723(k) { if (SEC723[k]) return mem723()[k] || ''; var v = V(); if (k === 'fam' || k === 'size') return v[k] || ''; if (k === 'town') return v.home42 || ''; if (k === 'own') return S.c.own98 || ''; return (v.g723 || {})[k] || ''; }
+function card723s(st) { return (SCN723.st[st] || []).filter(function (c) { return c && c.t; }); }
+function idx723(st) { var v = V(), n = card723s(st).length, i = +((v.sc723 || {})[st] || 0); return Math.max(0, Math.min(i, n - 1)); }
+function opts723(c) { if (c.o === 'REG42') return (typeof REG42 !== 'undefined' ? REG42 : []).map(function (r) { return [r.id, r.nm, c.fo || '']; }); return c.o || []; }
+function optLab723(k, val) { if (k === 'town' && typeof REGBY42 !== 'undefined' && REGBY42[val]) return REGBY42[val].nm; var c = null; Object.keys(SCN723.st).forEach(function (s) { (SCN723.st[s] || []).forEach(function (x) { if (x.k === k) c = x; }); }); if (!c) return val; var o = opts723(c).filter(function (o) { return o[0] === val; })[0]; return o ? o[1] : val; }
+function rec723() {
+  var sz = ans723('size'), s = ans723('str');
+  if (sz === '113') return s === 'quiet' ? { first: '113A', txt: '113B (견본은 113A로 보여 드려요)' } : { first: '113A', txt: '113A' };
+  if (sz === '121') return { first: '121', txt: '121' };
+  if (s === 'wind' || s === 'store') return { first: '84F', txt: '84F · 84C' };
+  if (s === 'quiet') return { first: '84A', txt: '84B (견본은 84A로 보여 드려요)' };
+  if (s === 'view') return { first: '84A', txt: '84A' };
+  return { first: uorder()[0], txt: uorder()[0] };
+}
+function fill723(t) {
+  return String(t || '').replace(/\{(\w+)\}/g, function (m, k) {
+    if (k === 'me') return who(me()); if (k === 'type') return rec723().txt;
+    if (k === 'town') { var a = ans723('town'); return a ? optLab723('town', a).split(' (')[0] : '지금 동네'; }
+    if (k === 'flw') { var b = ans723('flw'); return b && b !== 'any' ? optLab723('flw', b) : '희망 층'; }
+    return m;
+  });
+}
+function repKey723(t) { var best = ''; try { for (var d = 101; d <= 107; d++) for (var h = 1; h <= 6; h++) { var l = lineOf(String(d), String(h)); if (!l || l.type !== t) continue; var bs = bandsOf(l) || []; for (var j = 0; j < bs.length; j++) { var k = d + '-' + h + '-' + bs[j].i; if (bs[j].lo <= 10 && bs[j].hi >= 10) return k; if (!best) best = k; } } } catch (e) { } return best; }
+function money723() {
+  var c = S.c, k = c.fav || c.cands[0] || '', t = '', lab = '';
+  if (k && k.indexOf('G|') !== 0) { var u = unit(k); t = u.l.type; lab = u.label; }
+  else { t = V().ut || rec723().first; k = repKey723(t); if (!k) return null; var u2 = unit(k); lab = t + ' · ' + bandName(u2.l, u2.b) + ' 기준'; }
+  var p = unit(k).price; if (!p) return null;
+  var need = Math.max(0, p * 0.95 - 6), it = typeof gIns === 'function' ? gIns(p, 0.045) : 0;
+  return { p: p, lab: lab, dep: p * 0.05, mid: p * 0.6, bal: p * 0.35, need: need, it: it };
+}
+function budFol723(val) {
+  if (!val || val === '?') return '';
+  var m = money723(); if (!m) return '';
+  var top = { '3': 3, '5': 5, '8': 8, '9': 99 }[val] || 0;
+  var base = '분양가 ' + won(m.p) + ' 기준으로, 계약금 빼고 입주 때까지 준비할 돈은 약 ' + won(m.need) + '이에요 (잔금 대출 최대 6억 가정 · 중도금 이자 별도). ';
+  return base + (top >= m.need ? '말씀하신 범위 안에서 고르실 수 있어요.' : '입주까지 5년 넘게 남았어요. 그 사이 얼마를 더 준비할 수 있는지 같이 계산해 볼게요.');
+}
+function sumTxt723() {
+  var p = [];
+  [['pur'], ['fam'], ['size', function (x) { return x === '아직 몰라요' ? '' : x + ' 생각'; }], ['str'], ['flw', function (x, l) { return x === 'any' ? '' : l + ' 희망'; }], ['town', function (x, l) { return l.split(' (')[0] + '에서'; }], ['life', function (x, l) { return l + ' 중요'; }], ['when'], ['dec']].forEach(function (a) {
+    var x = ans723(a[0]); if (!x || x === 'undec') return; var l = optLab723(a[0], x); var s = a[1] ? a[1](x, l) : l; if (s) p.push(s);
+  });
+  return p;
+}
+function sumBox723(cls) { var p = sumTxt723(); if (!p.length) return ''; return '<div class="' + cls + '"><p class="v9k">고객님 기준</p><p class="s723">' + p.map(esc).join(' · ') + '</p></div>'; }
+/* 카드 한 장 */
+function cardHtml723(c, st) {
+  var h = '';
+  if (c.t === 'say') {
+    h = '<p class="k723">이렇게 말해 보세요</p><p class="ln723">“' + esc(fill723(c.x)) + '”</p>' + (c.alt && c.alt.length ? '<p class="alt723"><b>다르게 말하면</b> “' + c.alt.map(function (a) { return esc(fill723(a)); }).join('” / “') + '”</p>' : '');
+    if (c.go) { var r = rec723(); h += '<div class="go723"><button type="button" class="btn p" data-a="v9go" data-v="unit" data-u="' + esc(r.first) + '">집 안부터 · ' + esc(r.first) + '</button><button type="button" class="btn s2" data-a="v9go" data-v="model">단지부터 (모형도)</button></div>'; }
+  } else if (c.t === 'ask') {
+    var cur = ans723(c.k), sec = !!SEC723[c.k];
+    h = '<p class="k723">여쭤보세요' + (c.opt ? ' <i class="op723">필요할 때만</i>' : '') + (sec ? ' <i class="lk723">🔒 저장 안 함</i>' : '') + '</p><p class="ln723">“' + esc(fill723(c.q)) + '”</p>' +
+      '<div class="ch723">' + opts723(c).map(function (o) { return '<button type="button" data-a="g723" data-k="' + esc(c.k) + '" data-v="' + esc(o[0]) + '" class="' + (cur === o[0] ? 'on' : '') + '" aria-pressed="' + (cur === o[0]) + '">' + esc(o[1]) + '</button>'; }).join('') + '</div>';
+    if (cur) { var o = opts723(c).filter(function (x) { return x[0] === cur; })[0], fol = c.f === 'bud' ? budFol723(cur) || (o && o[2]) : o && o[2]; if (fol) h += '<div class="fo723"><span>고객 답 → 이렇게 이어 가세요</span>“' + esc(fill723(fol)) + '”</div>'; }
+    if (c.go && cur) { var r2 = rec723(); h += '<div class="go723"><button type="button" class="btn p" data-a="v9go" data-v="unit" data-u="' + esc(r2.first) + '">' + esc(r2.first) + ' 유니트 보러 가기</button></div>'; }
+    if (c.note) h += '<p class="nt723">' + esc(c.note) + '</p>';
+    if (c.src) h += '<p class="src723">근거 · ' + esc(c.src) + '</p>';
+  } else if (c.t === 'exp') {
+    h = '<p class="k723">해설 · ' + esc(c.h) + '</p><div class="ex723"><p><b>예전</b>' + esc(c.was) + '</p><p><b>지금</b>' + esc(c.now) + '</p><p><b>그래서</b>' + esc(c.so) + '</p></div>';
+    if (c.f === 'intr') { var m = money723(); if (m && m.it) h += '<p class="nb723">' + esc(m.lab) + ' · 중도금 이자 약 <b>' + won(m.it) + '</b> <small>(금리 4.5% 가정 · 6회 대출일부터 입주 예정 2032.3까지)</small></p>'; }
+    if (c.src) h += '<p class="src723">근거 · ' + esc(c.src) + '</p>';
+  } else if (c.t === 'num') {
+    var n = money723();
+    h = '<p class="k723">숫자 · 돈 계단</p>' + (!n ? '<p class="nt723">타입이나 호실을 고르면 숫자가 나와요.</p>' :
+      '<p class="nl723">' + esc(n.lab) + '</p><div class="nr723"><p><span>분양가</span><b>' + won(n.p) + '</b></p><p><span>계약금 5% · 오늘 1천만 원, 30일 안 나머지</span><b>' + won(n.dep) + '</b></p><p><span>중도금 60% · 6번 · 대출 알선 (이자 후불)</span><b>' + won(n.mid) + '</b></p><p><span>잔금 35% · 입주 때 (2032.3 예정)</span><b>' + won(n.bal) + '</b></p>' +
+      '<p class="tot723"><span>계약금 빼고 입주 때까지 준비할 돈<br><small>중도금 대출 갚기 + 잔금 − 잔금 대출 최대 6억 (가정)</small></span><b>' + won(n.need) + '</b></p><p><span>+ 중도금 이자 (4.5% 가정)</span><b>' + won(n.it) + '</b></p></div>' +
+      '<p class="alt723"><b>이렇게 말해요</b> “지금 당장이 아니라 입주 때까지 약 5년에 걸쳐 준비하시는 돈이에요. 대출 한도는 은행 심사로 정해져요.”</p>') + '<p class="src723">근거 · 입주자모집공고 (2026.8.14) · 금융위원회 (2025.6.27)</p>';
+  } else if (c.t === 'sum') {
+    var s = sumTxt723(), mm = mem723(), sec2 = ['name', 'bud'].filter(function (k) { return mm[k]; }).map(function (k) { return optLab723(k, mm[k]); });
+    h = '<p class="k723">고객님 기준 · 맞이에서 들은 것</p>' + (s.length ? '<p class="ln723 sm">' + s.map(esc).join(' · ') + '</p>' : '<p class="nt723">아직 들은 답이 없어요. 맞이 질문을 먼저 해 보세요.</p>') + (sec2.length ? '<p class="nt723">🔒 상담사만 · ' + sec2.map(esc).join(' · ') + ' (저장 안 함)</p>' : '') + '<p class="alt723"><b>이렇게 말해요</b> “처음에 말씀하신 기준으로 정리해 보면요…”</p>';
+  } else if (c.t === 'pref') {
+    var r3 = rec723(), s3 = ans723('str');
+    h = '<p class="k723">고객님 기준 · 유니트에서 챙길 것</p>' + (s3 ? '<p class="ln723 sm">' + esc(optLab723('str', s3)) + ' 좋아하셨어요 → ' + esc(r3.txt) + '</p>' : '<p class="nt723">구조 취향을 아직 안 물어봤어요. 맞이 질문 “바람이 앞뒤로 통하는 게 좋으세요…”</p>') +
+      (s3 === 'wind' ? '<p class="alt723"><b>보여 줄 곳</b> 거실 창에 서서 뒤쪽 창까지 한눈에 보이게.</p>' : s3 === 'quiet' ? '<p class="alt723"><b>보여 줄 곳</b> 안방과 다른 방 사이 거리 · 문 위치.</p>' : s3 === 'view' ? '<p class="alt723"><b>보여 줄 곳</b> 거실 모서리에서 창 방향 두 곳.</p>' : s3 === 'store' ? '<p class="alt723"><b>보여 줄 곳</b> 드레스룸 · 팬트리 문을 직접 열어 보게.</p>' : '') +
+      (ans723('fam') ? '<p class="nt723">함께 사실 분 · ' + esc(ans723('fam')) + '</p>' : '');
+  } else if (c.t === 'space') {
+    var v = V(), t = curType(), rt = route9(t), i = Math.max(0, Math.min(v.ui || 0, rt.length - 1)), sp = rt[i];
+    if (!sp) return '<p class="nt723">이 타입은 투어 동선이 없어요.</p>';
+    var sc = (SCR[t] || {})[sp.k] || {};
+    h = '<p class="k723">' + esc(t) + ' · ' + esc(spn(sp.k)) + ' (' + (i + 1) + '/' + rt.length + ')</p><p class="ln723">“' + esc(sc.s || '') + '”</p>' + (sc.q ? '<p class="alt723"><b>물어보기</b> “' + esc(sc.q) + '”</p>' : '') +
+      (sc.x ? '<details class="cs723"><summary>아쉬운 점을 물으면</summary><p>“' + esc(sc.x[0]) + '”</p><p>' + esc(sc.x[1]) + '</p></details>' : '') +
+      '<div class="go723"><button type="button" class="btn s2" data-a="v9sp" data-v="' + Math.max(0, i - 1) + '"' + (i ? '' : ' disabled') + '>‹ 앞 공간</button><button type="button" class="btn p" data-a="v9sp" data-v="' + Math.min(rt.length - 1, i + 1) + '"' + (i < rt.length - 1 ? '' : ' disabled') + '>다음 공간 ›</button></div>';
+  }
+  if (c.tip) h += '<p class="tip723">💡 ' + esc(fill723(c.tip)) + '</p>';
+  return h;
+}
+function short723(c) { return c.t === 'ask' ? '질문 · ' + fill723(c.q) : c.t === 'say' ? '말 · ' + fill723(c.x) : c.t === 'exp' ? '해설 · ' + c.h : c.t === 'num' ? '숫자 · 돈 계단' : c.t === 'sum' ? '고객님 기준' : c.t === 'pref' ? '고객님 기준 · 유니트' : c.t === 'space' ? '지금 공간 설명' : ''; }
+function body723() {
+  var st = V().st || 'greet', cs = card723s(st), i = idx723(st), c = cs[i]; if (!c) return '';
+  var nx = cs[i + 1], stn = (ST9.filter(function (x) { return x[0] === st; })[0] || [st, st])[1];
+  var list = cs.map(function (x, j) { var dn = x.t === 'ask' && ans723(x.k); return '<button type="button" data-a="sc723n" data-v="' + j + '" class="' + (j === i ? 'on' : '') + '"><i>' + (dn ? '✓' : j + 1) + '</i>' + esc(short723(x).slice(0, 34)) + (x.opt ? ' · 필요할 때만' : '') + '</button>'; }).join('');
+  var dic = (SCN723.dk[st] || []).map(function (w) { var d = SCN723.dic.filter(function (x) { return x[0] === w; })[0]; return d ? '<p><b>' + esc(d[0]) + '</b> → ' + esc(d[1]) + '</p>' : ''; }).join('');
+  return '<div class="cd723">' + cardHtml723(c, st) + '</div>' +
+    '<div class="nv723"><button type="button" class="btn s" data-a="sc723n" data-v="' + (i - 1) + '"' + (i ? '' : ' disabled') + '>‹ 이전</button><span>' + esc(stn) + ' ' + (i + 1) + ' / ' + cs.length + '</span><button type="button" class="btn p" data-a="sc723n" data-v="' + (i + 1) + '"' + (nx ? '' : ' disabled') + '>다음 ›</button></div>' +
+    (nx ? '<p class="nx723">다음 · ' + esc(short723(nx).slice(0, 48)) + '</p>' : '<p class="nx723">이 단계 카드 끝 · 다음 단계로 넘어가세요</p>') +
+    '<details class="ls723"><summary>이 단계 카드 전체 (' + cs.length + ')</summary><div>' + list + '</div></details>' +
+    (dic ? '<details class="dc723"><summary>쉬운 말로 바꾸기</summary><div>' + dic + '</div></details>' : '');
+}
+/* 휴대폰 대본 */
+function phone723() {
+  var b = document.getElementById('pm723'), show = PR58.role === 'rem' && !(typeof isMir81 === 'function' && isMir81()) && on723() && !PR58.wait;
+  document.body.classList.toggle('pm723on', show && PMTAB723 === 's'); document.body.classList.toggle('pm723m', show && PMTAB723 !== 's');
+  if (!show) { if (b) b.innerHTML = ''; return; }
+  if (!b) { document.body.insertAdjacentHTML('beforeend', '<div id="pm723"></div>'); b = document.getElementById('pm723'); }
+  var bar = document.getElementById('rm58bar'); b.style.bottom = (bar ? bar.offsetHeight : 0) + 'px';
+  var st = V().st || 'greet';
+  if (PMTAB723 !== 's') { b.innerHTML = '<button type="button" class="bk723" data-a="pm723t" data-v="s">📋 대본으로</button>'; b.setAttribute('data-k', ''); return; }
+  var head = '<div class="ph723"><div class="tb723"><button type="button" data-a="pm723t" data-v="s" class="' + (PMTAB723 === 's' ? 'on' : '') + '">📋 대본</button><button type="button" data-a="pm723t" data-v="m" class="' + (PMTAB723 !== 's' ? 'on' : '') + '">🖥 태블릿 화면</button></div>' +
+    (PMTAB723 === 's' ? '<div class="sg723">' + ST9.map(function (x) { return '<button type="button" data-a="v9go" data-v="' + x[0] + '" class="' + (x[0] === st ? 'on' : '') + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>' : '') + '</div>';
+  var sy = b.querySelector('.bd723') ? b.querySelector('.bd723').scrollTop : 0, same = b.getAttribute('data-k') === st + ':' + idx723(st);
+  b.innerHTML = head + (PMTAB723 === 's' ? '<div class="bd723">' + body723() + '</div>' : '');
+  b.setAttribute('data-k', st + ':' + idx723(st));
+  var bd = b.querySelector('.bd723'); if (bd && same) bd.scrollTop = sy;
+}
+/* 태블릿 서랍 */
+function drawer723() {
+  var d = document.getElementById('dw723'), show = PR58.role !== 'rem' && on723() && !clean67() && S.view === 'client';
+  if (!show) { if (d) d.remove(); document.body.classList.remove('dw723on'); return; }
+  if (!d) { document.body.insertAdjacentHTML('beforeend', '<div id="dw723"></div>'); d = document.getElementById('dw723'); }
+  var st = V().st || 'greet', cs = card723s(st), i = idx723(st), stn = (ST9.filter(function (x) { return x[0] === st; })[0] || [st, st])[1];
+  d.className = DW723 ? 'open' : ''; document.body.classList.toggle('dw723on', DW723);
+  d.innerHTML = '<button type="button" class="dh723" data-a="dw723" aria-expanded="' + DW723 + '">📋 대본 · ' + esc(stn) + ' ' + (i + 1) + '/' + cs.length + (DW723 ? ' ▾ 접기' : ' ▴') + '</button>' + (DW723 ? '<div class="bd723">' + body723() + '</div>' : '');
+}
+function draw723() { try { phone723(); drawer723(); } catch (e) { } }
+var _render723 = render; render = function () { var r = _render723.apply(this, arguments); draw723(); return r; };
+var _remBar723 = remBar58; remBar58 = function () { var r = _remBar723.apply(this, arguments); var p = document.getElementById('pm723'), b = document.getElementById('rm58bar'); if (p && b) p.style.bottom = b.offsetHeight + 'px'; return r; };
+H.sc723n = function (v) { var st = V().st || 'greet', n = card723s(st).length, i = Math.max(0, Math.min(+v || 0, n - 1)), s = V(); s.sc723 = s.sc723 || {}; s.sc723[st] = i; render(); var b = document.querySelector('#dw723 .bd723,#pm723 .bd723'); if (b) b.scrollTop = 0; };
+H.g723 = function (v, el) {
+  var k = el && el.dataset ? el.dataset.k : ''; if (!k) return;
+  if (SEC723[k]) { var m = mem723(); m[k] = m[k] === v ? '' : v; render(); return; }
+  if (k === 'town') { var s0 = V(); s0.home42 = s0.home42 === v ? '' : v; render(); return; }
+  if (k === 'own') { S.c.own98 = S.c.own98 === v ? '' : v; render(); return; }
+  if (k === 'fam' || k === 'size') { H.v9set(v, { dataset: { k: k }, closest: function () { return null; }, classList: { contains: function () { return false; } }, getAttribute: function () { return null; } }); render(); return; }
+  var s = V(); s.g723 = s.g723 || {}; s.g723[k] = s.g723[k] === v ? '' : v; render();
+};
+H.dw723 = function () { DW723 = !DW723; draw723(); };
+if (H.rm58pt) { var _pt723 = H.rm58pt; H.rm58pt = function () { var r = _pt723.apply(this, arguments); if (PR58.pt && PMTAB723 === 's') { PMTAB723 = 'm'; draw723(); } return r; }; }
+H.pm723t = function (v) { PMTAB723 = v === 'm' ? 'm' : 's'; scrollTo(0, 0); draw723(); };
+LOCAL58.pm723t = 1; LOCAL58.dw723 = 1;
+/* 민감한 답: 짝 연결 통로로만 휴대폰에 (저장 · 서버 보관 없음) */
+var _prState723 = prState58; prState58 = function () { var m = _prState723.apply(this, arguments); var x = mem723(), o = {}; Object.keys(SEC723).forEach(function (k) { if (x[k]) o[k] = x[k]; }); m.m723 = o; return m; };
+var _remApply723 = remApply58; remApply58 = function (m) { PHMEM723 = (m && m.m723) || {}; return _remApply723.apply(this, arguments); };
+/* 상담석 맨 위 '고객님 기준' */
+var _stDesk723 = stDesk; stDesk = function () { var h = _stDesk723.apply(this, arguments), sb = sumBox723('v9card sum723'); return sb ? h.replace('<div class="v9dk">', sb + '<div class="v9dk">') : h; };
+/* 자료 파일(scenario.json)로 덮어쓰기 */
+if (typeof MAP719 !== 'undefined') MAP719.scenario = function (d, c) { if (d && d.SCN) merge719(SCN723, d.SCN, 'SCN', c); };
+window.SCN723 = SCN723;
+document.head.insertAdjacentHTML('beforeend', '<style>' +
+  '#pm723{position:fixed;left:0;right:0;top:0;bottom:0;z-index:55;background:#F6F5F2;display:flex;flex-direction:column}' +
+  'body.pm723on #app{display:none}' +
+  '.ph723{background:#fff;border-bottom:1px solid #E5E5EA;padding:calc(8px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px))}' +
+  '.tb723{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#ECEBE7;border-radius:12px;padding:3px}.tb723 button{min-height:40px;border:0;border-radius:9px;background:transparent;font:inherit;font-size:15px;font-weight:700;color:#55534E}.tb723 button.on{background:#1F2A44;color:#fff}' +
+  '.sg723{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:8px}.sg723 button{min-height:34px;border:1px solid #E0DED8;border-radius:8px;background:#fff;font:inherit;font-size:13px;font-weight:600;color:#55534E;padding:0}.sg723 button.on{border-color:#1F2A44;background:#1F2A44;color:#fff}' +
+  'body.pm723m #pm723{top:auto;left:auto;right:max(12px,env(safe-area-inset-right,0px));margin-bottom:10px;background:transparent;display:block}.bk723{min-height:46px;padding:0 18px;border:0;border-radius:999px;background:#1F2A44;color:#fff;font:inherit;font-size:15px;font-weight:700;box-shadow:0 6px 18px rgba(31,42,68,.35)}' +
+  '#pm723 .bd723{flex:1;overflow:auto;padding:12px max(12px,env(safe-area-inset-right,0px)) 16px max(12px,env(safe-area-inset-left,0px))}' +
+  '.cd723{background:#fff;border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);border:1px solid #ECEAE4}' +
+  '.k723{font-size:13px;font-weight:700;color:#8A6D3B;margin:0 0 8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}.k723 i{font-style:normal;font-size:12px;padding:2px 7px;border-radius:999px}.op723{background:#F1EEE6;color:#6B675E}.lk723{background:#FDECEC;color:#A32D2D}' +
+  '.ln723{font-size:21px;line-height:1.5;font-weight:700;color:#1F2A44;margin:0;text-wrap:pretty}.ln723.sm{font-size:17px}' +
+  '.alt723{font-size:14px;line-height:1.55;color:#55534E;margin:10px 0 0}.alt723 b{color:#1F2A44;margin-right:4px}' +
+  '.ch723{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ch723 button{min-height:44px;padding:0 14px;border:1.5px solid #D9D6CE;border-radius:12px;background:#fff;font:inherit;font-size:15px;font-weight:600;color:#33312C}.ch723 button.on{border-color:#1F2A44;background:#1F2A44;color:#fff}' +
+  '.fo723{margin-top:12px;background:#EEF3EC;border-radius:12px;padding:12px 14px;font-size:16px;line-height:1.55;font-weight:600;color:#23402A}.fo723 span{display:block;font-size:12px;font-weight:700;color:#4C7A55;margin-bottom:4px}' +
+  '.go723{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.go723 .btn{flex:1;min-height:46px;font-size:15px}' +
+  '.nt723{font-size:13px;line-height:1.55;color:#6B675E;margin:10px 0 0}.src723{font-size:12px;color:#8C887E;margin:8px 0 0}.tip723{font-size:13px;line-height:1.55;color:#6B675E;margin:12px 0 0;padding-top:10px;border-top:1px dashed #E5E2DA}' +
+  '.ex723 p{margin:0 0 8px;font-size:15px;line-height:1.55;color:#33312C}.ex723 b{display:inline-block;min-width:52px;font-size:12px;color:#fff;background:#8A6D3B;border-radius:6px;padding:2px 6px;margin-right:8px;text-align:center}.ex723 p:last-child b{background:#1F2A44}' +
+  '.nb723{font-size:14px;margin:6px 0 0;color:#33312C}.nb723 small{color:#8C887E}' +
+  '.nl723{font-size:14px;font-weight:700;margin:0 0 6px;color:#1F2A44}.nr723 p{display:flex;justify-content:space-between;gap:10px;margin:0;padding:7px 0;border-bottom:1px solid #F0EEE8;font-size:14px}.nr723 span{color:#55534E}.nr723 b{white-space:nowrap;color:#1F2A44}.nr723 .tot723{background:#FBF6EA;margin:4px -8px;padding:10px 8px;border-radius:8px;border:0}.tot723 b{font-size:17px}.tot723 small{color:#8C887E;font-weight:400}' +
+  '.cs723{margin-top:10px;font-size:14px}.cs723 summary{min-height:36px;display:flex;align-items:center;cursor:pointer;color:#8A6D3B;font-weight:700}.cs723 p{margin:4px 0}' +
+  '.nv723{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-top:12px}.nv723 .btn{min-height:48px;font-size:16px}.nv723 span{font-size:13px;color:#6B675E;font-weight:600}' +
+  '.nx723{font-size:13px;color:#8C887E;margin:8px 2px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+  '.ls723,.dc723{margin-top:10px;background:#fff;border-radius:12px;border:1px solid #ECEAE4}.ls723 summary,.dc723 summary{min-height:44px;display:flex;align-items:center;padding:0 14px;font-size:14px;font-weight:700;color:#55534E;cursor:pointer}' +
+  '.ls723 div{display:flex;flex-direction:column;padding:0 8px 8px}.ls723 div button{display:flex;gap:8px;align-items:center;text-align:left;min-height:40px;border:0;background:transparent;font:inherit;font-size:13px;color:#33312C;border-radius:8px;padding:4px 6px}.ls723 div button.on{background:#F1EEE6;font-weight:700}.ls723 i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;background:#ECEBE7;display:grid;place-items:center;font-size:11px}' +
+  '.dc723 div{padding:0 14px 10px}.dc723 p{margin:6px 0;font-size:14px;line-height:1.5}.dc723 b{color:#1F2A44}' +
+  '#dw723{position:fixed;right:16px;bottom:16px;z-index:50;width:min(560px,calc(100vw - 32px))}#dw723 .dh723{float:right;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#1F2A44;color:#fff;font:inherit;font-size:15px;font-weight:700;box-shadow:0 6px 18px rgba(31,42,68,.3)}' +
+  '#dw723.open{background:#F6F5F2;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:10px;max-height:58vh;display:flex;flex-direction:column}#dw723.open .dh723{float:none;align-self:flex-end;margin-bottom:8px}#dw723 .bd723{overflow:auto;flex:1}' +
+  '.sum723{border-left:4px solid #8A6D3B}.sum723 .s723{font-size:17px;font-weight:700;color:#1F2A44;margin:4px 0 0;line-height:1.5}' +
+  '</style>');
 </script>
 
 </body>
