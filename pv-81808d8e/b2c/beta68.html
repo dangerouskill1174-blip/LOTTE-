@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 7.1.0</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 7.2.0</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -13864,6 +13864,112 @@ document.head.insertAdjacentHTML('beforeend', '<style>' +
   '#dw723{position:fixed;right:16px;bottom:16px;z-index:50;width:min(560px,calc(100vw - 32px))}#dw723 .dh723{float:right;min-height:48px;padding:0 18px;border:0;border-radius:999px;background:#1F2A44;color:#fff;font:inherit;font-size:15px;font-weight:700;box-shadow:0 6px 18px rgba(31,42,68,.3)}' +
   '#dw723.open{background:#F6F5F2;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:10px;max-height:58vh;display:flex;flex-direction:column}#dw723.open .dh723{float:none;align-self:flex-end;margin-bottom:8px}#dw723 .bd723{overflow:auto;flex:1}' +
   '.sum723{border-left:4px solid #8A6D3B}.sum723 .s723{font-size:17px;font-weight:700;color:#1F2A44;margin:4px 0 0;line-height:1.5}' +
+  '</style>');
+</script>
+
+<script>
+/* ===== v7.2 · 상담 시나리오 2단계 =====
+   - 이해 확인 카드(chk): “이해되셨어요?” → [이해했어요 · 다음] / [자세히 보여 주기]
+     자세히 = 태블릿에 고객용 큰 글씨 설명창(근거 포함) · 상담사 휴대폰(대본)엔 같은 주제 해설(예전 → 지금 → 그래서)
+   - 단계 질문 카드 추가 (유니트 · 모형도 · 상담석)
+   - 유니트 보는 순서: 맞이에서 고른 구조 취향대로 추천 타입을 앞으로
+   - 동네 비교 카드: 지금 사는 동네 + 고객이 본 다른 동네, 최대 3곳 (REG42 자료 그대로) */
+SCN723.dt = {
+  area: { h: '같은 84인데 넓이가 왜 달라요?', pts: ['“84”는 집 안에서 실제로 쓰는 넓이(전용면적)가 약 84㎡(약 25평)라는 뜻이에요.', '여기에 발코니(서비스면적)가 더해지는데, 타입마다 발코니 크기가 달라요.', '그래서 발코니를 넓혀 쓰면 타입마다 실제로 쓰는 넓이가 달라져요.'], f: 'area', src: '브로셔 · 입주자모집공고', ex: { was: '예전엔 “몇 평 아파트”처럼 공급면적으로 말했어요.', now: '지금은 전용면적(84㎡)으로 말하고, 발코니(서비스면적)는 따로 더해져요.', so: '같은 84라도 발코니가 큰 타입은 더 넓게 써요. 평면도에서 발코니 자리를 손으로 짚어 주세요.' } },
+  opt: { h: '견본주택에 있는 게 다 기본인가요?', pts: ['견본주택에는 돈을 내고 추가하는 품목(유상옵션)이 함께 설치돼 있어요.', '옵션은 고르신 것만 따로 계약해요. 안 고르시면 기본 사양으로 지어져요.', '옵션 가격은 입주자모집공고에 나온 금액 그대로예요.', '옵션 대금은 계약할 때 10%, 입주 때 90%를 내요.'], src: '입주자모집공고 (2026.8.14)', ex: { was: '견본주택을 보고 “다 이렇게 나오는 줄” 아셨다가 입주 때 실망하시는 일이 많았어요.', now: '지금은 상담할 때 기본과 옵션을 먼저 나눠서 말씀드려요.', so: '고객이 마음에 들어 하는 곳이 옵션이면, 그 자리에서 공고 금액을 같이 보여 주세요.' } },
+  band: { h: '같은 집인데 층마다 가격이 달라요?', pts: ['같은 줄(같은 구조 · 같은 방향)이라도 층 구간마다 분양가가 다르게 정해져 있어요.', '아래는 한 줄을 예로 든 층 구간별 분양가예요.'], f: 'band', src: '입주자모집공고 공급금액표', ex: { was: '“로열층”이라는 말로 층을 골랐어요.', now: '층 구간별 분양가가 공고에 정해져 있어요.', so: '원하시는 층 구간과 바로 위 · 아래 구간의 가격 차이를 숫자로 보여 주세요. 어느 층이 좋은지는 고객이 정해요.' } },
+  dev: { h: '주변 개발, 확정인가요?', pts: ['주변 개발은 아직 계획 · 예정 단계가 많아요.', '날짜와 내용은 바뀔 수 있어서, 발표된 내용만 그대로 보여 드려요.'], f: 'dev', src: '부천시 발표 · 브리핑 자료', ex: { was: '“곧 생긴다”, “확정됐다”처럼 말하는 경우가 많았어요.', now: '개발 계획은 단계(계획 · 진행 · 예정)를 그대로 말해요.', so: '“○○ 예정이에요. 발표 원문으로 보여 드릴게요”라고 말하고, 값에 대한 약속은 하지 않아요.' } },
+  intr: { h: '중도금 이자는 언제 내요?', pts: ['중도금(분양가의 60%)은 짓는 동안 6번 나눠 내요. 은행 대출로 낼 수 있게 알선해 드려요.', '그 대출 이자는 짓는 동안 내지 않고, 입주 때 한 번에 내요. 이걸 “이자 후불제”라고 해요.', '중도금 대출은 입주할 때 갚아요. 보통 잔금 대출로 바꿔서 갚아요.'], f: 'intr', src: '입주자모집공고 (2026.8.14)', ex: { was: '보통은 짓는 동안 중도금 대출 이자를 매달 냈어요.', now: '여기는 중도금 이자를 입주 때 한 번에 내요.', so: '짓는 동안 매달 나가는 이자가 없어요. 대신 입주 때 낼 이자를 같이 준비하셔야 해요.' } },
+  loan: { h: '입주 때 대출은 얼마까지 돼요?', pts: ['수도권 주택담보대출은 2025년 6월 28일부터 최대 6억 원이에요.', '대출을 받으면 6개월 안에 전입해야 해요.', '실제 한도는 소득(DSR)과 은행 심사로 정해지고, 갖고 계신 집 수에 따라 달라져요.'], f: 'ladder', src: '금융위원회 (2025.6.27 발표)', ex: { was: '예전에는 집값과 지역에 따라 대출 한도가 달랐어요.', now: '지금은 수도권 주택담보대출 최대 6억 원, 6개월 안 전입이에요.', so: '중도금 대출은 이 한도에서 빠지지만, 입주 때 잔금 대출로 바뀌면 6억 한도가 적용돼요. 실제 한도는 은행에서 확인하시라고 꼭 말해 주세요.' } }
+};
+(function () {
+  var S7 = SCN723.st, at = function (st, afterId, cards) { var a = S7[st], i = a.map(function (c) { return c.id; }).indexOf(afterId), pos = i < 0 ? a.length : i + 1; a.splice.apply(a, [pos, 0].concat(cards)); };
+  at('unit', 'u2', [{ id: 'ca', t: 'chk', d: 'area', q: '같은 84라도 타입마다 실제로 쓰는 넓이가 달라요. 여기까지 이해되셨어요?' }]);
+  at('unit', 'u3', [{ id: 'co', t: 'chk', d: 'opt', q: '견본주택에 옵션이 같이 설치돼 있다는 것, 이해되셨어요?' },
+    { id: 'like1', t: 'ask', k: 'like1', q: '지금까지 본 곳 중에 제일 마음에 드는 공간이 어디예요?', o: [['liv', '거실', '거실 한 번 더 보여 드릴게요. 하트 눌러 두시면 상담석에서 다시 나와요.'], ['kit', '주방', '주방 한 번 더 보여 드릴게요. 하트 눌러 두시면 상담석에서 다시 나와요.'], ['bed', '안방', '안방 한 번 더 보여 드릴게요. 하트 눌러 두시면 상담석에서 다시 나와요.'], ['sto', '수납', '수납공간 문을 직접 열어 보시게 할게요.'], ['none', '아직 잘 모르겠어요', '괜찮아요. 다른 타입도 보고 비교하면 마음이 정해져요.']] }]);
+  at('model', 'm2', [{ id: 'cb', t: 'chk', d: 'band', q: '같은 줄이라도 층마다 가격이 다르게 정해진 것, 이해되셨어요?' },
+    { id: 'flc', t: 'ask', k: 'flc', q: '말씀하신 {flw}, 모형도로 직접 보시니 어떠세요?', o: [['good', '생각한 대로 좋아요', '그럼 이 층 구간으로 상담석에서 계약 가능한 호실을 같이 볼게요.'], ['up', '더 높았으면', '높은 층 구간은 분양가가 더 높게 매겨져 있어요. 층 구간별 가격을 같이 볼게요.'], ['down', '더 낮았으면', '낮은 층 구간은 분양가가 더 낮게 매겨져 있어요. 햇빛 · 전망도 같이 보면서 정해요.'], ['undec', '아직 모르겠어요', '괜찮아요. 상담석에서 층별 가격을 보고 정하셔도 돼요.']] }]);
+  at('loc', 'l1', [{ id: 'tw', t: 'town' }]);
+  at('loc', 'l2', [{ id: 'cd', t: 'chk', d: 'dev', q: '개발 소식은 “예정”이라 바뀔 수 있다는 것, 이해되셨어요?' }]);
+  at('desk', 'd1', [{ id: 'feel', t: 'ask', k: 'feel', q: '지금 마음은 어느 정도세요?', o: [['near', '거의 정했어요', '그럼 계약 가능한 호실부터 같이 확인해 볼게요.'], ['think', '고민 중이에요', '어떤 점이 제일 걸리세요? 그 부분을 숫자로 다시 보여 드릴게요.'], ['other', '다른 곳도 볼래요', '좋아요. 비교하실 때 쓰시게 오늘 보신 것을 정리해서 보내 드릴게요.']], tip: '“거의 정했어요”여도 서두르지 않아요. 고객이 결정해요.' }]);
+  at('desk', 'd3', [{ id: 'ci', t: 'chk', d: 'intr', q: '중도금 이자는 입주 때 한 번에 낸다는 것, 이해되셨어요?' }]);
+  at('desk', 'd4', [{ id: 'cl', t: 'chk', d: 'loan', q: '입주 때 대출 한도가 최대 6억이라는 것, 이해되셨어요?' }]);
+})();
+/* scenario.json: 단계 카드 목록은 통째로 바꿈 (순서가 바뀌어도 안전) */
+if (typeof MAP719 !== 'undefined') MAP719.scenario = function (d, c) {
+  var x = d && d.SCN; if (!x) return;
+  ['dic', 'dk', 'dt'].forEach(function (k) { if (x[k] && JSON.stringify(x[k]) !== JSON.stringify(SCN723[k])) { SCN723[k] = x[k]; c.n++; } });
+  Object.keys(x.st || {}).forEach(function (k) { if (Array.isArray(x.st[k]) && JSON.stringify(x.st[k]) !== JSON.stringify(SCN723.st[k])) { SCN723.st[k] = x.st[k]; c.n++; } });
+};
+/* 고객용 자세히 · 자료로 채우는 줄 */
+function dtDyn724(f) {
+  try {
+    if (f === 'area') return '<table class="dtt724"><tbody>' + ['84A', '84B', '84C', '84D', '84E', '84F'].map(function (t) { var m = /\(([^)]*)\)\s*$/.exec(TYPE[t] || ''); return m ? '<tr><th>' + t + '</th><td>' + esc(m[1]) + '</td></tr>' : ''; }).join('') + '</tbody></table><p class="dtn724">발코니 확장 기준 대략값이에요.</p>';
+    if (f === 'band') {
+      var c = S.c, k = c.fav || c.cands[0] || '', l;
+      if (k && k.indexOf('G|') !== 0) l = unit(k).l; else { var rk = repKey723(V().ut || rec723().first); if (!rk) return ''; l = unit(rk).l; }
+      return '<p class="dtl724">' + esc(l.dong + '동 ' + l.ho + '호 줄 · ' + l.type) + '</p><table class="dtt724"><tbody>' + (bandsOf(l) || []).map(function (b) { var p = P[l.pk][b.i]; return p ? '<tr><th>' + esc(bandName(l, b)) + '</th><td>' + won(p) + '</td></tr>' : ''; }).join('') + '</tbody></table>';
+    }
+    if (f === 'dev') return '<table class="dtt724"><tbody>' + (DV37 || []).map(function (d) { return '<tr><th>' + esc(d.t) + '</th><td><b>' + esc(d.st) + '</b></td></tr>'; }).join('') + '</tbody></table>';
+    if (f === 'intr') { var m = money723(); return m && m.it ? '<p class="dtb724">' + esc(m.lab) + '<br>중도금 이자 약 <b>' + won(m.it) + '</b></p><p class="dtn724">금리 4.5% 가정 · 실제 금리는 은행이 정해요.</p>' : ''; }
+    if (f === 'ladder') { var n = money723(); return n ? '<p class="dtb724">' + esc(n.lab) + '<br>계약금 빼고 입주 때까지 준비할 돈 약 <b>' + won(n.need) + '</b></p><p class="dtn724">잔금 대출 최대 6억을 받는다고 가정한 계산이에요. 중도금 이자는 따로예요.</p>' : ''; }
+  } catch (e) { }
+  return '';
+}
+function dtHtml724(id) {
+  var d = SCN723.dt[id]; if (!d) return '';
+  return '<div class="dt724"><p class="dtk724">자세히</p><h2>' + esc(d.h) + '</h2><ul>' + d.pts.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' + dtDyn724(d.f) + '<p class="dts724">근거 · ' + esc(d.src) + '</p><button type="button" class="btn p" data-a="dt724x">다 봤어요</button></div>';
+}
+H.dt724 = function (v) { var s = V(); if (!SCN723.dt[v]) return; s.dt724 = v; DW723 = false; /* 혼자 상담: 고객이 창을 보게 서랍은 접음 */ s.ck724 = s.ck724 || {}; s.ck724[v] = 'more'; ov(dtHtml724(v)); render(); };
+H.dt724x = function () { V().dt724 = ''; close(); render(); };
+H.ck724 = function (v, el) { var id = el && el.dataset ? el.dataset.k : '', s = V(); s.ck724 = s.ck724 || {}; if (id) s.ck724[id] = 'ok'; var st = s.st || 'greet', n = card723s(st).length; s.sc723 = s.sc723 || {}; s.sc723[st] = Math.min(n - 1, idx723(st) + 1); render(); };
+var _close724 = close; close = function () { try { if (PR58.role !== 'rem' && S.c && S.c.v9 && S.c.v9.dt724 && document.querySelector('#ovl .dt724')) { S.c.v9.dt724 = ''; setTimeout(function () { render(); }, 0); } } catch (e) { } return _close724.apply(this, arguments); };
+/* 동네 비교 (최대 3곳) */
+function towns724() { var v = V(), a = (v.cmp724 || []).slice(); if (v.home42 && a.indexOf(v.home42) < 0) a.unshift(v.home42); return a.filter(function (x) { return REGBY42[x]; }).slice(0, 3); }
+H.tw724 = function (v) { var s = V(), a = towns724(); var i = a.indexOf(v); if (i >= 0) { a.splice(i, 1); if (v === s.home42) s.home42 = ''; } else if (a.length < 3) a.push(v); else { toast('3곳까지 비교할 수 있어요'); return; } s.cmp724 = a.filter(function (x) { return x !== s.home42; }); render(); };
+/* 카드 그리기 확장 */
+var _card724 = cardHtml723; cardHtml723 = function (c, st) {
+  if (c.t === 'chk') {
+    var s = V(), d = SCN723.dt[c.d] || { h: '' }, ck = (s.ck724 || {})[c.d];
+    return '<p class="k723">이해 확인 · ' + esc(d.h) + (ck === 'ok' ? ' <i class="ok724">✓ 이해함</i>' : ck === 'more' ? ' <i class="mo724">자세히 봄</i>' : '') + '</p><p class="ln723">“' + esc(fill723(c.q)) + '”</p>' +
+      '<div class="go723"><button type="button" class="btn s2" data-a="ck724" data-v="ok" data-k="' + esc(c.d) + '">👍 이해했어요 · 다음</button><button type="button" class="btn p" data-a="dt724" data-v="' + esc(c.d) + '">📖 자세히 보여 주기</button></div>' +
+      '<p class="tip723">💡 고개만 끄덕이시면 넘어가고, 갸웃하시면 “자세히”를 누르세요. 태블릿엔 고객용 설명, 이 화면엔 풀어 줄 해설이 나와요.</p>';
+  }
+  if (c.t === 'town') {
+    var a = towns724(), v = V();
+    var rows = a.map(function (id) { var r = REGBY42[id]; return '<div class="tw724"><p class="twh724">' + esc(r.nm) + (id === v.home42 ? ' <i>지금 사는 곳</i>' : '') + '</p><dl><dt>여기 오는 길</dt><dd>' + esc(r.sub || '') + '</dd><dt>생활</dt><dd>' + esc(r.life || '') + '</dd><dt>꼭 확인</dt><dd>' + esc(r.hon || '') + '</dd></dl>' + (r.emp ? '<p class="alt723"><b>이렇게 말해요</b> ' + esc(r.emp) + '</p>' : '') + '</div>'; }).join('');
+    return '<p class="k723">동네 비교 · 최대 3곳</p>' + (a.length ? rows : '<p class="nt723">맞이에서 사는 동네를 안 골랐어요. 아래에서 고르세요.</p>') +
+      '<p class="nt723">고객이 다른 동네도 보셨으면 같이 눌러 비교하세요.</p><div class="ch723 sm724">' + REG42.map(function (r) { return '<button type="button" data-a="tw724" data-v="' + r.id + '" class="' + (a.indexOf(r.id) >= 0 ? 'on' : '') + '">' + esc(r.nm.split(' (')[0]) + '</button>'; }).join('') + '</div><p class="src723">근거 · 앱 입지 자료 (지역별 안내)</p>';
+  }
+  var h = _card724.apply(this, arguments);
+  if (c.t === 'pref') { var o = uorder(); h = h.replace('<p class="k723">고객님 기준 · 유니트에서 챙길 것</p>', '<p class="k723">고객님 기준 · 유니트에서 챙길 것</p><p class="nt723" style="margin:0 0 6px">보는 순서 · ' + o.map(esc).join(' → ') + '</p>'); }
+  return h;
+};
+var _short724 = short723; short723 = function (c) { if (c.t === 'chk') return '이해 확인 · ' + ((SCN723.dt[c.d] || {}).h || ''); if (c.t === 'town') return '동네 비교'; return _short724.apply(this, arguments); };
+/* 서랍 손잡이: 자세히 창이 열려 있으면 위로 옮기고 '해설 보기'로 */
+var _drawer724 = drawer723; drawer723 = function () { var r = _drawer724.apply(this, arguments), d = document.getElementById('dw723'), on = !!(d && S.c && S.c.v9 && S.c.v9.dt724); if (d) { d.classList.toggle('up724', on && !DW723); if (on && !DW723) { var h = d.querySelector('.dh723'); if (h) h.textContent = '📖 해설 보기 ▾'; } } return r; };
+/* 대본 위에 '지금 고객이 보는 자세히' 해설 띠 */
+var _body724 = body723; body723 = function () {
+  var b = _body724.apply(this, arguments), id = V().dt724, d = id && SCN723.dt[id]; if (!d) return b;
+  return '<div class="cd723 nw724"><p class="k723">📖 고객이 태블릿에서 보는 중 · ' + esc(d.h) + '</p><p class="nt723" style="margin:0 0 8px">이렇게 풀어 주세요</p><div class="ex723"><p><b>예전</b>' + esc(d.ex.was) + '</p><p><b>지금</b>' + esc(d.ex.now) + '</p><p><b>그래서</b>' + esc(d.ex.so) + '</p></div>' + dtDyn724(d.f).replace(/dtt724/g, 'dtt724 sm') + '<div class="go723"><button type="button" class="btn p" data-a="dt724x">다 봤어요 · 태블릿 닫기</button></div></div>' + b;
+};
+/* 휴대폰 대본 모드에선 태블릿의 '자세히' 창을 덮지 않게 */
+var _remApply724 = remApply58; remApply58 = function (m) { var r = _remApply724.apply(this, arguments); try { if (PMTAB723 === 's' && !PR58.localOv && document.querySelector('#ovl .dt724')) $('#ovl').innerHTML = ''; } catch (e) { } return r; };
+/* 유니트 보는 순서: 구조 취향 추천 타입을 앞으로 */
+var _uorder724 = uorder; uorder = function () {
+  var b = _uorder724.apply(this, arguments);
+  try { if (!S.c || !S.c.v9) return b; var v = S.c.v9, sz = v.size, s = (v.g723 || {}).str; if (sz === '113' || sz === '121' || !s) return b;
+    var pref = s === 'wind' || s === 'store' ? ['84F', '84C'] : s === 'quiet' || s === 'view' ? ['84A'] : []; var f = pref.filter(function (t) { return b.indexOf(t) >= 0; }); return f.concat(b.filter(function (t) { return f.indexOf(t) < 0; })); } catch (e) { return b; }
+};
+document.head.insertAdjacentHTML('beforeend', '<style>' +
+  '.dt724{padding:4px 4px 8px;max-width:720px}.dt724 h2{font-size:28px;line-height:1.35;margin:4px 0 14px;color:#1F2A44;text-wrap:balance}.dtk724{font-size:14px;font-weight:700;color:#8A6D3B;margin:0}' +
+  '.dt724 ul{margin:0 0 14px;padding-left:22px}.dt724 li{font-size:20px;line-height:1.6;margin:0 0 8px;color:#33312C}' +
+  '.dtt724{width:100%;border-collapse:collapse;margin:6px 0 8px;font-size:18px}.dtt724 th{text-align:left;font-weight:600;color:#55534E;padding:9px 10px 9px 0;border-bottom:1px solid #ECEAE4}.dtt724 td{text-align:right;font-weight:700;color:#1F2A44;padding:9px 0;border-bottom:1px solid #ECEAE4;white-space:nowrap}.dtt724.sm{font-size:13px;margin-top:10px}.dtt724.sm th,.dtt724.sm td{padding:5px 6px 5px 0}' +
+  '.dtl724{font-size:16px;font-weight:700;color:#1F2A44;margin:4px 0}.dtb724{font-size:20px;line-height:1.55;background:#FBF6EA;border-radius:12px;padding:14px 16px;margin:8px 0}.dtb724 b{font-size:24px;color:#1F2A44}.dtn724{font-size:15px;color:#6B675E;margin:4px 0}.dts724{font-size:14px;color:#8C887E;margin:10px 0 14px}.dt724 .btn{min-height:52px;width:100%;font-size:18px}' +
+  '#dw723.up724{bottom:auto;top:16px}#dw723.up724 .dh723{background:#8A6D3B}' +
+  '.nw724{border:2px solid #8A6D3B;background:#FFFCF5;margin-bottom:12px}.ok724{background:#E7F2E9;color:#2E6B3B}.mo724{background:#FBF0DC;color:#8A6D3B}' +
+  '.tw724{border:1px solid #ECEAE4;border-radius:12px;padding:10px 12px;margin:8px 0}.twh724{font-size:16px;font-weight:800;color:#1F2A44;margin:0 0 6px}.twh724 i{font-style:normal;font-size:12px;background:#1F2A44;color:#fff;border-radius:999px;padding:2px 8px;margin-left:4px}' +
+  '.tw724 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:14px;line-height:1.5}.tw724 dt{color:#8A6D3B;font-weight:700}.tw724 dd{margin:0;color:#33312C}.sm724 button{min-height:38px;font-size:13px;padding:0 10px}' +
   '</style>');
 </script>
 
