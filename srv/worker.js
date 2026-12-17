@@ -7,6 +7,9 @@
 // 7) /lead : 고객 등록(결과지 QR) — 고객이 이름 · 휴대폰 · [필수] 동의를 직접 넣었을 때만 · 6개월 뒤 자동 삭제 · 팀 열쇠가 있는 태블릿만 읽기 · 지우기
 //    알림 메일은 Cloudflare 비밀 변수 LEAD_HOOK(구글 Apps Script 주소) · LEAD_HOOK_KEY 를 넣었을 때만 보냄 (메일 주소는 이 코드에 없음)
 // 4) /archive : '완전 초기화' 전에 상담 내용 · 질문 기록을 보관 (이름 · 연락처 · 메모 없이 · 팀 열쇠가 있는 기기만 쓰고 읽기 · 지우지 않음)
+// 8) /board : 현황판 공유 (2026-12 v7.0.6) — 팀 열쇠 태블릿만 올리고 · 받기 (남은 층 · 상담 중 층)
+//    /board/tk : 결과지를 보낼 때 그 고객이 고른 집(최대 4곳)만 확인할 표를 만듦 (팀 열쇠 · 60일)
+//    /board/ok : 고객 휴대폰은 표에 있는 집만 '상담 가능 · 확인 필요 · 계약 끝' 세 가지로만 받음 (층 · 개수 · 판매율 없음)
 //    팀 열쇠 자체는 이 코드에 없음 — 열쇠의 지문(SHA-256)만 아래 TEAM_HASHES 에 둠 (지문으로는 열쇠를 알 수 없음)
 import { DurableObject } from 'cloudflare:workers';
 
@@ -37,6 +40,8 @@ export class Stats extends DurableObject {
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS arch (ts INTEGER, site TEXT, dev TEXT, kind TEXT, batch TEXT, body TEXT)');
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS lead (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER, site TEXT, ag TEXT, n TEXT, t TEXT, q TEXT, cv TEXT, ad TEXT, src TEXT, exp INTEGER)');
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS leadx (id INTEGER PRIMARY KEY, tk TEXT, qs TEXT)');
+    ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS board (site TEXT PRIMARY KEY, body TEXT, d TEXT, ts INTEGER, dev TEXT)');
+    ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS btk (tk TEXT PRIMARY KEY, site TEXT, items TEXT, exp INTEGER)');
     this.lhits = new Map();
   }
   async fetch(req) {
@@ -56,6 +61,47 @@ export class Stats extends DurableObject {
       }
       if (Math.random() < 0.02) this.ctx.storage.sql.exec('DELETE FROM ev WHERE ts < ?', now - KEEP_DAYS * 864e5);
       return Response.json({ ok: n });
+    }
+    if (u.pathname === '/board' || u.pathname === '/board/tk' || u.pathname === '/board/ok') {
+      const now = Date.now();
+      const site0 = (x) => /^[a-z0-9]{2,8}$/.test(x || '') ? x : '';
+      const flr = (a) => Array.isArray(a) ? a.filter(f => Number.isInteger(f) && f >= 1 && f <= 80).slice(0, 80) : null;
+      if (u.pathname === '/board' && req.method === 'POST') {
+        let b; try { b = JSON.parse(await req.text()); } catch (e) { return new Response('body', { status: 400 }); }
+        const site = site0(b.site), hb = b.hb || {}, d = /^\d{4}-\d\d-\d\d$/.test(hb.d || '') ? hb.d : '';
+        if (!site || !d || !hb.L || typeof hb.L !== 'object') return new Response('bad', { status: 400 });
+        const L = {}; let n = 0;
+        for (const k of Object.keys(hb.L).slice(0, 80)) { if (!/^\d{3}-\d{1,2}$/.test(k)) continue; const a = flr(hb.L[k].a), h = flr(hb.L[k].h); if (!a || !h) continue; L[k] = { a, h }; n++; }
+        if (!n) return new Response('empty', { status: 400 });
+        const lab = {};
+        if (hb.lab && typeof hb.lab === 'object') for (const k of Object.keys(hb.lab).slice(0, 80)) { if (!/^\d{3}-\d{1,2}$/.test(k) || !hb.lab[k] || typeof hb.lab[k] !== 'object') continue; const o = {}; for (const f of Object.keys(hb.lab[k]).slice(0, 80)) if (/^\d{1,2}$/.test(f)) o[f] = String(hb.lab[k][f]).slice(0, 4); lab[k] = o; }
+        this.ctx.storage.sql.exec('INSERT OR REPLACE INTO board VALUES (?,?,?,?,?)', site, JSON.stringify({ d, L, lab }), d, now, clean(b.dev, 16));
+        return Response.json({ ok: 1, d, ts: now, lines: n });
+      }
+      if (u.pathname === '/board') {
+        const r = this.ctx.storage.sql.exec('SELECT body, d, ts, dev FROM board WHERE site = ?', site0(u.searchParams.get('site'))).toArray()[0];
+        return Response.json(r ? { d: r.d, ts: r.ts, dev: r.dev, hb: JSON.parse(r.body) } : { d: '' });
+      }
+      if (u.pathname === '/board/tk') {
+        let b; try { b = JSON.parse(await req.text()); } catch (e) { return new Response('body', { status: 400 }); }
+        const site = site0(b.site), tk = /^[a-z0-9]{16,32}$/.test(b.tk || '') ? b.tk : '';
+        const items = (Array.isArray(b.items) ? b.items : []).slice(0, 4).filter(x => x && /^\d{3}-\d{1,2}$/.test(x.l || '') && Number.isInteger(x.lo) && Number.isInteger(x.hi) && x.lo >= 1 && x.hi <= 80 && x.lo <= x.hi).map(x => ({ l: x.l, lo: x.lo, hi: x.hi }));
+        if (!site || !tk || !items.length) return new Response('bad', { status: 400 });
+        if (Math.random() < 0.05) this.ctx.storage.sql.exec('DELETE FROM btk WHERE exp < ?', now);
+        this.ctx.storage.sql.exec('INSERT OR REPLACE INTO btk VALUES (?,?,?,?)', tk, site, JSON.stringify(items), now + 60 * 864e5);
+        return Response.json({ ok: items.length });
+      }
+      /* /board/ok : 고객 휴대폰 · 열쇠 없음 · 표에 있는 집만 · 세 가지 답만 */
+      const ip = req.headers.get('cf-connecting-ip') || 'x', hh = this.hits.get('b' + ip) || { n: 0, t: now };
+      if (now - hh.t > 60000) { hh.n = 0; hh.t = now; } hh.n++; this.hits.set('b' + ip, hh);
+      if (hh.n > 20) return new Response('slow', { status: 429 });
+      const t = this.ctx.storage.sql.exec('SELECT site, items, exp FROM btk WHERE tk = ?', u.searchParams.get('tk') || '').toArray()[0];
+      if (!t || t.exp < now) return Response.json({ r: [] });
+      const bd = this.ctx.storage.sql.exec('SELECT body, d FROM board WHERE site = ?', t.site).toArray()[0];
+      if (!bd) return Response.json({ r: [] });
+      const L = JSON.parse(bd.body).L || {};
+      const r = JSON.parse(t.items).map(x => { const z = L[x.l]; if (!z) return 'u'; const inn = f => f >= x.lo && f <= x.hi; return z.a.some(inn) ? 'y' : z.h.some(inn) ? 'u' : 'n'; });
+      return Response.json({ r, d: bd.d });
     }
     if (u.pathname === '/desk') {
       const ip = req.headers.get('cf-connecting-ip') || 'x', now = Date.now(), h = this.hits.get('d' + ip) || { n: 0, t: now };
@@ -269,6 +315,19 @@ export default {
         return new Response(r.body, { status: r.status, headers: Object.assign({ 'content-type': 'application/json; charset=utf-8' }, h) });
       }
       const r = await st.fetch(new Request('https://do/home' + u.search));
+      return new Response(r.body, { status: r.status, headers: Object.assign({ 'content-type': 'application/json; charset=utf-8' }, h) });
+    }
+    if (u.pathname === '/board' || u.pathname === '/board/tk' || u.pathname === '/board/ok') {
+      const h = Object.assign(cors(origin), { 'cache-control': 'no-store' });
+      if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
+      if (!ORIGINS.includes(origin)) return json({ error: 'origin' }, 403, h);
+      if (u.pathname !== '/board/ok') {
+        const key = req.headers.get('x-team-key') || '';
+        const hs = TEAM_HASHES.concat(String(env.TEAM_HASHES_EXTRA || '').split(',').map(x => x.trim()).filter(Boolean));
+        if (!key || !hs.includes(await sha256(key))) return json({ error: 'key' }, 401, h);
+      } else if (req.method !== 'GET') return json({ error: 'no' }, 405, h);
+      const st = env.STATS.get(env.STATS.idFromName('all')), ip = { 'cf-connecting-ip': req.headers.get('cf-connecting-ip') || '' };
+      const r = req.method === 'POST' ? await st.fetch(new Request('https://do' + u.pathname, { method: 'POST', body: (await req.text()).slice(0, 60000), headers: ip })) : await st.fetch(new Request('https://do' + u.pathname + u.search, { headers: ip }));
       return new Response(r.body, { status: r.status, headers: Object.assign({ 'content-type': 'application/json; charset=utf-8' }, h) });
     }
     if (u.pathname === '/archive') {
