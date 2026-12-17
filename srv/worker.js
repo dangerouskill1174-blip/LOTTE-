@@ -269,7 +269,7 @@ async function rtMonth(env, ym, fresh) {
   const lawd = /^\d{5}$/.test(env.RT_LAWD || '') ? env.RT_LAWD : '41192';
   const ck = new Request('https://rt.cache/' + lawd + '/' + ym), cache = caches.default;
   const hit = await cache.match(ck); if (hit) return await hit.json();
-  const key = String(env.RT_KEY), sk = key.indexOf('%') >= 0 ? key : encodeURIComponent(key);
+  const key = String(env.RT_KEY).trim(), sk = key.indexOf('%') >= 0 ? key : encodeURIComponent(key);
   const r = await fetch((env.RT_BASE || RT_BASE) + '?serviceKey=' + sk + '&LAWD_CD=' + lawd + '&DEAL_YMD=' + ym + '&pageNo=1&numOfRows=1000');
   const x = await r.text(), code = tag(x, 'resultCode');
   if (!r.ok || (code && !/^0+$/.test(code))) return { ym, err: (tag(x, 'resultMsg') || tag(x, 'returnAuthMsg') || ('http ' + r.status)).slice(0, 80), rows: [] };
