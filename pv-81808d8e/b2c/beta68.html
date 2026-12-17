@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 7.4.1</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 7.5.0</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -14207,7 +14207,7 @@ function faqHtml726() {
       var g = f[0] !== last ? '<p class="fg726">' + esc(f[0]) + '</p>' : ''; last = f[0];
       var open = FQS726 === i, on = td.indexOf(i) >= 0;
       return g + '<button type="button" class="fq726' + (open ? ' on' : '') + (f[4] ? '' : ' nk726') + '" data-a="fq726" data-v="' + i + '"><span>' + esc(f[1]) + '</span><i>' + (f[4] ? '근거 있음' : '확인 필요') + '</i></button>' +
-        (open ? '<div class="fa726' + (f[4] ? '' : ' nk726') + '"><p class="ln723 sm">“' + esc(f[2]) + '”</p>' + (f[4] ? '' : '<p class="yl726">⚠ 아직 확인 필요 · 이렇게 답해요: “정확한 건 확인해서 바로 알려 드릴게요.”</p><button type="button" class="btn ' + (on ? 's' : 'p') + '" data-a="td726" data-v="' + i + '">' + (on ? '✓ 결과지에 적음 (누르면 빼기)' : '결과지에 “확인해서 알려 드릴 것”으로 적기') + '</button>') + '<p class="src723">근거 · ' + esc(f[3]) + '</p></div>' : '');
+        (open ? '<div class="fa726' + (f[4] ? '' : ' nk726') + '"><p class="ln723 sm">“' + esc(f[2]) + '”</p>' + (f[4] ? '' : '<p class="yl726">⚠ 아직 확인 필요 · 이렇게 답해요: “' + esc(f[5] || '정확한 건 확인해서 바로 알려 드릴게요.') + '”</p><button type="button" class="btn ' + (on ? 's' : 'p') + '" data-a="td726" data-v="' + i + '">' + (on ? '✓ 결과지에 적음 (누르면 빼기)' : '결과지에 “확인해서 알려 드릴 것”으로 적기') + '</button>') + '<p class="src723">근거 · ' + esc(f[3]) + '</p></div>' : '');
     }).join('') + (td.length ? '<p class="nt723">결과지에 적은 것 ' + td.length + '개 · 다시 오시면 대본 맨 위에 나와요.</p>' : '') + '</div>';
 }
 var _body726 = body723; body723 = function () {
@@ -14269,6 +14269,117 @@ document.head.insertAdjacentHTML('beforeend', '<style>' +
    - 고객 질문 답: 전매 · 주차 · 하자 · 토지거래허가 · 계약 준비물 · DSR · 들은 거랑 다르면 → 근거 있음 (19/22)
    - '서울에서 이사' 카드: 토지거래허가는 외국인 등만 대상 (내국인 해당 없음) */
 (function () { try { (WHY39 || []).forEach(function (w) { (w.r || []).forEach(function (x, i) { if (x.indexOf('토지거래허가 없음') >= 0) w.r[i] = x.replace('토지거래허가 없음', '내국인은 토지거래허가 없음 (외국인 등만 허가 대상 · 공고)'); }); }); } catch (e) { } })();
+</script>
+
+<script>
+/* v7.5 (2026-12-17) 팀장님 요청
+   - 청약통장 답: 지금은 선착순 계약 → 통장 필요 없음 (주택공급에 관한 규칙 제27조 제5항 · 제53조 제10호)
+   - 계약 해제 답: “공급계약서 확인 후 말씀드릴게요” (계약서 원문 받기 전까지 확인 필요로 둠)
+   - 주변 시세: 국토교통부 실거래가 화면 (전용 84㎡급 · 상동 · 중동)
+       · 연결 서버 /rt 가 켜져 있으면 국토부 원자료를 바로 불러옴 (공공데이터포털 인증키는 서버 비밀 변수에만)
+       · 꺼져 있으면 2026.12.17 조사본을 보여 줌
+   - 판단하는 말(싸다 · 오른다) 없음 · 고객 화면에 남은 호실 · 판매율 없음 */
+(function () {
+  var F = SCN723.faq;
+  function at(re) { for (var i = 0; i < F.length; i++) if (re.test(F[i][1])) return i; return -1; }
+  var i3 = at(/주변보다/), i10 = at(/청약통장/), i20 = at(/마음이 바뀌면/);
+  if (i3 >= 0) F[i3] = ['분양가', '주변보다 비싼 거 아니에요?', '주변 단지가 실제로 팔린 값(국토교통부 실거래가)을 나란히 보여 드릴게요. 새 아파트 분양가와 지어진 아파트 거래가는 연식 · 층 · 시기가 달라 바로 같다고 보긴 어려워요. 같이 보시고 판단하세요.', '국토교통부 실거래가 (앱 주변 시세 화면)', 1];
+  if (i10 >= 0) F[i10] = ['자격', '청약통장이 있어야 해요?', '지금은 선착순 계약이라 청약통장이 없어도 돼요. 청약 · 예비입주자 공급 뒤 남은 호실을 선착순으로 공급하는 거예요. 그리고 이렇게 선착순으로 받은 분양권은 나중에 다른 청약을 넣을 때 집으로 치지 않아요.', '주택공급에 관한 규칙 제27조 제5항 · 제53조 제10호 · 입주자모집공고', 1];
+  if (i20 >= 0) F[i20] = ['계약', '계약하고 마음이 바뀌면요?', '해제 · 위약금은 공급계약서에 정해져 있어요. 공급계약서를 확인해서 정확히 말씀드릴게요. 공고 기준으로 대출이 안 되거나 줄어든 것은 해제 사유가 아니고, 유상옵션 · 시스템에어컨은 계약 뒤 바꾸거나 취소할 수 없어요.', '공급계약서 (확인 중) · 입주자모집공고 3장 · 8장', 0, '공급계약서 확인 후 정확히 말씀드릴게요.'];
+})();
+
+/* 조사본 · 전용 84㎡급 매매 (국토교통부 실거래가를 옮겨 실은 공개 사이트에서 2026.12.17 모음 · 해제 거래 제외)
+   [동, 단지, 입주연도, 최근 거래일, 금액(억), 층, 참고] */
+var RTS728 = {
+  at: '2026.12.17',
+  rows: [
+    ['중동', '힐스테이트중동', 2022, '2026.12.09', 11.8, 21, '10~12월 8건 · 11억 6,000만~12억 4,500만'],
+    ['중동', '센트럴파크푸르지오', 2020, '2026.10', 12.25, 0, ''],
+    ['중동', '팰리스카운티', 2009, '2026.12.04', 8, 0, ''],
+    ['중동', '꿈마을 동아', 0, '2026.12.02', 7.3, 0, ''],
+    ['중동', '금강마을 주공', 0, '2026.11.27', 6.98, 0, ''],
+    ['중동', '복사골 건영', 0, '2026.11.30', 5.9, 0, ''],
+    ['상동', '진달래마을 효성', 2002, '2026.11.27', 9.95, 0, ''],
+    ['상동', '라일락마을 동양', 0, '2026.11.27', 8.25, 0, ''],
+    ['상동', '상동스카이뷰자이', 2018, '2026.11.28', 8.13, 0, ''],
+    ['상동', '다정한마을 삼성', 0, '2026.12.03', 7.8, 0, ''],
+    ['상동', '진달래마을 대림', 0, '2026.12.03', 7.45, 0, ''],
+    ['상동', '반달마을 극동신라', 1994, '2026.11.30', 6.55, 0, '']
+  ]
+};
+var RTL728 = null, RTW728 = false;   /* 실시간 결과 · 불러오는 중 */
+function rtSrv728() { return typeof SRV59 === 'string' && SRV59 ? SRV59.replace(/\/$/, '') : ''; }
+/* 국토부 원자료(만 원) → 단지별: 최근 거래 1건 + 6개월 건수 · 범위 (전용 80~90㎡) */
+function rtGroup728(rows) {
+  var m = {};
+  rows.forEach(function (r) {
+    var d = r[0], nm = r[1], dong = r[2], ar = +r[3], fl = r[4], amt = +r[5] / 10000, by = r[6], dir = r[7];
+    if (!(ar >= 80 && ar <= 90) || !amt) return;
+    var k = dong + '|' + nm, g = m[k] || (m[k] = { dong: dong, nm: nm, by: by, n: 0, lo: 1e9, hi: 0, last: null });
+    g.n++; g.lo = Math.min(g.lo, amt); g.hi = Math.max(g.hi, amt);
+    if (!g.last || d > g.last[0]) g.last = [d, amt, fl, dir];
+  });
+  return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return a.dong === b.dong ? b.last[1] - a.last[1] : (a.dong < b.dong ? 1 : -1); });
+}
+function rtLoad728(force) {
+  var base = rtSrv728();
+  if (!base || RTW728) return;
+  if (!force && RTL728 && Date.now() - RTL728.t < 30 * 60000) return;
+  RTW728 = true;
+  var ctl = typeof AbortController === 'function' ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+  fetch(base + '/rt?m=6', { cache: 'no-store', signal: ctl ? ctl.signal : undefined }).then(function (r) { return r.json(); }).then(function (j) {
+    RTL728 = { t: Date.now(), ok: !!(j && j.ok && Array.isArray(j.rows)), need: j && j.need, at: (j && j.at) || '', g: j && j.ok && Array.isArray(j.rows) ? rtGroup728(j.rows) : [], err: (j && j.err) || [] };
+  }).catch(function () { RTL728 = { t: Date.now(), ok: false, fail: 1, g: [] }; }).then(function () {
+    clearTimeout(tm); RTW728 = false; if (document.querySelector('#ovl .rt728')) ov(rtHtml728());
+  });
+}
+function eok728(x) { return won(Math.round(x * 100) / 100).replace(' 원', ''); }
+function rtHtml728() {
+  var lo = 1e9, hi = 0; try { Object.keys(P).forEach(function (k) { if (/^T1/.test(k)) return; P[k].forEach(function (x) { if (x) { lo = Math.min(lo, x); hi = Math.max(hi, x); } }); }); } catch (e) { }
+  var fav = '', live = RTL728 && RTL728.ok && RTL728.g.length;
+  try { if (S.c && S.c.fav) { var f = unit(S.c.fav); fav = '<p class="me728">고르신 집 · ' + esc(f.l.type + ' · ' + bandName(f.l, f.b)) + ' 분양가 <b>' + won(f.price) + '</b></p>'; } } catch (e) { }
+  var head = '<tr><th>동</th><th>단지</th><th>최근 거래</th><th>금액</th></tr>', body = '', last = '';
+  if (live) {
+    RTL728.g.slice(0, 24).forEach(function (g) {
+      body += (g.dong !== last ? '<tr class="gp728"><td colspan="4">' + esc(g.dong) + '</td></tr>' : '') +
+        '<tr><td>' + esc(g.dong) + '</td><td>' + esc(g.nm) + (g.by ? ' <small>' + g.by + '년</small>' : '') + (g.n > 1 ? '<small class="sb728">6개월 ' + g.n + '건 · ' + eok728(g.lo) + '~' + eok728(g.hi) + '</small>' : '') + '</td><td>' + esc(g.last[0].replace(/-/g, '.')) + (g.last[2] ? ' <small>' + g.last[2] + '층</small>' : '') + (g.last[3] ? ' <small>직거래</small>' : '') + '</td><td><b>' + eok728(g.last[1]) + '</b></td></tr>';
+      last = g.dong;
+    });
+  } else {
+    RTS728.rows.forEach(function (r) {
+      body += (r[0] !== last ? '<tr class="gp728"><td colspan="4">' + esc(r[0]) + '</td></tr>' : '') +
+        '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + (r[2] ? ' <small>' + r[2] + '년</small>' : '') + (r[6] ? '<small class="sb728">' + esc(r[6]) + '</small>' : '') + '</td><td>' + esc(r[3]) + (r[5] ? ' <small>' + r[5] + '층</small>' : '') + '</td><td><b>' + eok728(r[4]) + '</b></td></tr>';
+      last = r[0];
+    });
+  }
+  var st = live ? '국토교통부 실거래가 원자료 · ' + esc(RTL728.at) + ' 불러옴 · 최근 6개월'
+    : RTW728 ? '국토부 원자료 불러오는 중… (아래는 ' + RTS728.at + ' 조사본)'
+    : '국토교통부 실거래가 · ' + RTS728.at + ' 조사본';
+  return '<div class="dt724 rt728"><p class="dtk724">주변 시세 · 전용 84㎡급 아파트 매매</p><h2>주변 단지가 실제로 팔린 값</h2>' +
+    '<p class="src728' + (live ? ' on' : '') + '">' + st + '</p>' +
+    '<div class="us728"><p>상동역 롯데캐슬 시그니처 84㎡ 분양가 <b>' + (hi ? eok728(lo) + ' ~ ' + eok728(hi) : '견적서 참고') + '</b></p><small>호실 · 층마다 달라요 · 2032년 3월 입주 예정 새 아파트</small>' + fav + '</div>' +
+    '<div class="tw728"><table class="tb728"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
+    '<ul class="nt728"><li>새 아파트 분양가와 지어진 아파트 거래가는 연식 · 층 · 시기가 달라 바로 같다고 보긴 어려워요. 같이 보시고 판단하세요.</li>' +
+    '<li>실거래가는 계약 뒤 30일 안에 신고돼서, 최근 거래는 아직 빠져 있을 수 있어요. 해제된 거래는 뺐어요.</li>' +
+    '<li>동 · 호수는 공개되지 않아요. 원자료: 국토교통부 실거래가 공개시스템.</li></ul>' +
+    '<div class="go723"><a class="btn s2" href="https://rt.molit.go.kr/" target="_blank" rel="noopener">국토부 실거래가 공개시스템에서 직접 보기 ↗</a>' +
+    (rtSrv728() ? '<button type="button" class="btn s" data-a="rt728" data-v="re">' + (RTW728 ? '불러오는 중…' : '새로 불러오기') + '</button>' : '') + '</div></div>';
+}
+H.rt728 = function (v) { DW723 = false; /* 혼자 상담: 고객이 창을 보게 서랍은 접음 */ rtLoad728(v === 're'); ov(rtHtml728()); render(); };
+/* 질문 답에 [주변 실거래가 보기] 버튼 */
+var _faqHtml728 = faqHtml726; faqHtml726 = function () {
+  var h = _faqHtml728.apply(this, arguments), f = SCN723.faq[FQS726];
+  if (f && /주변보다/.test(f[1])) h = h.replace('<div class="fa726">', '<div class="fa726"><div class="go723" style="margin:0 0 8px"><button type="button" class="btn p" data-a="rt728" data-v="1">📊 태블릿에 주변 실거래가 띄우기</button></div>');
+  return h;
+};
+document.head.insertAdjacentHTML('beforeend', '<style>' +
+  '.src728{display:inline-block;font-size:13px;color:#6B5B3A;background:#F4EFE6;border-radius:999px;padding:4px 12px;margin:0 0 12px}.src728.on{color:#1E5A2E;background:#E5F2E8}' +
+  '.us728{border:2px solid #1F2A44;border-radius:12px;padding:12px 14px;margin:0 0 14px}.us728 p{margin:0;font-size:17px}.us728 small{color:#5E6472}.me728{margin-top:6px!important;font-size:15px!important}' +
+  '.tw728{overflow-x:auto}.tb728{width:100%;border-collapse:collapse;font-size:15px}.tb728 th{font-size:13px;color:#5E6472;text-align:left;font-weight:600;border-bottom:1px solid #D9D4CA;padding:6px 8px}' +
+  '.tb728 td{border-bottom:1px solid #ECE8E0;padding:8px;vertical-align:top}.tb728 td:last-child,.tb728 th:last-child{text-align:right;white-space:nowrap}.tb728 tr:not(.gp728) td:first-child,.tb728 th:first-child{display:none}' +
+  '.tb728 small{color:#7A7F8A;font-size:12px}.sb728{display:block}.tb728 .gp728 td{text-align:left;background:#F7F5F0;font-weight:700;color:#1F2A44;font-size:14px;padding:5px 8px}' +
+  '.nt728{margin:14px 0 6px;padding-left:18px;font-size:14px;color:#4A4F5A;line-height:1.55}.rt728 .nt728 li{margin:0 0 4px;font-size:14px;line-height:1.55}' +
+  '</style>');
 </script>
 
 </body>
