@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 7.2.0</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 7.3.0</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -13970,6 +13970,121 @@ document.head.insertAdjacentHTML('beforeend', '<style>' +
   '.nw724{border:2px solid #8A6D3B;background:#FFFCF5;margin-bottom:12px}.ok724{background:#E7F2E9;color:#2E6B3B}.mo724{background:#FBF0DC;color:#8A6D3B}' +
   '.tw724{border:1px solid #ECEAE4;border-radius:12px;padding:10px 12px;margin:8px 0}.twh724{font-size:16px;font-weight:800;color:#1F2A44;margin:0 0 6px}.twh724 i{font-style:normal;font-size:12px;background:#1F2A44;color:#fff;border-radius:999px;padding:2px 8px;margin-left:4px}' +
   '.tw724 dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0;font-size:14px;line-height:1.5}.tw724 dt{color:#8A6D3B;font-weight:700}.tw724 dd{margin:0;color:#33312C}.sm724 button{min-height:38px;font-size:13px;padding:0 10px}' +
+  '</style>');
+</script>
+
+<script>
+/* ===== v7.3 · 견적서 추천 · 결정 여유 · 돈 계단 =====
+   - 상담사 추천 집(v9.rc725): 오늘 비교한 집(집 2곳 + 하나 더) 중에서 고름 · 기본은 맞이 답과 가장 잘 맞는 집
+   - 추천 이유: 맞이 답(구조 · 층 · 가족) + 유니트 하트 + 방향 → 사실 그대로 (타입 자료 · 공고 층 구간)
+   - 결정 여유: 고르신 집 · 추천 집 = 2일 / 다른 타입 = 7일 (날짜로 · 마감이 아니라 안내)
+   - 돈 계단: 오늘 → 30일 → 공사 중 → 입주 (잔금 대출 최대 6억 가정 · 이자 4.5% 가정) · 추천 집과 나란히
+   - 견적서 탭 맨 위 '오늘 정리' · 금액 탭 돈 계단 · 고객 휴대폰 결과지 · 상담사 대본 카드 */
+var FAM725 = ['부부 둘이', '아이와 함께', '부모님 모시고', '혼자'];
+function pool725() { var c = S.c, v = V(), a = c.cands.slice(); if (v.rs && a.indexOf(v.rs) < 0) a.push(v.rs); if (c.fav && a.indexOf(c.fav) < 0) a.unshift(c.fav); return a.filter(function (k) { return k && k.indexOf('G|') !== 0; }); }
+function prefT725(str) { return str === 'wind' || str === 'store' ? ['84F', '84C', '84D', '84E'] : str === 'quiet' ? ['84B', '84A', '113B'] : str === 'view' ? ['84A', '113A'] : []; }
+function flOK725(flw, b) { return flw === 'low' ? b.hi <= 9 : flw === 'mid' ? b.lo >= 10 && b.lo < 20 : flw === 'high' ? b.lo >= 20 : false; }
+function ans725() { var v = V(), g = v.g723 || {}; return { s: g.str || '', f: g.flw || '', m: v.fam || '', lk: function (t) { try { return likes9(t).map(function (l) { return spShort(l.k); }); } catch (e) { return []; } } }; }
+function why725(k, a) {
+  var u = unit(k), t = u.l.type, ty = TYP45[t] || {}, out = [];
+  if (a.s && prefT725(a.s).indexOf(t) >= 0) out.push(['원하신 구조', optLab723('str', a.s) + ' → ' + t + ((ty.key || [])[0] ? ' · ' + ty.key[0] : '')]);
+  if (a.f && a.f !== 'any' && flOK725(a.f, u.b)) out.push(['원하신 층', optLab723('flw', a.f) + ' → ' + bandName(u.l, u.b)]);
+  var lk = a.lk ? a.lk(t).slice(0, 3) : []; if (lk.length) out.push(['마음에 드신 곳', '유니트에서 고르신 ' + lk.join(' · ')]);
+  if (a.m && ty.rooms) out.push(['함께 사실 분', a.m + ' · ' + ty.rooms]);
+  if (/^(garden|gdiag|park)$/.test(u.l.front)) out.push(['앞이 열린 쪽', FRONTS[u.l.front] + ' 라인']);
+  return out.slice(0, 4);
+}
+function score725(k, a) { var u = unit(k), s = 0; if (a.s && prefT725(a.s).indexOf(u.l.type) >= 0) s += 3; if (a.f && flOK725(a.f, u.b)) s += 2; s += Math.min(2, a.lk ? a.lk(u.l.type).length : 0); return s; }
+function rec725() { var v = V(), p = pool725(); if (!p.length) return ''; if (v.rc725 && p.indexOf(v.rc725) >= 0) return v.rc725; var a = ans725(), c = S.c; return p.slice().sort(function (x, y) { return score725(y, a) - score725(x, a) || (x === c.fav ? -1 : y === c.fav ? 1 : 0); })[0]; }
+var WD725 = ['일', '월', '화', '수', '목', '금', '토'];
+function dd725(base, n) { var d = new Date(base.getTime() + n * 864e5); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일(' + WD725[d.getDay()] + ')'; }
+function base725(ds) { if (ds && /^\d{4}-\d\d-\d\d$/.test(ds)) { var p = ds.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); } return NOW; }
+function mon725(from) { var d = from || NOW; return Math.max(1, (2032 - d.getFullYear()) * 12 + (3 - 1 - d.getMonth())); }
+function mm725(p, from) { var x = payOf(p), need = Math.max(0, p * 0.95 - 6), it = typeof gIns === 'function' ? gIns(p, 0.045) : 0, n = mon725(from); return { p: p, x: x, need: need, it: it, n: n, per: (need + it) / n, all: x.dep + need + it }; }
+/* 결정 여유 */
+function win725(from) {
+  var b = from || NOW;
+  return '<div class="wn725"><p class="v9k">결정 여유 · 안내</p><dl><dt>고르신 집 · 추천 집</dt><dd><b>' + dd725(b, 2) + '</b>까지 알려 주세요</dd><dt>다른 타입</dt><dd><b>' + dd725(b, 7) + '</b>까지 천천히 비교해 보세요</dd></dl>' +
+    '<p class="v9fine">같은 호실을 다른 분이 먼저 계약하실 수 있어서 드리는 안내예요. 정해진 마감이 아니고, 결정은 고객님이 하세요.</p></div>';
+}
+/* 오늘 정리 (견적서 맨 위 · 고객이 봄) */
+function sumBox725() {
+  var c = S.c; if (!c.fav) return '';
+  var f = unit(c.fav), rk = rec725(), r = rk ? unit(rk) : null, a = ans725(), same = rk === c.fav, ws = why725(rk || c.fav, a);
+  var why = ws.length ? '<dl class="wy725">' + ws.map(function (w) { return '<dt>' + esc(w[0]) + '</dt><dd>' + esc(w[1]) + '</dd>'; }).join('') + '</dl>' : '';
+  return '<div class="v9card rc725"><p class="v9k">오늘 정리 · 고르신 집과 상담사 추천</p><div class="tw725' + (same ? ' one' : '') + '"><div><p class="lb725">고르신 집</p><p class="nm725">' + esc(f.label) + '</p><p class="pr725">' + won(f.price) + '</p></div>' +
+    (same ? '' : '<div class="rk725"><p class="lb725">상담사 추천</p><p class="nm725">' + esc(r.label) + '</p><p class="pr725">' + won(r.price) + '</p></div>') + '</div>' +
+    '<p class="wt725">' + (same ? '고르신 집이 처음 말씀하신 기준과 잘 맞아요' : '추천 이유 · 처음 말씀하신 기준으로 보면') + '</p>' + (why || '<p class="v9p">맞이에서 들은 기준이 아직 없어요.</p>') + win725() + '</div>';
+}
+/* 돈 계단 */
+function ladder725(u, lab) {
+  var m = mm725(u.price), x = m.x;
+  return '<div class="ld725"><p class="v9k">돈 계단 · ' + esc(lab || u.label) + '</p><ol>' +
+    '<li><span class="w725">오늘</span><span class="t725">계약금 1차</span><b>' + won(x.c1) + '</b></li>' +
+    '<li><span class="w725">30일 안</span><span class="t725">계약금 나머지 (합계 5%)</span><b>' + won(x.c2) + '</b></li>' +
+    '<li><span class="w725">공사 중 · ' + MID[0].slice(0, 7) + '~' + MID[MID.length - 1].slice(0, 7) + '</span><span class="t725">중도금 60% · 6번 · 은행 대출 알선<br><small>이자는 지금 안 내고 입주 때 (이자 후불제)</small></span><b>' + won(x.mid) + '</b></li>' +
+    '<li class="big725"><span class="w725">입주 · 2032년 3월 예정</span><span class="t725">중도금 대출 갚기 + 잔금 35%<br><small>− 잔금 대출 최대 6억 (가정 · 은행 심사)</small></span><b>' + won(m.need) + '</b></li>' +
+    '<li><span class="w725">입주 때 함께</span><span class="t725">중도금 이자 (금리 4.5% 가정)</span><b>' + won(m.it) + '</b></li></ol>' +
+    '<p class="ref725">입주까지 약 ' + m.n + '개월 · 한 달에 약 <b>' + won(m.per) + '</b>씩 준비하는 셈이에요 <small>(단순 나눔 · 참고)</small></p></div>';
+}
+function cmp725(f, r) {
+  var a = mm725(f.price), b = mm725(r.price), row = function (n, x, y) { return '<tr><th>' + n + '</th><td>' + x + '</td><td>' + y + '</td></tr>'; };
+  return '<div class="cp725"><p class="v9k">고르신 집 · 추천 집 나란히</p><table><thead><tr><th></th><td>' + esc(f.l.type + ' · ' + bandName(f.l, f.b)) + '</td><td>' + esc(r.l.type + ' · ' + bandName(r.l, r.b)) + '</td></tr></thead><tbody>' +
+    row('분양가', won(f.price), won(r.price)) + row('계약금 (5%)', won(a.x.dep), won(b.x.dep)) + row('입주 때 준비할 돈', won(a.need), won(b.need)) + row('중도금 이자 (가정)', won(a.it), won(b.it)) + row('한 달 참고', won(a.per), won(b.per)) + '</tbody></table>' +
+    (Math.abs(b.need - a.need) >= 0.5 ? '<p class="v9fine">입주까지 ' + a.n + '개월이 남아서, 그 사이 차이만큼 나눠 준비하시는 분도 있어요. 대출 한도는 은행 심사로 정해져요.</p>' : '') + '</div>';
+}
+/* 탭 끼우기 */
+var _dQuote725 = dQuote; dQuote = function () { var h = _dQuote725.apply(this, arguments); try { if (S.c.fav) h = sumBox725() + h; } catch (e) { } return h; };
+var _dMoney725 = dMoney; dMoney = function () {
+  var h = _dMoney725.apply(this, arguments); try {
+    var c = S.c; if (!c.fav) return h; var f = unit(c.fav), rk = rec725(), add = ladder725(f, '고르신 집 · ' + f.l.type) + (rk && rk !== c.fav ? cmp725(f, unit(rk)) : '');
+    var i = h.lastIndexOf('<div class="v9btns">'); h = i >= 0 ? h.slice(0, i) + add + h.slice(i) : h + add;
+  } catch (e) { } return h;
+};
+/* 금액 탭은 '돈 지도'로 다시 묶이므로(money62) 돈 계단 · 비교표는 돈 지도 바로 아래로 꺼냄 */
+if (typeof money62 === 'function') { var _m62_725 = money62; money62 = function () {
+  var box = document.querySelector('main .v9-desk'), keep = box ? [].slice.call(box.querySelectorAll('.ld725,.cp725')) : [];
+  keep.forEach(function (e) { e.remove(); });
+  var r; try { r = _m62_725.apply(this, arguments); } finally { try { var mm = box && box.querySelector('.mm62'), at = mm || box && box.querySelector('h1.v9t'); keep.forEach(function (e) { if (at) { at.after(e); at = e; } else if (box) box.appendChild(e); }); } catch (x) { } }
+  return r; }; }
+/* 상담사 대본 카드: 추천 집 고르기 */
+SCN723.st.desk.splice(SCN723.st.desk.map(function (c) { return c.id; }).indexOf('d2') + 1, 0, { id: 'rcm', t: 'rcm' });
+(function () { var d5 = SCN723.st.desk.filter(function (c) { return c.id === 'd5'; })[0]; if (d5) { d5.x = '오늘 고르신 집과 추천 집은 {d1}까지 알려 주시면 계약 가능한지 바로 확인해 드릴게요. 다른 타입은 {d2}까지 천천히 비교해 보셔도 돼요.'; d5.alt = ['정해진 마감은 아니에요. 다만 같은 호실을 다른 분이 먼저 계약하실 수 있어서 말씀드리는 거예요.']; } })();
+var _fill725 = fill723; fill723 = function (t) { return _fill725(String(t || '').replace(/\{d1\}/g, dd725(NOW, 2)).replace(/\{d2\}/g, dd725(NOW, 7))); };
+var _card725 = cardHtml723; cardHtml723 = function (c, st) {
+  if (c.t !== 'rcm') return _card725.apply(this, arguments);
+  var cc = S.c; if (!cc.fav) return '<p class="k723">상담사 추천 집</p><p class="nt723">고객이 집을 고르면(모형도 · 집 2곳) 추천을 정할 수 있어요.</p>';
+  var p = pool725(), rk = rec725(), a = ans725(), ws = why725(rk, a), f = unit(cc.fav), r = unit(rk), same = rk === cc.fav;
+  return '<p class="k723">상담사 추천 집 · 견적서에 들어가요</p><div class="ch723">' + p.map(function (k) { var u = unit(k); return '<button type="button" data-a="rc725" data-v="' + esc(k) + '" class="' + (k === rk ? 'on' : '') + '">' + esc(u.l.dong + '-' + u.l.ho + ' ' + u.l.type + ' · ' + bandName(u.l, u.b)) + (k === cc.fav ? ' ♥' : '') + '</button>'; }).join('') + '</div>' +
+    '<p class="ln723 sm" style="margin-top:12px">“' + esc(same ? '고르신 ' + f.l.type + '이(가) 처음 말씀하신 기준과 잘 맞아요.' : '고르신 ' + f.l.type + '도 좋고요, 말씀하신 기준으로 보면 ' + r.l.type + ' ' + bandName(r.l, r.b) + '도 같이 보시면 좋겠어요.') + '”</p>' +
+    (ws.length ? '<div class="fo723"><span>이유 (사실만)</span>' + ws.map(function (w) { return esc(w[0] + ' · ' + w[1]); }).join('<br>') + '</div>' : '<p class="nt723">맞이 답이 없어서 이유가 비어 있어요.</p>') +
+    '<p class="tip723">💡 ♥ = 고객이 고른 집. 추천은 오늘 비교한 집 중에서만 골라요. 견적서 맨 위와 고객 휴대폰 결과지에 같이 나가요.</p>';
+};
+var _short725 = short723; short723 = function (c) { return c.t === 'rcm' ? '상담사 추천 집' : _short725.apply(this, arguments); };
+H.rc725 = function (v) { var s = V(); s.rc725 = v; render(); };
+/* 고객 휴대폰 결과지 */
+var _snap725 = snapObj; snapObj = function () { var o = _snap725.apply(this, arguments); try { var c = S.c; if (c.fav && c.v9) { var rk = rec725(), g = c.v9.g723 || {}; o.c.r7 = { k: rk, s: g.str || '', f: g.flw || '', m: FAM725.indexOf(c.v9.fam || '') }; } } catch (e) { } return o; };
+function phoneCard725() {
+  var o = S.snapObj, r7 = o && o.c && o.c.r7, c = S.c; if (!r7 || !c.fav || !r7.k) return '';
+  var f = unit(c.fav), r = unit(r7.k), same = r7.k === c.fav, a = { s: r7.s, f: r7.f, m: FAM725[r7.m] || '' }, ws = why725(r7.k, a), b = base725(o.vd), m = mm725(f.price, b);
+  return '<div class="card rcp725"><p class="k">' + (same ? '상담사 의견' : '상담사 추천') + '</p><h3 style="margin-top:4px">' + esc(same ? '고르신 집이 말씀하신 기준과 잘 맞아요' : r.label) + '</h3>' + (same ? '' : '<p class="won" style="font-size:20px;font-weight:800">' + won(r.price) + '</p>') +
+    (ws.length ? '<ul class="pw725">' + ws.map(function (w) { return '<li><b>' + esc(w[0]) + '</b> ' + esc(w[1]) + '</li>'; }).join('') + '</ul>' : '') + '</div>' +
+    '<div class="card"><p class="k">돈 계단 · 고르신 집</p><div class="mrows" style="margin-top:6px"><div><span>계약금 5% (오늘 + 30일 안)</span><b class="won">' + won(m.x.dep) + '</b></div><div><span>공사 중 중도금 60% · 대출 알선</span><b class="won">' + won(m.x.mid) + '</b></div><div class="sum"><span>입주 때 준비할 돈<br><small>잔금 대출 최대 6억 가정</small></span><b class="won">' + won(m.need) + '</b></div><div><span>+ 중도금 이자 (4.5% 가정)</span><b class="won">' + won(m.it) + '</b></div></div><p class="fine">입주까지 약 ' + m.n + '개월 · 한 달에 약 ' + won(m.per) + ' (단순 나눔 · 참고) · 대출 한도는 은행 심사</p></div>' +
+    '<div class="card">' + win725(b).replace('class="v9k"', 'class="k"').replace('class="v9fine"', 'class="fine"') + '</div>';
+}
+var _phone725 = vPhoneSD; vPhoneSD = function () { var h = _phone725.apply(this, arguments); try { var add = phoneCard725(); if (add) { var i = h.indexOf('<div class="card agent">'); h = i >= 0 ? h.slice(0, i) + add + h.slice(i) : h + add; } } catch (e) { } return h; };
+document.head.insertAdjacentHTML('beforeend', '<style>' +
+  '.rc725{border-left:4px solid #8A6D3B}.tw725{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}.tw725.one{grid-template-columns:1fr}.tw725>div{border:1px solid #E5E2DA;border-radius:12px;padding:12px 14px;background:#fff}.tw725 .rk725{border:2px solid #8A6D3B;background:#FFFCF5}' +
+  '.lb725{font-size:13px;font-weight:700;color:#8A6D3B;margin:0}.nm725{font-size:18px;font-weight:800;color:#1F2A44;margin:4px 0 2px;line-height:1.35}.pr725{font-size:20px;font-weight:800;color:#1F2A44;margin:0}' +
+  '.wt725{font-size:15px;font-weight:800;color:#1F2A44;margin:12px 0 6px}.wy725{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 4px;font-size:16px;line-height:1.5}.wy725 dt{color:#8A6D3B;font-weight:700}.wy725 dd{margin:0;color:#33312C}' +
+  '.wn725{margin-top:12px;background:#F6F5F2;border-radius:12px;padding:12px 14px}.wn725 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:6px 0;font-size:16px}.wn725 dt{font-weight:700;color:#55534E}.wn725 dd{margin:0}.wn725 b{color:#1F2A44}' +
+  '.ld725{margin-top:14px;background:#fff;border:1px solid #E5E2DA;border-radius:14px;padding:14px 16px}.ld725 ol{list-style:none;margin:8px 0 0;padding:0;counter-reset:s}.ld725 li{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center;padding:10px 0 10px 34px;border-bottom:1px dashed #E5E2DA;position:relative;counter-increment:s}' +
+  '.ld725 li::before{content:counter(s);position:absolute;left:0;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:#ECEBE7;color:#55534E;font-size:12px;font-weight:700;display:grid;place-items:center}' +
+  '.ld725 li.big725{background:#FBF6EA;border-radius:10px;border-bottom:0;margin:4px 0}.ld725 li.big725::before{background:#1F2A44;color:#fff}.ld725 li.big725 b{font-size:20px}' +
+  '.w725{font-size:13px;font-weight:700;color:#8A6D3B}.t725{font-size:15px;color:#33312C;line-height:1.45}.t725 small{color:#8C887E}.ld725 b{white-space:nowrap;color:#1F2A44;font-size:16px}.ref725{font-size:15px;margin:10px 0 0;color:#33312C}.ref725 small{color:#8C887E}' +
+  '.cp725{margin-top:12px;background:#fff;border:1px solid #E5E2DA;border-radius:14px;padding:14px 16px;overflow-x:auto}.cp725 table{width:100%;border-collapse:collapse;font-size:15px}.cp725 th{text-align:left;color:#55534E;font-weight:600;padding:8px 8px 8px 0;border-bottom:1px solid #F0EEE8}.cp725 td{text-align:right;font-weight:700;color:#1F2A44;padding:8px 0 8px 8px;border-bottom:1px solid #F0EEE8;white-space:nowrap}.cp725 thead td{font-size:13px;color:#8A6D3B}' +
+  '@media (max-width:600px){.ld725 li{grid-template-columns:1fr auto}.ld725 .w725{grid-column:1/-1}}' +
+  '.rcp725{border:2px solid #8A6D3B}.pw725{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:1.6}.pw725 b{color:#8A6D3B;margin-right:4px}' +
   '</style>');
 </script>
 
