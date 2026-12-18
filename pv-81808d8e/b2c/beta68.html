@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 8.0.1</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 8.1.0</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -14933,6 +14933,66 @@ function t80() {
   var start = function () { go(); mo.observe(document.documentElement, { childList: true, subtree: true, characterData: true }); setTimeout(c80sheets, 800); setTimeout(c80sheets, 2500); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   var _r80 = typeof render === 'function' ? render : null; if (_r80) render = function () { var o = _r80.apply(this, arguments); t80(); return o; };
+})();
+</script>
+
+<script>
+/* v8.1 (2026-12-18) 디자인 2단계 · 덜어내기 (단계적 공개)
+   - 첫 화면: 상자 7개 → 3개 (현장 · 오늘 · 내 정보와 도구 서랍). 상담사 미등록일 때만 등록 안내를 밖에 둠
+   - 상담 진행: 위쪽 도구 4개(디어에게 묻기 · 휴대폰 연결 · 메모 · 메뉴)를 '도구' 하나로 접음, 두 번째 '다음' 버튼은 글자 링크로 */
+var V81 = { open: false, tools: false };
+(function () {
+  var st = document.createElement('style'); st.id = 'v81';
+  st.textContent =
+    ".today81{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;align-items:stretch;margin:12px 0}" +
+    ".today81>*{margin:0!important;min-width:0}" +
+    "@media (max-width:700px){.today81{grid-template-columns:1fr}}" +
+    ".box81{margin:12px 0;background:#fff;border:1px solid var(--line);border-radius:8px}" +
+    ".box81>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;min-height:64px;padding:14px 18px}" +
+    ".box81>summary::-webkit-details-marker{display:none}" +
+    ".box81>summary b{font-family:'Dear Serif','Noto Serif KR',serif;font-weight:600;font-size:18px;color:var(--ink)}" +
+    ".box81>summary small{display:block;margin-top:3px;font-size:13px;color:var(--muted);line-height:1.45}" +
+    ".box81>summary .ch81{margin-left:auto;width:9px;height:9px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);transition:transform .2s;flex:none}" +
+    ".box81[open]>summary .ch81{transform:rotate(-135deg)}" +
+    ".box81[open]>summary{border-bottom:1px solid var(--line)}" +
+    ".box81 .in81{padding:4px 14px 14px}" +
+    ".box81 .in81>*{margin-top:12px!important}" +
+    ".v9top .row.c81{display:none!important}.v9top.op81 .row.c81{display:flex!important}" +
+    ".tg81{min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:600;display:inline-flex;align-items:center;gap:8px;margin-left:auto}" +
+    ".tg81 i{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}" +
+    ".v9top.op81 .tg81 i{transform:rotate(-135deg) translate(-2px,0)}" +
+    ".v9top{display:flex;align-items:center;flex-wrap:wrap;gap:8px}" +
+    ".v9top.op81 .row.c81{flex-basis:100%;justify-content:flex-end}" +
+    "button.d115n{background:none!important;border:0!important;box-shadow:none!important;color:var(--brand)!important;font-weight:600!important;padding:0 6px!important;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--mark);background:linear-gradient(90deg,rgba(255,255,255,0),#fff 22px)!important;padding-left:28px!important}" +
+    ".navb>button[data-a=navhome]{background:#fff!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important}";
+  document.head.appendChild(st);
+})();
+function h81() {
+  var sbm = document.querySelector('#app .split > .sbm'); if (!sbm || !sbm.querySelector(':scope > .hero67') || sbm.querySelector(':scope > .box81')) return;
+  var q = function (s) { return sbm.querySelector(':scope > ' + s); };
+  var hero = q('.hero67'), me = q('.me95'), dc = q('.dc107'), ld = q('.ld102'), jobs = q('.jobs68'), rec = q('.recent67'), tools = q('.tools67'), extra = q('.extra68');
+  var needReg = !!(me && [].some.call(me.querySelectorAll('button'), function (b) { return /등록하기/.test(b.textContent); }));
+  var after = needReg ? me : hero;
+  if (jobs || rec) { var w = document.createElement('div'); w.className = 'today81'; after.insertAdjacentElement('afterend', w); if (jobs) w.appendChild(jobs); if (rec) w.appendChild(rec); after = w; }
+  var d = document.createElement('details'); d.className = 'box81'; if (V81.open) d.open = true;
+  var parts = []; if (!needReg && me) parts.push('담당 상담사'); if (dc) parts.push('디지털 명함'); if (ld) parts.push('등록 고객'); if (tools) parts.push('질문 데이터 · 현장 단계'); if (extra) parts.push('공부방');
+  d.innerHTML = '<summary><span><b>내 정보 · 명함 · 도구</b><small>' + parts.join(' · ') + '</small></span><i class="ch81" aria-hidden="true"></i></summary><div class="in81"></div>';
+  var inn = d.querySelector('.in81'); [needReg ? null : me, dc, ld, tools, extra].forEach(function (x) { if (x) inn.appendChild(x); });
+  d.addEventListener('toggle', function () { V81.open = d.open; });
+  after.insertAdjacentElement('afterend', d);
+}
+function s81() {
+  var top = document.querySelector('#app .v9top'); if (!top || top.dataset.s81) return; var row = top.querySelector(':scope > .row'); if (!row) return;
+  top.dataset.s81 = '1'; row.classList.add('c81'); if (V81.tools) top.classList.add('op81');
+  var b = document.createElement('button'); b.type = 'button'; b.className = 'tg81'; b.setAttribute('aria-expanded', V81.tools ? 'true' : 'false'); b.innerHTML = '도구<i aria-hidden="true"></i>';
+  b.addEventListener('click', function () { V81.tools = !top.classList.contains('op81'); top.classList.toggle('op81', V81.tools); b.setAttribute('aria-expanded', V81.tools ? 'true' : 'false'); });
+  row.insertAdjacentElement('beforebegin', b);
+}
+(function () {
+  var pend = false; var run = function () { pend = false; try { h81(); s81(); } catch (e) { } };
+  var mo = new MutationObserver(function () { if (!pend) { pend = true; requestAnimationFrame(run); } });
+  var go = function () { run(); mo.observe(document.getElementById('app') || document.body, { childList: true, subtree: true }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 </script>
 
