@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 7.7.0</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 7.8.0</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -14673,6 +14673,71 @@ document.head.insertAdjacentHTML('beforeend', '<style>' +
   '.ty730 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tyb730{text-align:left;border:1px solid #D9D4CA;border-radius:12px;background:#fff;padding:12px;min-height:44px;cursor:pointer;font:inherit;color:inherit}.tyb730.on{border:2px solid var(--navy,#1F2A44);background:#F7F5F0}.tyb730 ul{margin:6px 0;padding-left:18px;font-size:14px;line-height:1.5}' +
   '.fq730 .fq726{width:100%}.tg730{margin:6px 0 10px}' +
   '</style>');
+</script>
+
+<script>
+/* v7.8 (2026-12-18) 실거래가: 현장별 + 빠르게
+   - 서버 /rt?s=SD|WR : 상동 = 부천 상동 · 중동 84㎡급 / 위례 = 하남 학암동 · 송파 장지 · 거여 · 성남 창곡 100~140㎡ 아파트
+   - 앱은 30초까지 기다림 (서버가 달별 요청을 동시에 보내서 보통 몇 초) · 현장마다 따로 기억(30분)
+   - 위례 화면: 오피스텔 공급금액과 주변 아파트 거래가를 나란히 · “상품이 달라 바로 비교 어려움” 안내 · 판단하는 말 없음 */
+var RTA731 = { SD: null, GY: null };
+var UMD731 = { '학암동': '하남 학암동 (북위례)', '장지동': '송파 장지동 (위례)', '거여동': '송파 거여동 (위례)', '창곡동': '성남 창곡동 (위례)', '상동': '상동', '중동': '중동' };
+function rtSid731() { return isGY() ? 'GY' : 'SD'; }
+rtGroup728 = function (rows, area) {
+  var a = area || [80, 90], m = {};
+  rows.forEach(function (r) {
+    var d = r[0], nm = r[1], dong = r[2], ar = +r[3], fl = r[4], amt = +r[5] / 10000, by = r[6], dir = r[7];
+    if (!(ar >= a[0] && ar <= a[1]) || !amt) return;
+    var k = dong + '|' + nm, g = m[k] || (m[k] = { dong: dong, nm: nm, by: by, n: 0, lo: 1e9, hi: 0, last: null, ar: ar });
+    g.n++; g.lo = Math.min(g.lo, amt); g.hi = Math.max(g.hi, amt);
+    if (!g.last || d > g.last[0]) g.last = [d, amt, fl, dir, ar];
+  });
+  return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return a.dong === b.dong ? b.last[1] - a.last[1] : (a.dong < b.dong ? 1 : -1); });
+};
+rtLoad728 = function (force) {
+  var base = rtSrv728(), sid = rtSid731(); RTL728 = RTA731[sid];
+  if (!base || RTW728) return;
+  if (!force && RTL728 && Date.now() - RTL728.t < 30 * 60000) return;
+  RTW728 = true;
+  var ctl = typeof AbortController === 'function' ? new AbortController() : null, tm = setTimeout(function () { if (ctl) ctl.abort(); }, 30000);
+  fetch(base + '/rt?m=6&s=' + (sid === 'GY' ? 'WR' : 'SD'), { cache: 'no-store', signal: ctl ? ctl.signal : undefined }).then(function (r) { return r.json(); }).then(function (j) {
+    var ok = !!(j && j.ok && Array.isArray(j.rows));
+    RTA731[sid] = { t: Date.now(), sid: sid, ok: ok, need: j && j.need, at: (j && j.at) || '', g: ok ? rtGroup728(j.rows, j.area || (sid === 'GY' ? [100, 140] : [80, 90])) : [], err: (j && j.err) || [] };
+  }).catch(function () { RTA731[sid] = { t: Date.now(), sid: sid, ok: false, fail: 1, g: [] }; }).then(function () {
+    clearTimeout(tm); RTW728 = false; RTL728 = RTA731[rtSid731()]; if (document.querySelector('#ovl .rt728')) ov(rtHtml728());
+  });
+};
+var _rtHtml731 = rtHtml728; rtHtml728 = function () {
+  RTL728 = RTA731[rtSid731()];
+  if (!isGY()) return _rtHtml731.apply(this, arguments);
+  var live = RTL728 && RTL728.ok && RTL728.g.length, lo = 1e9, hi = 0, body = '', last = '';
+  ['121A', '121B'].forEach(function (k) { (GY.price[k] || { rows: [] }).rows.forEach(function (r) { lo = Math.min(lo, r[1]); hi = Math.max(hi, r[1]); }); });
+  if (live) RTL728.g.slice(0, 30).forEach(function (g) {
+    body += (g.dong !== last ? '<tr class="gp728"><td colspan="4">' + esc(UMD731[g.dong] || g.dong) + '</td></tr>' : '') +
+      '<tr><td>' + esc(g.dong) + '</td><td>' + esc(g.nm) + (g.by ? ' <small>' + g.by + '년</small>' : '') + '<small class="sb728">전용 ' + Math.round(g.last[4] || g.ar) + '㎡ · ' + (g.n > 1 ? '6개월 ' + g.n + '건 · ' + eok728(g.lo) + '~' + eok728(g.hi) : '6개월 1건') + '</small></td><td>' + esc(g.last[0].replace(/-/g, '.')) + (g.last[2] ? ' <small>' + g.last[2] + '층</small>' : '') + (g.last[3] ? ' <small>직거래</small>' : '') + '</td><td><b>' + eok728(g.last[1]) + '</b></td></tr>';
+    last = g.dong;
+  });
+  var st = live ? '국토교통부 실거래가 원자료 · ' + esc(RTL728.at) + ' 불러옴 · 최근 6개월' : RTW728 ? '국토부 원자료 불러오는 중… (보통 몇 초)' : (RTL728 && RTL728.need ? '실시간 연결 준비 중' : '지금은 원자료를 불러오지 못했어요');
+  return '<div class="dt724 rt728"><p class="dtk724">주변 시세 · 위례 아파트 전용 100~140㎡ 매매</p><h2>위례 주변 아파트가 실제로 팔린 값</h2>' +
+    '<p class="src728' + (live ? ' on' : '') + '">' + st + '</p>' +
+    '<div class="us728"><p>호반써밋 에디션 위례 121㎡ 공급금액 <b>' + won(lo).replace(' 원', '') + ' ~ ' + won(hi).replace(' 원', '') + '</b></p><small>주거용 오피스텔 · 부가세 포함 · 층마다 달라요 · 2031년 2월 입주 예정</small></div>' +
+    (live ? '<div class="tw728"><table class="tb728"><thead><tr><th>동</th><th>단지</th><th>최근 거래</th><th>금액</th></tr></thead><tbody>' + body + '</tbody></table></div>' : '<p class="sub" style="margin:10px 0">국토부 공개시스템에서 직접 보실 수 있어요 (아래 버튼).</p>') +
+    '<ul class="nt728"><li>오피스텔과 아파트는 세금 · 대출 · 청약 기준이 달라서 값만 바로 비교하긴 어려워요. 같이 보시고 판단하세요.</li>' +
+    '<li>새로 짓는 집 공급금액과 지어진 아파트 거래가는 연식 · 층 · 시기도 달라요.</li>' +
+    '<li>실거래가는 계약 뒤 30일 안에 신고돼서 최근 거래는 아직 빠져 있을 수 있어요. 해제된 거래는 뺐어요. 동 · 호수는 공개되지 않아요.</li></ul>' +
+    '<div class="go723"><a class="btn s2" href="https://rt.molit.go.kr/" target="_blank" rel="noopener">국토부 실거래가 공개시스템에서 직접 보기 ↗</a>' +
+    (rtSrv728() ? '<button type="button" class="btn s" data-a="rt728" data-v="re">' + (RTW728 ? '불러오는 중…' : '새로 불러오기') + '</button>' : '') + '</div></div>';
+};
+/* 위례: 2단계(타입 · 층 가격)와 고객 질문에서 열기 */
+var _price731 = gyPriceRef; gyPriceRef = function () { return _price731.apply(this, arguments).replace('<h2>층 구간별 공급금액</h2>', '<div class="row" style="margin:10px 0"><button type="button" class="btn s2" data-a="rt728" data-v="1">📊 위례 주변 아파트 실거래가 (국토부)</button></div><h2>층 구간별 공급금액</h2>'); };
+(function () {
+  if (!WR7.faq.some(function (f) { return /주변 아파트/.test(f[1]); })) WR7.faq.splice(16, 0, ['가격', '주변 아파트보다 비싼 거 아니에요?', '위례 주변 아파트가 실제로 팔린 값(국토교통부 실거래가)을 나란히 보여 드릴게요. 오피스텔과 아파트는 세금 · 대출 · 청약 기준이 달라 값만 바로 비교하긴 어려워요. 같이 보시고 판단하세요.', '국토교통부 실거래가 (앱 주변 시세 화면)', 1]);
+})();
+var _faq731 = faq730; faq730 = function () {
+  var h = _faq731.apply(this, arguments), i = -1; WR7.faq.forEach(function (f, j) { if (/주변 아파트/.test(f[1])) i = j; });
+  if (i >= 0 && FQS730 === i) h = h.replace(/(<div class="fa726"><p class="ln723 sm">“위례 주변 아파트)/, '<div class="fa726"><div class="go723" style="margin:0 0 8px"><button type="button" class="btn p" data-a="rt728" data-v="1">📊 주변 아파트 실거래가 띄우기</button></div><p class="ln723 sm">“위례 주변 아파트');
+  return h;
+};
 </script>
 
 </body>
