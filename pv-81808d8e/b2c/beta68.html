@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 8.0.0</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 8.0.1</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -14906,7 +14906,7 @@ function e80walk(root) { if (!root) return; if (root.nodeType === 3) return e80t
 
 /* ── 글자 대비 지킴이: 바탕과 대비가 4.5 미만인 글자는 자동으로 진하게(밝게) ── */
 function g80lum(c) { var f = function (v) { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); }
-function g80bg(e) { var st = []; for (var x = e; x && x.nodeType === 1; x = x.parentElement) { var cs = getComputedStyle(x); if (cs.backgroundImage !== 'none' && !/gradient/.test(cs.backgroundImage)) return null; var c = c80parse(cs.backgroundColor); if (c && c.a > 0) { st.push(c); if (c.a >= .99) break; } } var b = [255, 255, 255]; for (var i = st.length - 1; i >= 0; i--) { var c2 = st[i]; b = [c2.r * c2.a + b[0] * (1 - c2.a), c2.g * c2.a + b[1] * (1 - c2.a), c2.b * c2.a + b[2] * (1 - c2.a)]; } return b; }
+function g80bg(e) { var st = []; for (var x = e; x && x.nodeType === 1; x = x.parentElement) { var cs = getComputedStyle(x); if (cs.backgroundImage !== 'none') { if (!/gradient/.test(cs.backgroundImage)) return null; var gs = cs.backgroundImage.match(/rgba?\([^)]+\)/g) || []; if (gs.length) { var q = gs.map(c80parse); st.push({ r: q.reduce(function (a, o) { return a + o.r; }, 0) / q.length, g: q.reduce(function (a, o) { return a + o.g; }, 0) / q.length, b: q.reduce(function (a, o) { return a + o.b; }, 0) / q.length, a: Math.min.apply(null, q.map(function (o) { return o.a; })) }); if (st[st.length - 1].a >= .99) break; } } var c = c80parse(cs.backgroundColor); if (c && c.a > 0) { st.push(c); if (c.a >= .99) break; } } var b = [255, 255, 255]; for (var i = st.length - 1; i >= 0; i--) { var c2 = st[i]; b = [c2.r * c2.a + b[0] * (1 - c2.a), c2.g * c2.a + b[1] * (1 - c2.a), c2.b * c2.a + b[2] * (1 - c2.a)]; } return b; }
 var G80T = 0;
 function g80() {
   clearTimeout(G80T); G80T = setTimeout(function () {
