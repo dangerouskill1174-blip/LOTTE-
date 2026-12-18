@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 7.9.0</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 7.9.1</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -14753,17 +14753,17 @@ var TX732 = {
     a1: [9.0, '조정대상지역 2주택 8% + 지방교육세 0.4% + 농어촌특별세 0.6%'],
     a2: [13.4, '조정대상지역 3주택 이상 12% + 지방교육세 0.4% + 농어촌특별세 1.0%'] },
   rows: [
-    ['살 때 취득세', '4.6% · 집이 몇 채든 같아요', '집 수 · 지역 · 값에 따라 1 ~ 12% (+ 부가세목)', '지방세법 제11조 · 제13조의2'],
-    ['아파트 청약할 때', '주택으로 치지 않아요 → 무주택 자격 그대로', '주택 (분양권도 주택으로 봐요)', '국토교통부 질의회신 (주택법 제2조)'],
-    ['다른 집 살 때 취득세 주택 수', '분양권일 때: 안 들어가요\n입주 뒤 주거용(주택분 재산세): 들어가요', '들어가요 (분양권도)', '지방세법 제13조의3 · 서울시 안내'],
-    ['갖고 있을 때 재산세 · 종부세', '주거용으로 쓰면 주택처럼 · 업무용이면 건물로', '주택', '서울시 안내 (실제 쓰임 기준)'],
+    ['살 때 취득세', '4.6% · 집이 몇 채든 같아요', '집 수 · 지역 · 값에 따라 1 ~ 12% (+ 부가세목)', '지방세법 제11조 제1항 7호 나목(4%) · 8호(주택 1~3%) · 제13조의2(중과 8 · 12%)'],
+    ['아파트 청약할 때', '주택으로 치지 않아요 → 무주택 자격 그대로', '주택 (분양권도 주택으로 봐요)', '국토교통부 질의회신 · 주택법 제2조 (오피스텔은 주택 외 건축물)'],
+    ['다른 집 살 때 취득세 주택 수', '분양권일 때: 안 들어가요\n입주 뒤 주거용(주택분 재산세): 들어가요', '들어가요 (분양권도)', '지방세법 제13조의3 제3호(주택분양권만) · 제4호(주택으로 과세하는 오피스텔)'],
+    ['갖고 있을 때 재산세 · 종부세', '주거용으로 쓰면 주택처럼 · 업무용이면 건물로', '주택', '지방세법 제105조 · 서울시 안내 (실제 쓰임 기준)'],
     ['팔 때 양도세', '주거용으로 쓰면 주택 규칙 (1세대 1주택 비과세 등) · 업무용이면 일반 건물', '주택 규칙', '서울시 안내 (실제 쓰임 기준)']
   ],
   src: [['국토교통부 질의회신 · 오피스텔의 주택소유여부 판단기준', 'https://www.molit.go.kr/USR/policyTarget/dtl.jsp?idx=798'],
     ['서울시 · 헷갈리는 양도세와 취득세 주택수', 'https://mediahub.seoul.go.kr/archives/1290192'],
     ['서울시 · 오피스텔 세금 문답', 'https://mediahub.seoul.go.kr/archives/1302151'],
     ['금융위원회 · 주택시장 안정화 대책 (2025.10.15)', 'https://www.fsc.go.kr/edu/news/85498'],
-    ['국가법령정보센터 · 지방세법', 'https://www.law.go.kr/법령/지방세법'],
+    ['지방세법 제11조 (취득세율)', 'https://www.law.go.kr/법령/지방세법/제11조'], ['지방세법 제13조의2 (다주택 중과)', 'https://www.law.go.kr/법령/지방세법/제13조의2'], ['지방세법 제13조의3 (주택 수)', 'https://www.law.go.kr/법령/지방세법/제13조의3'], ['지방세법 제151조 (지방교육세)', 'https://www.law.go.kr/법령/지방세법/제151조'], ['농어촌특별세법 제5조', 'https://www.law.go.kr/법령/농어촌특별세법/제5조'],
     ['위택스 · 지방세 미리 계산해 보기', 'https://www.wetax.go.kr/']]
 };
 var TXO732 = '';
@@ -14787,12 +14787,12 @@ function txHtml732() {
     '<h3 style="margin:4px 0 6px">지금 갖고 계신 집은요?</h3>' + pick +
     '<div class="tw728"><table class="tb728 tt732"><thead><tr><th>살 때 내는 취득세</th><th>세율</th><th>금액</th></tr></thead><tbody>' +
     line('off', '🏢 호반써밋 에디션 위례 (오피스텔)', '집이 몇 채든 같음') + line('a0', '아파트 · 무주택 · 1주택째', '6억 이하 1% · 9억 넘으면 3%') + line('a1', '아파트 · 조정대상지역 2주택째', '하남 · 송파 · 성남 수정 등') + line('a2', '아파트 · 조정대상지역 3주택째부터', '') +
-    '</tbody></table></div><p class="say732">' + esc(say) + '</p>' +
+    '</tbody></table></div><p class="fine lw732">계산 근거 (2026.7.1 시행 법률 원문 대조): 취득세 지방세법 제11조 · 제13조의2 / 지방교육세 지방세법 제151조 (일반 = (세율−2%)×20% · 주택 = 세율×50%×20% · 중과 = 0.4%) / 농어촌특별세 농어촌특별세법 제5조 6호 (2%로 계산한 취득세×10%)</p><p class="say732">' + esc(say) + '</p>' +
     '<div class="tw728"><table class="tb728 cm732"><thead><tr><th>이럴 때</th><th>오피스텔 (우리 집)</th><th>아파트</th></tr></thead><tbody>' +
     TX732.rows.map(function (r) { return '<tr><td><b>' + esc(r[0]) + '</b></td><td>' + esc(r[1]).replace(/\n/g, '<br>') + '</td><td>' + esc(r[2]) + '<small class="sb728">근거: ' + esc(r[3]) + '</small></td></tr>'; }).join('') +
     '</tbody></table></div>' +
     '<ul class="nt728"><li>세금은 세대 · 집 수 · 산 날짜 · 쓰임에 따라 달라요. 계약 전에 세무사나 위택스 “지방세 미리 계산해 보기”로 꼭 확인하세요.</li>' +
-    '<li>하남 · 송파 · 성남 수정은 2025년 10월 16일부터 조정대상지역이에요 (정부 합동 대책 2025.10.15). 지정은 바뀔 수 있어요.</li>' +
+    '<li>하남 · 송파 · 성남 수정은 2025년 10월 16일부터 조정대상지역이에요 (국토교통부공고 제2025-1223호 · 2026.7.1 공고 제2026-882호에서도 유지). 지정은 바뀔 수 있어요.</li>' +
     '<li>2020년 8월 11일 전에 산 오피스텔, 업무용으로 재산세를 내는 오피스텔은 주택 수에서 빠져요.</li></ul>' +
     '<p class="fine">근거 자료</p><div class="src732">' + TX732.src.map(function (s) { return '<a href="' + s[1] + '" target="_blank" rel="noopener">' + esc(s[0]) + ' ↗</a>'; }).join('') + '</div></div>';
 }
@@ -14803,7 +14803,7 @@ var _proc732 = gyProc; gyProc = function (k) { var h = _proc732.apply(this, argu
 (function () {
   if (!WR7.faq.some(function (f) { return /아파트랑 세금/.test(f[1]); })) {
     var i = -1; WR7.faq.forEach(function (f, j) { if (f[0] === '세금') i = j; });
-    WR7.faq.splice(i + 1, 0, ['세금', '아파트랑 세금이 어떻게 달라요?', '살 때 취득세는 4.6%로 집이 몇 채든 같아요. 아파트는 집 수 · 지역에 따라 1 ~ 12%예요. 아파트 청약 때는 주택으로 치지 않지만, 입주 뒤 주거용으로 쓰면 양도세 · 종부세 · 다른 집 취득세 때 주택 수에 들어가요. 표로 보여 드릴게요.', '지방세법 제11조 · 제13조의2 · 제13조의3 · 국토교통부 질의회신', 1]);
+    WR7.faq.splice(i + 1, 0, ['세금', '아파트랑 세금이 어떻게 달라요?', '살 때 취득세는 4.6%로 집이 몇 채든 같아요. 아파트는 집 수 · 지역에 따라 1 ~ 12%예요. 아파트 청약 때는 주택으로 치지 않지만, 입주 뒤 주거용으로 쓰면 양도세 · 종부세 · 다른 집 취득세 때 주택 수에 들어가요. 표로 보여 드릴게요.', '지방세법 제11조 · 제13조의2 · 제13조의3 · 제151조 · 농어촌특별세법 제5조 · 국토교통부 질의회신', 1]);
   }
 })();
 var _faq732 = faq730; faq730 = function () {
@@ -14816,7 +14816,7 @@ var _faq732 = faq730; faq730 = function () {
   st.textContent = '.tx732 .tb728 tr:not(.gp728) td:first-child,.tx732 .tb728 th:first-child{display:table-cell}.tx732 .tt732 td:last-child{white-space:nowrap}' +
     '.tx732 .on732 td{background:#FFF6DD}.tx732 .on732 td:first-child{box-shadow:inset 4px 0 0 #C9A227}.say732{margin:10px 0 14px;padding:10px 12px;border-radius:10px;background:#F2F5FA;font-size:15px;line-height:1.55;color:#1F2A44}' +
     '.tx732 .cm732 td{font-size:14px;line-height:1.5}.tx732 .cm732 td:first-child{width:24%}.tx732 .cm732 td:last-child{text-align:left;white-space:normal}.tx732 .cm732 th:last-child{text-align:left}' +
-    '.tx732 .nt728 li{margin:0 0 4px;font-size:14px;line-height:1.55}.src732{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px}.src732 a{color:#2B4C7E}.tx732 .pick{margin-bottom:12px}';
+    '.tx732 .nt728 li{margin:0 0 4px;font-size:14px;line-height:1.55}.lw732{margin:6px 0 0;font-size:12.5px;color:#5E6472;line-height:1.5}.src732{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px}.src732 a{color:#2B4C7E}.tx732 .pick{margin-bottom:12px}';
   document.head.appendChild(st);
 })();
 </script>
