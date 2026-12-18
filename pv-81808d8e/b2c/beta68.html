@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 7.6.0</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 7.7.0</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -14510,7 +14510,7 @@ gyProc = function (k) {
   return '<h2>선착순 · 고른 호실 계약 준비</h2><p class="sub">고객님이 고른 타입 · 동 · 호 · 층을 넣으면 공급금액표 그대로 금액이 나와요. 남은 호실 여부는 상담사 화면(현황)으로만 확인해요.</p>' +
     '<div class="row" style="margin-top:8px"><select class="inp" style="max-width:150px" data-f="win" data-g="dong"><option value="">타입</option>' + GY.types.map(function (t) { return '<option value="' + t.t + '"' + (w.dong === t.t ? ' selected' : '') + '>' + t.t + '</option>'; }).join('') + '</select><select class="inp" style="max-width:160px" data-f="win" data-g="ho"><option value="">동 · 호</option>' + lst.map(function (x) { return '<option' + (w.ho === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select><select class="inp" style="max-width:120px" data-f="win" data-g="band"><option value="">층</option>' + fl.map(function (f) { return '<option value="' + f + '"' + (String(w.band) === String(f) ? ' selected' : '') + '>' + f + '층</option>'; }).join('') + '</select></div>' +
     (w.band && !pk.row ? '<div class="warn">이 동 · 호 · 층은 공급금액표에 없어요 · 다시 골라 주세요</div>' : '') + money + wrOff729(!pk.row) +
-    '<h3 style="margin-top:14px">지금까지 일정</h3><div class="tw"><table class="mini"><tbody>' + GY.sched.map(function (x) { return '<tr><th>' + x[0] + '</th><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '</tbody></table></div><p class="must">취득세 · 등기비 별도 · 계약 서류는 현장 안내 그대로 [확인 필요]</p>';
+    '<h3 style="margin-top:14px">지금까지 일정</h3><div class="tw"><table class="mini"><tbody>' + GY.sched.map(function (x) { return '<tr><th>' + x[0] + '</th><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '</tbody></table></div><p class="must">취득세 · 등기비 별도 · 근거: 분양광고 전문 (하남시 건축과-40225 · 2026.12.03)</p>';
 };
 gyPhone = function () {
   var c = S.c, u = me(), tel = u.tel.replace(/\D/g, ''), pk = gyWinPick(), w = c.win, likes = c.likes.map(unit).filter(function (x) { return x.price; });
@@ -14544,6 +14544,135 @@ function wrLabels729() { document.querySelectorAll('[data-a=site][data-v=GY]').f
 wrLabels729(); wrSync729();
 var _render729 = render; render = function () { wrSync729(); var r = _render729.apply(this, arguments); wrLabels729(); return r; };
 document.head.insertAdjacentHTML('beforeend', '<style>.wr729 summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.wr729 dd{margin:0 0 8px}</style>');
+</script>
+
+<script>
+/* v7.7 (2026-12-18) 판매전략을 시연판에 — 위례 상담 흐름 (판매전략 기획안 3장 · 5장)
+   - 현장 자료 묶음: 위례 전략(대본 한 줄 · 갈림길 · 맞춤 안내 · 타입 차이 · 고객 질문)은 sites/GY/strategy.json 에서 읽음 (못 읽으면 코드 안 자료)
+   - 1단계 '맞이 · 갈림길': “직접 사실 건가요, 임대하실 건가요?” + 지금 집 수 → 맞춤 안내 카드 (세금 · 부가세 · 주택 수 · 전매)
+   - 2단계: 121A · 121B 차이 카드 + 층 구간 가격 / 3단계: 호실 → 총비용 / 4단계: 결과지에 맞춤 안내
+   - 각 단계 맨 위 '📋 대본 한 줄' (상담사가 할 말) · ❓ 위례 고객 질문 21개 (근거 · 상태)
+   - 갈림길 답(거주 / 임대 · 집 수)은 상담 기록 · QR 링크에 넣지 않음 (이 기기 화면에만) */
+var WR7 = {
+  script: {
+    1: ['오늘은 고객님께 맞는 계산부터 해 드릴게요. 직접 사실 건가요, 임대하실 건가요? 이 답에 따라 세금이 달라져서 먼저 여쭤봐요.', '갈림길 답 → 맞춤 안내 카드가 바로 바뀌어요. 집 수는 말씀하시는 만큼만.'],
+    2: ['타입은 두 가지예요. 안방을 넓게 쓰는 121A, 바람이 앞뒤로 통하는 121B예요. 층 구간별 금액은 공급금액표 그대로예요.', '“어느 쪽이 좋다”가 아니라 고객 생활에 맞는 쪽을 같이 고르기.'],
+    3: ['고르신 호실로 계약 때 필요한 돈, 입주 때 함께 낼 이자, 취득세까지 한 번에 보여 드릴게요.', '남은 호실 여부는 상담사 화면에서만 · 고객에게 개수 말하지 않기.'],
+    4: ['오늘 보신 걸 휴대폰으로 보내 드릴게요. 확인하실 것도 같이 적어 드려요.', '결과지엔 이름 · 번호 없음 · 갈림길 답도 안 들어가요.']
+  },
+  fork: [['live', '직접 살 집'], ['rent', '임대 · 업무용'], ['undecided', '아직 고민 중']],
+  own: [['0', '지금 집 없음'], ['1', '1채 있음'], ['2', '2채 이상']],
+  guide: {
+    live: ['취득세는 4.6% 고정이에요 (집이 몇 채든 같아요 · 부가세 뺀 금액 기준).', '직접 살면 양도세 · 종부세, 다른 집 살 때 취득세 계산에서 주택 수에 들어갈 수 있어요.', '주거용으로 쓰면 건물분 부가세 환급 대상이 아니에요.', '실거주 의무는 없고, 전매는 소유권이전등기 때까지 막혀 있어요.'],
+    rent: ['일반과세 사업자등록증 사본을 내면 건물분 부가세 환급을 받을 수 있어요 (분양광고 전문).', '전용 120㎡가 넘어서 주택임대사업자 등록은 안 돼요.', '나중에 직접 살면 환급받은 부가세를 돌려내야 할 수 있어요 (세무 확인).', '전매는 소유권이전등기 때까지 막혀 있어서, 임대는 등기 뒤부터예요.'],
+    undecided: ['직접 살면: 부가세 환급 없음 · 다른 집 세금 때 주택 수에 들어갈 수 있음.', '임대하면: 사업자등록으로 건물분 부가세 환급 가능 · 주택임대사업자는 등록 불가.', '어느 쪽이든 취득세 4.6% 고정 · 전매는 등기 때까지 제한.'],
+    own0: '지금 집이 없으시면 아파트 청약 자격은 그대로예요 (오피스텔은 아파트 청약 때 주택으로 치지 않아요).',
+    own1: '지금 집과 합쳐 양도세 · 종부세가 달라질 수 있어요 → 계약 전에 세무사 확인을 권해요.',
+    own2: '집이 여러 채여도 이 오피스텔 취득세는 4.6%로 같아요. 다른 세금은 세무사 확인을 권해요.'
+  },
+  types: [
+    ['121A', 'Master Suite', ['안방이 넓어요 (안방 폭이 거실보다 넓은 5.6m · 보도)', '주방 · 팬트리를 잇는 순환 동선', '발코니 26.67㎡ · 각 동 2 · 3호 라인'], '안방 · 수납을 넉넉히 원하는 가족'],
+    ['121B', 'Panorama Suite', ['앞뒤로 바람이 통하는 4Bay', '주방 옆 다이닝 공간 · 개방감', '발코니 37.36㎡ · 각 동 1 · 4호 라인'], '거실 · 다이닝을 넓게 쓰고 싶은 가족']
+  ],
+  faq: [
+    ['자격', '청약통장이 필요해요?', '아니요. 오피스텔이라 통장 · 주택 수 · 사는 곳 제한이 없어요. 지금은 잔여 호실을 수의계약(선착순)으로 계약해요.', '분양광고 전문', 1],
+    ['자격', '집이 있어도 계약할 수 있어요?', '네. 만 19세 이상이면 집이 있어도 계약할 수 있어요.', '분양광고 전문', 1],
+    ['자격', '이거 사면 아파트 청약 때 집으로 쳐요?', '아니요. 오피스텔(분양권 포함)은 아파트 청약 때 주택으로 치지 않아요.', '공식 홈페이지 청약조건', 1],
+    ['전매', '바로 팔 수 있어요?', '분양계약일부터 사용승인 후 소유권이전등기 때까지 팔 수 없어요. 상속만 예외예요.', '분양광고 전문', 1],
+    ['세금', '취득세는 얼마예요?', '4.6%예요 (취득세 4% + 지방교육세 0.4% + 농어촌특별세 0.2%). 집이 몇 채든 같고, 부가세 뺀 금액에 매겨요.', '지방세법 제11조 · 시행령 제18조', 1],
+    ['세금', '직접 살면 집으로 쳐요?', '아파트 청약 때는 아니에요. 다만 주거용으로 쓰면 양도세 · 종부세, 다른 집 살 때 취득세 계산에서 주택 수에 들어갈 수 있어요. 개인 상황은 세무사 확인을 권해요.', '지방세법 시행령 제28조의4 · 소득세법', 1],
+    ['세금', '부가세 환급 받을 수 있어요?', '일반과세 사업자등록증 사본을 내면 건물분 부가세 환급을 받을 수 있어요. 직접 살면 대상이 아니고, 나중에 주거로 쓰면 돌려내야 할 수 있어요.', '분양광고 전문 · 브리핑북 75~76쪽', 1],
+    ['세금', '주택임대사업자로 등록돼요?', '전용 120㎡가 넘어서 주택임대사업자 등록은 안 돼요.', '브리핑북 77쪽 · 민간임대주택법(준주택)', 1],
+    ['대출', '중도금 대출 돼요?', '60%를 이자후불제 조건으로 알선할 예정이에요. 다만 알선 의무는 없고, 대출이 안 돼도 해제 사유가 아니라 본인이 내야 해요.', '분양광고 전문', 1],
+    ['대출', '중도금 이자는 얼마나 돼요?', '지금은 안 내고 입주 때 한꺼번에 내요. 금리 4.5%로 가정하면 15억대 호실 기준 약 7천만 원대예요. 은행 금리에 따라 달라져요.', '공급금액표 · 앱 계산(가정)', 1],
+    ['대출', '잔금 대출은 얼마나 돼요?', '오피스텔은 아파트 주택담보대출과 기준이 달라요. 분양 측 “LTV 최대 70%” 안내는 은행 심사 · 규제로 달라져요.', '은행 확인 전', 0, '은행 기준을 확인해서 정확히 알려 드릴게요.'],
+    ['계약', '계약금은 얼마예요?', '공급금액의 5%예요. 계약 때 1,000만 원, 나머지는 30일 안에 내요.', '분양광고 전문', 1],
+    ['계약', '계약할 때 뭐 가져와요?', '계약금 입금확인증, 주민등록등본, 인감도장과 인감증명서(오피스텔 계약용) 또는 본인서명사실확인서, 신분증, 수입인지예요.', '분양광고 전문', 1],
+    ['계약', '계약하고 마음이 바뀌면요?', '계약자 사정으로 해약하면 공급계약서에 따라 위약금을 빼요. 비율은 공급계약서로 확인해요.', '분양광고 전문 · 공급계약서(확인 중)', 0, '공급계약서 확인 후 정확히 말씀드릴게요.'],
+    ['상품', '발코니 확장돼요?', '확장(구조변경) · 난방 설치는 원칙적으로 안 돼요. 발코니는 서비스 공간으로 써요 (121A 26.67㎡ · 121B 37.36㎡).', '분양광고 전문 · 브리핑북', 1],
+    ['상품', '121A랑 121B 차이가 뭐예요?', '121A는 안방을 넓게 쓰고 주방 · 팬트리가 이어지는 동선, 121B는 앞뒤로 바람이 통하는 4Bay에 주방 옆 다이닝이 있어요.', '브리핑북 46~59쪽', 1],
+    ['상품', '천장은 얼마나 높아요?', '2.53m이고, 우물천장 부분은 2.68m예요.', '브리핑북 8쪽', 1],
+    ['상품', '옵션은 언제까지 골라요?', '공개된 금액 범위 안에서 따로 계약해요. 철근콘크리트 공사 착수 같은 시점이 지나면 계약할 수 없어요. 마감일은 현장 안내로 확인해요.', '분양광고 전문', 1],
+    ['입지', '지하철은 언제 생겨요?', '위례선 트램은 개통 예정(연기됨), 위례신사선 하남 연장은 계획안 단계예요. 둘 다 예정이라 날짜는 약속하지 않아요.', '서울시 · 국토부 공청회(2026.12.4)', 1],
+    ['관리', '관리비는 얼마예요?', '아직 공개된 자료가 없어요.', '자료 받는 중', 0, '관리비 예상 자료를 확인해서 알려 드릴게요.'],
+    ['입주', '입주는 언제예요?', '2031년 2월 예정이에요. 공정에 따라 바뀔 수 있어요.', '분양광고 전문', 1]
+  ]
+};
+(function () { try { fetch('sites/GY/strategy.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { if (j && j.faq && j.script) { Object.keys(j).forEach(function (k) { WR7[k] = j[k]; }); WR7.src = 'file'; if (isGY()) render(); } }).catch(function () { }); } catch (e) { } })();
+var FQ730 = false, FQS730 = -1;
+function wr730() { var c = S.c; c.wr7 = c.wr7 || { use: '', own: '' }; return c.wr7; }
+H.wr730 = function (v, el) { var w = wr730(), k = el && el.dataset ? el.dataset.k : 'use'; w[k] = w[k] === v ? '' : v; render(); };
+H.wrfq730 = function (v) { if (v === 'open') { FQ730 = true; FQS730 = -1; } else if (v === 'x') { FQ730 = false; close(); return; } else FQS730 = FQS730 === +v ? -1 : +v; ov(faq730()); };
+function say730(n) { var s = WR7.script[n]; if (!s) return ''; return '<details class="card sc730" open><summary><b>📋 대본 한 줄</b> <span class="fine">상담사가 할 말</span></summary><p class="ln730">“' + esc(s[0]) + '”</p>' + (s[1] ? '<p class="fine">' + esc(s[1]) + '</p>' : '') + '</details>'; }
+function guide730(compact) {
+  var w = wr730(); if (!w.use && !w.own) return '';
+  var g = WR7.guide, L = (g[w.use || 'undecided'] || []).slice(), o = w.own === '0' ? g.own0 : w.own === '1' ? g.own1 : w.own === '2' ? g.own2 : '';
+  var lab = (WR7.fork.filter(function (x) { return x[0] === (w.use || 'undecided'); })[0] || ['', '아직 고민 중'])[1];
+  return '<div class="card gd730"><p class="k">🧭 고객님 기준 맞춤 안내 · ' + esc(lab) + (w.own ? ' · ' + esc((WR7.own.filter(function (x) { return x[0] === w.own; })[0] || ['', ''])[1]) : '') + '</p><ul>' + L.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + (o ? '<li><b>' + esc(o) + '</b></li>' : '') + '</ul>' + (compact ? '' : '<p class="fine">근거: 분양광고 전문 · 지방세법 · 브리핑북 · 세금은 개인 상황에 따라 달라요 (세무 확인)</p>') + '</div>';
+}
+function types730() {
+  return '<div class="card ty730"><p class="k">121A · 121B 무엇이 다른가요</p><div class="grid2" style="margin-top:8px">' + WR7.types.map(function (t) { var on = S.c.area === t[0]; return '<button type="button" class="tyb730' + (on ? ' on' : '') + '" data-a="cf" data-f="area" data-v="' + t[0] + '"><b>' + t[0] + ' · ' + esc(t[1]) + '</b><ul>' + t[2].map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><span class="fine">이런 분께: ' + esc(t[3]) + '</span></button>'; }).join('') + '</div><p class="fine">186 펜트하우스(각 동 최상층 · 8실)는 따로 1:1 상담해요.</p></div>';
+}
+function faq730() {
+  var last = '', n = WR7.faq.filter(function (f) { return f[4]; }).length;
+  return '<div class="fq730"><p class="k">❓ 위례 고객 질문 · ' + WR7.faq.length + '개 · 근거 있음 ' + n + '</p><h2 style="margin-top:4px">고객이 많이 묻는 것</h2>' + WR7.faq.map(function (f, i) {
+    var g = f[0] !== last ? '<p class="fg726">' + esc(f[0]) + '</p>' : ''; last = f[0]; var open = FQS730 === i;
+    return g + '<button type="button" class="fq726' + (open ? ' on' : '') + (f[4] ? '' : ' nk726') + '" data-a="wrfq730" data-v="' + i + '"><span>' + esc(f[1]) + '</span><i>' + (f[4] ? '근거 있음' : '확인 필요') + '</i></button>' +
+      (open ? '<div class="fa726' + (f[4] ? '' : ' nk726') + '"><p class="ln723 sm">“' + esc(f[2]) + '”</p>' + (f[4] ? '' : '<p class="yl726">⚠ 아직 확인 필요 · 이렇게 답해요: “' + esc(f[5] || '확인해서 바로 알려 드릴게요.') + '”</p>') + '<p class="fine">근거 · ' + esc(f[3]) + '</p></div>' : '');
+  }).join('') + '</div>';
+}
+var _cs1_730 = cs1; cs1 = function () {
+  var h = _cs1_730.apply(this, arguments); if (!isGY()) return h;
+  var w = wr730(), pick = function (list, k) { return '<div class="pick">' + list.map(function (x) { var on = w[k] === x[0]; return '<button type="button" data-a="wr730" data-k="' + k + '" data-v="' + x[0] + '" class="' + (on ? 'on' : '') + '">' + (on ? '✓ ' : '') + esc(x[1]) + '</button>'; }).join('') + '</div>'; };
+  var top = say730(1) + '<h2 style="font-size:1.4em">직접 사실 건가요, 임대하실 건가요?</h2><p class="sub">이 답에 따라 세금 · 부가세가 달라져서 먼저 여쭤봐요.</p>' + pick(WR7.fork, 'use') +
+    '<h3 style="margin-top:14px">지금 갖고 계신 집은요? <span class="sub">(말씀하시는 만큼만)</span></h3>' + pick(WR7.own, 'own') + guide730() +
+    '<div class="row" style="margin-top:10px"><button type="button" class="btn s2" data-a="wrfq730" data-v="open">❓ 위례 고객 질문 ' + WR7.faq.length + '개</button></div>';
+  return top + h.replace('<h2 style="font-size:1.4em">오늘 무엇부터 볼까요?</h2>', '<h2 style="font-size:1.2em;margin-top:18px">오늘 무엇부터 볼까요?</h2>');
+};
+var _price730 = gyPriceRef; gyPriceRef = function () { return say730(2) + types730() + _price730.apply(this, arguments); };
+var _proc730 = gyProc; gyProc = function (k) { var h = _proc730.apply(this, arguments); if (k !== 'win') return h; return say730(3) + guide730(true) + h + '<div class="row" style="margin-top:10px"><button type="button" class="btn s2" data-a="wrfq730" data-v="open">❓ 위례 고객 질문 ' + WR7.faq.length + '개</button></div>'; };
+var _phone730 = gyPhone; gyPhone = function () {
+  var h = _phone730.apply(this, arguments), w = (S.c && S.c.wr7) || {}; if (!w.use) return h;
+  var g = WR7.guide[w.use] || [], card = '<div class="card"><h3>' + (w.use === 'rent' ? '임대하실 때 확인할 것' : w.use === 'live' ? '직접 사실 때 확인할 것' : '거주 · 임대에 따라 달라지는 것') + '</h3><ul style="padding-left:18px;margin:6px 0">' + g.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p class="fine">세금은 개인 상황에 따라 달라요 · 계약 전 세무 확인</p></div>';
+  return h.replace('<div class="card agent">', card + '<div class="card agent">');
+};
+var _steps730 = steps; steps = function () { return isGY() ? [[1, '맞이 · 갈림길'], [2, '타입 · 층 가격'], [3, '호실 · 총비용'], [4, '자료 받기']] : _steps730.apply(this, arguments); };
+var _csLast730 = csLast; csLast = function () { var h = _csLast730.apply(this, arguments); return isGY() ? say730(4) + h : h; };
+/* 상동: 맞이 대본에 '고객님께 맞는 첫 메시지' (판매전략 기획안 2장 · 타깃 4가지) */
+(function () {
+  var G = SCN723.st.greet, i = -1; G.forEach(function (c, j) { if (c.id === 'g9') i = j; });
+  if (i >= 0 && !G.some(function (c) { return c.id === 'tgt'; })) G.splice(i, 0, { id: 'tgt', t: 'tgt' });
+})();
+var TGT730 = {
+  none: ['청약 대기 무주택', '선착순은 청약통장이 필요 없고, 이렇게 받은 분양권은 나중에 다른 청약 때 집으로 치지 않아요.', '주택공급에 관한 규칙 제53조 제10호'],
+  sell: ['구축 갈아타기', '지금 집을 언제 파실지에 따라 대출 조건이 달라져요. 파는 순서부터 같이 볼까요?', '대출 규정 (상담석 돈 계단)'],
+  seoul: ['서울 서남부 실수요', '7호선 상동역 1번 출구 앞이라 출근길을 입지 화면의 시간 원으로 같이 볼게요.', '앱 입지 칸'],
+  jd: ['같은 생활권 신축', '지금 동네 생활은 그대로 두고 새 집으로 옮기시는 거라, 학교 · 장보기 동선이 크게 안 바뀌어요.', '앱 입지 칸'],
+  kid: ['학부모', '아이 학교 · 학원 가는 길을 지도에서 같이 볼게요. 배정은 교육청이 정해요.', '앱 입지 · 교육청']
+};
+function tgt730() {
+  var o = [], own = ans723('own'), town = ans723('town'), fam = ans723('fam'), reg = (typeof REG42 !== 'undefined' ? REG42 : []).filter(function (r) { return r.id === town; })[0];
+  if (own === 'none') o.push(TGT730.none); if (own === 'sell') o.push(TGT730.sell);
+  if (town === 'jd') o.push(TGT730.jd); else if (reg && reg.g === '서울') o.push(TGT730.seoul);
+  if (/아이|초등|중고등|자녀/.test(fam || '')) o.push(TGT730.kid);
+  return o.slice(0, 2);
+}
+var _card730 = cardHtml723; cardHtml723 = function (c, st) {
+  if (c.t !== 'tgt') return _card730.apply(this, arguments);
+  var o = tgt730();
+  if (!o.length) return '<p class="k723">고객님께 맞는 첫 메시지</p><p class="nt723">위 질문(지금 집 · 사는 동네 · 함께 사실 분)에 답이 있으면 여기에 맞춤 한마디가 나와요.</p>';
+  return '<p class="k723">고객님께 맞는 첫 메시지</p>' + o.map(function (x) { return '<div class="tg730"><span class="chip">' + esc(x[0]) + '</span><p class="ln723">“' + esc(x[1]) + '”</p><p class="fine">근거 · ' + esc(x[2]) + '</p></div>'; }).join('');
+};
+var _short730 = short723; short723 = function (c) { return c.t === 'tgt' ? '맞춤 첫 메시지' : _short730.apply(this, arguments); };
+/* 결과지 QR: 거주 / 임대 선택만 같이 보냄 (집 수는 안 보냄) */
+var _snap730 = snapObj; snapObj = function () { var o = _snap730.apply(this, arguments); try { if (isGY() && S.c.wr7 && S.c.wr7.use && o && o.c) o.c.w7 = S.c.wr7.use; } catch (e) { } return o; };
+var _apply730 = applySnap; applySnap = function (o, stage) { var r = _apply730.apply(this, arguments); try { if (o && o.c && /^(live|rent|undecided)$/.test(o.c.w7 || '')) S.c.wr7 = { use: o.c.w7, own: '' }; } catch (e) { } return r; };
+document.head.insertAdjacentHTML('beforeend', '<style>' +
+  '.sc730{background:#F4EFE6;border:0;margin:0 0 12px}.sc730 summary{cursor:pointer;min-height:40px;display:flex;gap:8px;align-items:center}.ln730{font-size:17px;line-height:1.55;margin:6px 0;color:#1F2A44}' +
+  '.gd730{border:2px solid var(--navy,#1F2A44);margin-top:12px}.gd730 ul{margin:8px 0 4px;padding-left:20px;line-height:1.6}' +
+  '.ty730 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tyb730{text-align:left;border:1px solid #D9D4CA;border-radius:12px;background:#fff;padding:12px;min-height:44px;cursor:pointer;font:inherit;color:inherit}.tyb730.on{border:2px solid var(--navy,#1F2A44);background:#F7F5F0}.tyb730 ul{margin:6px 0;padding-left:18px;font-size:14px;line-height:1.5}' +
+  '.fq730 .fq726{width:100%}.tg730{margin:6px 0 10px}' +
+  '</style>');
 </script>
 
 </body>
