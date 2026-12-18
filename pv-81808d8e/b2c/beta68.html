@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 8.1.1</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 8.2.0</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -14993,6 +14993,76 @@ function s81() {
   var mo = new MutationObserver(function () { if (!pend) { pend = true; requestAnimationFrame(run); } });
   var go = function () { run(); mo.observe(document.getElementById('app') || document.body, { childList: true, subtree: true }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>
+
+<script>
+/* v8.2 (2026-12-19) 디자인 3단계
+   - 가로 화면(폭 1100 이상 · 12인치 · 10.5인치 가로 · 노트북): 상담 화면을 2단으로 — 왼쪽에 단계 · 오늘 정한 것 · 다음 추천, 오른쪽에 내용
+   - 고른 집이 있으면 화면 아래에 금액 줄 고정 (분양가 · 선택 옵션 · 합계 → 누르면 상담석 '4 금액') */
+var V82 = { wide: null };
+(function () {
+  var st = document.createElement('style'); st.id = 'v82';
+  st.textContent =
+    "@media (min-width:1100px){" +
+    ".v9.two82{display:grid!important;grid-template-columns:300px minmax(0,1fr);column-gap:28px;row-gap:0;align-items:start}" +
+    ".v9.two82>*:not(.side82){grid-column:2;min-width:0}" +
+    ".side82{grid-column:1;grid-row:1/span 80;position:sticky;top:84px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;display:flex;flex-direction:column;gap:14px;padding:2px 2px 12px;scrollbar-width:thin}" +
+    ".side82>*{margin:0!important}" +
+    ".side82 .v9top{padding:0!important}" +
+    ".side82 .v9seg{display:flex!important;flex-direction:column;gap:2px;background:none!important;padding:0!important;border:0!important;box-shadow:none!important}" +
+    ".side82 .v9seg button{width:100%;justify-content:flex-start!important;text-align:left!important;padding:0 16px!important;min-height:50px;border-radius:6px!important;font-size:16px}" +
+    ".side82 .v9seg button:not(.on){background:transparent!important;color:var(--ink)!important}" +
+    ".side82 .day115{display:flex!important;flex-wrap:wrap!important;gap:6px!important;overflow:visible!important;white-space:normal!important;background:#fff!important;border:1px solid var(--line)!important;border-radius:8px!important;padding:12px!important}" +
+    ".side82 .day115>*{flex:0 0 auto}.side82 .d115h{flex-basis:100%!important;margin-bottom:2px}" +
+    ".side82 button.d115n{flex-basis:100%!important;text-align:left!important;padding:8px 0 0!important;background:none!important}" +
+    ".side82 .nx717{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;padding:12px!important}" +
+    ".side82 .nx717 button{width:100%;height:auto!important;min-height:56px;flex:none!important;text-align:left}.side82 .nx717k{align-self:flex-start}" +
+    "}" +
+    ".bar82{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--brand2);color:#fff;border-top:1px solid rgba(212,184,128,.45);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}" +
+    ".bar82 .in82{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:18px;padding-right:210px}" +
+    ".bar82 .u82{flex:1 1 auto;min-width:0;font-size:13px;color:#C9CFD6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}" +
+    ".bar82 .u82 b{display:block;color:#fff;font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis}" +
+    ".bar82 .m82{display:flex;gap:18px;flex:none}" +
+    ".bar82 .m82 span{font-size:12px;color:#C9CFD6;letter-spacing:.02em}.bar82 .m82 b{display:block;font-size:15px;color:#fff;font-weight:600;font-variant-numeric:tabular-nums}" +
+    ".bar82 .m82 .t82 b{font-family:'Dear Serif','Noto Serif KR',serif;font-size:19px;color:#E9D7AE}" +
+    ".bar82 button{flex:none;min-height:46px;padding:0 16px;border-radius:6px;border:1px solid rgba(212,184,128,.7);background:transparent;color:#E9D7AE;font:inherit;font-size:14px;font-weight:600}" +
+    "body.on82 #app{padding-bottom:92px}body.on82 .pill82{bottom:86px!important}" +
+    "@media (max-width:899px){.bar82 .in82{padding-right:0;flex-wrap:wrap;gap:8px 14px}.bar82 .u82{flex-basis:100%}.bar82 .m82 .o82{display:none}body.on82 .pill82{bottom:128px!important}body.on82 #app{padding-bottom:132px}}";
+  document.head.appendChild(st);
+})();
+function l82() {
+  var v = document.querySelector('#app .v9'); if (!v) return;
+  if (!(window.innerWidth >= 1100) || v.classList.contains('two82')) return;
+  var a = document.createElement('aside'); a.className = 'side82';
+  ['.v9top', '.v9seg', '.day115', '.nx717'].forEach(function (s) { var e = v.querySelector(':scope > ' + s); if (e) a.appendChild(e); });
+  if (!a.children.length) return; v.insertBefore(a, v.firstChild); v.classList.add('two82');
+}
+function b82() {
+  var on = false, bar = document.getElementById('bar82');
+  try {
+    var v = document.querySelector('#app .v9');
+    var vs = (typeof V === 'function') ? V() : null;
+    if (v && S && S.c && S.c.fav && !document.body.classList.contains('phone67') && !(vs && vs.st === 'desk' && vs.dk === 'money')) {
+      var u = unit(S.c.fav), op = optSum(u.l.type), tot = Math.round(u.price * 1e8) + op;
+      var key = S.c.fav + '|' + op;
+      if (!bar) { bar = document.createElement('div'); bar.id = 'bar82'; bar.className = 'bar82'; bar.setAttribute('role', 'region'); bar.setAttribute('aria-label', '고른 집 금액'); document.body.appendChild(bar);
+        bar.addEventListener('click', function (e) { if (e.target.closest('[data-g82]')) H.v9desk('money'); }); }
+      if (bar.dataset.k !== key) { bar.dataset.k = key;
+        bar.innerHTML = '<div class="in82"><div class="u82">고른 집<b>' + esc(u.label) + '</b></div><div class="m82"><span>분양가<b>' + won(u.price) + '</b></span><span class="o82">선택 옵션<b>' + (op ? won(op / 1e8) : '없음') + '</b></span><span class="t82">합계<b>' + won(tot / 1e8) + '</b></span></div><button type="button" data-g82="1">금액 자세히</button></div>'; }
+      bar.hidden = false; on = true;
+    }
+  } catch (e) { on = false; }
+  if (!on && bar) bar.hidden = true;
+  document.body.classList.toggle('on82', on);
+  var dh = document.querySelector('.dh723'); var p = dh; while (p && p !== document.body && getComputedStyle(p).position !== 'fixed') p = p.parentElement; if (p && p !== document.body) p.classList.add('pill82');
+}
+(function () {
+  var pend = false; var run = function () { pend = false; try { l82(); } catch (e) { } b82(); };
+  var mo = new MutationObserver(function () { if (!pend) { pend = true; requestAnimationFrame(run); } });
+  var go = function () { V82.wide = window.innerWidth >= 1100; run(); mo.observe(document.getElementById('app') || document.body, { childList: true, subtree: true }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  window.addEventListener('resize', function () { var w = window.innerWidth >= 1100; if (w !== V82.wide) { V82.wide = w; try { render(); } catch (e) { } } });
 })();
 </script>
 

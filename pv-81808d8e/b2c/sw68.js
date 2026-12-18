@@ -2,7 +2,7 @@
    - 앱 · 현장 자료 · 그림을 태블릿에 미리 저장
    - 인터넷이 되면 언제나 새 파일 먼저 (예전 화면이 남지 않게) · 끊기면 저장해 둔 것으로
    - 같은 주소의 파일만 저장 · 서버(상담 연결 · 기록) 요청은 건드리지 않음 */
-var V = 'dear68-v8.1.0b';
+var V = 'dear68-v8.2.0';
 var CORE = ['beta68.html', 'qrcode.js', 'model.js', 'policy.json', 'words.json',
   'sites/SD/pack.json', 'sites/SD/basic.json', 'sites/SD/gallery.json', 'sites/SD/units.json', 'sites/SD/types.json', 'sites/SD/tour.json', 'sites/SD/pay.json',
   'sites/SD/options.json', 'sites/SD/layout.json', 'sites/SD/location.json', 'sites/SD/compare.json', 'sites/SD/policy.json', 'sites/SD/scripts.json', 'sites/SD/scenario.json'];
