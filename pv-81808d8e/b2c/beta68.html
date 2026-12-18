@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 8.1.0</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 8.1.1</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -14970,14 +14970,14 @@ var V81 = { open: false, tools: false };
 function h81() {
   var sbm = document.querySelector('#app .split > .sbm'); if (!sbm || !sbm.querySelector(':scope > .hero67') || sbm.querySelector(':scope > .box81')) return;
   var q = function (s) { return sbm.querySelector(':scope > ' + s); };
-  var hero = q('.hero67'), me = q('.me95'), dc = q('.dc107'), ld = q('.ld102'), jobs = q('.jobs68'), rec = q('.recent67'), tools = q('.tools67'), extra = q('.extra68');
+  var hero = q('.hero67'), me = q('.me95'), dc = q('.dc107'), snd = q('.snd101'), ld = q('.ld102'), jobs = q('.jobs68'), rec = q('.recent67'), tools = q('.tools67'), extra = q('.extra68');
   var needReg = !!(me && [].some.call(me.querySelectorAll('button'), function (b) { return /등록하기/.test(b.textContent); }));
   var after = needReg ? me : hero;
   if (jobs || rec) { var w = document.createElement('div'); w.className = 'today81'; after.insertAdjacentElement('afterend', w); if (jobs) w.appendChild(jobs); if (rec) w.appendChild(rec); after = w; }
   var d = document.createElement('details'); d.className = 'box81'; if (V81.open) d.open = true;
-  var parts = []; if (!needReg && me) parts.push('담당 상담사'); if (dc) parts.push('디지털 명함'); if (ld) parts.push('등록 고객'); if (tools) parts.push('질문 데이터 · 현장 단계'); if (extra) parts.push('공부방');
+  var parts = []; if (!needReg && me) parts.push('담당 상담사'); if (dc) parts.push('디지털 명함'); if (snd) parts.push('고객에게 보내기'); if (ld) parts.push('등록 고객'); if (tools) parts.push('질문 데이터 · 현장 단계'); if (extra) parts.push('공부방');
   d.innerHTML = '<summary><span><b>내 정보 · 명함 · 도구</b><small>' + parts.join(' · ') + '</small></span><i class="ch81" aria-hidden="true"></i></summary><div class="in81"></div>';
-  var inn = d.querySelector('.in81'); [needReg ? null : me, dc, ld, tools, extra].forEach(function (x) { if (x) inn.appendChild(x); });
+  var inn = d.querySelector('.in81'); [needReg ? null : me, dc, snd, ld, tools, extra].forEach(function (x) { if (x) inn.appendChild(x); });
   d.addEventListener('toggle', function () { V81.open = d.open; });
   after.insertAdjacentElement('afterend', d);
 }
