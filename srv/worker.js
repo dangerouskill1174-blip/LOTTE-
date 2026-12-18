@@ -10,8 +10,8 @@
 // 8) /board : 현황판 공유 (2026-12 v7.0.6) — 팀 열쇠 태블릿만 올리고 · 받기 (남은 층 · 상담 중 층)
 //    /board/tk : 결과지를 보낼 때 그 고객이 고른 집(최대 4곳)만 확인할 표를 만듦 (팀 열쇠 · 60일)
 //    /board/ok : 고객 휴대폰은 표에 있는 집만 '상담 가능 · 확인 필요 · 계약 끝' 세 가지로만 받음 (층 · 개수 · 판매율 없음)
-// 9) /rt : 국토교통부 아파트 매매 실거래가 (공공데이터포털 오픈API) — 비밀 변수 RT_KEY(인증키)를 넣었을 때만 켜짐
-//    부천시 원미구(41192) · 상동 · 중동만 · 해제 거래 빼고 · 이름 · 동호 없음(공개 자료 그대로) · 달마다 캐시(최근 2달 6시간 · 그 전 3일)
+// 9) /rt?s=SD|WR : 국토교통부 아파트 매매 실거래가 (공공데이터포털 오픈API) — 비밀 변수 RT_KEY(인증키)를 넣었을 때만 켜짐
+//    SD 부천 원미구 상동 · 중동 84㎡급 / WR 위례(하남 학암동 · 송파 장지 · 거여 · 성남 창곡) 100~140㎡ · 달별 요청은 동시에 · 해제 거래 빼고 · 이름 · 동호 없음(공개 자료 그대로) · 달마다 캐시(최근 2달 6시간 · 그 전 3일)
 //    팀 열쇠 자체는 이 코드에 없음 — 열쇠의 지문(SHA-256)만 아래 TEAM_HASHES 에 둠 (지문으로는 열쇠를 알 수 없음)
 import { DurableObject } from 'cloudflare:workers';
 
@@ -265,9 +265,13 @@ const RT_BASE = 'https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSData
 const rtHits = new Map();
 function ymList(n) { const out = [], d = new Date(Date.now() + 9 * 3600e3); let y = d.getUTCFullYear(), m = d.getUTCMonth() + 1; for (let i = 0; i < n; i++) { out.push(String(y) + String(m).padStart(2, '0')); m--; if (!m) { m = 12; y--; } } return out; }
 function tag(x, t) { const m = new RegExp('<' + t + '>([\\s\\S]*?)</' + t + '>').exec(x); return m ? m[1].replace(/<!\[CDATA\[|\]\]>/g, '').trim() : ''; }
-async function rtMonth(env, ym, fresh) {
-  const lawd = /^\d{5}$/.test(env.RT_LAWD || '') ? env.RT_LAWD : '41192';
-  const ck = new Request('https://rt.cache/' + lawd + '/' + ym), cache = caches.default;
+/* 현장별 비교 범위 (정해진 것만 · 주소창으로 마음대로 못 바꿈) */
+const RT_SITES = {
+  SD: { area: [80, 90], areas: [{ lawd: '41192', umd: ['상동', '중동'] }] },
+  WR: { area: [100, 140], areas: [{ lawd: '41450', umd: ['학암동'] }, { lawd: '11710', umd: ['장지동', '거여동'] }, { lawd: '41131', umd: ['창곡동'] }] }
+};
+async function rtMonth(env, lawd, ym, fresh) {
+  const ck = new Request('https://rt.cache/v2/' + lawd + '/' + ym), cache = caches.default;
   const hit = await cache.match(ck); if (hit) return await hit.json();
   const key = String(env.RT_KEY).trim(), sk = key.indexOf('%') >= 0 ? key : encodeURIComponent(key);
   const r = await fetch((env.RT_BASE || RT_BASE) + '?serviceKey=' + sk + '&LAWD_CD=' + lawd + '&DEAL_YMD=' + ym + '&pageNo=1&numOfRows=1000');
@@ -275,10 +279,10 @@ async function rtMonth(env, ym, fresh) {
   if (!r.ok || (code && !/^0+$/.test(code))) return { ym, err: (tag(x, 'resultMsg') || tag(x, 'returnAuthMsg') || ('http ' + r.status)).slice(0, 80), rows: [] };
   const rows = [];
   for (const m of x.matchAll(/<item>([\s\S]*?)<\/item>/g)) {
-    const it = m[1], umd = tag(it, 'umdNm'), area = +tag(it, 'excluUseAr');
-    if (!/^(상동|중동)$/.test(umd) || !(area >= 50 && area <= 140) || tag(it, 'cdealType') === 'O') continue;
+    const it = m[1], area = +tag(it, 'excluUseAr');
+    if (!(area >= 50 && area <= 250) || tag(it, 'cdealType') === 'O') continue;
     const y = tag(it, 'dealYear'), mo = tag(it, 'dealMonth').padStart(2, '0'), dd = tag(it, 'dealDay').padStart(2, '0');
-    rows.push([y + '-' + mo + '-' + dd, tag(it, 'aptNm').slice(0, 40), umd, Math.round(area * 100) / 100, +tag(it, 'floor') || 0, +tag(it, 'dealAmount').replace(/[^\d]/g, '') || 0, +tag(it, 'buildYear') || 0, /직거래/.test(tag(it, 'dealingGbn')) ? '직' : '']);
+    rows.push([y + '-' + mo + '-' + dd, tag(it, 'aptNm').slice(0, 40), tag(it, 'umdNm').slice(0, 12), Math.round(area * 100) / 100, +tag(it, 'floor') || 0, +tag(it, 'dealAmount').replace(/[^\d]/g, '') || 0, +tag(it, 'buildYear') || 0, /직거래/.test(tag(it, 'dealingGbn')) ? '직' : '']);
   }
   const out = { ym, rows };
   await cache.put(ck, new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json', 'cache-control': 'max-age=' + (fresh ? 21600 : 259200) } }));
@@ -289,10 +293,13 @@ async function rt(req, env, h) {
   const ip = req.headers.get('cf-connecting-ip') || 'x', now = Date.now(), c = rtHits.get(ip) || { n: 0, t: now };
   if (now - c.t > 60000) { c.n = 0; c.t = now; } c.n++; rtHits.set(ip, c);
   if (c.n > 20) return json({ ok: 0, err: 'slow' }, 429, h);
-  const u = new URL(req.url), n = Math.min(12, Math.max(1, +u.searchParams.get('m') || 6)), yms = ymList(n), rows = [], err = [];
-  for (let i = 0; i < yms.length; i++) { try { const o = await rtMonth(env, yms[i], i < 2); if (o.err) err.push(yms[i] + ' ' + o.err); rows.push(...o.rows); } catch (e) { err.push(yms[i] + ' fail'); } }
+  const u = new URL(req.url), sid = RT_SITES[u.searchParams.get('s')] ? u.searchParams.get('s') : 'SD', S = RT_SITES[sid];
+  const n = Math.min(12, Math.max(1, +u.searchParams.get('m') || 6)), yms = ymList(n), jobs = [];
+  S.areas.forEach(a => yms.forEach((ym, i) => jobs.push(rtMonth(env, a.lawd, ym, i < 2).then(o => ({ a, o })).catch(() => ({ a, o: { ym, err: 'fail', rows: [] } })))));
+  const res = await Promise.all(jobs), rows = [], err = [];
+  res.forEach(({ a, o }) => { if (o.err) err.push(a.lawd + ' ' + o.ym + ' ' + o.err); o.rows.forEach(r => { if (a.umd.indexOf(r[2]) >= 0 && r[3] >= S.area[0] && r[3] <= S.area[1]) rows.push(r); }); });
   rows.sort((a, b) => (a[0] < b[0] ? 1 : -1));
-  return json({ ok: 1, lawd: env.RT_LAWD || '41192', months: yms, rows: rows.slice(0, 3000), err, at: new Date(now + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' '), src: '국토교통부 아파트 매매 실거래가 (공공데이터포털)' }, 200, h);
+  return json({ ok: 1, s: sid, area: S.area, months: yms, rows: rows.slice(0, 3000), err, at: new Date(now + 9 * 3600e3).toISOString().slice(0, 16).replace('T', ' '), src: '국토교통부 아파트 매매 실거래가 (공공데이터포털)' }, 200, h);
 }
 
 export default {
