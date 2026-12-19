@@ -1821,7 +1821,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 8.2.1</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 8.2.2</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -11290,7 +11290,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   function atel() { var t = String(agent().tel || '').replace(/\D/g, ''); return t.length >= 10 ? t.replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3') : ''; }
   function favLab() { try { var u = unit(S.c.fav); return u.label + (u.price ? ' · ' + won(u.price) : ''); } catch (e) { return ''; } }
   function gated() { return S.view === 'phone' && (S.sid === 'SD' || S.sid === 'GY') && !!S.snapHash && !!SRV59 && !gs(LS.ok) && !S.lg.skip && !S.lg.done; }
-  window.gated102 = gated; window.gate102 = function () { return gateHtml(); }; window.done102 = function () { return doneHtml(); };
+  window.gated102 = gated; window.gate102 = function () { return gateHtml(); }; window.ld102rows = function () { return LD.rows || []; }; window.done102 = function () { return doneHtml(); };
   function notice() {
     var a = agent();
     /* v6.8.36 · 중요한 내용(목적 · 항목 · 보유기간 · 거부할 수 있음)은 접지 않고 1.2배 크게 · 나머지는 펼쳐 읽기 */
@@ -15106,6 +15106,36 @@ function ask804() {
   var pend = false;
   var mo = new MutationObserver(function () { if (!pend) { pend = true; requestAnimationFrame(function () { pend = false; try { ask804(); } catch (e) { } }); } });
   var go = function () { try { ask804(); } catch (e) { } mo.observe(document.getElementById('app') || document.body, { childList: true, subtree: true }); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>
+
+<script>
+/* v8.2.2 (2026-12-19) 배포 전 점검 '보완' 반영
+   - 새로 등록한 고객이 있으면 첫 화면 서랍 제목에 '새 등록 n명' (서랍을 열면 본 것으로)
+   - 상담사가 보는 결과지 미리보기 맨 위 옛 문구(DEAR 6.8 · 연습용) 바꾸기
+   - 상담사 휴대폰(폭 600 미만)에서 위쪽 화면 전환 탭을 한 줄로 (옆으로 밀기) */
+(function () {
+  var st = document.createElement('style'); st.id = 'v85';
+  st.textContent = ".nw85{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:6px;background:var(--mark);color:#fff;font-style:normal;font-size:13px;font-weight:600;vertical-align:2px;font-family:Pretendard,sans-serif}" +
+    "@media (max-width:599px){.top .views{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:0 18px!important;padding-bottom:2px}.top .views::-webkit-scrollbar{display:none}.top .views button{flex:none!important;white-space:nowrap}}";
+  document.head.appendChild(st);
+})();
+function seen85() { try { return +localStorage.getItem('dear.beta68.ldseen.' + S.sid) || 0; } catch (e) { return 0; } }
+function bd85() {
+  var d = document.querySelector('#app .box81'); if (!d || typeof window.ld102rows !== 'function') return;
+  var rows = window.ld102rows() || [], sv = seen85(), d0 = new Date(); d0.setHours(0, 0, 0, 0);
+  var base = sv || d0.getTime(), n = rows.filter(function (r) { return +r.ts > base; }).length;
+  var b = d.querySelector('summary b'), em = b && b.querySelector('.nw85');
+  if (n && b) { if (!em) { em = document.createElement('em'); em.className = 'nw85'; b.appendChild(em); } em.textContent = '새 등록 ' + n + '명'; }
+  else if (em) em.remove();
+  if (!d.dataset.b85) { d.dataset.b85 = '1'; d.addEventListener('toggle', function () { if (!d.open) return; var mx = 0; (window.ld102rows() || []).forEach(function (r) { mx = Math.max(mx, +r.ts || 0); }); if (mx) { try { localStorage.setItem('dear.beta68.ldseen.' + S.sid, String(mx)); } catch (e) { } } var e2 = d.querySelector('.nw85'); if (e2) e2.remove(); }); }
+}
+function pv85() { var p = document.querySelector('#app .preview67'); if (p && /^\s*DEAR 6\.8/.test(p.textContent)) p.textContent = '결과지 미리보기 · 고객 화면과 같아요 · 계약서가 아닙니다'; }
+(function () {
+  var pend = false; var run = function () { pend = false; try { bd85(); pv85(); } catch (e) { } };
+  var mo = new MutationObserver(function () { if (!pend) { pend = true; requestAnimationFrame(run); } });
+  var go = function () { run(); mo.observe(document.getElementById('app') || document.body, { childList: true, subtree: true }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
 </script>
