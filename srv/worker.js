@@ -15,7 +15,8 @@
 //    팀 열쇠 자체는 이 코드에 없음 — 열쇠의 지문(SHA-256)만 아래 TEAM_HASHES 에 둠 (지문으로는 열쇠를 알 수 없음)
 import { DurableObject } from 'cloudflare:workers';
 
-const ORIGINS = ['https://dangerouskill1174-blip.github.io', 'http://localhost:8797'];
+/* v8.2.2: 운영 서버는 깃허브 페이지 주소만 받음 · 내 컴퓨터 시험 주소는 시험 서버(.dev.vars의 DEV_ORIGINS)에서만 */
+const ORIGINS = ['https://dangerouskill1174-blip.github.io'];
 const MODEL = 'claude-haiku-5-5';
 const TEAM_HASHES = ['f8041949f8af093c78e9cf31647300262315dd61939ed25480a6c081cc330008'];  // 2026-12-11 팀장님 태블릿  // 팀장님 기기에서 만든 '확인 코드'(열쇠 지문)를 여기에 넣음
 const KEEP_DAYS = 400;
@@ -311,6 +312,7 @@ async function rt(req, env, h) {
 export default {
   async fetch(req, env, ctx) {
     const u = new URL(req.url), origin = req.headers.get('origin') || '';
+    if (env.DEV_ORIGINS) String(env.DEV_ORIGINS).split(',').forEach(function (o) { o = o.trim(); if (o && ORIGINS.indexOf(o) < 0) ORIGINS.push(o); });
     if (u.pathname === '/lead' || u.pathname === '/lead/del' || u.pathname === '/lead/q') {
       const h = Object.assign(cors(origin), { 'cache-control': 'no-store' });
       if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
