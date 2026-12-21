@@ -1822,7 +1822,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 8.2.3</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 8.2.4</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -11291,6 +11291,15 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   function atel() { var t = String(agent().tel || '').replace(/\D/g, ''); return t.length >= 10 ? t.replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3') : ''; }
   function favLab() { try { var u = unit(S.c.fav); return u.label + (u.price ? ' · ' + won(u.price) : ''); } catch (e) { return ''; } }
   function gated() { return S.view === 'phone' && (S.sid === 'SD' || S.sid === 'GY') && !!S.snapHash && !!SRV59 && !gs(LS.ok) && !S.lg.skip && !S.lg.done; }
+  /* v8.2.4: 개인정보 처리방침 전문 (privacy.html) — 담당 상담사 이름 · 연락처는 결과지 정보로 채움 (파일에는 안 넣음) */
+  H.pp81 = function () {
+    ov('<div class="pp81w"><p class="fine">불러오는 중…</p></div>');
+    fetch('privacy.html', { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (t) {
+      var d = new DOMParser().parseFromString(t, 'text/html'), m = d.querySelector('main'); if (!m) throw 0;
+      var w = m.querySelector('[data-agent]'); if (w && who()) w.innerHTML = '담당 상담사 <b>' + esc(who()) + '</b> 개인' + (atel() ? ' · 연락처 <b>' + esc(atel()) + '</b>' : '') + '<br><span class="fine">개인정보 처리자이자 보호책임자입니다 · 회사 · 시행사 · 분양대행사가 아닙니다</span>';
+      var box = document.querySelector('#ovl .pp81w'); if (box) box.innerHTML = m.innerHTML;
+    }).catch(function () { var box = document.querySelector('#ovl .pp81w'); if (box) box.innerHTML = '<p>처리방침을 불러오지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.</p>'; });
+  };
   window.gated102 = gated; window.gate102 = function () { return gateHtml(); }; window.ld102rows = function () { return LD.rows || []; }; window.done102 = function () { return doneHtml(); };
   function notice() {
     var a = agent();
@@ -11311,7 +11320,8 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
       '① <b>Cloudflare, Inc.</b> (미국 · privacyquestions@cloudflare.com) — 등록 정보 보관 서버 · 옮기는 항목: 성함 · 휴대폰 번호 · 관심 집 · 등록 시각 · 담으신 견적 · 보관: 6개월 뒤 자동 삭제<br>' +
       '② <b>Google LLC</b> (미국 · googlekrsupport@google.com) — 담당 상담사 알림 메일(Gmail) · 옮기는 항목: 성함 · 휴대폰 번호 · 관심 집 · 보관: 담당 상담사가 확인 뒤 지우며 늦어도 6개월 안에 삭제<br>' +
       '언제 · 어떻게: ‘등록’을 누르는 때 암호화된 인터넷 통신(HTTPS)으로 보내요 · 국외 이전에 동의하지 않으시면 등록 · 보관은 안 되고 결과지는 그대로 보실 수 있어요</li>' +
-      '<li><b>동의하지 않으셔도 됩니다.</b> 아래 ‘등록 없이 보기’로 결과지를 그대로 보실 수 있어요 · 다만 담당자 회신 · 보관은 안 돼요</li></ul></details>';
+      '<li><b>동의하지 않으셔도 됩니다.</b> 아래 ‘등록 없이 보기’로 결과지를 그대로 보실 수 있어요 · 다만 담당자 회신 · 보관은 안 돼요</li></ul></details>' +
+      '<p class="pp81l"><button type="button" class="lnk" data-a="pp81">개인정보 처리방침 전문 보기</button></p>';
   }
   function gateHtml() {
     var g = S.lg, a = agent(), ok = g.n.trim().length >= 1 && /^01\d{8,9}$/.test(g.t.replace(/\D/g, '')) && g.req && g.xf;
@@ -15120,6 +15130,7 @@ function ask804() {
 (function () {
   var st = document.createElement('style'); st.id = 'v85';
   st.textContent = ".nw85{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:6px;background:var(--mark);color:#fff;font-style:normal;font-size:13px;font-weight:600;vertical-align:2px;font-family:Pretendard,sans-serif}" +
+    ".pp81l{margin:10px 0 0}.pp81l .lnk{background:none;border:0;padding:6px 0;color:var(--brand);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--mark);min-height:44px}.pp81w h1{font-size:22px;margin:0 0 4px;color:var(--brand)}.pp81w h2{font-size:16.5px;margin:22px 0 6px;padding-top:12px;border-top:1px solid var(--line);color:var(--brand)}.pp81w .sub,.pp81w .fine{color:var(--muted);font-size:13.5px}.pp81w .lead,.pp81w .who{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px}.pp81w .lead{border-left:3px solid var(--mark)}.pp81w table{width:100%;min-width:560px;border-collapse:collapse;font-size:13.5px;margin:6px 0}.pp81w td,.pp81w th{word-break:keep-all;overflow-wrap:break-word}.pp81w .tw{-webkit-overflow-scrolling:touch}.pp81w th,.pp81w td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.pp81w th{background:#F1EEE8}.pp81w .tw{overflow-x:auto}" +
     "@media (max-width:599px){.top .views{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:0 18px!important;padding-bottom:2px}.top .views::-webkit-scrollbar{display:none}.top .views button{flex:none!important;white-space:nowrap}}";
   document.head.appendChild(st);
 })();
@@ -15139,6 +15150,27 @@ function pv85() { var p = document.querySelector('#app .preview67'); if (p && /^
   var mo = new MutationObserver(function () { if (!pend) { pend = true; requestAnimationFrame(run); } });
   var go = function () { run(); mo.observe(document.getElementById('app') || document.body, { childList: true, subtree: true }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+})();
+</script>
+
+<script>
+/* v8.2.4 (2026-12-21) 시연판 · 운영판 구분
+   - 주소에 /pv- 가 있으면(시연판) 위쪽 로고 옆에 작은 '시연판' 표시 · 운영판(/desk/)에는 없음
+   - 고객 결과지 화면(#r=)에는 안 보임 */
+(function () {
+  var PV = /\/pv-[0-9a-f]+\//.test(location.pathname);
+  if (!PV) return;
+  var st = document.createElement('style');
+  st.textContent = '.pv86{display:inline-block;margin-left:8px;padding:1px 7px;border:1px solid var(--mark,#B08D57);border-radius:4px;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--mark,#8A6D3B);vertical-align:2px;background:transparent}';
+  document.head.appendChild(st);
+  function tag() {
+    if (/^#r=/.test(location.hash)) return;
+    var b = document.querySelector('.top .brand b'); if (!b || b.querySelector('.pv86')) return;
+    var s = document.createElement('span'); s.className = 'pv86'; s.textContent = '시연판'; s.title = '고쳐 보는 판입니다 · 실제 상담은 운영판에서'; b.appendChild(s);
+  }
+  var _r = typeof render === 'function' ? render : null;
+  if (_r) render = function () { var o = _r.apply(this, arguments); try { tag(); } catch (e) { } return o; };
+  setTimeout(tag, 0); setTimeout(tag, 800);
 })();
 </script>
 
