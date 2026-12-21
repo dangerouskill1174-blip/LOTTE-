@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<style id="v80pre">html{background:#F7F6F3}html:not(.v80on) body{visibility:hidden}</style><script>setTimeout(function(){document.documentElement.classList.add("v80on")},3000)</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>디어 상담 데스크 · v6.8 현장 상담</title>
@@ -1821,7 +1822,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">BETA 8.2.2</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">BETA 8.2.3</span><b>디어 상담 데스크</b><small>직원 테스트용 · 가상 고객만 사용하세요</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -14939,7 +14940,8 @@ function t80() {
 (function () {
   var go = function () { c80sheets(); t80(); e80walk(document.body); n80(document.body); g80(); };
   var mo = new MutationObserver(function (ms) { var stl = false; ms.forEach(function (m) { if (m.type === 'childList') m.addedNodes.forEach(function (x) { if (x.nodeType === 1 && (x.tagName === 'STYLE' || x.tagName === 'LINK')) stl = true; else { e80walk(x); n80(x.nodeType === 1 ? x : null); } }); else if (m.type === 'characterData') e80text(m.target); }); if (stl) c80sheets(); t80(); g80(); });
-  var start = function () { go(); mo.observe(document.documentElement, { childList: true, subtree: true, characterData: true }); setTimeout(c80sheets, 800); setTimeout(c80sheets, 2500); };
+  /* v8.2.3: 새 디자인이 다 입혀진 뒤에 화면을 보여 줌 (옛 디자인이 잠깐 보이던 문제) */
+  var start = function () { go(); document.documentElement.classList.add('v80on'); mo.observe(document.documentElement, { childList: true, subtree: true, characterData: true }); setTimeout(c80sheets, 800); setTimeout(c80sheets, 2500); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
   var _r80 = typeof render === 'function' ? render : null; if (_r80) render = function () { var o = _r80.apply(this, arguments); t80(); return o; };
 })();
