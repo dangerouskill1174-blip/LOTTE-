@@ -1822,7 +1822,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">v8.2.5</span><b>디어 상담 데스크</b><small>분양 상담 태블릿</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">v8.3.0</span><b>디어 상담 데스크</b><small>분양 상담 태블릿</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -12344,7 +12344,6 @@ var TX111 = [
   [/^입니다\. 개별 호실은/, ' 개별 호실은'],
   ['시연판은 가상값', '현황판 링크를 열면 반영'],
   ['가상값 · 운영판에서 실제 연결', '현황판 링크 기준'],
-  ['디어 상담 데스크 · 운영 디어 에듀테크 · 이 시연판의 고객 · 현황판 · 수수료 정보는 가상이며 분양 조건은 입주자모집공고 원문이 기준입니다.', '디어 상담 데스크 · 분양 조건은 입주자모집공고 원문이 기준입니다.'],
   [/^\s*시연\s*$/, '연습']
 ];
 var HIDE111 = ['.tag67', '[data-a="guide67"]', 'button.scene', '.demopill', '.persona-w', '#review', '[data-a="tab"][data-v="perf"]', '[data-a="claim"]'];
@@ -14337,7 +14336,7 @@ document.head.insertAdjacentHTML('beforeend', '<style>' +
 </script>
 
 <script>
-/* v7.6 (2026-12-17) 두 번째 현장: 고양 한신더휴 → 호반써밋 에디션 위례 (주거용 오피스텔 · 선착순)
+/* v7.6 (2026-12-17) 두 번째 현장(GY): 호반써밋 에디션 위례 (주거용 오피스텔 · 선착순)
    - 목적: 아파트(상동)가 아닌 오피스텔 현장에도 앱이 맞게 돌아가는지 시험
    - 안쪽 이름(GY)은 그대로 두고 자료 · 화면 글만 위례로 바꿈 (코드 200곳을 건드리지 않으려고)
    - 근거: 분양 공고(2026.12.03) 보도 · 브리핑북 4차(2026.12.03) · 공식 확인 전 항목은 [확인 필요]
@@ -15105,6 +15104,81 @@ function pv85() { var p = document.querySelector('#app .preview67'); if (p && /^
   var _r = typeof render === 'function' ? render : null;
   if (_r) render = function () { var o = _r.apply(this, arguments); try { tag(); } catch (e) { } return o; };
   setTimeout(tag, 0); setTimeout(tag, 800);
+})();
+</script>
+
+<script>
+/* v8.3.0 (2026-12-21) 처음 쓰는 상담사도 헷갈리지 않게
+   1) 태블릿(폭 700 이상): 위쪽 탭은 '내 태블릿 · 고객과 같이 보기' 두 개만
+      - 휴대폰 연결 · 같이 보는 태블릿 → 설정 안으로 (휴대폰이 연결돼 있으면 위쪽에 '● 휴대폰 연결됨' 표시는 그대로)
+      - 고객 휴대폰 · 내 휴대폰 미리보기 → 시연판의 설정 안에만 (운영판에는 없음)
+      - 휴대폰 폭 · 휴대폰 리모컨 · 같이 보는 태블릿 화면은 지금 그대로
+   2) 상담 모드: 초보 / 베테랑 (태블릿마다 저장 · 처음엔 초보)
+      - 초보: 상담을 시작하면 대본 창이 펼쳐져 있음 · 첫 인사 대본 · '먼저 고객께 여쭤보세요' · 다음 추천 보임
+      - 베테랑: 대본 창은 접힌 채 시작(눌러서 열기) · 위 안내 문구 숨김
+      - 고객이 보는 화면 · 결과지 · 금지 문구 규칙은 두 모드가 같음 */
+(function () {
+  var MK = 'dear.beta68.mode83';
+  var PV = /\/pv-[0-9a-f]+\//.test(location.pathname);
+  function mode() { try { return localStorage.getItem(MK) === 'pro' ? 'pro' : 'new'; } catch (e) { return 'new'; } }
+  window.mode83 = mode;
+
+  var st = document.createElement('style');
+  st.textContent =
+    /* 1) 태블릿 위쪽 탭 */
+    'body.t83 #views [data-a="view"][data-v="phone"],body.t83 #views [data-a="view"][data-v="staff"],body.t83 #views [data-a="mir81"],body.t83 #views .pair81:not(.on81){display:none!important}' +
+    /* 설정 안 묶음 */
+    '.set83{display:none}body.settings68 .set83,body:not(.landing68) .top .row .set83{display:flex}' +
+    '.set83{flex-wrap:wrap;gap:10px 22px;align-items:center;width:100%;margin-top:10px;padding-top:12px;border-top:1px solid var(--line,#E4E0D8)}' +
+    '.set83 .g83{display:flex;align-items:center;gap:8px}.set83 .g83>span{font-size:13px;color:var(--muted,#6B6B6B);min-width:56px}' +
+    '.set83 button{min-height:40px;padding:0 14px;border:1px solid var(--line,#E4E0D8);border-radius:6px;background:#fff;color:var(--ink,#1B1B1B);font:inherit;font-size:14px;cursor:pointer}' +
+    '.set83 .sw83{display:inline-flex;border:1px solid var(--line,#E4E0D8);border-radius:6px;overflow:hidden}.set83 .sw83 button{border:0;border-radius:0;min-width:72px}.set83 .sw83 button+button{border-left:1px solid var(--line,#E4E0D8)}' +
+    '.set83 .sw83 button.on{background:var(--brand,#1B365D);color:#fff;font-weight:600}' +
+    '.set83 .on83{color:#0F6E56;font-weight:600}' +
+    '.set83 .tip83{flex-basis:100%;font-size:12.5px;color:var(--muted,#6B6B6B);margin:0}' +
+    'body:not(.t83) .set83 .g83.tb83{display:none}' +
+    /* 2) 베테랑 모드: 안내 문구 숨김 */
+    'body.pro83 .v9say,body.pro83 .time85,body.pro83 .nx717{display:none!important}';
+  document.head.appendChild(st);
+
+  function apply() {
+    var b = document.body; if (!b) return;
+    var tab = innerWidth >= 700 && PR58.role !== 'rem' && !b.classList.contains('mir81');
+    b.classList.toggle('t83', tab);
+    b.classList.toggle('pro83', mode() === 'pro');
+    var row = document.querySelector('header.top .row'); if (!row) return;
+    var s = row.querySelector('.set83');
+    if (!s) { s = document.createElement('div'); s.className = 'set83'; row.appendChild(s); }
+    var m = mode(), live = PR58.role === 'tab' && prLive58();
+    var html =
+      '<div class="g83"><span>상담 모드</span><div class="sw83" role="group" aria-label="상담 모드">' +
+      '<button type="button" data-a="mode83" data-v="new" class="' + (m === 'new' ? 'on' : '') + '" aria-pressed="' + (m === 'new') + '">초보</button>' +
+      '<button type="button" data-a="mode83" data-v="pro" class="' + (m === 'pro' ? 'on' : '') + '" aria-pressed="' + (m === 'pro') + '">베테랑</button></div></div>' +
+      '<div class="g83 tb83"><span>연결</span><button type="button" data-a="pair58"' + (live ? ' class="on83"' : '') + '>' + (live ? '● 휴대폰 연결됨' : '휴대폰 연결') + '</button>' +
+      '<button type="button" data-a="mir81">같이 보는 태블릿</button></div>' +
+      (PV ? '<div class="g83 tb83"><span>미리보기</span><button type="button" data-a="view" data-v="phone">고객 휴대폰</button><button type="button" data-a="view" data-v="staff">내 휴대폰</button></div>' : '') +
+      '<p class="tip83">' + (m === 'new' ? '초보 모드: 상담을 시작하면 대본이 펼쳐져 있고, 단계마다 안내가 보여요.' : '베테랑 모드: 대본은 접어 두고 필요할 때 오른쪽 아래 ‘대본’을 눌러 열어요.') + '</p>';
+    if (s.getAttribute('data-h') !== html) { s.innerHTML = html; s.setAttribute('data-h', html); }
+  }
+
+  H.mode83 = function (v) {
+    try { localStorage.setItem(MK, v === 'pro' ? 'pro' : 'new'); } catch (e) { }
+    toast(v === 'pro' ? '베테랑 모드로 바꿨어요' : '초보 모드로 바꿨어요');
+    render();
+  };
+  LOCAL58.mode83 = 1;
+
+  /* 상담을 시작할 때: 초보는 대본 창 펼침 · 베테랑은 접음 */
+  if (H.start) {
+    var _start83 = H.start;
+    H.start = function () { var r = _start83.apply(this, arguments); try { DW723 = mode() === 'new'; draw723(); } catch (e) { } return r; };
+  }
+
+  var _render83 = render;
+  render = function () { var r = _render83.apply(this, arguments); try { apply(); } catch (e) { } return r; };
+  addEventListener('resize', function () { try { apply(); } catch (e) { } });
+  setInterval(function () { try { apply(); } catch (e) { } }, 1500);
+  try { apply(); } catch (e) { }
 })();
 </script>
 
