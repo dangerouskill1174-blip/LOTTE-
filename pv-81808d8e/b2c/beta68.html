@@ -1822,7 +1822,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">v8.3.4</span><b>디어 상담 데스크</b><small>분양 상담 태블릿</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">v8.3.5</span><b>디어 상담 데스크</b><small>분양 상담 태블릿</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -15671,6 +15671,111 @@ function pv85() { var p = document.querySelector('#app .preview67'); if (p && /^
     };
     render._dearHooked834 = true;
   }
+})();
+</script>
+
+<script>
+/* v8.3.5 (2026-12-22) 대본 · '로열층 찾으세요' 버튼 (상동)
+   - 팀장님 기준: 상동의 로열층 = 주변 건물에 안 가리고 앞이 트여서 들여다보이지 않는 집
+   - 그래서 층수가 아니라 '창 앞에 무엇이 있나'(LN.front · 공급안내 배치도)로 대안 두 집을 찾음
+   - 한 화면 한 문장 · 다섯 걸음 · 분양률에 따라 넷째 · 다섯째 문장이 바뀜 · 상담사 화면(대본)에만 나옴
+   - 현황판이 있으면 계약된 구간은 빼고, 없으면 '현황 확인 필요'로 표시
+   - 추첨으로 정해지는 단계(청약 · 정당계약 · 예비)와 위례에는 버튼이 없음 */
+(function () {
+  if (typeof body723 !== 'function' || !window.DEAR_HOOKS) return;
+  var R = { on: false, i: 0, w: '', g: '', q: -1 };
+  var WANT = [['open', '앞이 트여서'], ['priv', '들여다보일까 봐'], ['quiet', '조용해서'], ['sell', '나중에 팔 때'], ['word', '다들 좋다고 해서']];
+  var WHY = {
+    open: '앞이 트이는 건 층보다 창 앞에 뭐가 있느냐가 먼저예요. 그것부터 같이 보실게요.',
+    priv: '들여다보이는 건 맞은편에 뭐가 있느냐가 먼저예요. 집인지 공원인지부터 보실게요.',
+    quiet: '조용한 건 층보다 어느 길 쪽이냐가 먼저예요. 큰길에서 떨어진 동부터 보실게요.',
+    sell: '높은 층이 대체로 비싸게 거래되는 건 맞아요. 대신 처음 내는 돈도 달라요. 두 숫자를 같이 보실게요.',
+    word: '그럼 층은 잠깐 두고요. 아침에 거실 커튼을 열었을 때 뭐가 보였으면 좋으세요?'
+  };
+  var FR = {
+    park: ['창 앞이 어린이공원 쪽', '낮은 층은 공원에서 보이는지 확인'],
+    south: ['창 앞이 폭 30m 도로 쪽', '차 소리 확인'],
+    east: ['창 앞이 터미널 소풍 쪽 (지상 9층 건물)', '그 지붕보다 높은 층인지 확인'],
+    west: ['창 앞이 서쪽 도로 · 상가 쪽', '맞은편 건물 높이 확인'],
+    garden: ['창 앞이 단지 중앙 정원 쪽', '맞은편 동과의 거리 확인'],
+    gdiag: ['창 앞이 중앙 정원 쪽 (비스듬히)', '맞은편 동과의 거리 확인']
+  };
+  var OBJ = [
+    ['그래도 로열층 아니면 싫어요', '그 마음 이해해요. 해약으로 다시 나오는 집이 있을 수는 있는데, 언제일지는 아무도 몰라요. 나오면 바로 연락드릴게요. 그동안 두 번째로 괜찮은 집도 하나 정해 두실까요?'],
+    ['남은 건 안 좋은 거잖아요', '먼저 오신 분 기준에 맞는 집이 먼저 나간 거예요. 고객님 기준으로 다시 보면 순서가 달라질 수 있어요. 제일 중요한 게 어떤 거세요?'],
+    ['그 돈이면 옆 단지 로열층 사요', '맞아요, 이미 지은 단지는 더 낮은 금액도 있어요. 여기는 2032년에 입주하는 새 단지고 역 앞이에요. 두 곳을 나란히 놓고 볼까요?'],
+    ['기다리면 깎아 주지 않아요?', '지금 정해진 할인 계획은 제가 들은 게 없어요. 없는 걸 있다고는 못 드려요.'],
+    ['좀 더 생각해 볼게요', '그럼요. 오늘 보신 두 집을 휴대폰으로 보내 드릴게요. 제일 걸리는 게 층이세요, 돈이세요?']
+  ];
+  function okStage() { try { return !isGY() && ['sub', 'win', 'res'].indexOf(eff().stage) < 0; } catch (e) { return false; } }
+  function rate() { try { var e = eff(); if (e.stage === 'e') return 20; if (e.stage === 'l') return 85; var r = S.rate || {}; return (Number(r.lo) + Number(r.hi || r.lo)) / 2 || 50; } catch (e) { return 50; } }
+  function say4() { var r = rate(); return r < 30 ? '지금은 층도 라인도 넓게 고르실 수 있어요. 말씀하신 이유에 맞는 두 곳이에요.' : r < 50 ? '원하시는 이유를 알았으니까, 다른 라인에서도 찾아 드릴 수 있어요. 이 두 곳이에요.' : r < 70 ? '지금은 층보다 라인을 보실 때예요. 말씀하신 이유에 맞는 두 곳이에요.' : r < 80 ? '이 두 집은 약한 점도 있어요. 그것부터 말씀드리고, 맞는 점을 보여 드릴게요.' : '늦으신 게 아니라 고를 게 분명해진 거예요. 조건에 맞는 집만 깊게 볼게요.'; }
+  function ask5() { var r = rate(); return r < 30 ? '두 곳 중에 어디를 모형에서 먼저 보실까요?' : r < 70 ? '두 곳 중에 어디가 더 마음에 드세요?' : '이 집으로 조건까지 확인해 볼까요?'; }
+  function grpOf() { if (R.g) return R.g; var t = ''; try { t = String(V().ut || V().size || S.c.area || ''); } catch (e) { } return /^113/.test(t) ? '113' : /^121/.test(t) ? '121' : '84'; }
+  /* 구간 고르기: 현황판이 있으면 남은 구간만 */
+  function band(l, want) {
+    var bs = bandsOf(l), on = typeof hbOn49 === 'function' && hbOn49();
+    for (var n = 0; n < want.length; n++) {
+      if (want[n] === 'hi') { /* 터미널 쪽 17~19층: 지붕보다 높을 가능성 (추정) · 금액은 10~19층 구간 */
+        var b3 = bs.filter(function (x) { return x.i === 3; })[0]; if (!b3) continue;
+        if (!on) return { b: b3, f: 18, chk: true, hi: true };
+        var h3 = hbBand49(l, b3), up = h3 ? h3.a.filter(function (f) { return f >= 17; }) : [];
+        if (up.length) return { b: b3, f: up[up.length - 1], chk: false, hi: true };
+        continue;
+      }
+      var b = bs.filter(function (x) { return x.i === want[n]; })[0]; if (!b) continue;
+      if (!on) return { b: b, f: Math.max(b.lo, l.start), chk: true };
+      var h = hbBand49(l, b); if (h && h.a.length) return { b: b, f: h.a[Math.floor(h.a.length / 2)], chk: false };
+    }
+    return null;
+  }
+  function picks() {
+    var g = grpOf(), all = LN.filter(function (l) { return l.type.indexOf(g) === 0; }), out = [];
+    function put(l, want) { if (out.length > 1) return; var x = band(l, want); if (!x) return; if (out.some(function (o) { return o.l === l && o.b.i === x.b.i; })) return; out.push({ l: l, b: x.b, f: x.f, chk: x.chk, hi: x.hi, p: P[l.pk][x.b.i] }); }
+    if (R.w === 'sell') { var c = all.slice().sort(function (a, b) { return P[a.pk][3] - P[b.pk][3]; }); for (var i = 0; i < c.length && out.length < 2; i++) { out = []; put(c[i], [2, 1, 3]); put(c[i], [4, 3, 5]); } return out; }
+    var order = R.w === 'quiet' ? ['garden', 'gdiag', 'park', 'south', 'east', 'west'] : ['park', 'south', 'east', 'west', 'gdiag', 'garden'];
+    var ls = R.w === 'quiet' ? all.filter(function (l) { return l.dong === '105'; }).concat(all.filter(function (l) { return l.dong !== '105' && l.dong !== '101' && l.dong !== '107'; })) : all;
+    order.forEach(function (fr) { var had = out.length; ls.filter(function (l) { return l.front === fr; }).forEach(function (l) { if (out.length === had) put(l, fr === 'east' ? ['hi', 4, 5, 3] : [3, 2, 4, 5]); }); });
+    if (out.length < 2) ls.forEach(function (l) { put(l, [3, 2, 4, 5]); });
+    return out;
+  }
+  function cardOf(x) {
+    var fr = FR[x.l.front] || ['', ''];
+    return '<div class="ry835c"><p class="t">' + x.l.dong + '동 ' + x.l.ho + '호 라인 · ' + esc(x.l.type) + '</p><p class="b">' + (x.hi ? '17~19층' : esc(bandName(x.l, x.b))) + ' <b>' + won(x.p) + '</b></p><p class="f">' + esc(fr[0]) + '</p><p class="c">' + esc(R.w === 'quiet' && ['east', 'south', 'west'].indexOf(x.l.front) >= 0 ? '길 · 터미널 쪽이라 소리 확인' : fr[1]) + (x.chk ? ' · <b>계약 가능한지 현황 확인 필요</b>' : '') + '</p>' + (x.hi ? '<p class="c"><b>앞이 트이는지 확인 필요</b> (추정)</p><p class="y">“20층부터 값이 한 번 크게 뛰어요. 이 층은 그 전 금액이라 ' + won(P[x.l.pk][4] - x.p) + ' 낮아요. 앞이 어떤지 모형도에서 같이 보실까요?”</p>' : '') +
+      '<button type="button" class="btn s2" data-a="u35go" data-v="' + x.l.dong + '-' + x.l.ho + '-' + x.f + '">태블릿에 이 집 띄우기</button></div>';
+  }
+  function html() {
+    var i = R.i, line = '', mid = '', k = ['이유 묻기', '기준 바꾸기', '단지로 넓히기', '두 집 보여 주기', '고르게 하기'][i];
+    if (i === 0) { line = '높은 층 찾으시는 분 많으세요. 앞이 트여서요, 아니면 누가 들여다볼까 봐서요?'; mid = '<p class="h">고객 대답을 누르세요</p><div class="ch723">' + WANT.map(function (w) { return '<button type="button" data-a="ry835" data-v="w:' + w[0] + '" class="' + (R.w === w[0] ? 'on' : '') + '">' + w[1] + '</button>'; }).join('') + '</div>'; }
+    else if (i === 1) { line = WHY[R.w] || WHY.open; mid = R.w === 'sell' ? '<p class="h">앞으로의 값은 약속하지 않아요. 주변 실거래는 날짜와 같이 보여 주세요.</p>' : '<p class="h">모형도에서 창 앞쪽을 손으로 짚어 주세요.</p>'; }
+    else if (i === 2) { line = '역 앞 1,859세대는 어느 층에 사셔도 똑같이 누리세요. 좋은 단지의 중간층이 나으세요, 평범한 단지의 맨 위층이 나으세요?'; mid = '<p class="h">묻고 나서 기다리세요. 고객이 직접 답하게 해요.</p>'; }
+    else if (i === 3) { var ps = picks(), d = ps.length > 1 ? Math.abs(ps[0].p - ps[1].p) : 0; line = say4(); mid = '<div class="ry835g">' + ['84', '113', '121'].map(function (g) { return '<button type="button" data-a="ry835" data-v="g:' + g + '" class="' + (grpOf() === g ? 'on' : '') + '">' + g + '㎡</button>'; }).join('') + '</div>' + (ps.length ? ps.map(cardOf).join('') : '<p class="h">조건에 맞는 집이 현황판에 없어요. 다른 크기를 눌러 보세요.</p>') + (d > 0.00001 ? '<p class="h">두 집 분양가 차이 <b>' + won(d) + '</b> · 계약금(5%)으로는 ' + won(Math.round(d * 500) / 10000) + '</p>' : '') + (ps.some(function (x) { return x.p > 15 && x.p < 20; }) ? '<p class="h">15억 원이 넘는 집은 대출 한도가 달라요. 대출이 필요한 고객이면 돈 계단을 먼저 같이 보세요.</p>' : '') + '<p class="s">금액 · 입주자모집공고 공급금액표 / 창 앞 · 공급안내 배치도 기준 추정, 모형도와 현장에서 확인</p>'; }
+    else { line = '찾으시던 이유에 맞는 집이에요. 다른 분이 먼저 계약하시면 이 집도 못 보여 드려요. ' + ask5(); mid = '<p class="h">고르시면 계약 가능한지 바로 확인해 드리세요. “마감 임박”은 말하지 않아요.</p><p class="h2">고객이 이렇게 말하면</p>' + OBJ.map(function (o, j) { return '<button type="button" class="fq726' + (R.q === j ? ' on' : '') + '" data-a="ry835" data-v="q:' + j + '"><span>' + esc(o[0]) + '</span></button>' + (R.q === j ? '<div class="fa726"><p class="ln723 sm">“' + esc(o[1]) + '”</p></div>' : ''); }).join(''); }
+    return '<div class="cd723 ry835"><p class="k723">로열층 찾는 고객 · ' + k + '</p><p class="ln723">“' + esc(line) + '”</p>' + mid + '</div>' +
+      '<div class="nv723"><button type="button" class="btn s" data-a="ry835" data-v="i:' + (i - 1) + '"' + (i ? '' : ' disabled') + '>‹ 이전</button><span>' + (i + 1) + ' / 5</span><button type="button" class="btn p" data-a="ry835" data-v="' + (i < 4 ? 'i:' + (i + 1) : 'off') + '">' + (i < 4 ? '다음 ›' : '대본으로') + '</button></div>';
+  }
+  H.ry835 = function (v) {
+    var a = String(v).split(':');
+    if (a[0] === 'on') { R = { on: true, i: 0, w: '', g: '', q: -1 }; if (FQ726) FQ726 = false; }
+    else if (a[0] === 'off') R.on = false;
+    else if (a[0] === 'w') { R.w = a[1]; R.i = 1; }
+    else if (a[0] === 'g') R.g = a[1];
+    else if (a[0] === 'q') R.q = R.q === +a[1] ? -1 : +a[1];
+    else if (a[0] === 'i') { if (+a[1] > 0 && !R.w) { toast('고객 대답을 먼저 눌러 주세요'); return; } R.i = Math.max(0, Math.min(4, +a[1])); }
+    draw723(); if (a[0] !== 'q') { var b = document.querySelector('#dw723 .bd723,#pm723 .bd723'); if (b) b.scrollTop = 0; }
+  };
+  LOCAL58.ry835 = 1;
+  /* 고객이 바뀌면(새 상담) 처음 상태로 */
+  var last = null;
+  DEAR_HOOKS.beforeRender('ry835', function () { if (S.c !== last) { if (last && S.c && (PR58.role !== 'rem' || S.c.start !== last.start)) R = { on: false, i: 0, w: '', g: '', q: -1 }; last = S.c; } });
+  var _b835 = body723; body723 = function () {
+    if (!okStage()) return _b835.apply(this, arguments);
+    if (R.on) return '<div class="fqb726"><button type="button" class="btn p" data-a="ry835" data-v="off">← 하던 대본으로</button></div>' + html();
+    return '<div class="fqb726"><button type="button" class="btn s2" data-a="ry835" data-v="on">“로열층 찾으세요”</button></div>' + _b835.apply(this, arguments);
+  };
+  DEAR_HOOKS.addStyle('css835', '.ry835 .ln723{font-size:21px;line-height:1.5;word-break:keep-all}.ry835 .h{margin:10px 0 0;font-size:14px;line-height:1.5;color:#5F5E5A}.ry835 .h2{margin:14px 0 6px;font-size:14px;font-weight:700}.ry835 .s{margin:10px 0 0;font-size:12px;line-height:1.5;color:#5F5E5A}.ry835 .ch723 button{min-height:52px}' +
+    '.ry835g{display:flex;gap:6px;margin:12px 0 8px}.ry835g button{flex:1;min-height:44px;border:1px solid #D9D5CB;border-radius:10px;background:#fff;font:inherit;font-size:15px;color:#33312C}.ry835g button.on{background:#10283D;border-color:#10283D;color:#fff}' +
+    '.ry835c{border:1px solid #D9D5CB;border-radius:12px;padding:12px;margin:0 0 8px;background:#fff}.ry835c p{margin:0 0 4px;font-size:14px;line-height:1.45}.ry835c .t{font-weight:700}.ry835c .b{font-size:17px}.ry835c .c{color:#7A5600}.ry835c .y{margin:6px 0;padding:8px 10px;border-radius:8px;background:#F7F6F2;font-weight:600;word-break:keep-all}.ry835c .btn{width:100%;min-height:46px;margin-top:6px}');
 })();
 </script>
 
