@@ -1822,7 +1822,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">v8.4.8</span><b>디어 상담 데스크</b><small>분양 상담 태블릿</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">v8.4.9</span><b>디어 상담 데스크</b><small>분양 상담 태블릿</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -7497,7 +7497,13 @@ try { var _sv = localStorage.getItem('dear.beta68.srv59'); if (_sv) SRV59 = (_sv
 })();
 var _prLink59 = prLink58;
 prLink58 = function () { return _prLink59() + (SRV59 ? '&srv=' + encodeURIComponent(SRV59) : ''); };
-function wsUrl59() { return SRV59.replace(/^http/, 'ws').replace(/\/$/, '') + '/pair?room=' + PR58.room + '&role=' + (PR58.role === 'rem' ? (mirId59() ? 'mir&id=' + mirId59() : 'rem') : 'tab'); }
+function wsUrl59() { return SRV59.replace(/^http/, 'ws').replace(/\/$/, '') + '/pair?room=' + PR58.room + '&role=' + (PR58.role === 'rem' ? (mirId59() ? 'mir&id=' + mirId59() : 'rem') : 'tab&key=' + seat59()); }
+/* 상담사 자리 열쇠: 번호를 만든 이 창만 앎 · 서버는 지문만 보관 · 번호, QR, 고객 화면에는 넣지 않음 (v8.4.9) */
+function seat59() {
+  var K = 'dear.beta68.seat849', o = seat59.o; try { o = o || JSON.parse(sessionStorage.getItem(K) || 'null'); } catch (e) { }
+  if (!o || o.room !== PR58.room || !o.key) { o = { room: PR58.room, key: Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(16)), function (x) { return (x + 256).toString(16).slice(1); }).join('') }; try { sessionStorage.setItem(K, JSON.stringify(o)); } catch (e) { } }
+  seat59.o = o; return o.key;
+}
 /* 고객 기기(같이 보는 태블릿)는 처음부터 제 자리로 연결 · 새로고침해도 상담사 휴대폰을 밀어내지 않음 (v8.3.8) */
 function mirId59() { try { if (sessionStorage.getItem('dear.beta68.mir81') !== '1') return ''; var i = sessionStorage.getItem('dear.beta68.cid38'); if (!i) { i = Math.random().toString(36).slice(2, 10); sessionStorage.setItem('dear.beta68.cid38', i); } return i; } catch (e) { return ''; } }
 var WS59 = { ws: null, q: [], t: 0, tries: 0 };
@@ -17147,6 +17153,24 @@ var FILE846 = { state: '', err: '', pack: null, note: null, vat: {}, done: {}, w
     var box = document.querySelector('#app .sbm'); if (!box) return;
     ['.q65c', '.q66c'].forEach(function (s) { var c = document.querySelector('#app ' + s); if (c) box.appendChild(c); });
   });
+})();
+</script>
+
+<script>
+/* ===== v8.4.9 · 상담사 자리는 번호를 만든 기기만 =====
+   열쇠는 beta68_orig.html 의 seat59() 가 만들어 서버에 보냄.
+   서버가 '다른 기기가 만든 번호'(4003)라고 하면 되풀이해 붙지 않고 새 번호를 만들게 안내함 */
+(function () {
+  function refused849() {
+    PR58.room = ''; H.pair58off();
+    ov('<div class="seat849"><p class="k">기기 연결</p><h2>연결 번호를 새로 만들어 주세요</h2><p class="v9p">이 번호는 다른 기기가 쓰고 있어서 연결하지 않았어요. 상담 내용은 이 기기에 그대로 있어요.</p><div class="v9btns"><button type="button" class="btn p" data-a="link38">새 번호 만들기</button><button type="button" class="btn s2" data-a="close">닫기</button></div></div>');
+  }
+  function guard849() {
+    var ws = WS59.ws; if (!ws || ws.g849) return; ws.g849 = 1; var old = ws.onclose;
+    ws.onclose = function (e) { if (e && e.code === 4003 && WS59.ws === ws) { WS59.ws = null; refused849(); return; } if (old) return old.apply(this, arguments); };
+  }
+  var _open = prOpen58; prOpen58 = function () { var r = _open.apply(this, arguments); guard849(); return r; };
+  guard849();
 })();
 </script>
 
