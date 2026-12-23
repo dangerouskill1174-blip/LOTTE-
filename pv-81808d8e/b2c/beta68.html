@@ -1822,7 +1822,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">v8.4.9</span><b>디어 상담 데스크</b><small>분양 상담 태블릿</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">v8.5.0</span><b>디어 상담 데스크</b><small>분양 상담 태블릿</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -14238,7 +14238,7 @@ document.head.insertAdjacentHTML('beforeend', '<style>' +
    - 계약 해제 답: “공급계약서 확인 후 말씀드릴게요” (계약서 원문 받기 전까지 확인 필요로 둠)
    - 주변 시세: 국토교통부 실거래가 화면 (전용 84㎡급 · 상동 · 중동)
        · 연결 서버 /rt 가 켜져 있으면 국토부 원자료를 바로 불러옴 (공공데이터포털 인증키는 서버 비밀 변수에만)
-       · 꺼져 있으면 2026.12.17 조사본을 보여 줌
+       · 꺼져 있으면 2026.12.23 조사본을 보여 줌
    - 판단하는 말(싸다 · 오른다) 없음 · 고객 화면에 남은 호실 · 판매율 없음 */
 (function () {
   var F = SCN723.faq;
@@ -14249,26 +14249,27 @@ document.head.insertAdjacentHTML('beforeend', '<style>' +
   if (i20 >= 0) F[i20] = ['계약', '계약하고 마음이 바뀌면요?', '해제 · 위약금은 공급계약서에 정해져 있어요. 공급계약서를 확인해서 정확히 말씀드릴게요. 공고 기준으로 대출이 안 되거나 줄어든 것은 해제 사유가 아니고, 유상옵션 · 시스템에어컨은 계약 뒤 바꾸거나 취소할 수 없어요.', '공급계약서 (확인 중) · 입주자모집공고 3장 · 8장', 0, '공급계약서 확인 후 정확히 말씀드릴게요.'];
 })();
 
-/* 조사본 · 전용 84㎡급 매매 (국토교통부 실거래가를 옮겨 실은 공개 사이트에서 2026.12.17 모음 · 해제 거래 제외)
-   [동, 단지, 입주연도, 최근 거래일, 금액(억), 층, 참고] */
+/* 조사본 · 전용 84㎡급 매매 (국토교통부 실거래가 공개시스템에서 받은 공식 파일 · 2026.12.23 조회 · 2026.06.23~12.23 계약 · 해제 거래와 직거래 제외)
+   [동, 단지, 입주연도, 최근 거래일, 금액(억), 층, 참고] · 금액과 층은 가장 최근 거래 한 건 */
 var RTS728 = {
-  at: '2026.12.17',
+  at: '2026.12.23',
   rows: [
-    ['중동', '힐스테이트중동', 2022, '2026.12.09', 11.8, 21, '10~12월 8건 · 11억 6,000만~12억 4,500만'],
-    ['중동', '센트럴파크푸르지오', 2020, '2026.10', 12.25, 0, ''],
-    ['중동', '팰리스카운티', 2009, '2026.12.04', 8, 0, ''],
-    ['중동', '꿈마을 동아', 0, '2026.12.02', 7.3, 0, ''],
-    ['중동', '금강마을 주공', 0, '2026.11.27', 6.98, 0, ''],
-    ['중동', '복사골 건영', 0, '2026.11.30', 5.9, 0, ''],
-    ['상동', '진달래마을 효성', 2002, '2026.11.27', 9.95, 0, ''],
-    ['상동', '라일락마을 동양', 0, '2026.11.27', 8.25, 0, ''],
-    ['상동', '상동스카이뷰자이', 2018, '2026.11.28', 8.13, 0, ''],
-    ['상동', '다정한마을 삼성', 0, '2026.12.03', 7.8, 0, ''],
-    ['상동', '진달래마을 대림', 0, '2026.12.03', 7.45, 0, ''],
-    ['상동', '반달마을 극동신라', 1994, '2026.11.30', 6.55, 0, '']
+    ['중동', '센트럴파크푸르지오', 2020, '2026.10.15', 14.35, 31, '6개월 22건 · 10억 8,000만~14억 3,500만'],
+    ['중동', '힐스테이트중동', 2022, '2026.12.09', 11.8, 21, '6개월 37건 · 10억 5,000만~13억 2,000만'],
+    ['중동', '팰리스카운티', 2009, '2026.12.18', 7.8, 27, '6개월 35건 · 6억 2,000만~8억 2,300만'],
+    ['중동', '꿈마을 동아', 0, '2026.12.02', 7.3, 15, '6개월 6건 · 6억 2,500만~7억 3,000만'],
+    ['중동', '금강마을 주공', 0, '2026.11.27', 6.98, 1, '6개월 7건 · 6억 7,500만~8억 1,500만'],
+    ['중동', '복사골 건영', 0, '2026.11.30', 5.9, 7, '6개월 11건 · 5억 1,000만~5억 9,000만'],
+    ['상동', '진달래마을 효성', 2002, '2026.11.27', 9.95, 16, '6개월 10건 · 8억 6,000만~10억 500만'],
+    ['상동', '라일락마을 동양', 0, '2026.12.15', 8.4, 15, '6개월 16건 · 6억 7,000만~8억 9,400만'],
+    ['상동', '상동스카이뷰자이', 2018, '2026.12.01', 7.9, 44, '6개월 18건 · 7억 2,000만~8억 1,300만'],
+    ['상동', '다정한마을 삼성', 0, '2026.12.03', 7.8, 21, '6개월 13건 · 6억 6,000만~7억 9,000만'],
+    ['상동', '진달래마을 대림', 0, '2026.12.03', 7.45, 1, '6개월 9건 · 5억 9,500만~8억 7,500만'],
+    ['상동', '반달마을 극동신라', 1994, '2026.11.30', 6.55, 13, '6개월 13건 · 5억 4,800만~6억 5,500만']
   ]
 };
 var RTL728 = null, RTW728 = false;   /* 실시간 결과 · 불러오는 중 */
+var KEEP728 = 10, ALL728 = false;    /* 동네마다 먼저 보일 단지 수 · 모두 보기 */
 function rtSrv728() { return typeof SRV59 === 'string' && SRV59 ? SRV59.replace(/\/$/, '') : ''; }
 /* 국토부 원자료(만 원) → 단지별: 최근 거래 1건 + 6개월 건수 · 범위 (전용 80~90㎡) */
 function rtGroup728(rows) {
@@ -14299,10 +14300,15 @@ function rtHtml728() {
   var lo = 1e9, hi = 0; try { Object.keys(P).forEach(function (k) { if (/^T1/.test(k)) return; P[k].forEach(function (x) { if (x) { lo = Math.min(lo, x); hi = Math.max(hi, x); } }); }); } catch (e) { }
   var fav = '', live = RTL728 && RTL728.ok && RTL728.g.length;
   try { if (S.c && S.c.fav) { var f = unit(S.c.fav); fav = '<p class="me728">고르신 집 · ' + esc(f.l.type + ' · ' + bandName(f.l, f.b)) + ' 분양가 <b>' + won(f.price) + '</b></p>'; } } catch (e) { }
-  var head = '<tr><th>동</th><th>단지</th><th>최근 거래</th><th>금액</th></tr>', body = '', last = '';
+  var head = '<tr><th>동</th><th>단지</th><th>최근 거래</th><th>금액</th></tr>', body = '', last = '', cut = 0;
   if (live) {
-    RTL728.g.slice(0, 24).forEach(function (g) {
-      body += (g.dong !== last ? '<tr class="gp728"><td colspan="4">' + esc(g.dong) + '</td></tr>' : '') +
+    /* 동네마다 KEEP728곳씩 · 앞에서부터 자르면 중동만 남고 상동이 모두 빠졌음 (2026.12.23) */
+    var tot = {}, seen = {};
+    RTL728.g.forEach(function (g) { tot[g.dong] = (tot[g.dong] || 0) + 1; });
+    RTL728.g.forEach(function (g) {
+      seen[g.dong] = (seen[g.dong] || 0) + 1;
+      if (!ALL728 && seen[g.dong] > KEEP728) { cut++; return; }
+      body += (g.dong !== last ? '<tr class="gp728"><td colspan="4">' + esc(g.dong) + ' <small>' + tot[g.dong] + '개 단지' + (!ALL728 && tot[g.dong] > KEEP728 ? ' 중 ' + KEEP728 + '곳' : '') + ' · 최근 거래 금액이 높은 순</small></td></tr>' : '') +
         '<tr><td>' + esc(g.dong) + '</td><td>' + esc(g.nm) + (g.by ? ' <small>' + g.by + '년</small>' : '') + (g.n > 1 ? '<small class="sb728">6개월 ' + g.n + '건 · ' + eok728(g.lo) + '~' + eok728(g.hi) + '</small>' : '') + '</td><td>' + esc(g.last[0].replace(/-/g, '.')) + (g.last[2] ? ' <small>' + g.last[2] + '층</small>' : '') + (g.last[3] ? ' <small>직거래</small>' : '') + '</td><td><b>' + eok728(g.last[1]) + '</b></td></tr>';
       last = g.dong;
     });
@@ -14320,13 +14326,21 @@ function rtHtml728() {
     '<p class="src728' + (live ? ' on' : '') + '">' + st + '</p>' +
     '<div class="us728"><p>상동역 롯데캐슬 시그니처 84㎡ 분양가 <b>' + (hi ? eok728(lo) + ' ~ ' + eok728(hi) : '견적서 참고') + '</b></p><small>호실 · 층마다 달라요 · 2032년 3월 입주 예정 새 아파트</small>' + fav + '</div>' +
     '<div class="tw728"><table class="tb728"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div>' +
+    (cut ? '<div class="go723"><button type="button" class="btn s2" data-a="rt728" data-v="all">나머지 ' + cut + '개 단지도 보기</button></div>' : '') +
     '<ul class="nt728"><li>새 아파트 분양가와 지어진 아파트 거래가는 연식 · 층 · 시기가 달라 바로 같다고 보긴 어려워요. 같이 보시고 판단하세요.</li>' +
     '<li>실거래가는 계약 뒤 30일 안에 신고돼서, 최근 거래는 아직 빠져 있을 수 있어요. 해제된 거래는 뺐어요.</li>' +
     '<li>동 · 호수는 공개되지 않아요. 원자료: 국토교통부 실거래가 공개시스템.</li></ul>' +
     '<div class="go723"><a class="btn s2" href="https://rt.molit.go.kr/" target="_blank" rel="noopener">국토부 실거래가 공개시스템에서 직접 보기 ↗</a>' +
     (rtSrv728() ? '<button type="button" class="btn s" data-a="rt728" data-v="re">' + (RTW728 ? '불러오는 중…' : '새로 불러오기') + '</button>' : '') + '</div></div>';
 }
-H.rt728 = function (v) { DW723 = false; /* 혼자 상담: 고객이 창을 보게 서랍은 접음 */ rtLoad728(v === 're'); ov(rtHtml728()); render(); };
+H.rt728 = function (v) {
+  if (v === 'all') { /* 보던 자리 그대로 */
+    var o = document.querySelector('#ovl .ov'), b = document.querySelector('#ovl .box'), y = o ? o.scrollTop : 0, z = b ? b.scrollTop : 0;
+    ALL728 = true; ov(rtHtml728()); o = document.querySelector('#ovl .ov'); b = document.querySelector('#ovl .box'); if (o) o.scrollTop = y; if (b) b.scrollTop = z; return;
+  }
+  if (v !== 're') ALL728 = false;
+  DW723 = false; /* 혼자 상담: 고객이 창을 보게 서랍은 접음 */ rtLoad728(v === 're'); ov(rtHtml728()); render();
+};
 /* 질문 답에 [주변 실거래가 보기] 버튼 */
 var _faqHtml728 = faqHtml726; faqHtml726 = function () {
   var h = _faqHtml728.apply(this, arguments), f = SCN723.faq[FQS726];
@@ -16836,10 +16850,13 @@ DEAR_HOOKS.addStyle('css836',
   /* 아래 줄을 바닥에 붙임: 금액 줄이 보일 때만 그 위로 */
   function seat() {
     var d = document.getElementById('dw723'), b = document.getElementById('bar82'), lib = document.querySelector('.libov'), ap = document.getElementById('app');
-    if (!d || !d.classList.contains('mini836')) { /* 베테랑 모드는 떠 있는 단추 줄, 고객 보기는 금액 줄만 */
-      var f = (b && !b.hidden ? b.offsetHeight : 0) + (d && !d.classList.contains('full837') && !d.classList.contains('up724') ? d.offsetHeight + 16 : 0);
-      document.body.style.setProperty('--foot842', f + 'px'); if (ap && d && f && !d.classList.contains('full837')) ap.style.paddingBottom = (f + 24) + 'px'; return; }
-    if (b && !b.dataset.ro842 && window.ResizeObserver) { b.dataset.ro842 = '1'; new ResizeObserver(function () { requestAnimationFrame(seat); }).observe(b); }
+    /* 베테랑 모드의 단추 줄도 초보 모드처럼 바닥에 붙음 (v8.5.0). 고객 보기는 금액 줄만 */
+    var pro = !!d && !d.classList.contains('mini836') && !d.classList.contains('full837') && !d.classList.contains('up724') && !!d.querySelector('.dh723');
+    if (d) d.classList.toggle('bar850', pro);
+    if (!d || !(d.classList.contains('mini836') || pro && d.offsetHeight)) {
+      var f = b && !b.hidden ? b.offsetHeight : 0;
+      document.body.style.setProperty('--foot842', f + 'px'); if (ap && !(d && d.classList.contains('full837'))) ap.style.paddingBottom = f ? (f + 24) + 'px' : ''; return; }
+    if (b && !b.dataset.ro842 && window.ResizeObserver) { b.dataset.ro842 = '1'; new ResizeObserver(function () { requestAnimationFrame(function () { window.seat842(); }); }).observe(b); }
     /* 화면 전체 확대(zoom)가 걸린 태블릿에서는 잰 길이를 되돌려야 틈이 안 생김 */
     var mine = d.getBoundingClientRect().height, z = d.offsetHeight ? mine / d.offsetHeight : 1, h = b && !b.hidden && !lib ? b.getBoundingClientRect().height / z : 0, all = Math.ceil(h + mine / z);
     d.style.setProperty('bottom', lib && innerWidth >= 700 ? 'auto' : (h ? Math.floor(h) : 0) + 'px', 'important');
@@ -16847,7 +16864,7 @@ DEAR_HOOKS.addStyle('css836',
     if (ap && !lib) ap.style.paddingBottom = (all + 24) + 'px';
   }
   window.seat842 = seat;
-  function later() { next(); requestAnimationFrame(function () { next(); requestAnimationFrame(seat); }); }
+  function later() { next(); requestAnimationFrame(function () { next(); requestAnimationFrame(function () { window.seat842(); }); }); }
   var _dr842 = drawer723; drawer723 = function () { var r = _dr842.apply(this, arguments); later(); return r; };
   addEventListener('resize', later);
 
@@ -17171,6 +17188,76 @@ var FILE846 = { state: '', err: '', pack: null, note: null, vat: {}, done: {}, w
   }
   var _open = prOpen58; prOpen58 = function () { var r = _open.apply(this, arguments); guard849(); return r; };
   guard849();
+})();
+</script>
+
+<script>
+/* v8.5.0 스크롤할 때 겹치던 것 전부 정리
+   ① 왼쪽 메뉴: 안에서 따로 스크롤하지 않음 · 단계 단추가 메뉴 안에서 멈춰 '오늘 정한 것' 을 덮던 것을 없앰. 화면보다 길면 화면과 같이 움직임
+   ② 베테랑 모드: 글 위에 떠 있던 단추를 바닥에 붙은 줄로
+   ③ 고객 조건 화면: 아래 줄 밑으로 글이 비치던 틈 없앰
+   ④ 세로 화면 고객 보기: '다음' 이 '아직 안 여쭌 것' 을 덮던 것을 두 줄로
+   ⑤ 휴대폰: 아래 줄 높이를 줄임 · 위 메뉴 글자 겹침 · 모형도 동 이름이 두 번 겹쳐 나오던 것 */
+(function () {
+  var last = 0, st = {};
+  function zoom(e) { var h = e.offsetHeight; return h ? e.getBoundingClientRect().height / h : 1; }
+  /* 왼쪽 메뉴가 붙을 위치: 다 들어가면 위에 고정, 길면 스크롤한 만큼 같이 움직이다 끝에서 멈춤 */
+  function one(sel, max, foot, dy) {
+    var s = document.querySelector(sel); if (!s || !s.offsetHeight) { delete st[sel]; return; }
+    var z = zoom(s), min = Math.min(max, Math.floor(innerHeight / z - foot - s.offsetHeight - 8)), t = sel in st ? st[sel] : max;
+    st[sel] = t = Math.max(min, Math.min(max, t - (dy || 0) / z));
+    var v = Math.round(t) + 'px'; if (s.style.top !== v) s.style.top = v;
+  }
+  function side(dy) {
+    var nb = document.querySelector('#app .navb'), foot = parseFloat(getComputedStyle(document.body).getPropertyValue('--foot842')) || 0;
+    one('#app .side82', (nb ? nb.offsetHeight : 0) + 8, foot, dy); one('#app .sb', 84, 0, dy);
+  }
+  window.side850 = side;
+  /* 끝에서 튕기는 스크롤은 움직인 것으로 세지 않음 · 맨 위로 오면 메뉴도 처음 자리로 */
+  function pos() { return Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight)); }
+  addEventListener('scroll', function () { var y = pos(), dy = y - last; last = y; if (y <= 0) st = {}; if (dy) side(y <= 0 ? 0 : dy); }, { passive: true });
+  addEventListener('resize', function () { requestAnimationFrame(function () { side(0); }); });
+  /* 메뉴 높이가 바뀌거나(펼치기) 화면을 돌리면 다시 맞춤 */
+  var ro = window.ResizeObserver ? new ResizeObserver(function () { requestAnimationFrame(function () { side(0); }); }) : null, seen = null;
+  function watch() { var s = document.querySelector('#app .side82') || document.querySelector('#app .sb'); if (ro && s !== seen) { ro.disconnect(); seen = s; if (s) ro.observe(s); } }
+  var _st = l82; l82 = function () { var r = _st.apply(this, arguments); last = pos(); watch(); side(0); return r; };
+  var _seat = seat842; seat842 = window.seat842 = function () { var r = _seat.apply(this, arguments); side(0); return r; };
+
+  /* 모형도: 같은 동을 두 번 고르면 이름표가 같은 자리에 두 개 */
+  DEAR_HOOKS.afterRender('ml850', function () {
+    var seen = {}; [].forEach.call(document.querySelectorAll('#app .ml'), function (e) { var p = e.parentElement, k = e.textContent + '|' + e.style.left + '|' + e.style.top; if (!p.dataset.ml850) p.dataset.ml850 = String(Math.random()); k += p.dataset.ml850; if (seen[k]) e.remove(); else seen[k] = 1; });
+    watch(); side(0);
+  });
+
+  DEAR_HOOKS.addStyle('css850',
+    /* ① */
+    '#app .side82{max-height:none!important;overflow:visible!important;padding-bottom:0}#app .side82 .v9seg,#app .side82 .day115,#app .side82 .d115n{position:static!important}' +
+    'html .v9.two82>.side82{margin-bottom:0!important}' +
+    '@media(min-width:1100px) and (max-height:760px){#app .side82{gap:10px}#app .side82 .v9seg{gap:4px!important}#app .side82 .v9seg button{min-height:44px!important}#app .side82 .v9top .row{margin-top:0}#app .side82 .v9top button{min-height:44px!important}#app .side82 .day115{padding:10px 12px!important}}' +
+    /* ② 베테랑 모드 아래 줄 */
+    '#dw723.bar850{left:0!important;right:0!important;width:auto!important;max-width:none!important;margin:0!important;padding:10px 18px!important;box-sizing:border-box;display:flex;justify-content:flex-end;align-items:center;gap:8px;background:#FBF8F1;border-top:1.5px solid #C9B98F}#dw723.bar850 .dh723{float:none}body.dock38 #dw723.bar850{right:380px!important}' +
+    'body:has(.libov) #dw723.bar850{left:auto!important;border:0!important;background:none!important;padding:0 18px 14px!important}' +
+    '@media(min-width:700px){body:has(.libov) #dw723.bar850{top:12px!important;bottom:auto!important;left:92px!important;right:auto!important;padding:0!important}}' +
+    '@media(max-width:899px){#app .vz106b{flex-wrap:wrap}}' +
+    /* 휴대폰 자료 화면: 글 위에 떠 있던 두 단추를 바닥 줄로 */
+    '@media(max-width:699px){body:has(.libov) #dw723:is(.mini836,.bar850){left:0!important;right:0!important;bottom:0!important;width:auto!important;justify-content:flex-end;background:#FBF8F1!important;border-top:1.5px solid #C9B98F!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))!important}.libbar .btn,.libbar .cbad{white-space:nowrap}.libbar{gap:6px}.libbar .btn{padding-inline:12px}.libov{padding-bottom:96px!important}}' +
+    /* 크게 보기: 닫기 단추가 늘 보이게, 좁은 화면에서는 넘치지 않을 만큼만 키움 */
+    '.pm717w{padding-top:0!important}.pm717h{position:sticky;top:0;z-index:5;background:#fff;padding:14px 0 10px;margin-bottom:0!important}@media(max-width:899px){.pm717c{zoom:1.08!important}}@media(max-width:599px){.pm717c{zoom:1!important}#pm717{padding:8px!important}.pm717w{padding-inline:12px!important}}' +
+    /* 글씨를 키운 화면(세로 태블릿 1.22배, 큰 화면 1.1배)에서 창이 화면 밖으로 나가 닫기 단추가 안 보이던 것 */
+    '.pm717w{max-height:100%!important;box-sizing:border-box}html.pt58 #wr38 .in38{max-height:70vh}html.ls837 #wr38 .in38{max-height:78vh}html.pt58 .form67{max-height:75dvh}html.ls837 .form67{max-height:83dvh}html.pt58 :is(.g33gw,.g33org,.zm108){max-height:57vh}html.ls837 :is(.g33gw,.g33org,.zm108){max-height:63vh}' +
+    '.pn109 .rbg{min-width:max-content;padding-inline:6px}@media(max-width:599px){.cp109t i{min-width:0!important;padding:0 2px!important;flex:1 1 auto!important}.cp109t em{font-size:10px!important;letter-spacing:-.04em}#app :has(>.pr98w){flex-wrap:wrap}#app .pr98w{flex:0 1 auto;flex-wrap:wrap}.pn109 .rbg{left:auto!important;right:2px}}' +
+    /* ③ */
+    '#app .nextbar68{bottom:var(--foot842,0px)!important;border-radius:12px 12px 0 0!important;z-index:12;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))!important}' +
+    /* ④ */
+    '#app .v9:not(.two82) .day115{flex-wrap:wrap!important;overflow:visible!important}#app .v9:not(.two82) .d115n{position:static!important}' +
+    /* 세로 태블릿: 금액 줄을 한 줄로 (위에서 늘어난 한 줄만큼 본문 자리를 돌려줌) */
+    '@media(min-width:600px) and (max-width:899px){.bar82{padding-top:8px!important}.bar82 .in82{flex-wrap:nowrap!important;gap:14px!important}.bar82 .u82{flex:1 1 0!important;min-width:0}.bar82 .m82{gap:14px!important}.bar82 .m82 b{white-space:nowrap}}' +
+    /* ⑤ */
+    '@media(max-width:599px){#dw723.mini836{gap:8px 6px!important;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px))!important}#dw723.mini836>*{order:3}#dw723.mini836 .ar836{order:0;width:44px;min-height:44px!important}#dw723.mini836 .tx836{order:1;flex:1 1 calc(100% - 112px)!important}#dw723.mini836 .tx836 small{display:none}#dw723.mini836 .tx836 span{font-size:15px}#dw723.mini836 .tx836~.ar836{order:2}' +
+      '#dw723:is(.mini836,.bar850) .dh723{flex:0 0 auto!important;min-height:52px!important;padding:0 10px!important;font-size:15px}#dw723:is(.mini836,.bar850) .nx842{flex:1 1 0!important;min-width:0;min-height:52px!important;padding:4px 12px;max-width:none}#dw723:is(.mini836,.bar850) .nx842 span{font-size:16px}#dw723:is(.mini836,.bar850) .nx842 small{font-size:12px;line-height:1.2}#dw723:is(.mini836,.bar850) .nx842 i{font-size:24px}#dw723.bar850{padding:8px 12px!important}' +
+      '.bar82{padding-top:6px!important;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))!important}.bar82 .in82{flex-wrap:nowrap!important;gap:10px!important}.bar82 .u82{flex:1 1 0!important}.bar82 .m82 span:not(.t82){display:none}.bar82 .m82 .t82 b{font-size:16px!important;white-space:nowrap}' +
+      '#app .vz106r{grid-template-columns:minmax(0,1fr)!important}#app :is(.vz106h,.v9ql):has(~.pm717b),#app .pm717b~:is(.vz106h,.v9ql){padding-right:92px}#app .m52top{grid-template-columns:minmax(0,1fr)!important}' +
+      '.top .wrap .views{display:flex!important;flex-wrap:wrap}.top .views button{flex:0 0 auto!important;width:auto!important;min-width:0;padding-inline:8px!important;white-space:nowrap}}');
 })();
 </script>
 
