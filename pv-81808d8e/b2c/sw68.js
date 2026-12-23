@@ -2,10 +2,11 @@
    - 앱 · 현장 자료 · 그림을 태블릿에 미리 저장
    - 인터넷이 되면 언제나 새 파일 먼저 (예전 화면이 남지 않게) · 끊기면 저장해 둔 것으로
    - 같은 주소의 파일만 저장 · 서버(상담 연결 · 기록) 요청은 건드리지 않음 */
-var V = 'dear68-v8.4.5';
+var V = 'dear68-v8.4.7';
 var CORE = ['beta68.html', 'privacy.html', 'qrcode.js', 'model.js', 'policy.json', 'words.json',
   'sites/SD/pack.json', 'sites/SD/basic.json', 'sites/SD/gallery.json', 'sites/SD/units.json', 'sites/SD/types.json', 'sites/SD/tour.json', 'sites/SD/pay.json',
-  'sites/SD/options.json', 'sites/SD/layout.json', 'sites/SD/location.json', 'sites/SD/compare.json', 'sites/SD/policy.json', 'sites/SD/scripts.json', 'sites/SD/scenario.json'];
+  'sites/SD/options.json', 'sites/SD/layout.json', 'sites/SD/location.json', 'sites/SD/compare.json', 'sites/SD/policy.json', 'sites/SD/scripts.json', 'sites/SD/scenario.json',
+  'sites/GY/strategy.json', 'sites/GY/pack.json', 'sites/GY/basic.json', 'sites/GY/gallery.json', 'sites/GY/units.json', 'sites/GY/types.json', 'sites/GY/pay.json', 'sites/GY/options.json', 'sites/GY/notice.json'];
 var PICS = ['g/model-meast.jpg', 'g/model-mnorth.jpg', 'g/model-msouth.jpg', 'g/model-mwest.jpg'].concat(
   ['aerial', 'day', 'fp-113A', 'fp-113B', 'fp-121', 'fp-84A', 'fp-84B', 'fp-84C', 'fp-84D', 'fp-84E', 'fp-84F', 'gg-acct', 'gg-docs', 'gg-head', 'gg-opt', 'gg-pay', 'gg-price',
     'gs-site', 'hero', 'landscape', 'living', 'lounge', 'map14', 'map5', 'model-m101', 'model-m103', 'model-m104', 'model-m107e', 'model-meast', 'model-mnorth', 'model-msouth',
