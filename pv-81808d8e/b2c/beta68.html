@@ -1822,7 +1822,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">v8.5.0</span><b>디어 상담 데스크</b><small>분양 상담 태블릿</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">v8.5.2</span><b>디어 상담 데스크</b><small>분양 상담 태블릿</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -17258,6 +17258,78 @@ var FILE846 = { state: '', err: '', pack: null, note: null, vat: {}, done: {}, w
       '.bar82{padding-top:6px!important;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))!important}.bar82 .in82{flex-wrap:nowrap!important;gap:10px!important}.bar82 .u82{flex:1 1 0!important}.bar82 .m82 span:not(.t82){display:none}.bar82 .m82 .t82 b{font-size:16px!important;white-space:nowrap}' +
       '#app .vz106r{grid-template-columns:minmax(0,1fr)!important}#app :is(.vz106h,.v9ql):has(~.pm717b),#app .pm717b~:is(.vz106h,.v9ql){padding-right:92px}#app .m52top{grid-template-columns:minmax(0,1fr)!important}' +
       '.top .wrap .views{display:flex!important;flex-wrap:wrap}.top .views button{flex:0 0 auto!important;width:auto!important;min-width:0;padding-inline:8px!important;white-space:nowrap}}');
+})();
+</script>
+
+<script>
+/* ===== v8.5.1 · 3분 상담 첫 화면 줄이기 · 집을 안 고르고 '다음' 을 눌렀을 때 =====
+   ① 빠른 상담(3분)의 '1 정리': 평형 · 분양가 · 층 세 가지만 먼저 보임. 관심 타입과 동 위치 · 햇빛은 '조건 더 고르기' 로 접음
+      (이미 고른 것이 그 안에 있으면 펼친 채로 보임). 기본 · 정밀 상담은 그대로
+   ② 지우기 단추는 고른 것이 있을 때만, 아래 줄의 '다음' 과 같은 뜻인 줄과 지금 화면을 가리키는 추천은 숨김
+   ③ 아래 줄의 '다음' 이 집을 안 골라도 3~6단계로 넘어가 빈 화면이 이어지던 것: H.day115 가 H.v9desk 의 확인을 건너뛰었음.
+      이제 비교 화면에서는 '집 하나 고르기' 로 바뀌어 고르는 단추를 가리키고, 그 뒤 단계로는 안 넘어감 (모든 상담 방식)
+   v8.5.2 (GPT 검토 뒤): 접힌 단추에 개수 대신 고른 것의 이름을 적음 · 다른 상담 방식에 다녀오면 접은 기록을 지워, 고른 조건이 있으면 다시 펼쳐 보임 */
+(function () {
+  var AFTER = { good: 1, money: 1, quote: 1, send: 1 }, more = null, tg = null; /* more: 상담사가 직접 펴고 접은 것 (상담마다 새로) */
+  function noHome() { return !!S.c && !!S.c.v9 && !isGY() && V().st === 'desk' && !S.c.fav; }
+  function fastAsk() { return !!S.c && !!S.c.v9 && !isGY() && V().st === 'desk' && V().dk === 'ask' && mode68() === 'fast'; }
+
+  /* ③ */
+  var _day = day115; day115 = function () {
+    var h = _day.apply(this, arguments), k = V().dk; if (!noHome() || !(k === 'pick' || AFTER[k])) return h;
+    var b = '<button type="button" class="d115n" data-a="day115" data-v="' + (k === 'pick' ? 'pick851' : 'desk:pick') + '">다음 · ' + (k === 'pick' ? '집 하나 고르기' : '집 먼저 고르기') + ' ›</button>';
+    return /<button[^>]*class="d115n"/.test(h) ? h.replace(/<button[^>]*class="d115n"[\s\S]*?<\/button>/, b) : h.replace(/<\/div>\s*$/, b + '</div>');
+  };
+  function point() {
+    var L = [].filter.call(document.querySelectorAll('#app [data-a="v9fav"]'), function (e) { return e.offsetParent; });
+    if (!L.length) { if (clean67()) { toast('마음에 드는 집을 상담사에게 말씀해 주세요'); return; } V().st = 'model'; render(); scrollTo(0, 0); toast('모형도에서 집을 하나 골라 주세요'); return; }
+    L[0].scrollIntoView({ block: 'center' }); L.forEach(function (e) { e.classList.add('pt851'); });
+    setTimeout(function () { L.forEach(function (e) { e.classList.remove('pt851'); }); }, 4000);
+    toast('마음에 드는 집의 “' + L[0].textContent.trim() + '”를 눌러 주세요');
+  }
+  var _go = H.day115; H.day115 = function (v) {
+    var p = String(v || '').split(':'); if (v === 'pick851') return point();
+    if (p[0] === 'desk' && AFTER[p[1]] && S.c && !S.c.fav && !isGY()) { V().st = 'desk'; return H.v9desk('pick'); }
+    return _go.apply(this, arguments);
+  };
+
+  /* ① ② */
+  function picked() { var z = V(), f = (z.fronts && z.fronts.length ? z.fronts : z.front ? [z.front] : []).filter(function (x) { return x !== 'any'; }), t = []; try { t = tps53() || []; } catch (e) { } return t.length + f.length; }
+  /* 접힌 칸에서 고른 것의 이름: 세 가지까지, 더 있으면 '외 N가지' */
+  function names(box) {
+    var L = [].filter.call(box.querySelectorAll('button[aria-pressed="true"]'), function (e) { return e.dataset.v !== 'any'; }).map(function (e) { var b = e.querySelector('b'); return (b || e).textContent.replace(/\s*\(.*$/, '').trim(); });
+    return L.length > 3 ? L.slice(0, 3).join(', ') + ' 외 ' + (L.length - 3) + '가지' : L.join(', ');
+  }
+  function field(name) { return [].filter.call(document.querySelectorAll('#app .fast67 .field68'), function (f) { var h = f.querySelector('h3'); return h && h.textContent.trim().indexOf(name) === 0; })[0]; }
+  function fold() {
+    if (more && S.c && mode68() !== 'fast') more = null;
+    var sec = document.querySelector('#app .fast67'); document.body.classList.toggle('fast851', !!sec && fastAsk()); if (!sec || !fastAsk()) return;
+    var cols = sec.querySelector('.cols68'), a = field('관심 타입'), b = field('가장 중요한 조건'); if (!cols || !a || !b || sec.querySelector('.more851')) return;
+    var n = picked(), open = more && more.c === S.c ? more.on : n > 0;
+    var h2 = sec.querySelector('.summary68 h2'); if (h2) h2.textContent = '세 가지만 먼저 골라 보세요';
+    var hint = field('평형'); hint = hint && hint.querySelector('.hint68'); if (hint) hint.textContent = '다시 누르면 풀려요.';
+    var box = document.createElement('div'); box.className = 'cols68 more851'; box.id = 'more851'; box.hidden = !open;
+    [a, b].forEach(function (f) { var d = document.createElement('div'); d.className = 'block68'; var ex = f === a && f.nextElementSibling && f.nextElementSibling.classList.contains('exact68') ? f.nextElementSibling : null; d.appendChild(f); if (ex) d.appendChild(ex); box.appendChild(d); });
+    var t = document.createElement('button'); t.type = 'button'; t.className = 'btn s2 tg851'; t.dataset.a = 'more851'; t.setAttribute('aria-expanded', String(open)); t.setAttribute('aria-controls', 'more851');
+    t.innerHTML = '<b>' + (open ? '조건 접기' : '조건 더 고르기') + '</b><small>' + (n ? esc(names(box) || n + '가지 골랐어요') : '타입 · 동 위치 · 햇빛') + '</small>';
+    tg = t; cols.after(box); seat();
+    var r = sec.querySelector('.reset84'); if (r && !criteria67() && !n) r.hidden = true;
+    if (!S.c.budget) [].forEach.call(sec.querySelectorAll('.need85,.needp85'), function (e) { e.hidden = true; }); /* 금액대를 고르기 전에는 빈 안내라 숨김 */
+    var nx = document.querySelector('#app .nx717 [data-v="desk:ask"]'); if (nx) { var w = nx.parentElement; nx.remove(); if (!w.querySelector('button')) w.remove(); }
+  }
+  /* 넓은 화면은 평형 아래 빈자리에, 휴대폰은 세 가지 다음에 */
+  function seat() { var t = tg, cols = document.querySelector('#app .fast67 .cols68:not(.more851)'); if (!t || !cols) return; if (innerWidth >= 700) cols.firstElementChild.appendChild(t); else cols.after(t); }
+  addEventListener('resize', function () { if (tg && tg.isConnected) seat(); });
+  H.more851 = function () { var b = document.getElementById('more851'), on = !!b && b.hidden; more = { c: S.c, on: on }; render(); b = document.getElementById('more851'); if (on && b) b.scrollIntoView({ block: 'center' }); };
+  LOCAL58.more851 = 1;
+  DEAR_HOOKS.afterRender('fast851', fold);
+
+  DEAR_HOOKS.addStyle('css851',
+    '#app .more851[hidden],#app .fast67 [hidden]{display:none!important}' +
+    '#app .tg851{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 12px;width:100%;min-height:52px;margin:14px 0 0;font-size:17px;background:var(--w842,#fff)!important;color:var(--n842,#10283D)!important;border:1.5px solid var(--l842,#6F7F8C)!important;border-radius:9px!important;box-shadow:0 2px 0 var(--h842,rgba(16,40,61,.22))!important}#app .tg851 b{white-space:nowrap}#app .tg851 small{font-size:15px;font-weight:500;line-height:1.4;word-break:keep-all}' +
+    '#app .more851{margin-top:14px}' +
+    'body.fast851.has842 #app .nextbar68{display:none!important}' +
+    '#app .pt851{outline:4px solid var(--b842,#8A6420)!important;outline-offset:3px}');
 })();
 </script>
 
