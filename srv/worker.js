@@ -1,5 +1,5 @@
 // 디어 상담 데스크 서버 (Cloudflare Workers · 무료 요금제)
-// 1) /pair : 태블릿 ↔ 상담사 휴대폰 짝 연결 (상담 하나 = 방 하나 · 화면 상태만 오감 · 저장 안 함)
+// 1) /pair : 태블릿 ↔ 상담사 휴대폰 짝 연결 (상담 하나 = 방 하나 · 화면 상태만 오감 · 화면은 저장 안 함 · 번호를 만든 기기의 열쇠 지문만 3일 보관)
 // 2) /ask  : 상담 도우미(AI) — ANTHROPIC_API_KEY · TEAM_KEY 비밀 변수를 넣었을 때만 켜짐
 // 3) /log  : 질문 데이터 쌓기 (이름 · 번호 없음 · 현장별 · 400일 보관)  /stats : 팀 열쇠가 있는 기기만 읽기
 // 5) /desk : 같은 상담사의 두 번째 태블릿이 '같이 보기' 번호를 자동으로 받기 (상담사 지문(해시) → 연결 방 번호만 · 12시간 지나면 무효)
@@ -20,6 +20,7 @@ const ORIGINS = ['https://dangerouskill1174-blip.github.io'];
 const MODEL = 'claude-haiku-5-5';
 const TEAM_HASHES = ['f8041949f8af093c78e9cf31647300262315dd61939ed25480a6c081cc330008'];  // 2026-12-11 팀장님 태블릿  // 팀장님 기기에서 만든 '확인 코드'(열쇠 지문)를 여기에 넣음
 const KEEP_DAYS = 400;
+const SEAT_MS = 3 * 864e5;  // 상담사 자리 열쇠 지문 보관 (마지막 연결 뒤 3일)
 const LEAD_DAYS = 183;  // 등록 고객 보관 6개월
 
 function clean(x, n) { return String(x == null ? '' : x).replace(/[\u0000-\u001f]/g, ' ').replace(/(\d[\d\s-]{6,}\d)/g, '[숫자 가림]').replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, '[메일 가림]').trim().slice(0, n || 120); }
@@ -219,6 +220,18 @@ export class Room extends DurableObject {
     const id = role === 'mir' ? (new URL(req.url).searchParams.get('id') || '').replace(/[^a-z0-9]/g, '').slice(0, 12) : '';
     const live = r => this.ctx.getWebSockets(r).filter(w => w.readyState === 1 && !(w.deserializeAttachment() || {}).gone), tag = w => w.deserializeAttachment() || {};
     const bye = w => { try { w.serializeAttachment({ gone: 1 }); w.close(4000, 'replaced'); } catch (e) { } };
+    // 상담사 자리(tab)는 번호를 처음 만든 기기만 (v8.4.9) · 열쇠 지문이 다르면 원래 상담사를 내보내지 않고 새로 온 쪽을 닫음(4003)
+    // 열쇠를 보내지 않는 옛 앱이 만든 번호는 'old' 로 적고 예전처럼 받음 (운영판이 끊기지 않게)
+    if (role === 'tab') {
+      const key = new URL(req.url).searchParams.get('key') || '', mine = /^[a-z0-9]{20,64}$/.test(key) ? await sha256('seat|' + key) : 'old';
+      const own = await this.ctx.storage.get('own');
+      if (own && own !== 'old' && own !== mine) {
+        const [c, s] = Object.values(new WebSocketPair()); s.accept(); s.close(4003, 'seat');
+        return new Response(null, { status: 101, webSocket: c });
+      }
+      if (!own) await this.ctx.storage.put('own', live('tab').length ? 'old' : mine);  // 적힌 것이 없는데 상담사가 이미 붙어 있으면 서버를 바꾸기 전부터 쓰던 번호
+      await this.ctx.storage.setAlarm(Date.now() + SEAT_MS);
+    }
     live(role).filter(w => (tag(w).id || '') === id).forEach(bye); // 같은 기기(같은 역할)가 다시 붙으면 앞엣것 정리
     if (role === 'mir') live('mir').sort((x, y) => (tag(x).at || 0) - (tag(y).at || 0)).slice(0, -1).forEach(bye); // 세 번째가 오면 가장 오래된 것이 자리를 내줌
     if (live().length >= 4) return new Response('full', { status: 429 });
@@ -230,8 +243,14 @@ export class Room extends DurableObject {
   webSocketMessage(ws, msg) {
     if (typeof msg !== 'string' || msg.length > 900000) return;
     // 고객 기기가 보낸 것은 상담사 기기에만 (다른 고객 기기가 오래 본 평면 · 관심 목록을 받지 않게 · v8.4.5)
-    const mir = w => this.ctx.getTags(w).includes('mir'), fromMir = mir(ws);
-    for (const o of this.ctx.getWebSockets()) { if (o !== ws && !(fromMir && mir(o))) { try { o.send(msg); } catch (e) { } } }
+    // 고객 기기에는 상담사 자리(tab)가 보낸 것만 감 (휴대폰 자리에서 상담사인 척 화면을 보내지 못하게 · v8.4.9)
+    const is = (w, r) => this.ctx.getTags(w).includes(r), fromTab = is(ws, 'tab');
+    for (const o of this.ctx.getWebSockets()) { if (o !== ws && (fromTab || !is(o, 'mir'))) { try { o.send(msg); } catch (e) { } } }
+  }
+  // 3일 동안 다시 붙지 않은 번호는 열쇠 지문을 지움 · 아직 붙어 있으면 미룸
+  async alarm() {
+    if (this.ctx.getWebSockets('tab').some(w => w.readyState === 1)) await this.ctx.storage.setAlarm(Date.now() + SEAT_MS);
+    else await this.ctx.storage.deleteAll();
   }
   webSocketClose(ws, code) { try { ws.close(code === 1005 ? 1000 : code, 'bye'); } catch (e) { } }
   webSocketError(ws) { try { ws.close(1011, 'error'); } catch (e) { } }
