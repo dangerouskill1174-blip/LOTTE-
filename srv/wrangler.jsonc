@@ -3,6 +3,7 @@
   "main": "worker.js",
   "compatibility_date": "2026-06-01",
   "workers_dev": true,
+  "keep_vars": true, /* 대시보드에서 넣어 둔 값을 배포할 때 지우지 않음 */
   "durable_objects": { "bindings": [{ "name": "ROOM", "class_name": "Room" }, { "name": "STATS", "class_name": "Stats" }] },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }, { "tag": "v2", "new_sqlite_classes": ["Stats"] }]
 }

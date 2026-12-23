@@ -215,17 +215,23 @@ export class Stats extends DurableObject {
 export class Room extends DurableObject {
   async fetch(req) {
     const r0 = new URL(req.url).searchParams.get('role'), role = r0 === 'rem' ? 'rem' : r0 === 'mir' ? 'mir' : 'tab';  // mir = 부부용 두 번째 태블릿(같이 보기)
-    const old = this.ctx.getWebSockets(role);
-    for (const w of old) { try { w.close(4000, 'replaced'); } catch (e) { } } // 같은 역할이 다시 붙으면 앞엣것 정리
-    if (this.ctx.getWebSockets().length >= 4) return new Response('full', { status: 429 });
+    // 고객 기기는 이름표(id)가 다르면 2대까지 같이 붙음 (v8.3.8 · 부부 상담). 이름표가 없는 옛 앱은 예전처럼 한 대
+    const id = role === 'mir' ? (new URL(req.url).searchParams.get('id') || '').replace(/[^a-z0-9]/g, '').slice(0, 12) : '';
+    const live = r => this.ctx.getWebSockets(r).filter(w => w.readyState === 1 && !(w.deserializeAttachment() || {}).gone), tag = w => w.deserializeAttachment() || {};
+    const bye = w => { try { w.serializeAttachment({ gone: 1 }); w.close(4000, 'replaced'); } catch (e) { } };
+    live(role).filter(w => (tag(w).id || '') === id).forEach(bye); // 같은 기기(같은 역할)가 다시 붙으면 앞엣것 정리
+    if (role === 'mir') live('mir').sort((x, y) => (tag(x).at || 0) - (tag(y).at || 0)).slice(0, -1).forEach(bye); // 세 번째가 오면 가장 오래된 것이 자리를 내줌
+    if (live().length >= 4) return new Response('full', { status: 429 });
     const pair = new WebSocketPair();
     const [client, server] = Object.values(pair);
-    this.ctx.acceptWebSocket(server, [role]);
+    this.ctx.acceptWebSocket(server, [role]); server.serializeAttachment({ id, at: Date.now() });
     return new Response(null, { status: 101, webSocket: client });
   }
   webSocketMessage(ws, msg) {
     if (typeof msg !== 'string' || msg.length > 900000) return;
-    for (const o of this.ctx.getWebSockets()) { if (o !== ws) { try { o.send(msg); } catch (e) { } } }
+    // 고객 기기가 보낸 것은 상담사 기기에만 (다른 고객 기기가 오래 본 평면 · 관심 목록을 받지 않게 · v8.4.5)
+    const mir = w => this.ctx.getTags(w).includes('mir'), fromMir = mir(ws);
+    for (const o of this.ctx.getWebSockets()) { if (o !== ws && !(fromMir && mir(o))) { try { o.send(msg); } catch (e) { } } }
   }
   webSocketClose(ws, code) { try { ws.close(code === 1005 ? 1000 : code, 'bye'); } catch (e) { } }
   webSocketError(ws) { try { ws.close(1011, 'error'); } catch (e) { } }
