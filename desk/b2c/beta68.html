@@ -1822,7 +1822,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">v8.5.0</span><b>디어 상담 데스크</b><small>분양 상담 태블릿</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">v8.5.0a</span><b>디어 상담 데스크</b><small>분양 상담 태블릿</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -13985,13 +13985,12 @@ function ladder725(u, lab) {
     row('공사 중 · ' + MID[0].slice(0, 7) + '~' + MID[MID.length - 1].slice(0, 7), '중도금 60% · 6번 · 은행 대출 알선<br><small>이자는 지금 안 내고 입주 때 (이자 후불제)</small>', x.mid) +
     row('입주 · 2032년 3월 예정', '중도금 대출 갚기 + 잔금 35%<br><small>− 잔금 대출 최대 ' + m.cap + '억 (가정 · 은행 심사)</small>', m.need, 'big725') +
     row('입주 때 함께', '중도금 이자 (금리 4.5% 가정)', m.it) + row('입주 때 함께', '취득세 (대략 · 잔금 낸 날부터 60일 안)', g.tx) +
-    (g.op ? row('입주 때 함께', '옵션 잔금 90%', g.op * 0.9) : '') + '</ol>' + sum836(u) +
-    '<p class="ref725">입주까지 약 ' + m.n + '개월 · 한 달에 약 <b>' + won(g.per) + '</b>씩 준비하는 셈이에요 <small>(‘입주할 때 내 돈’을 개월 수로 나눔 · 참고)</small></p></div>';
+    (g.op ? row('입주 때 함께', '옵션 잔금 90%', g.op * 0.9) : '') + '</ol>' + sum836(u) + '</div>'; /* 한 달에 약 얼마를 뺌 (2026-12-28) */
 }
 function cmp725(f, r) {
   var a = in836(f), b = in836(r), row = function (n, x, y) { return '<tr><th>' + n + '</th><td>' + x + '</td><td>' + y + '</td></tr>'; };
   return '<div class="cp725"><p class="v9k">고르신 집 · 추천 집 나란히</p><table><thead><tr><th></th><td>' + esc(f.l.type + ' · ' + bandName(f.l, f.b)) + '</td><td>' + esc(r.l.type + ' · ' + bandName(r.l, r.b)) + '</td></tr></thead><tbody>' +
-    row('분양가', won(f.price), won(r.price)) + (a.op || b.op ? row('고른 옵션', a.op ? won(a.op) : '없음', b.op ? won(b.op) : '없음') : '') + row('계약할 때 내 돈', won(a.a), won(b.a)) + row('입주할 때 내 돈', won(a.b), won(b.b)) + row('잔금 대출 (최대 · 가정)', won(a.ln), won(b.ln)) + row('전체 비용', won(a.all), won(b.all)) + row('한 달 참고', won(a.per), won(b.per)) + '</tbody></table>' +
+    row('분양가', won(f.price), won(r.price)) + (a.op || b.op ? row('고른 옵션', a.op ? won(a.op) : '없음', b.op ? won(b.op) : '없음') : '') + row('계약할 때 내 돈', won(a.a), won(b.a)) + row('입주할 때 내 돈', won(a.b), won(b.b)) + row('잔금 대출 (최대 · 가정)', won(a.ln), won(b.ln)) + row('전체 비용', won(a.all), won(b.all)) + /* 한 달 참고를 뺌 (2026-12-28) */ '</tbody></table>' +
     '<p class="v9fine">입주할 때 내 돈 = 잔금 등에서 대출을 뺀 돈 + 중도금 이자 + 취득세' + (a.op || b.op ? ' + 옵션 잔금' : '') + ' · 대출 한도는 은행 심사로 정해져요.</p></div>';
 }
 /* 탭 끼우기 */
@@ -15849,7 +15848,7 @@ function phoneMoney836(u, from) {
     r('입주할 때 내 돈', '잔금 대출 최대 ' + g.m.cap + '억을 받는다고 가정', g.b, 1) +
     r('· 중도금 갚기 + 잔금 − 대출', '', g.m.need) + r('· 중도금 이자', '금리 4.5% 가정', g.m.it) + r('· 취득세', '대략', g.tx) + (g.op ? r('· 옵션 잔금 90%', '', g.op * 0.9) : '') +
     r('전체 비용', '내 돈 + 잔금 대출 ' + won(g.ln) + '(가정)', g.all) + '</div>' +
-    '<p class="fine">입주까지 약 ' + g.m.n + '개월 · 한 달에 약 ' + won(g.per) + ' (‘입주할 때 내 돈’을 개월 수로 나눔 · 참고)</p>' +
+    /* 한 달에 약 얼마를 뺌: 매달 갚는 돈으로 읽힘 (2026-12-28) */
     '<p class="fine">대출은 은행 심사로 정해져요. 대출을 받지 못하면 입주할 때 내 돈은 ' + won(g.b + g.ln) + '이에요.</p></div>';
 }
 
