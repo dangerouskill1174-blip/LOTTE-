@@ -1792,12 +1792,12 @@ var S = {
     { at: dayStr(0) + ' 11:30', who: '팀장 홍길동', owner: 'p1', share: '', k: 'm2', cat: '진행 요청', first: '106동 3호 라인 · 84F · 10~19층', fav: '103동 6호 라인 · 84A · 10~19층', next: '계약 가능 여부 확인' }
   ],
   cust: [
-    { id: 'c1', name: '한지민', tel: '01000000116', src: '네이버 검색', interest: '84A · 103동 6호 라인 10~19층', docs: ['우리 집 결과지', '⭐ 추천 호실'], kept: true, promo: true, ad: ['문자', '카카오톡'], adDate: dayStr(34), unsub: false, log: [[dayStr(34) + ' 11:04', '상담 시작 (네이버 검색)'], [dayStr(34) + ' 11:39', '고객 휴대폰에서 결과지 열림'], [dayStr(34) + ' 11:42', '고객이 직접 확인 요청 · 동의']] },
-    { id: 'c2', name: '윤성호', tel: '01000000111', src: '부동산 소개', interest: '113A · 102동 1호 라인 27~39층', docs: ['우리 집 결과지'], kept: true, promo: true, ad: ['문자'], adDate: dayStr(712), unsub: false, log: [[dayStr(712) + ' 14:20', '상담 시작'], [dayStr(712) + ' 14:56', '고객이 직접 확인 요청 · 동의']] },
+    { id: 'c1', name: '한지민', tel: '01000008100', src: '네이버 검색', interest: '84A · 103동 6호 라인 10~19층', docs: ['우리 집 결과지', '⭐ 추천 호실'], kept: true, promo: true, ad: ['문자', '카카오톡'], adDate: dayStr(34), unsub: false, log: [[dayStr(34) + ' 11:04', '상담 시작 (네이버 검색)'], [dayStr(34) + ' 11:39', '고객 휴대폰에서 결과지 열림'], [dayStr(34) + ' 11:42', '고객이 직접 확인 요청 · 동의']] },
+    { id: 'c2', name: '윤성호', tel: '01000008101', src: '부동산 소개', interest: '113A · 102동 1호 라인 27~39층', docs: ['우리 집 결과지'], kept: true, promo: true, ad: ['문자'], adDate: dayStr(712), unsub: false, log: [[dayStr(712) + ' 14:20', '상담 시작'], [dayStr(712) + ' 14:56', '고객이 직접 확인 요청 · 동의']] },
     { id: 'c3', name: '보관함 · 이름 없음 #04', tel: '', src: '워킹', interest: '84F · 106동 3호 라인 10~19층', docs: ['우리 집 결과지 (결과지만 저장)'], kept: false, promo: false, ad: [], adDate: '', unsub: false, temp: true, log: [[dayStr(1) + ' 16:05', '상담 시작 (워킹)'], [dayStr(1) + ' 16:40', '💾 저장하고 다음 고객 (상담 기록만)']] },
-    { id: 'c4', owner: 'p4', name: '강미영', tel: '01000000113', src: '유튜브', interest: '84A · 104동 1호 라인 27~39층', docs: ['우리 집 결과지'], kept: true, promo: false, ad: [], adDate: '', unsub: false, log: [[dayStr(108) + ' 10:51', '고객이 직접 확인 요청 · 필수 동의만']] },
-    { id: 'c5', owner: 'p2', name: '조현진', tel: '01000000117', src: '현수막', interest: '121 · 103동 3호 라인 40층 이상', docs: ['우리 집 결과지'], kept: true, promo: true, ad: ['문자'], adDate: dayStr(220), unsub: true, log: [[dayStr(220) + ' 15:44', '고객이 직접 확인 요청 · 동의'], [dayStr(40) + ' 09:12', '고객 수신거부 요청 → 발송 제외']] },
-    { id: 'c6', name: '송태우', tel: '01000000114', src: '지인 소개', interest: '84C · 106동 2호 라인 6~9층', docs: ['우리 집 결과지'], kept: true, promo: true, ad: ['문자'], adDate: dayStr(735), unsub: false, log: [[dayStr(735) + ' 13:33', '고객이 직접 확인 요청 · 동의']] }
+    { id: 'c4', owner: 'p4', name: '강미영', tel: '01000008102', src: '유튜브', interest: '84A · 104동 1호 라인 27~39층', docs: ['우리 집 결과지'], kept: true, promo: false, ad: [], adDate: '', unsub: false, log: [[dayStr(108) + ' 10:51', '고객이 직접 확인 요청 · 필수 동의만']] },
+    { id: 'c5', owner: 'p2', name: '조현진', tel: '01000008103', src: '현수막', interest: '121 · 103동 3호 라인 40층 이상', docs: ['우리 집 결과지'], kept: true, promo: true, ad: ['문자'], adDate: dayStr(220), unsub: true, log: [[dayStr(220) + ' 15:44', '고객이 직접 확인 요청 · 동의'], [dayStr(40) + ' 09:12', '고객 수신거부 요청 → 발송 제외']] },
+    { id: 'c6', name: '송태우', tel: '01000008104', src: '지인 소개', interest: '84C · 106동 2호 라인 6~9층', docs: ['우리 집 결과지'], kept: true, promo: true, ad: ['문자'], adDate: dayStr(735), unsub: false, log: [[dayStr(735) + ' 13:33', '고객이 직접 확인 요청 · 동의']] }
   ],
   filter: 'all', sel: {}, msgType: 'info', msgBody: '요청하신 103동 6호 라인 계약 가능 여부를 확인했습니다. 편하실 때 연락 주세요.', approved: false, night: false,
   c: newC(), cp: newCp(),
@@ -1964,7 +1964,7 @@ function gyState() {
     practice: null, subx: {}, stepsOpen: false, sideOpen: false, demoBar: false, verified: false, soldOut: {}, scene3: false, queue: ['u1', 'u2', 'u3', 'u4'], alert: null, alerts: [], notif: true, font: '',
     notices: [{ d: dayStr(0), t: '오늘은 일반공급 1순위 접수일 · 견본주택 방문 고객에게 일정 · 자격 확인 순서 안내', by: '실장 문가람 · 현장 자료 담당', seen: 4 }, { d: dayStr(0), t: '12/9 당첨자 발표 뒤에는 ② 당첨 · 정당계약 안내로 바뀝니다 (서류 접수 12/11~13)', by: '실장 문가람 · 현장 자료 담당', seen: 3 }], nq: '', ntext: '',
     reports: [{ at: dayStr(0) + ' 11:05', who: '팀장 윤서아', owner: 'g1', share: '', k: 'sub', cat: '안내 완료', first: '관심 59㎡ · 3~5층', fav: '', next: '청약자격 확인', sent: '결과지 열림' }, { at: dayStr(0) + ' 10:20', who: '대리 오하린', owner: 'g4', share: 'g3', k: 'sub', cat: '안내 완료', first: '관심 84㎡ · 3층', fav: '', next: '청약자격 확인', sent: '결과지만 저장' }],
-    cust: [{ id: 'g1', name: '임지호', tel: '01000000118', src: '네이버 검색', interest: '84㎡ · 청약 관심', docs: ['청약 안내 결과지'], kept: true, promo: false, ad: [], adDate: '', unsub: false, log: [[dayStr(1) + ' 15:10', '상담 시작 (네이버 검색) · 최초 청약'], [dayStr(1) + ' 15:42', '고객이 직접 확인 요청 · 필수 동의만']] }],
+    cust: [{ id: 'g1', name: '임지호', tel: '01000008105', src: '네이버 검색', interest: '84㎡ · 청약 관심', docs: ['청약 안내 결과지'], kept: true, promo: false, ad: [], adDate: '', unsub: false, log: [[dayStr(1) + ' 15:10', '상담 시작 (네이버 검색) · 최초 청약'], [dayStr(1) + ' 15:42', '고객이 직접 확인 요청 · 필수 동의만']] }],
     filter: 'all', sel: {}, msgType: 'info', msgBody: '요청하신 청약 일정과 확인하실 자격 항목을 정리해 드렸습니다.', approved: false, night: false, c: newC(), cp: newCp(),
     sp: { tab: 'alarm', call: 'in', chk: [false, false, false], media: '네이버 검색', res: '방문 예약', tally: { '네이버 검색': 2, '유튜브': 1, '현수막': 1, '부동산 소개': 0, '지인 소개': 1 }, tel: '' } };
 }
