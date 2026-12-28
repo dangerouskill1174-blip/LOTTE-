@@ -412,7 +412,7 @@ function demoBar(h) {
 
 /* 시작 */
 var SIGP = loadScript(CFG.base + 'assets/sig.js').then(function () {
-  if (!window.SIG) window.SIG = { tel: '010-0000-0000', raw: '01000000000', register: function () { return Promise.reject(); }, readConsent: function () { return { ack: true }; } };
+  if (!window.SIG) window.SIG = { tel: '010-7292-9602', raw: '01072929602', register: function () { return Promise.reject(); }, readConsent: function () { return { ack: true }; } };
 });
 function start() {
 SIGP.then(homeState).then(function (h) {
@@ -429,7 +429,7 @@ SIGP.then(homeState).then(function (h) {
   if (go) setTimeout(function () { var t = document.getElementById({ plan: 'plan', loc: 'location', visit: 'visit', old: 'old' }[go] || go); if (t) t.scrollIntoView(); }, 60);
   var hh = $('#hd'); if (hh && ST.oldPack) hh.classList.add('solid');
 }).catch(function () {
-  $('#app').innerHTML = '<div class="skel" style="flex-direction:column;gap:12px;padding:24px;text-align:center"><div class="serif" style="font-size:22px;color:#fff">' + esc(CFG.title) + ' ' + esc(CFG.name) + '</div><div>잠시 후 다시 열어 주세요. 바로 상담은 <a href="tel:01000000000" style="color:#CBAE7A">010-0000-0000</a></div></div>';
+  $('#app').innerHTML = '<div class="skel" style="flex-direction:column;gap:12px;padding:24px;text-align:center"><div class="serif" style="font-size:22px;color:#fff">' + esc(CFG.title) + ' ' + esc(CFG.name) + '</div><div>잠시 후 다시 열어 주세요. 바로 상담은 <a href="tel:01072929602" style="color:#CBAE7A">010-7292-9602</a></div></div>';
 });
 }
 addEventListener('scroll', function () { var h = $('#hd'); if (h) h.classList.toggle('solid', scrollY > 40 || !!ST.oldPack); }, { passive: true });

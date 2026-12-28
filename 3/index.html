@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ko" data-theme="light"><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>나만의 시그니처 만들기 · 상동역 롯데캐슬 시그니처</title>
-<meta name="description" content="동 → 타입 → 호수 → 층을 고르면 분양가와 입주 때 필요한 돈, 평면과 향까지 한 장의 우리 집 사양서로. (주)디어 010-0000-0000">
+<meta name="description" content="동 → 타입 → 호수 → 층을 고르면 분양가와 입주 때 필요한 돈, 평면과 향까지 한 장의 우리 집 사양서로. (주)디어 010-7292-9602">
 <meta property="og:type" content="website"><meta property="og:title" content="나만의 시그니처 만들기 · 상동역 롯데캐슬 시그니처">
 <meta property="og:description" content="고를 때마다 금액이 바로 바뀌는 우리 집 시뮬레이션 · 약 3분"><meta property="og:image" content="https://dangerouskill1174-blip.github.io/LOTTE-/assets/og.jpg"><meta property="og:url" content="https://dangerouskill1174-blip.github.io/LOTTE-/3/">
 <meta name="theme-color" content="#16203A">
@@ -306,7 +306,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 <div class="wrap">
   <div class="rail" id="rail"><div class="rail-in" id="pills"></div><div class="picks" id="picks"></div></div>
   <div class="layout"><main id="app"></main><aside class="side" id="side" aria-label="우리 집 사양 요약"></aside></div>
-  <div class="foot"><span>상동역 롯데캐슬 시그니처 · 입주자모집공고 공급금액 기준 · 대출 · 세금은 2026.11 기준 추정 · 자료 기준일 2026-11-24 · 제공 디어 에듀테크<br>조망 등은 동 · 층 · 호수별로 다르며 단지 주변 시설로 소음 등 영향이 있을 수 있습니다. 계약 전 입주자모집공고와 모형도로 꼭 확인하세요. 이미지는 이해를 돕기 위한 것으로 실제와 다를 수 있습니다.</span><span>(주)디어 010-0000-0000</span></div>
+  <div class="foot"><span>상동역 롯데캐슬 시그니처 · 입주자모집공고 공급금액 기준 · 대출 · 세금은 2026.11 기준 추정 · 자료 기준일 2026-11-24 · 제공 디어 에듀테크<br>조망 등은 동 · 층 · 호수별로 다르며 단지 주변 시설로 소음 등 영향이 있을 수 있습니다. 계약 전 입주자모집공고와 모형도로 꼭 확인하세요. 이미지는 이해를 돕기 위한 것으로 실제와 다를 수 있습니다.</span><span>(주)디어 010-7292-9602</span></div>
 <div class="pbar" id="pbar"></div>
 </div>
 <div class="toast" id="toast" hidden></div>
@@ -382,7 +382,7 @@ const BANDS = [
 const bandName=(l,b)=> b.id==='b40' ? `40~${l.top}층` : b.name;
 const MID = ['2027.10.28','2028.04.25','2029.01.23','2030.01.31','2030.07.23','2031.04.22'];
 const ACC = {bank:'수협은행',no:'1130-0065-2641',holder:'한국자산신탁주식회사'};
-const CONTACT = {title:'담당 상담사', who:'(주)디어', tel:'010-0000-0000', raw:'01000000000'};
+const CONTACT = {title:'담당 상담사', who:'(주)디어', tel:'010-7292-9602', raw:'01072929602'};
 // 관심고객 등록 구글 폼 (링크를 받으면 채움). ENTRY: 미리 채우기 칸 번호
 const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLScoww7vWO-2Gkv2I73mLapcq1bywkjSalua_2MlVA6X8tvm-Q/viewform';
 const ENTRY = {route:'entry.129554350', interest:'entry.845129582'};
@@ -529,7 +529,7 @@ function s1(){
   <p class="pickone">☝ 하나만 고르세요</p>
   <div class="grid g4">${HOUSE.map(x=>`<button class="opt ${h===x.id?'sel':''}" data-house="${x.id}"><span class="t" style="font-size:20px">${x.name}</span><span class="d">${x.d}</span><span class="d">취득세 약 ${(taxRate('84F',x.id)*100).toFixed(1)}% (84㎡ · 비조정지역 기준)</span></button>`).join('')}</div>
   ${h===1?`<div class="confirm soft"><b>1주택 · 갈아타기라면 꼭 확인</b><ul class="feat" style="margin-top:6px"><li>잔금대출을 받으면 기존 집을 정해진 기한(현재 6개월) 안에 판다는 약정이 붙습니다.</li><li>양도세 비과세 일시적 2주택: 계약(분양권 취득) 후 3년 안, 또는 입주 후 3년 안에 기존 집을 팔면 특례를 받을 수 있습니다. 기존 집 1년 이상 보유 · 입주 후 실거주 등 요건은 세무사와 확인합니다.</li></ul></div>`:''}
-  ${multi?`<div class="confirm" style="background:var(--rust-soft);color:var(--rust);border-color:var(--rust)"><b>다주택이라면</b><p style="margin-top:4px">수도권에서는 2주택 이상 보유자의 주택담보대출이 제한되어 잔금대출을 받기 어렵습니다. 기존 집을 잔금 전에 정리하면 조건이 달라지니 자금 계획을 함께 봅니다. 취득세는 잔금(취득) 때 보유한 주택 수 기준입니다.</p></div>`:''}
+  ${multi?`<div class="confirm" style="background:var(--rust-soft);color:var(--rust);border-color:var(--rust)"><b>다주택이라면</b><p style="margin-top:4px">수도권에서는 2주택 이상 보유자의 주택담보대출이 제한되어 잔금대출을 받기 어렵습니다. 기존 집을 잔금 전에 정리하면 조건이 달라지니 자금 계획을 함께 봅니다. 취득세의 집 수는 분양 계약하는 날로 셉니다.</p></div>`:''}
   <h3 class="q2">입주 때 잔금대출이 얼마나 필요하세요?</h3>
   <p class="pickone">☝ 아래 셋 중 하나만 고르세요</p>
   <p class="sub">잘 모르시면 C를 눌러 연소득으로 가늠하면, 결과에 맞게 A 또는 B로 자동으로 정해집니다. 언제든 바꿀 수 있습니다.</p>
@@ -619,7 +619,7 @@ function s5(){
   <div class="grid g3">${items||'<p class="sub">조건에 맞는 층은 상담사가 현황판으로 따로 안내합니다.</p>'}</div>${nav(!!S.band,'결과 보기 →')}</section>`);
 }
 function moneyRows(c){
-  return `<tr><td>계약금 1차 · 계약일</td><td>1,000만</td></tr><tr><td>계약금 2차 · 30일 안<span class="sm">계약금 5% = ${man(c.P*0.05)}</span></td><td>${man(c.rest)}</td></tr><tr><td>중도금 60% · 6회 (회당 10% ${man(c.mid1)})<span class="sm">${MID.join(' · ')} · 중도금 대출 · 이자 후불</span></td><td>${man(c.mid)}</td></tr><tr><td>잔금 35% · 입주지정일 (2032.03 예정)</td><td>${man(c.bal)}</td></tr><tr><td>취득세 약 ${(c.t*100).toFixed(1)}%<span class="sm">${HOUSE[c.h].name} 기준 · 부천 비조정지역 세율 · 잔금(취득) 때 주택 수로 확정</span></td><td>${man(c.tx)}</td></tr><tr><td>중도금 후불이자 (연 4% 가정)</td><td>${man(c.it)}</td></tr><tr><td>인지세 (계약자 부담분)</td><td>17만 5천</td></tr>`;
+  return `<tr><td>계약금 1차 · 계약일</td><td>1,000만</td></tr><tr><td>계약금 2차 · 30일 안<span class="sm">계약금 5% = ${man(c.P*0.05)}</span></td><td>${man(c.rest)}</td></tr><tr><td>중도금 60% · 6회 (회당 10% ${man(c.mid1)})<span class="sm">${MID.join(' · ')} · 중도금 대출 · 이자 후불</span></td><td>${man(c.mid)}</td></tr><tr><td>잔금 35% · 입주지정일 (2032.03 예정)</td><td>${man(c.bal)}</td></tr><tr><td>취득세 약 ${(c.t*100).toFixed(1)}%<span class="sm">${HOUSE[c.h].name} 기준 · 부천 비조정지역 세율 · 집 수는 분양 계약하는 날로 셈</span></td><td>${man(c.tx)}</td></tr><tr><td>중도금 후불이자 (연 4% 가정)</td><td>${man(c.it)}</td></tr><tr><td>인지세 (계약자 부담분)</td><td>17만 5천</td></tr>`;
 }
 function s6(){
   const c=calc(S); const l=c.l; const T=TYPE[l.type];
@@ -734,7 +734,7 @@ function sheetHTML(idx=0){
 <h2>계약할 때 놓치기 쉬운 것</h2><ul>${CHECK.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
 <div class="sig"><div><b>가능 여부 확인 (담당 상담사)</b><br>확인 (&nbsp;&nbsp;&nbsp;&nbsp;) · 확정 ${u0||'______'}</div><div><b>가족 동의</b><br>(&nbsp;&nbsp;&nbsp;&nbsp;)</div><div><b>${esc(S.info.agent)||CONTACT.who}</b><br>${esc(S.info.phone)||CONTACT.tel}</div></div>
 ${qri?`<div class="qrb"><img src="${qri}" alt="휴대폰으로 이어 보기 QR"><div><b>휴대폰으로 이어 보기 · 카메라로 QR을 찍어 주세요</b><p>성함과 연락처를 남기시면 이 1 · 2 · 3순위 그대로 휴대폰에서 다시 보고 바꿀 수 있고, 고른 순위가 담당 ${CONTACT.title}에게 바로 전달되어 계약 가능 여부를 알려 드립니다.</p><p class="pv"><strong>개인정보 안내</strong> 수집 항목 성함 · 연락처 · 목적 분양 상담 연락과 계약 가능 여부 회신 · 보유 기간 수집일부터 6개월 후 파기 · 제3자 제공 없음. <strong>동의하지 않으시면 QR을 찍지 않으셔도 됩니다.</strong> 이 사양서에 상담 내용이 모두 담겨 있습니다.</p></div></div>`:''}
-<p class="fine">※ 계약 가능 여부와 층 · 호수는 선착순이라 담당 상담사 확인 후 확정되며, 이 사양서는 계약서가 아닙니다. 금액은 입주자모집공고 공급금액 기준이고 취득세 · 이자는 추정치이며, 대출은 10·15 대책 · 대출 시점 시가 · 소득(DSR) 기준으로 달라질 수 있으며 1주택자는 처분 조건이 붙고 수도권 다주택자는 주택담보대출이 제한됩니다. 취득세는 잔금(취득) 때 보유 주택 수에 따라 달라집니다. 향은 단지배치도 방위표 기준이며 조망은 동 · 층 · 호수별로 달라 모형도와 현장에서 확인합니다. 평면도는 이해를 돕기 위한 것으로 일부 세대는 좌우 대칭으로 시공됩니다. 단지 주변 시설로 소음 등 영향이 있을 수 있으니 입주자모집공고를 확인하세요. 구비서류는 현장 기준으로 다시 확인합니다.</p></div>`;
+<p class="fine">※ 계약 가능 여부와 층 · 호수는 선착순이라 담당 상담사 확인 후 확정되며, 이 사양서는 계약서가 아닙니다. 금액은 입주자모집공고 공급금액 기준이고 취득세 · 이자는 추정치이며, 대출은 10·15 대책 · 대출 시점 시가 · 소득(DSR) 기준으로 달라질 수 있으며 1주택자는 처분 조건이 붙고 수도권 다주택자는 주택담보대출이 제한됩니다. 취득세는 분양 계약하는 날의 집 수에 따라 달라집니다. 향은 단지배치도 방위표 기준이며 조망은 동 · 층 · 호수별로 달라 모형도와 현장에서 확인합니다. 평면도는 이해를 돕기 위한 것으로 일부 세대는 좌우 대칭으로 시공됩니다. 단지 주변 시설로 소음 등 영향이 있을 수 있으니 입주자모집공고를 확인하세요. 구비서류는 현장 기준으로 다시 확인합니다.</p></div>`;
 }
 function s7(){
   const list=listForSheet();

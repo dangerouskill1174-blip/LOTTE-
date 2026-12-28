@@ -10,7 +10,7 @@
 a.b{display:flex;align-items:center;justify-content:center;min-height:58px;border-radius:16px;background:#141B2D;color:#F5F1E8;font-size:18px;font-weight:800;text-decoration:none;margin-top:14px}
 </style></head><body><main class="w" id="m"><p class="k">상동역 롯데캐슬 시그니처</p><h1>상담 자료를 여는 중…</h1><div class="sp"></div></main>
 <script>
-(function(){var v=function(s){return /^%%/.test(s)?'':s},API=v('https://script.google.com/macros/s/AKfycbw5Klo1YLrsJe_aLt5TnMqTTDV8JXAOFtrUd53f0x1ABgoE8t2qYG9IAcMGrh9XkyUi/exec'),WHO=v('담당 상담사 김성태')||'담당 상담사',TEL=(v('010-0000-0000')||'').replace(/\D/g,'');
+(function(){var v=function(s){return /^%%/.test(s)?'':s},API=v('https://script.google.com/macros/s/AKfycbw5Klo1YLrsJe_aLt5TnMqTTDV8JXAOFtrUd53f0x1ABgoE8t2qYG9IAcMGrh9XkyUi/exec'),WHO=v('담당 상담사 김성태')||'담당 상담사',TEL=(v('010-7292-9602')||'').replace(/\D/g,'');
 var m=/[?&]t=([A-Za-z0-9]+)/.exec(location.search),t=m&&m[1];function err(x){document.getElementById('m').innerHTML='<p class="k">상동역 롯데캐슬 시그니처</p><h1>'+x+'</h1><p>'+WHO+' 상담사에게 다시 받아 주세요.</p>'+(TEL?'<a class="b" href="tel:'+TEL+'">📞 '+WHO+' 상담사에게 전화</a>':'')}
 if(!t||!API){err('자료 주소가 올바르지 않습니다');return}
 fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({op:'dlvget',t:t})}).then(function(r){return r.json()}).then(function(j){

@@ -5,7 +5,7 @@
   'use strict';
   var m = /[?&]t=([A-Za-z0-9-]+)/.exec(location.search); if (!m) return; var T = m[1], DEMO = /^demo/.test(T);
   var v = function (s) { return /^%%/.test(s) ? '' : s; };
-  var API = v('https://script.google.com/macros/s/AKfycbw5Klo1YLrsJe_aLt5TnMqTTDV8JXAOFtrUd53f0x1ABgoE8t2qYG9IAcMGrh9XkyUi/exec'), WHO = v('담당 상담사 김성태') || '담당 상담사', TEL = v('010-0000-0000') || v('010-0000-0000'), CVER = v('CV-20261124') || 'CV-20261123', RET = v('수집일부터 6개월 (삭제를 요청하시면 바로 파기)') || '수집일부터 6개월 (삭제를 요청하시면 바로 파기)', OP = v('디어 에듀테크') || '디어 에듀테크';
+  var API = v('https://script.google.com/macros/s/AKfycbw5Klo1YLrsJe_aLt5TnMqTTDV8JXAOFtrUd53f0x1ABgoE8t2qYG9IAcMGrh9XkyUi/exec'), WHO = v('담당 상담사 김성태') || '담당 상담사', TEL = v('010-7292-9602') || v('010-7292-9602'), CVER = v('CV-20261124') || 'CV-20261123', RET = v('수집일부터 6개월 (삭제를 요청하시면 바로 파기)') || '수집일부터 6개월 (삭제를 요청하시면 바로 파기)', OP = v('디어 에듀테크') || '디어 에듀테크';
   var KEY = 'sig-kept-' + T;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); }
   function css() { var s = document.createElement('style');

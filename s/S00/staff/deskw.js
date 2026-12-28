@@ -4,7 +4,7 @@
   'use strict';
   var LINES = {"101-1": "113B", "101-2": "84E", "101-3": "84F", "101-4": "84F", "101-5": "84C", "101-6": "84B", "102-1": "113A", "102-2": "84E", "102-3": "84F", "102-4": "84F", "102-5": "84C", "102-6": "84A", "103-1": "113A", "103-2": "84E", "103-3": "121", "103-4": "121", "103-5": "84D", "103-6": "84A", "104-1": "84A", "104-2": "84E", "104-3": "121", "104-4": "121", "104-5": "84D", "104-6": "113A", "105-1": "84A", "105-2": "84C", "105-3": "84F", "105-4": "84F", "105-5": "84C", "105-6": "113A", "106-1": "84A", "106-2": "84C", "106-3": "84F", "106-4": "84F", "106-5": "84C", "106-6": "113A", "107-1": "84B", "107-2": "84C", "107-3": "84F", "107-4": "84F", "107-5": "84C", "107-6": "113B"};   // '101-1' → '113B'  (호실 고르기 자료에서 자동)
   var BANDS = [['b4', '4층', 4, 4], ['b5', '5층', 5, 5], ['b69', '6~9층', 6, 9], ['b1019', '10~19층', 10, 19], ['b2025', '20~25층', 20, 25], ['b2739', '27~39층', 27, 39], ['b40', '40층 이상', 40, 49]];
-  var OWNER = 'S00' === 'OWNER', CONTACT = { op: '디어 에듀테크', tel: '010-0000-0000' };
+  var OWNER = 'S00' === 'OWNER', CONTACT = { op: '디어 에듀테크', tel: '010-7292-9602' };
   var $ = function (q, r) { return (r || document).querySelector(q); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[m]; }); }
   function X() { return window.DESKX || {}; }
@@ -61,8 +61,8 @@
   function unitText(u) { return u.dong + '동 ' + u.ho + '호 라인 ' + u.floor + '층' + (u.type ? ' ' + u.type : ''); }
   function msg(kind, w, unit) {
     var nm = (w && w.name ? w.name.replace(/\s*\(예시\)/, '') + ' 고객님, ' : '고객님, '), site = (data() || {}).siteName || '';
-    if (kind === 'open') return '(광고) [' + site + '] ' + nm + '기다리시던 ' + (unit || (w ? w.condText : '')) + ' 호실이 다시 상담 가능해졌습니다. 선착순이라 확인 후 확정됩니다. 편하실 때 연락 주세요. (주)디어 체험판 010-0000-0000\n무료 수신거부 https://dangerouskill1174-blip.github.io/LOTTE-/s/S00/optout/';
-    return '(광고) [' + site + '] ' + nm + '아쉽지만 기다리시던 ' + (unit || (w ? w.condText : '')) + ' 호실은 다른 고객님과 계약되었습니다. 비슷한 조건의 다른 호실(차선책)도 함께 찾아봐 드릴까요? (주)디어 체험판 010-0000-0000\n무료 수신거부 https://dangerouskill1174-blip.github.io/LOTTE-/s/S00/optout/';
+    if (kind === 'open') return '(광고) [' + site + '] ' + nm + '기다리시던 ' + (unit || (w ? w.condText : '')) + ' 호실이 다시 상담 가능해졌습니다. 선착순이라 확인 후 확정됩니다. 편하실 때 연락 주세요. (주)디어 체험판 010-7292-9602\n무료 수신거부 https://dangerouskill1174-blip.github.io/LOTTE-/s/S00/optout/';
+    return '(광고) [' + site + '] ' + nm + '아쉽지만 기다리시던 ' + (unit || (w ? w.condText : '')) + ' 호실은 다른 고객님과 계약되었습니다. 비슷한 조건의 다른 호실(차선책)도 함께 찾아봐 드릴까요? (주)디어 체험판 010-7292-9602\n무료 수신거부 https://dangerouskill1174-blip.github.io/LOTTE-/s/S00/optout/';
   }
   function waitPage(root) {
     css(); var d = data();

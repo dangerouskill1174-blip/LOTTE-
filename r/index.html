@@ -53,7 +53,7 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 </style></head><body>
 <header class="top"><b><i>◆</i>상동역 롯데캐슬 시그니처</b><span>상담 결과지</span></header>
 <main class="wrap" id="m"><p class="err">결과지를 여는 중…</p></main>
-<div class="dock"><b>담당 상담사 김성태 010-0000-0000</b><a class="c1" href="tel:01000000000">전화</a><a class="c2" href="sms:01000000000">문자</a></div>
+<div class="dock"><b>담당 상담사 김성태 010-7292-9602</b><a class="c1" href="tel:01072929602">전화</a><a class="c2" href="sms:01072929602">문자</a></div>
 <script>
 (function(){
 'use strict';
@@ -126,7 +126,7 @@ try{var q=qrcode(0,'L');q.addData(location.href);q.make();$('#qrimg').src=q.crea
 $('#share').onclick=function(){var t='[상동역 롯데캐슬 시그니처] 우리 가족 상담 결과지입니다. '+sum;if(window.SHARE)SHARE.open({title:'결과지 보내기',sub:'나에게 보내 두거나 가족에게 보내세요',text:t,url:location.href});else if(navigator.share)navigator.share({title:'상담 결과지',text:t,url:location.href}).catch(function(){})};
 $('#png').onclick=function(){var b=this;b.disabled=true;b.textContent='만드는 중…';var s=document.createElement('script');s.src='../assets/html2canvas.min.js';s.onload=function(){html2canvas($('#m'),{scale:2,backgroundColor:getComputedStyle(document.body).backgroundColor}).then(function(cv){cv.toBlob(function(bl){var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='상담결과지_'+P0.dong+'동_'+P0.type+'.png';document.body.appendChild(a);a.click();a.remove();b.disabled=false;b.textContent='🖼 사진으로 저장'},'image/png')},function(){b.disabled=false;b.textContent='🖼 사진으로 저장'})};document.head.appendChild(s)};
 var ic=$('#ics');if(ic)ic.onclick=function(){var d=R.x[1].replace(/-/g,''),t=(R.x[2]||'10:00').replace(':','')+'00',dt=d+'T'+t;
-  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//sig//result//KO','BEGIN:VEVENT','UID:'+dt+'-'+P0.dong+P0.ho+'@sig','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;TZID=Asia/Seoul:'+dt,'DURATION:PT1H','SUMMARY:상동역 롯데캐슬 시그니처 '+R.x[0],'DESCRIPTION:'+P0.dong+'동 '+P0.type+' '+P0.bn+' · 담당 상담사 김성태 010-0000-0000','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:내일 '+R.x[0],'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  var ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//sig//result//KO','BEGIN:VEVENT','UID:'+dt+'-'+P0.dong+P0.ho+'@sig','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;TZID=Asia/Seoul:'+dt,'DURATION:PT1H','SUMMARY:상동역 롯데캐슬 시그니처 '+R.x[0],'DESCRIPTION:'+P0.dong+'동 '+P0.type+' '+P0.bn+' · 담당 상담사 김성태 010-7292-9602','BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:내일 '+R.x[0],'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='상동역롯데캐슬_'+R.x[0]+'.ics';document.body.appendChild(a);a.click();a.remove()};
 })();
 </script>
