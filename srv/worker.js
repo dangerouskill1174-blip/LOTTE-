@@ -1,7 +1,7 @@
 // 디어 상담 데스크 서버 (Cloudflare Workers · 무료 요금제)
 // 1) /pair : 태블릿 ↔ 상담사 휴대폰 짝 연결 (상담 하나 = 방 하나 · 화면 상태만 오감 · 화면은 저장 안 함 · 번호를 만든 기기의 열쇠 지문만 3일 보관)
 // 2) /ask  : 상담 도우미(AI) — ANTHROPIC_API_KEY · TEAM_KEY 비밀 변수를 넣었을 때만 켜짐
-// 3) /log  : 질문 데이터 쌓기 (이름 · 번호 없음 · 현장별 · 400일 보관)  /stats : 팀 열쇠가 있는 기기만 읽기
+// 3) /log  : 어떤 답을 열었는지 번호 세기 (적은 글은 받지 않음 · 현장별 · 400일 보관)  /stats : 팀 열쇠가 있는 기기만 읽기
 // 5) /desk : 같은 상담사의 두 번째 태블릿이 '같이 보기' 번호를 자동으로 받기 (상담사 지문(해시) → 연결 방 번호만 · 12시간 지나면 무효)
 // 6) /home : 상담사 개인 홈페이지의 '지금 공개 현장' (읽기는 누구나 · 바꾸기는 팀 열쇠가 있는 태블릿만 · 날짜 예약 · 이전 현장은 정한 날수 동안 '이전 현장' 띠)
 // 7) /lead : 고객 등록(결과지 QR) — 고객이 이름 · 휴대폰 · [필수] 동의를 직접 넣었을 때만 · 6개월 뒤 자동 삭제 · 팀 열쇠가 있는 태블릿만 읽기 · 지우기
@@ -20,6 +20,8 @@ const ORIGINS = ['https://dangerouskill1174-blip.github.io'];
 const MODEL = 'claude-haiku-5-5';
 const TEAM_HASHES = ['f8041949f8af093c78e9cf31647300262315dd61939ed25480a6c081cc330008'];  // 2026-12-11 팀장님 태블릿  // 팀장님 기기에서 만든 '확인 코드'(열쇠 지문)를 여기에 넣음
 const KEEP_DAYS = 400;
+/* v8.5.6 · 글이 들어 있는 기록(q 찾기에 적은 글, pm 손님 말 한 줄)은 받지도 쌓지도 않음. 어떤 답을 열었는지 번호만 셈 (2026-12-28 대표님 결정 K-34) */
+const TEXT_KINDS = new Set(['q', 'pm']);
 const SEAT_MS = 3 * 864e5;  // 상담사 자리 열쇠 지문 보관 (마지막 연결 뒤 3일)
 const LEAD_DAYS = 183;  // 등록 고객 보관 6개월
 
@@ -47,6 +49,19 @@ export class Stats extends DurableObject {
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS board (site TEXT PRIMARY KEY, body TEXT, d TEXT, ts INTEGER, dev TEXT)');
     ctx.storage.sql.exec('CREATE TABLE IF NOT EXISTS btk (tk TEXT PRIMARY KEY, site TEXT, items TEXT, exp INTEGER)');
     this.lhits = new Map();
+    this.wipeText('text20261228');
+  }
+  /* 예전에 쌓인 글을 한 번만 지움. 며칠부터 며칠까지 몇 건이었는지만 남김. 상담 기록 사본(arch)과 등록 고객(lead)은 건드리지 않음 */
+  wipeText(k) {
+    const q = this.ctx.storage.sql;
+    q.exec('CREATE TABLE IF NOT EXISTS wiped (k TEXT PRIMARY KEY, ts INTEGER, n INTEGER, d0 INTEGER, d1 INTEGER)');
+    if (q.exec('SELECT k FROM wiped WHERE k = ?', k).toArray().length) return;
+    const L = [...TEXT_KINDS], m = L.map(() => '?').join(',');
+    this.ctx.storage.transactionSync(() => {
+      const c = q.exec('SELECT count(*) AS n, min(ts) AS a, max(ts) AS b FROM ev WHERE k IN (' + m + ')', ...L).one();
+      q.exec('DELETE FROM ev WHERE k IN (' + m + ')', ...L);
+      q.exec('INSERT INTO wiped VALUES (?,?,?,?,?)', k, Date.now(), c.n, c.a || 0, c.b || 0);
+    });
   }
   async fetch(req) {
     const u = new URL(req.url);
@@ -60,6 +75,7 @@ export class Stats extends DurableObject {
       let n = 0;
       for (const e of ev) {
         const k = /^[a-z]{1,8}$/.test(e.k || '') ? e.k : ''; if (!k) continue;
+        if (TEXT_KINDS.has(k)) continue; /* 옛 태블릿이 보내도 버림. 답은 ok로 주어 태블릿의 대기 줄이 비워짐 */
         const ts = Math.min(now, Math.max(now - 7 * 864e5, +e.ts || now));
         this.ctx.storage.sql.exec('INSERT INTO ev VALUES (?,?,?,?,?,?)', ts, site, k, clean(e.a), clean(e.b), dev); n++;
       }
@@ -207,7 +223,8 @@ export class Stats extends DurableObject {
       const site = u.searchParams.get('site') || 'sd', days = Math.min(400, Math.max(1, +u.searchParams.get('days') || 7)), since = Date.now() - days * 864e5;
       const rows = this.ctx.storage.sql.exec('SELECT k, a, b, count(*) AS n FROM ev WHERE site = ? AND ts >= ? GROUP BY k, a, b ORDER BY n DESC LIMIT 400', site, since).toArray();
       const devs = this.ctx.storage.sql.exec('SELECT count(DISTINCT dev) AS d FROM ev WHERE site = ? AND ts >= ?', site, since).one().d;
-      return Response.json({ site, days, devs, rows });
+      const wiped = this.ctx.storage.sql.exec('SELECT ts, n, d0, d1 FROM wiped ORDER BY ts DESC LIMIT 1').toArray()[0] || null;
+      return Response.json({ site, days, devs, rows, wiped });
     }
     return new Response('no', { status: 404 });
   }
