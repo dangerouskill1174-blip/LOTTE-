@@ -335,7 +335,7 @@ $('#cOpt').onchange=e=>{const id=e.target.dataset.o;if(!id)return;WZC.t[3]=1;con
 $('#cAc').onchange=e=>{WZC.t[3]=1;Q.ac=e.target.value;drawC()};
 function store(){try{localStorage.setItem('sig-quotes',JSON.stringify(saved))}catch(e){}}
 const SRVG=(()=>{try{const v=localStorage.getItem('dear.beta68.srv59');if(v&&/^https?:/.test(v))return v}catch(e){}return 'https://dear-desk.dangerouskill1174.workers.dev'})();
-function leadG(){const m=(getS('dear.beta68.lead.id')||'').match(/^(\d+)\.([0-9a-f]{16,40})$/);return m?{id:+m[1],tk:m[2]}:null}
+function leadG(){const m=(getS('dear.desk.lead.id')||getS('dear.beta68.lead.id')).match(/^(\d+)\.([0-9a-f]{16,40})$/);return m?{id:+m[1],tk:m[2]}:null}
 function sendOn(){return getS('dear.kst.sendq')!=='off'}
 function drawSq(){const L=leadG(),b=$('#sqBox');if(!b)return;b.hidden=!L;$('#sqOn').checked=sendOn()}
 $('#sqOn').onchange=e=>{setS('dear.kst.sendq',e.target.checked?'':'off');toast(e.target.checked?'담은 견적을 팀장에게 보내요':'이제 담은 견적은 이 휴대폰에만 남아요')};
