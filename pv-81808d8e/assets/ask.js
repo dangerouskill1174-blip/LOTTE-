@@ -23,8 +23,8 @@
   }
   function open(pre) {
     var L = S.lead() || {};
-    var o = el('<div class="ask-ov" role="dialog" aria-modal="true" aria-label="궁금한 점 물어보기"><form class="ask-in" novalidate>' +
-      '<h2>궁금한 점 물어보기</h2><p class="sb">적어 주시면 ' + esc(S.who) + '에게 바로 전달됩니다. 답변은 문자나 카카오톡으로 링크를 보내 드리거나 전화로 알려 드립니다.</p>' +
+    var o = el('<div class="ask-ov" role="dialog" aria-modal="true" aria-label="궁금한 점 물어보기"><form class="ask-in" novalidate>' + (S.sample ? S.sayHTML() : '') +
+      '<h2>궁금한 점 물어보기</h2><p class="sb">' + (S.sample ? '실제 화면에서는 질문이 담당 상담사에게 전달됩니다.' : '적어 주시면 ' + esc(S.who) + '에게 바로 전달됩니다. 답변은 문자나 카카오톡으로 링크를 보내 드리거나 전화로 알려 드립니다.') + '</p>' +
       '<div class="ask-chips">' + CH.map(function (c) { return '<button type="button" data-c="' + esc(c) + '">' + esc(c) + '</button>'; }).join('') + '</div>' +
       '<label class="f" for="askq">질문</label><textarea id="askq" maxlength="1500" placeholder="예) 84F 19층 잔금 때 내 돈이 얼마나 필요한가요?">' + esc(pre || '') + '</textarea>' +
       '<div class="ask-row"><label class="f">성함<input type="text" id="asknm" autocomplete="name" value="' + esc(L.name || '') + '"></label><label class="f">연락처<input type="tel" id="asktl" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" value="' + esc(L.tel || '') + '"></label></div>' +
@@ -42,10 +42,11 @@
       if (o.querySelector('#askhp').value) return close();
       if (!q) return (er.textContent = '질문을 적어 주세요');
       if (!n) return (er.textContent = '성함을 적어 주세요');
-      if (!S.validTel(t)) return (er.textContent = '연락처를 확인해 주세요 (예: 010-1234-5678)');
+      if (!S.validTel(t)) return (er.textContent = '연락처를 확인해 주세요 (예: 010-0000-0000)');
       if (!o.querySelector('#ak-ack').checked) return (er.textContent = '[필수] 개인정보 수집 · 이용에 동의하셔야 보낼 수 있습니다');
       er.textContent = ''; var b = o.querySelector('#askgo'); b.disabled = true; b.textContent = '보내는 중…';
       S.ask({ name: n, tel: S.fmtTel(t), q: q, page: page() }).then(function (r) {
+        if (r.why === 'sample') { f.innerHTML = S.sayHTML() + '<h2>질문도 보내지 않았습니다</h2><p class="sb">실제 화면에서는 질문이 담당 상담사에게 전달됩니다.</p><div class="ask-b"><button type="button" class="p" data-x>닫기</button></div>'; return; }
         if (r.fallback) {
           f.innerHTML = '<h2>문자로 보내 주세요</h2><p class="sb">아래 버튼을 누르면 문자 앱에 질문이 적혀 열립니다. 보내기만 누르시면 ' + esc(S.who) + '에게 바로 갑니다.</p><div class="ask-b"><a class="p" href="' + r.sms + '">문자 앱 열기</a><a href="tel:' + S.raw + '">전화로 묻기</a><button type="button" data-x>닫기</button></div>';
           return;

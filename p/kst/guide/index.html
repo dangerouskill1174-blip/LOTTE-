@@ -334,7 +334,8 @@ $('#cOpt').onchange=e=>{const id=e.target.dataset.o;if(!id)return;WZC.t[3]=1;con
   if(e.target.checked){if(g&&g!=='lt')Q.sel=Q.sel.filter(s=>(O.items(Q.t).find(x=>x.id===s)||{}).g!==g);Q.sel.push(id)}else Q.sel=Q.sel.filter(s=>s!==id);drawC()};
 $('#cAc').onchange=e=>{WZC.t[3]=1;Q.ac=e.target.value;drawC()};
 function store(){try{localStorage.setItem('sig-quotes',JSON.stringify(saved))}catch(e){}}
-const SRVG=(()=>{try{const v=localStorage.getItem('dear.beta68.srv59');if(v&&/^https?:/.test(v))return v}catch(e){}return 'https://dear-desk.dangerouskill1174.workers.dev'})();
+/* 받는 서버는 정해진 하나뿐. 태블릿의 srvOk59와 같은 규칙 */
+const SRVG=(()=>{const D='https://dear-desk.dangerouskill1174.workers.dev',L=/^(localhost|127\.0\.0\.1)$/,ok=u=>{try{const x=new URL(u);return u.replace(/\/$/,'')===x.origin&&(x.origin===new URL(D).origin||L.test(location.hostname)&&L.test(x.hostname)&&/^https?:$/.test(x.protocol))?x.origin:''}catch(e){return ''}};let r=D;try{['dear.desk.srv59','dear.beta68.srv59'].forEach(k=>{const v=localStorage.getItem(k);if(v==null||v==='off')return;if(!ok(v))localStorage.removeItem(k);else if(k==='dear.beta68.srv59')r=ok(v)})}catch(e){}return r})();
 function leadG(){const m=(getS('dear.desk.lead.id')||getS('dear.beta68.lead.id')).match(/^(\d+)\.([0-9a-f]{16,40})$/);return m?{id:+m[1],tk:m[2]}:null}
 function sendOn(){return getS('dear.kst.sendq')!=='off'}
 function drawSq(){const L=leadG(),b=$('#sqBox');if(!b)return;b.hidden=!L;$('#sqOn').checked=sendOn()}

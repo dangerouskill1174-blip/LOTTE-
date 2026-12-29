@@ -3,7 +3,8 @@
    동의: [필수] 개인정보 수집 · 이용 / [선택] 분양 홍보 · 판매 권유 목적 이용 / [선택] 광고성 정보 수신(문자 · 카톡 · 전화, 기본 꺼짐) */
 (function () {
   'use strict';
-  var m = /[?&]t=([A-Za-z0-9-]+)/.exec(location.search); if (!m) return; var T = m[1], DEMO = /^demo/.test(T);
+  var m = /[?&]t=([A-Za-z0-9-]+)/.exec(location.search); if (!m) return; var T = m[1], PVX = /\/pv-[0-9a-z]+\//.test(location.pathname), DEMO = /^demo/.test(T) || PVX; /* v8.6.4 시연판: 이름과 번호를 보내지 않는다 */
+  var SAY = PVX ? '<p role="note" style="margin:0 0 12px;padding:12px 14px;border-radius:10px;background:#FFF3CD;color:#4A3500;font-weight:800">견본 화면입니다. 이름과 번호를 보내거나 저장하지 않습니다</p>' : '';
   var v = function (s) { return /^%%/.test(s) ? '' : s; };
   var API = v('https://script.google.com/macros/s/AKfycbw5Klo1YLrsJe_aLt5TnMqTTDV8JXAOFtrUd53f0x1ABgoE8t2qYG9IAcMGrh9XkyUi/exec'), WHO = v('담당 상담사 김성태') || '담당 상담사', TEL = v('010-7292-9602') || v('010-7292-9602'), CVER = v('CV-20261124') || 'CV-20261123', RET = v('수집일부터 6개월 (삭제를 요청하시면 바로 파기)') || '수집일부터 6개월 (삭제를 요청하시면 바로 파기)', OP = v('디어 에듀테크') || '디어 에듀테크';
   var KEY = 'sig-kept-' + T;
@@ -17,14 +18,14 @@
     document.head.appendChild(s); }
   function box() { var b = document.getElementById('kp'); if (b) return b; b = document.createElement('section'); b.id = 'kp'; b.className = 'kp'; (document.querySelector('main') || document.body).appendChild(b); return b; }
   function done(o) {
-    var b = box(); b.innerHTML = '<p class="kok">✓ 휴대폰에 보관했습니다</p><p>담당 ' + esc(WHO) + ' 상담사에게 받으셨다고 전달했습니다. 이 화면을 <b>홈 화면에 추가</b>하거나 카톡 ‘나와의 채팅’에 보내 두시면 언제든 다시 보실 수 있습니다.</p>' +
+    var b = box(); b.innerHTML = SAY + '<p class="kok">✓ 휴대폰에 보관했습니다</p><p>' + (PVX ? '실제 화면에서는 담당 상담사에게 받으셨다고 전달됩니다. ' : '담당 ' + esc(WHO) + ' 상담사에게 받으셨다고 전달했습니다. ') + '이 화면을 <b>홈 화면에 추가</b>하거나 카톡 ‘나와의 채팅’에 보내 두시면 언제든 다시 보실 수 있습니다.</p>' +
       (o.ads ? '<p class="kps">광고성 정보 수신 동의 · ' + esc(o.ads) + ' · ' + esc(o.at || '') + ' (' + esc(o.ver || CVER) + ')<br>원하지 않으시면 언제든 무료로 끊으실 수 있습니다.</p>' : '<p class="kps">광고성 정보는 받지 않으십니다. 요청하신 자료와 상담 연락만 드립니다.</p>') +
       '<div class="kbt"><button type="button" id="kshare">💬 카톡 · 문자로 나에게 보내 두기</button>' + (TEL ? '<a href="tel:' + esc(TEL.replace(/\D/g, '')) + '">📞 ' + esc(WHO) + ' 상담사에게 전화</a>' : '') + '<a href="../optout/">수신거부 · 개인정보 삭제 요청</a></div>';
     var sb = b.querySelector('#kshare'); if (sb) sb.onclick = function () { var t = document.title + ' ' + location.href; if (navigator.share) navigator.share({ title: document.title, text: t }).catch(function () { }); else { try { navigator.clipboard.writeText(t); alert('주소를 복사했습니다'); } catch (e) { } } };
   }
   function form() {
     var b = box();
-    b.innerHTML = '<h2>📥 이 자료를 휴대폰에 보관하시겠어요?</h2><p class="kps">보관하시면 언제든 다시 보시고, 담당 상담사가 고르신 호실의 계약 가능 여부를 알려 드릴 수 있습니다. <b>안 하셔도 자료는 그대로 보실 수 있습니다.</b></p>' +
+    b.innerHTML = SAY + '<h2>📥 이 자료를 휴대폰에 보관하시겠어요?</h2><p class="kps">보관하시면 언제든 다시 보시고, 담당 상담사가 고르신 호실의 계약 가능 여부를 알려 드릴 수 있습니다. <b>안 하셔도 자료는 그대로 보실 수 있습니다.</b></p>' +
       '<label class="kf">성함 (호칭도 괜찮아요)<input type="text" id="kname" autocomplete="name" maxlength="20" placeholder="예: 김민수"></label>' +
       '<label class="kf">휴대폰 번호<input type="tel" id="ktel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000"></label>' +
       '<label class="kck"><input type="checkbox" id="kack"><span><b>[필수]</b> 개인정보 수집 · 이용에 동의합니다 (자료 보관 · 계약 가능 여부 회신 · 상담 연락)</span></label>' +

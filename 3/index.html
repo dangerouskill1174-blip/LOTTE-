@@ -917,7 +917,7 @@ ${SIG.consentHTML({id:'gc'})}
     f.addEventListener('submit',async e=>{ e.preventDefault();
       const n=o.querySelector('#gnm').value.trim(), t=o.querySelector('#gtl').value.trim();
       if(!n){ er.textContent='성함을 적어 주세요'; return; }
-      if(!SIG.validTel(t)){ er.textContent='연락처를 확인해 주세요 (예: 010-1234-5678)'; return; }
+      if(!SIG.validTel(t)){ er.textContent='연락처를 확인해 주세요 (예: 010-0000-0000)'; return; }
       const cs=SIG.readConsent(o,'gc'); if(!cs.ack){ er.textContent='[필수] 개인정보 수집 · 이용에 동의하셔야 시작할 수 있습니다'; return; }
       er.textContent=''; const b=o.querySelector('#ggo'); b.disabled=true; b.textContent='보내는 중…';
       const rk=ranks(); const memo=[SMEMO, rk?'[후보] '+rk:'', window.RGN?RGN.memo():''].filter(Boolean).join(' / ');

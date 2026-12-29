@@ -5,7 +5,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="나만의 시그니처 만들기 · 상동역 롯데캐슬 시그니처">
 <meta property="og:description" content="고를 때마다 금액이 바로 바뀌는 우리 집 시뮬레이션 · 약 3분"><meta property="og:image" content="https://dangerouskill1174-blip.github.io/LOTTE-/s/S00/assets/og.jpg"><meta property="og:url" content="https://dangerouskill1174-blip.github.io/LOTTE-/s/S00/3/">
 <meta name="theme-color" content="#16203A">
-<script src="../assets/sig.js"></script><script src="../assets/reg.js"></script><script src="../assets/qrcode.js"></script><script src="../assets/share.js"></script><script src="../assets/pdfsave.js"></script><script src="../assets/ask.js" data-bottom="92"></script>
+<script src="../assets/sig.js?v=864"></script><script src="../assets/reg.js"></script><script src="../assets/qrcode.js"></script><script src="../assets/share.js"></script><script src="../assets/pdfsave.js"></script><script src="../assets/ask.js?v=864" data-bottom="92"></script>
 </head><body>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;700&display=swap">
 <style>
@@ -446,15 +446,16 @@ function reqText(c){ return c ? `${c.l.dong}동 ${c.l.type} ${c.l.ho}호 라인 
 function formLink(c,route){ return window.SIG ? SIG.formUrl(reqText(c),route||'시뮬레이터') : '#'; }
 function reqLink(c,label,cls){
   const t=reqText(c);
-  if(window.SIG && SIG.lead()) return `<button class="${cls}" data-act="req" data-req="${esc(t)}">${label}</button>`;
+  if(window.SIG && (SIG.sample || SIG.lead())) return `<button class="${cls}" data-act="req" data-req="${esc(t)}">${label}</button>`;
   return `<a class="${cls}" style="text-decoration:none" target="_blank" rel="noopener" href="${formLink(c,'시뮬레이터')}">${label}</a>`;
 }
 const CHECK = ['자금조달 · 입주계획서: 계약일부터 30일 안에 제출 (미제출 · 거짓 작성 시 과태료)','인지세 17만 5천원 (계약자 부담분): 전자수입인지로 계약서 작성 달의 다음 달 10일까지 · 인지는 한 번만 출력됩니다','계약금은 분양대금 계좌로만 입금 · 유상옵션 · 시스템에어컨 계좌는 번호가 달라 혼동 주의','중도금 대출 이자는 후불제 (입주 전까지 시행위탁자 대납 → 입주 때 상환)'];
 
 // ---------- 상태 ----------
 const S = {step:0, houses:null, loan:null, lmode:null, inc:'', debt:'', prior:[], dong:null, type:null, ho:null, band:null, cands:[], confirm:{floor:'',unit:''}, info:{cust:'',agent:'',phone:''}, staff:false};
-try{ const s=JSON.parse(localStorage.getItem('hosil')||'null'); if(s&&s.cands) {S.cands=s.cands.filter(c=>c&&c.band&&BANDS.some(b=>b.id===c.band)); S.info=s.info||S.info;} }catch(e){}
-function save(){ try{ localStorage.setItem('hosil',JSON.stringify({cands:S.cands,info:S.info})); }catch(e){} }
+const HK=window.SIG&&SIG.sample?'S00-':''; /* 견본: 저장칸을 따로 쓰고 이름은 남기지 않는다 */
+try{ const s=JSON.parse(localStorage.getItem(HK+'hosil')||'null'); if(s&&s.cands) {S.cands=s.cands.filter(c=>c&&c.band&&BANDS.some(b=>b.id===c.band)); S.info=s.info||S.info;} }catch(e){}
+function save(){ try{ localStorage.setItem(HK+'hosil',JSON.stringify({cands:S.cands,info:HK?{cust:'',agent:'',phone:''}:S.info})); }catch(e){} }
 const SMEMO=(()=>{ try{ const m=/[?&]s=([^&#]*)/.exec(location.search); return m?decodeURIComponent(m[1]):''; }catch(e){ return ''; } })();
 // 상담 후 고객에게 보낸 링크(?c=동.호.타입.층구간,…)로 열면 그 후보로 바로 비교 · 사양서 화면
 try{ const m=/[?&]c=([^&#]+)/.exec(location.search); if(m){ const cs=decodeURIComponent(m[1]).split(',').map(x=>{ const p=x.split('.'); return {dong:p[0],ho:+p[1],type:p[2],band:p[3],floor:'',unit:''}; }).filter(c=>L.some(l=>l.dong===c.dong&&l.ho===c.ho&&l.type===c.type)&&BANDS.some(b=>b.id===c.band)).slice(0,3); if(cs.length){ S.cands=cs; S.step=7; save(); } if(/[?&]s=/.test(location.search)) history.replaceState(null,'',location.href.replace(/&s=[^&#]*/,'')); } }catch(e){}
@@ -733,7 +734,7 @@ function sheetHTML(idx=0){
 <h2>이 호실의 좋은 점</h2><ul>${features(c).map(x=>`<li>${x}</li>`).join('')}</ul>
 <h2>계약할 때 놓치기 쉬운 것</h2><ul>${CHECK.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>
 <div class="sig"><div><b>가능 여부 확인 (담당 상담사)</b><br>확인 (&nbsp;&nbsp;&nbsp;&nbsp;) · 확정 ${u0||'______'}</div><div><b>가족 동의</b><br>(&nbsp;&nbsp;&nbsp;&nbsp;)</div><div><b>${esc(S.info.agent)||CONTACT.who}</b><br>${esc(S.info.phone)||CONTACT.tel}</div></div>
-${qri?`<div class="qrb"><img src="${qri}" alt="휴대폰으로 이어 보기 QR"><div><b>휴대폰으로 이어 보기 · 카메라로 QR을 찍어 주세요</b><p>성함과 연락처를 남기시면 이 1 · 2 · 3순위 그대로 휴대폰에서 다시 보고 바꿀 수 있고, 고른 순위가 담당 ${CONTACT.title}에게 바로 전달되어 계약 가능 여부를 알려 드립니다.</p><p class="pv"><strong>개인정보 안내</strong> 수집 항목 성함 · 연락처 · 목적 분양 상담 연락과 계약 가능 여부 회신 · 보유 기간 수집일부터 6개월 후 파기 · 제3자 제공 없음. <strong>동의하지 않으시면 QR을 찍지 않으셔도 됩니다.</strong> 이 사양서에 상담 내용이 모두 담겨 있습니다.</p></div></div>`:''}
+${qri?`<div class="qrb"><img src="${qri}" alt="휴대폰으로 이어 보기 QR"><div><b>휴대폰으로 이어 보기 · 카메라로 QR을 찍어 주세요</b><p>성함과 연락처를 남기시면 이 1 · 2 · 3순위 그대로 휴대폰에서 다시 보고 바꿀 수 있고, ${window.SIG&&SIG.sample?'실제 화면에서는 고른 순위가 담당 상담사에게 전달됩니다. '+SIG.SAY+'.':`고른 순위가 담당 ${CONTACT.title}에게 바로 전달되어 계약 가능 여부를 알려 드립니다.`}</p><p class="pv"><strong>개인정보 안내</strong> 수집 항목 성함 · 연락처 · 목적 분양 상담 연락과 계약 가능 여부 회신 · 보유 기간 수집일부터 6개월 후 파기 · 제3자 제공 없음. <strong>동의하지 않으시면 QR을 찍지 않으셔도 됩니다.</strong> 이 사양서에 상담 내용이 모두 담겨 있습니다.</p></div></div>`:''}
 <p class="fine">※ 계약 가능 여부와 층 · 호수는 선착순이라 담당 상담사 확인 후 확정되며, 이 사양서는 계약서가 아닙니다. 금액은 입주자모집공고 공급금액 기준이고 취득세 · 이자는 추정치이며, 대출은 10·15 대책 · 대출 시점 시가 · 소득(DSR) 기준으로 달라질 수 있으며 1주택자는 처분 조건이 붙고 수도권 다주택자는 주택담보대출이 제한됩니다. 취득세는 분양 계약하는 날의 집 수에 따라 달라집니다. 향은 단지배치도 방위표 기준이며 조망은 동 · 층 · 호수별로 달라 모형도와 현장에서 확인합니다. 평면도는 이해를 돕기 위한 것으로 일부 세대는 좌우 대칭으로 시공됩니다. 단지 주변 시설로 소음 등 영향이 있을 수 있으니 입주자모집공고를 확인하세요. 구비서류는 현장 기준으로 다시 확인합니다.</p></div>`;
 }
 function s7(){
@@ -747,7 +748,7 @@ function s7(){
    <label class="field" for="ic">고객<input id="ic" value="${esc(S.info.cust)}" placeholder="이름 (선택)"></label>
    ${CAN?`<label class="field" for="ia">담당<input id="ia" value="${esc(S.info.agent)}" placeholder="${CONTACT.title}"></label>
    <label class="field" for="ip">연락처<input id="ip" value="${esc(S.info.phone)}" placeholder="${CONTACT.tel}"></label>`:''}</div>
-   <p class="note">사양서 이미지를 저장하면 고른 순위가 등록하신 연락처와 함께 ${CONTACT.who}에게 전달되어 계약 가능 여부를 알려 드립니다.</p></div>
+   <p class="note">${window.SIG&&SIG.sample?SIG.SAY+'. 고른 순위도 전달되지 않습니다.':`사양서 이미지를 저장하면 고른 순위가 등록하신 연락처와 함께 ${CONTACT.who}에게 전달되어 계약 가능 여부를 알려 드립니다.`}</p></div>
   <div class="nav"><div style="display:flex;gap:10px;flex-wrap:wrap">${S.cands.length<3?`<button class="btn btn-p" data-act="nextrank">${S.cands.length+1}순위 이어서 고르기 →</button>`:(S.cands.length<MAXC?`<button class="btn btn-p" data-act="nextrank">+ 후보 더 추가 (예비)</button>`:'')}<button class="btn btn-s" data-go="1">조건(주택 수 · 대출) 바꾸기</button></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-s" data-act="clear">후보 비우기</button><button class="btn btn-s" data-act="resetall">처음부터 다시 (초기화)</button><button class="btn btn-s" data-act="dl">A4 PDF 저장</button><button class="btn btn-s share-fam" data-act="famshare">가족에게 보내기</button><button class="btn btn-g" data-act="png">사양서 이미지 저장</button></div></div>
   <div class="shtabs" id="shtabs"></div><div class="sheet-wrap" id="sheet"></div></section>`);
   const refresh=()=>{
@@ -811,7 +812,7 @@ document.addEventListener('click',async e=>{
   if(a==='editfloor'||a==='editunit'){ const i=+b.dataset.i, c=S.cands[i]; if(!c) return; S.edit=i; S.dong=c.dong; S.type=c.type; S.ho=c.ho; S.band=a==='editfloor'?c.band:null; S.confirm={floor:c.floor||'',unit:c.unit||''}; if(a==='editunit'){ S.ho=null; } go(a==='editfloor'?5:4); toast((i<3?(i+1)+'순위':'예비 후보')+'를 바꿉니다 · 다 고르면 결과 화면에서 ‘바꾸기’를 누르세요'); return; }
   if(a==='resetall'){ if(!b.dataset.sure){ b.dataset.sure='1'; b.textContent='정말 처음부터? 한 번 더 누르세요'; setTimeout(()=>{ if(b.isConnected){ delete b.dataset.sure; b.textContent='처음부터 다시 (초기화)'; } },3500); return; }
     // 완전 초기화: 상담 화면 안이면 상담 화면째 새로 (우리 가족 · 지역 · 주택 수 · 가족 · 출퇴근까지), 고객 휴대폰이면 이 화면을 처음 상태로
-    try{ ['hosil','hosil-rgn'].forEach(k=>localStorage.removeItem(k)); }catch(e){}
+    try{ [HK+'hosil',HK+'hosil-rgn'].forEach(k=>localStorage.removeItem(k)); }catch(e){}
     try{ if(window.parent!==window && window.parent.CONSULT && window.parent.CONSULT.reset){ window.parent.CONSULT.reset('2'); return; } }catch(e){}
     Object.assign(S,{step:1, houses:null, loan:null, lmode:null, inc:'', debt:'', prior:[], dong:null, type:null, ho:null, band:null, cands:[], confirm:{floor:'',unit:''}, edit:null});
     try{ if(window.RGN_RESET) window.RGN_RESET(); }catch(e){}
@@ -821,7 +822,7 @@ document.addEventListener('click',async e=>{
   if(a==='clear'){ S.cands=[]; save(); render(); }
   if(a==='dl'){ pdfAll(b); return; }
   if(a==='png') savePNG(b);
-  if(a==='req'){ const L=SIG.lead(); if(!L) return; b.disabled=true; await SIG.submit({name:L.name,tel:L.tel,interest:d.req||'시뮬레이터 상담 요청',route:'시뮬레이터'}); b.disabled=false; b.textContent='요청 완료 ✓'; toast(`${CONTACT.who}에게 확인 요청을 보냈습니다. 곧 연락드리겠습니다`); }
+  if(a==='req'){ if(SIG.sample){ toast(SIG.SAY); return; } const L=SIG.lead(); if(!L) return; b.disabled=true; await SIG.submit({name:L.name,tel:L.tel,interest:d.req||'시뮬레이터 상담 요청',route:'시뮬레이터'}); b.disabled=false; b.textContent='요청 완료 ✓'; toast(`${CONTACT.who}에게 확인 요청을 보냈습니다. 곧 연락드리겠습니다`); }
   if(a==='famshare'){ const list=listForSheet(); if(!list.length){ toast('먼저 후보를 담아 주세요'); return; }
     const u=simBase()+'?view=sheet&from=ref&c='+candCode(); const fl=window.SIG?new URL('../flyer/',location.href).href:'';
     const k=calc(list[0]); const t='[상동역 롯데캐슬 시그니처] 우리 가족 후보 집 '+list.length+'곳 · 1순위 '+k.l.dong+'동 '+k.l.ho+'호 '+k.l.type+' '+bandName(k.l,k.b)+' '+eok(k.P)+'\n\n· 순위별 A4 사양서 (인쇄 가능)\n'+u+(fl?'\n\n· 단지 안내 A4 전단\n'+fl:'');
@@ -904,8 +905,8 @@ const GATE=window.GATE=(function(){
   function close(){ const o=document.getElementById('gate'); if(o) o.remove(); }
   function open(cb,why){
     close(); const o=document.createElement('div'); o.id='gate'; o.className='gate';
-    o.innerHTML=`<form class="gate-in" novalidate><p class="eyebrow">나만의 시그니처 만들기 · 시작 전 한 번</p><h2>성함과 연락처를 남겨 주세요</h2>
-<p class="sub">${why||'남겨 주시면 바로 시작됩니다.'} 고른 호실은 담당 ${CONTACT.who}에게 전달되어 계약 가능 여부를 알려 드립니다.</p>
+    o.innerHTML=`<form class="gate-in" novalidate>${SIG.sayHTML()}<p class="eyebrow">나만의 시그니처 만들기 · 시작 전 한 번</p><h2>성함과 연락처를 남겨 주세요</h2>
+<p class="sub">${why||'남겨 주시면 바로 시작됩니다.'} ${window.SIG&&SIG.sample?'실제 화면에서는 고른 호실이 담당 상담사에게 전달됩니다.':`고른 호실은 담당 ${CONTACT.who}에게 전달되어 계약 가능 여부를 알려 드립니다.`}</p>
 <div class="gate-f"><label class="field" for="gnm">성함<input id="gnm" autocomplete="name" required></label><label class="field" for="gtl">연락처<input id="gtl" type="tel" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" required></label></div>
 ${SIG.consentHTML({id:'gc'})}
 <p class="gate-err" id="gerr" role="alert"></p>
@@ -917,19 +918,19 @@ ${SIG.consentHTML({id:'gc'})}
     f.addEventListener('submit',async e=>{ e.preventDefault();
       const n=o.querySelector('#gnm').value.trim(), t=o.querySelector('#gtl').value.trim();
       if(!n){ er.textContent='성함을 적어 주세요'; return; }
-      if(!SIG.validTel(t)){ er.textContent='연락처를 확인해 주세요 (예: 010-1234-5678)'; return; }
+      if(!SIG.validTel(t)){ er.textContent='연락처를 확인해 주세요 (예: 010-0000-0000)'; return; }
       const cs=SIG.readConsent(o,'gc'); if(!cs.ack){ er.textContent='[필수] 개인정보 수집 · 이용에 동의하셔야 시작할 수 있습니다'; return; }
       er.textContent=''; const b=o.querySelector('#ggo'); b.disabled=true; b.textContent='보내는 중…';
       const rk=ranks(); const memo=[SMEMO, rk?'[후보] '+rk:'', window.RGN?RGN.memo():''].filter(Boolean).join(' / ');
       await SIG.register({name:n,tel:SIG.fmtTel(t),consent:cs,interest:rk?'사양서 열람 · '+rk.split(' / ')[0]:'나만의 시그니처 만들기 시작',memo});
-      S.info.cust=n; save(); close(); toast('등록되었습니다 · '+CONTACT.who+'에게 전달했습니다'); if(cb) cb(); });
+      if(!SIG.sample) S.info.cust=n; save(); close(); toast(SIG.sample?SIG.SAY:'등록되었습니다 · '+CONTACT.who+'에게 전달했습니다'); if(cb) cb(); });
     setTimeout(()=>{ const x=o.querySelector('#gnm'); if(x&&!x.value) x.focus(); },60);
   }
   function notify(kind){ if(!ok()) return; const rk=ranks(); if(!rk) return; const key=kind+'|'+candCode();
-    let sent=[]; try{ sent=JSON.parse(localStorage.getItem('hosil-sent')||'[]'); }catch(e){}
+    let sent=[]; try{ sent=JSON.parse(localStorage.getItem(HK+'hosil-sent')||'[]'); }catch(e){}
     if(sent.includes(key)) return; const L=SIG.lead();
     SIG.submit({name:L.name,tel:L.tel,interest:kind+' · '+rk.split(' / ')[0],memo:['['+kind+'] '+rk, window.RGN?RGN.memo():''].filter(Boolean).join(' / ')});
-    sent.push(key); try{ localStorage.setItem('hosil-sent',JSON.stringify(sent.slice(-20))); }catch(e){} }
+    sent.push(key); try{ localStorage.setItem(HK+'hosil-sent',JSON.stringify(sent.slice(-20))); }catch(e){} }
   return {ok,open,notify,close};
 })();
 function sheetView(){
@@ -950,9 +951,9 @@ function sheetView(){
 /* 고객 화면 · 사는 곳 · 가진 집 위치 → 규제 · 대출 · 세금 미리 보기 (이 휴대폰 안에서만 계산 · 선택해야 전달) */
 const RGN=window.RGN=(function(){
   let st={rk:null,gu:'',dong:'',sido:'',sgg:'',odong:'',own:{sido:'',sgg:''},first:null,share:false};
-  try{ st=Object.assign(st,JSON.parse(localStorage.getItem('hosil-rgn')||'{}')); }catch(e){}
-  const save=()=>{ try{ localStorage.setItem('hosil-rgn',JSON.stringify(st)); }catch(e){} };
-  window.RGN_RESET=()=>{ st={rk:null,gu:'',dong:'',sido:'',sgg:'',odong:'',own:{sido:'',sgg:''},first:null,share:false}; try{ localStorage.removeItem('hosil-rgn'); }catch(e){} };
+  try{ st=Object.assign(st,JSON.parse(localStorage.getItem(HK+'hosil-rgn')||'{}')); }catch(e){}
+  const save=()=>{ try{ localStorage.setItem(HK+'hosil-rgn',JSON.stringify(st)); }catch(e){} };
+  window.RGN_RESET=()=>{ st={rk:null,gu:'',dong:'',sido:'',sgg:'',odong:'',own:{sido:'',sgg:''},first:null,share:false}; try{ localStorage.removeItem(HK+'hosil-rgn'); }catch(e){} };
   const E=s=>String(s==null?'':s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
   const opts=(l,c,ph)=>'<option value="">'+ph+'</option>'+l.map(x=>'<option'+(x===c?' selected':'')+'>'+E(x)+'</option>').join('');
   const where=()=>st.rk==='local'?('부천 '+(st.gu||'')+(st.dong?' '+st.dong:'')).trim():(st.rk==='out'?[st.sido,st.sgg,st.odong].filter(Boolean).join(' '):'');

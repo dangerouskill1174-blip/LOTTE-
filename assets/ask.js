@@ -42,7 +42,7 @@
       if (o.querySelector('#askhp').value) return close();
       if (!q) return (er.textContent = '질문을 적어 주세요');
       if (!n) return (er.textContent = '성함을 적어 주세요');
-      if (!S.validTel(t)) return (er.textContent = '연락처를 확인해 주세요 (예: 010-1234-5678)');
+      if (!S.validTel(t)) return (er.textContent = '연락처를 확인해 주세요 (예: 010-0000-0000)');
       if (!o.querySelector('#ak-ack').checked) return (er.textContent = '[필수] 개인정보 수집 · 이용에 동의하셔야 보낼 수 있습니다');
       er.textContent = ''; var b = o.querySelector('#askgo'); b.disabled = true; b.textContent = '보내는 중…';
       S.ask({ name: n, tel: S.fmtTel(t), q: q, page: page() }).then(function (r) {

@@ -28,6 +28,9 @@
       consent: 'entry.1190781317', mkt: '%%E_MKT%%', memo: 'entry.894674831'
     }
   };
+  /* v8.6.4 체험판(S00): 등록, 확인 요청, 질문을 보내지 않고 이름과 번호를 남기지 않는다. 수신거부(optout)는 그대로 보낸다 */
+  C.sample = /\/s\/S00\//.test(location.pathname); C.SAY = '견본 화면입니다. 이름과 번호를 보내거나 저장하지 않습니다';
+  C.sayHTML = function () { return C.sample ? '<p role="note" style="margin:0 0 12px;padding:12px 14px;border-radius:10px;background:#FFF3CD;color:#4A3500;font-size:17px;font-weight:800;line-height:1.45;word-break:keep-all">' + C.SAY + '</p>' : ''; };
   if (!C.collector) C.collector = C.who;
   if (!C.collectorTel) C.collectorTel = C.tel;
   var mem = {};
@@ -43,9 +46,10 @@
     if (m && ROUTES[m[1]] && !get('sig-S00-route')) set('sig-S00-route', ROUTES[m[1]]);
   })();
   C.route = function () { return get('sig-S00-route') || '광고'; };
-  C.unlocked = function () { return get('sig-S00-unlocked') === '1'; };
-  C.unlock = function () { set('sig-S00-unlocked', '1'); };
-  C.lead = function () { try { return JSON.parse(get('sig-S00-lead') || 'null'); } catch (e) { return null; } };
+  var PK = C.sample ? 'pv-' : ''; /* 진짜 손님 안내와 같은 칸을 쓰지 않는다 */
+  C.unlocked = function () { return get(PK + 'sig-S00-unlocked') === '1'; };
+  C.unlock = function () { set(PK + 'sig-S00-unlocked', '1'); };
+  C.lead = function () { try { return JSON.parse(get(PK + 'sig-S00-lead') || 'null'); } catch (e) { return null; } };
   C.hasApi = function () { return /^https?:\/\//.test(C.api); };
 
   /* ---------- 개인정보 안내 · 동의 칸 ---------- */
@@ -96,6 +100,7 @@
   C.post = post;
   // 구글 폼으로 보내기 (숨은 iframe) · 웹앱이 없거나 실패했을 때
   C.submitForm = function (f) {
+    if (C.sample && f.route !== '기타') return Promise.resolve(true);
     return new Promise(function (resolve) {
       var name = 'sigpost' + Date.now();
       var ifr = document.createElement('iframe'); ifr.name = name; ifr.style.display = 'none'; ifr.setAttribute('aria-hidden', 'true');
@@ -117,19 +122,22 @@
   };
   // f: {name, tel, interest, memo, route, consent, mkt}
   C.submit = function (f) {
+    if (C.sample) return Promise.resolve(true);
     if (!C.hasApi()) return C.submitForm(f);
     return post({ op: 'lead', name: f.name, tel: f.tel, interest: f.interest || '', route: f.route || C.route(), memo: f.memo || '', consent: f.consent || null })
       .then(function (j) { if (!j || !j.ok) throw new Error('lead'); return true; })
       .catch(function () { return C.submitForm(f); });
   };
   C.register = function (f) {
+    if (C.sample) { set(PK + 'sig-S00-lead', JSON.stringify({ name: '견본 손님', tel: '', at: Date.now() })); C.unlock(); return Promise.resolve(true); }
     return C.submit(f).then(function () {
       set('sig-S00-lead', JSON.stringify({ name: f.name, tel: f.tel, at: Date.now(), cver: f.consent ? f.consent.ver : '' })); C.unlock(); return true;
     });
   };
-  C.asks = function () { try { return JSON.parse(get('sig-S00-asks') || '[]'); } catch (e) { return []; } };
+  C.asks = function () { if (C.sample) return []; try { return JSON.parse(get('sig-S00-asks') || '[]'); } catch (e) { return []; } };
   // 질문 보내기 → {ok, id} · 웹앱이 없으면 {fallback:true, sms}
   C.ask = function (f) {
+    if (C.sample) return Promise.resolve({ ok: false, why: 'sample' });
     var body = '[' + C.site + ' 질문] ' + (f.name || '') + ' ' + (f.tel || '') + '\n' + f.q;
     var fb = { fallback: true, sms: 'sms:' + C.raw + '?&body=' + encodeURIComponent(body) };
     if (!C.hasApi()) return Promise.resolve(fb);

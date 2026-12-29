@@ -8,7 +8,7 @@
 <script src="../assets/gloss.js"></script>
 <script src="../assets/model.js"></script>
 <script src="../assets/qrcode.js"></script>
-<script src="../assets/share.js"></script><script src="../assets/keep.js" defer></script>
+<script src="../assets/share.js"></script><script src="../assets/keep.js?v=864" defer></script>
 <style>
 :root{--bg:#F6F3EE;--surface:#fff;--surface2:#FBF9F5;--ink:#0F1729;--muted:#5E6677;--line:#E6E0D5;--line2:#D9D1C3;--navy:#0F1729;--navy2:#1C2846;--navy-ink:#F5F1E8;--gold:#7A4F00;--gold2:#E8B547;--gold-soft:#FBE7B5;--gold-ink:#4A2E00;--serif:'Noto Serif KR',Georgia,serif;--sans:'Noto Sans KR','Apple SD Gothic Neo',Arial,sans-serif}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
@@ -87,7 +87,7 @@ var $=function(q){return document.querySelector(q)};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]})}
 function eok(v){return v==null?'—':(Math.round(v*100)/100).toFixed(2)+'억'}
 function won(v){return window.EZ?EZ.won(v):eok(v)}
-function dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');s+='==='.slice((s.length+3)%4);var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return JSON.parse(new TextDecoder().decode(u))}
+function dec(s){s=s.replace(/-/g,'+').replace(/_/g,'/');s+='==='.slice((s.length+3)%4);var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return JSON.parse(new TextDecoder().decode(u),function(k,v){return typeof v==='string'?v.replace(/[<>"'`]/g,function(x){return{'<':'〈','>':'〉','"':'”',"'":'’','`':'’'}[x]}):v})}
 var m=/[?&]d=([A-Za-z0-9_-]+)/.exec(location.search), R=null;
 try{R=m?dec(m[1]):null}catch(e){R=null}
 var RC=R&&R.rc?{dong:R.rc[0],ho:R.rc[1],type:R.rc[2],bn:R.rc[3],P:R.rc[4],loan:R.rc[5],tx:R.rc[6],mine:R.rc[7],dir:R.rc[8],bid:R.rc[9],fl:R.rc[10],no:R.rc[11],rs:R.rc[12]||[],memo:R.rc[13]||'',who:R.rc[14]||''}:null;

@@ -46,7 +46,7 @@ button.go{width:100%;min-height:54px;margin-top:16px;border:0;border-radius:12px
   var f=document.getElementById('f'), er=document.getElementById('er');
   f.addEventListener('submit',function(e){ e.preventDefault();
     var t=document.getElementById('tl').value.trim(), m=f.querySelector('input[name=m]:checked').value;
-    if(!S.validTel(t)){ er.textContent='휴대폰 번호를 확인해 주세요 (예: 010-1234-5678)'; return; }
+    if(!S.validTel(t)){ er.textContent='휴대폰 번호를 확인해 주세요 (예: 010-0000-0000)'; return; }
     er.textContent=''; var b=document.getElementById('go'); b.disabled=true; b.textContent='처리하는 중…';
     S.optout({tel:S.fmtTel(t),media:m}).then(function(){
       f.innerHTML='<h2 style="margin:0;font-family:\'Noto Serif KR\',serif">수신거부를 받았습니다</h2><p style="margin:8px 0 0">'+S.esc(S.fmtTel(t))+' 번호로 '+(m==='전체'?'광고 문자 · 카카오톡 · 전화를':'광고 '+m+'를')+' 더 보내지 않습니다. 처리 결과는 14일 안에 알려 드립니다.</p>';
