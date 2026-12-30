@@ -1822,7 +1822,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">v8.6.4</span><b>디어 상담 데스크</b><small>분양 상담 태블릿</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">v8.6.5</span><b>디어 상담 데스크</b><small>분양 상담 태블릿</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -9541,13 +9541,29 @@ function refreshKeep() { var b = document.querySelector('[data-a=keep]'); if (!b
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (k) { document.addEventListener(k, up); });
   document.addEventListener('click', function (e) { if (e.target.closest('[data-hold]')) toast('🔒 메모는 2초 길게 누르면 열립니다'); }); })();
 if (window.MODELV) MODELV.bind($('#app'), function () { var c = S.c; return c.cands.map(function (k, i) { var u = unit(k); return { dong: u.l.dong, lo: u.b.lo, hi: Math.min(u.b.hi, u.l.top), r: i, label: '후보 ' + CIRC[i] + ' ' + u.l.dong + '동', col: c.fav === k ? '#2E9E6B' : null, mark: c.fav === k ? '💚' : null }; }); }, { base: 'g/' });
+/* v8.6.5: 결과지 링크를 읽지 못하면 견본 집도 상담사 화면도 켜지 않고 알림 한 장만 보인다. 기록은 읽지도 쓰지도 않는다 */
+function p10cut(h) { var m = /^r=[\w\-+\/=]*/.exec(h), t; if (!m) return h; t = h.slice(m[0].length); return m[0] + (t.indexOf('&ci=') === 0 ? t : ''); }
+function p10ok(h) {
+  try {
+    var o = jp22(b64d(p10cut(h).split('&')[0].slice(2))), d = o.c, s = o.s == null ? 'SD' : o.s, A = ['ca', 'li', 'pr', 'fw', 'nx', 'ad', 'k7'];
+    if (!d || typeof d !== 'object' || !Array.isArray(o.a) || (s !== 'SD' && s !== 'GY') || !A.every(function (k) { return d[k] == null || Array.isArray(d[k]); })) return false;
+    /* 위례는 집 표가 뒤에서 바뀌어 여기서 집을 따지지 않는다 */
+    return s === 'GY' || [].concat(d.ca || [], d.li || [], d.k7 || [], d.fa || [], d.rc ? d.rc.k : []).every(function (k) { var p = String(k).split('-'), l = lineOf(p[0], p[1]), b = BANDS[+p[2]]; return !!l && !!b && bandsOf(l).indexOf(b) >= 0; });
+  } catch (e) { return false; }
+}
+function p10bad() {
+  render = recSave = recLoad = prOpen58 = prSend58 = prRecv58 = function () { }; S.view = 'phone'; try { if (PR58.ch) PR58.ch.close(); } catch (e) { }
+  document.head.insertAdjacentHTML('beforeend', '<style>html,body{background:#F7F6F3!important}body.p10bad>*:not(#p10bad){display:none!important}#p10bad{box-sizing:border-box;min-height:100vh;display:flex;flex-direction:column;justify-content:center;max-width:520px;margin:0 auto;padding:32px 24px;color:#1F2A44;word-break:keep-all}#p10bad h1{margin:0;font-size:25px;line-height:1.4;font-weight:800;color:#1F2A44}#p10bad p{margin:14px 0 0;font-size:18px;line-height:1.65;color:#3B4660}</style>');
+  document.body.className = 'p10bad'; document.body.innerHTML = '<main id="p10bad" role="alert"><h1>결과지를 열지 못했습니다</h1><p>링크가 끝까지 오지 않은 것 같습니다. 보내 준 상담사에게 다시 받아 주세요.</p></main><div id="app"></div><div id="ovl"></div><div id="toast"></div>';
+  document.documentElement.classList.add('v80on'); window.addEventListener('hashchange', function () { location.reload(); }); window.stop();
+}
+window.addEventListener('hashchange', function () { var h = (location.hash || '').replace('#', ''); if (/^r(=|$)/.test(h)) { if ('#' + h !== S.snapHash) location.reload(); return; } if (h !== S.view && ['tablet', 'client', 'phone', 'staff'].indexOf(h) >= 0) { S.view = h; render(); } }); /* 다른 결과지 링크로 바뀌면 새로 연다. 켜는 줄보다 앞에 둔다: 위례는 켜질 때 오류가 한 번 나서 뒤의 줄이 돌지 않는다 */
 (function () {
-  recLoad(); var h = (location.hash || '').replace('#', ''); if (h.indexOf('r=') === 0) { if (loadSnap(h)) { render(); return; } h = 'phone'; } if (/-gy$/.test(h)) { switchSite('GY'); h = h.replace('-gy', ''); } if (['tablet', 'client', 'phone', 'staff'].indexOf(h) >= 0) S.view = h; if (isGY() && S.view === 'phone') { S.c.area = '84'; S.c.budget = '8억대'; S.c.likes = ['G|84a|4', 'G|71|4']; }
+  var h = (location.hash || '').replace('#', ''); if (/^r(=|$)/.test(h)) { if (!p10ok(h)) { p10bad(); return; } recLoad(); if (loadSnap(p10cut(h))) { render(); return; } p10bad(); return; } recLoad(); if (/-gy$/.test(h)) { switchSite('GY'); h = h.replace('-gy', ''); } if (['tablet', 'client', 'phone', 'staff'].indexOf(h) >= 0) S.view = h; if (isGY() && S.view === 'phone') { S.c.area = '84'; S.c.budget = '8억대'; S.c.likes = ['G|84a|4', 'G|71|4']; }
   restoreOnReload68();
   if (!isGY() && S.view === 'phone' && !S.c.cands.length) { var c = S.c; c.area = '84'; c.budget = '14억대'; c.prio = ['예산', '공원 · 정원']; c.cands = ['103-6-0', '103-6-3']; c.fav = '103-6-3'; c.favWhy = ['층 · 조망', '위치 · 동선']; c.next = ['가족과 상의']; c.qr = 'open'; c.rec = { key: '103-6-3', dong: '103', type: '84A', floor: 15, hosu: '1506', price: P.A6[3], reasons: [REASONS[1], REASONS[2]], note: '정원 쪽이라 아이 키우기 좋습니다.', at: stamp() }; }
   render();
 })();
-window.addEventListener('hashchange', function () { var h = (location.hash || '').replace('#', ''); if (h.indexOf('r=') === 0) { if ('#' + h !== S.snapHash && loadSnap(h)) { render(); scrollTo(0, 0); } return; } if (h !== S.view && ['tablet', 'client', 'phone', 'staff'].indexOf(h) >= 0) { S.view = h; render(); } });
 </script>
 <script>
 /* ===== v6.8.1 (Claude) · 첫 화면 위쪽 '📱 휴대폰 연결' · 상담을 마치거나 처음으로 가도 휴대폰 연결 유지 (끊기는 '연결 끊기'로만) ===== */
@@ -17830,7 +17846,7 @@ var FILE846 = { state: '', err: '', pack: null, note: null, vat: {}, done: {}, w
   function dayBtn(nx) { return '<label class="k-dt' + (nx ? ' k-on' : '') + '">' + (nx ? esc(day836(new Date(nx + 'T12:00:00'), 0).replace(/^\d+년 /, '')) : '다른 날') + '<input type="date" id="dt856" min="' + iso836(1) + '" max="' + iso836(120) + '" value="' + nx + '" aria-label="다음에 뵐 날 고르기"></label>'; }
   function endU() {
     var q = function (s) { return root.querySelector(s); }, d = moneyD(1), v = V(), l = ''; q('.k-hd h1').innerHTML = d ? '오늘 보신 집을 담아 드리겠습니다' : '마음에 드는 집을 먼저 골라 볼까요?';
-    if (d) { var u = d.u, g = d.g; var A7 = many857(); l = A7.map(function (k) { var x = unit(k); return '<li class="k-l3"><i class="k-r' + (Z().rk.indexOf(k) + 1 || 1) + '">' + name857(k) + '</i><span>' + esc(nmOf(x)) + (k === fav7() ? ' <b>정하신 집</b>' : '') + '<small>' + esc(x.l.type + ', ' + bnd(x)) + '</small></span><strong>' + wn(x.price) + '</strong></li>'; }).join('') + (A7.length ? '' : '<li>' + esc(nmOf(u) + ', ' + u.l.type) + ', ' + wn(u.price) + '</li>') + '<li>' + (A7.length > 1 ? (fav7() ? '정하신 집은 ' : '1순위는 ') : '') + '계약할 때 내 돈 ' + wn(g.a) + '</li>' + (d.o ? '<li>입주할 때 내 돈 ' + wn(d.b) + (!d.l ? ', 잔금 대출을 안 받을 때' : ', 대출 ' + wn(d.l) + '이 나올 때') + '</li>' : '<li>입주할 때 드는 돈 ' + wn(g.b + g.ln) + ', 잔금 대출을 안 받을 때</li>'); } else l = '<li>상담석에서 집을 찾으시면 분양가와 내실 돈이 여기에 담깁니다.</li>';
+    if (d) { var u = d.u, g = d.g; var A7 = many857(); l = A7.map(function (k) { var x = unit(k); return '<li class="k-l3"><i class="k-r' + (Z().rk.indexOf(k) + 1 || 1) + '">' + name857(k) + '</i><span>' + esc(nmOf(x)) + (k === fav7() ? ' <b>정하신 집</b>' : '') + '<small>' + esc(x.l.type + ', ' + bnd(x)) + '</small></span><strong>' + wn(x.price) + '</strong></li>'; }).join('') + (A7.length ? '' : '<li>' + esc(nmOf(u) + ', ' + u.l.type) + ', ' + wn(u.price) + '</li>') + '<li>' + (A7.length > 1 ? (fav7() ? '정하신 집은 ' : '1순위는 ') : '') + '계약할 때 내 돈 ' + wn(g.a) + '</li>' + (d.o ? (g.mid ? '<li>직접 내는 중도금 ' + d.a[1].b + ', ' + d.a[1].t.split(',')[0] + '</li>' : '') + '<li>입주할 때 내 돈 ' + wn(d.b) + (!d.l ? ', 잔금 대출을 안 받을 때' : ', 대출 ' + wn(d.l) + '이 나올 때') + '</li>' : '<li>입주할 때 드는 돈 ' + wn(g.b + g.ln) + ', 잔금 대출을 안 받을 때</li>'); } else l = '<li>상담석에서 집을 찾으시면 분양가와 내실 돈이 여기에 담깁니다.</li>';
     q('.k-ls').innerHTML = '<ul>' + l + '</ul>'; q('.k-adr').innerHTML = d ? '<b>' + esc(nmOf(d.u)) + '</b><span>' + esc(d.u.l.type + ', ' + fl(bandName(d.u.l, d.u.b))) + '</span>' : ''; var nx = ok836(v.next836) ? v.next836 : '', opt = [2, 7, 14].map(function (n) { return [iso836(n), day836(NOW, n)]; });
     q('.k-qs').innerHTML = '<span>다음에 언제 뵐까요?</span>' + opt.map(function (x) { return btn('next836', nx === x[0] ? '' : x[0], esc(x[1].replace(/^\d+년 /, '')), nx === x[0] ? 'on' : ''); }).join('') + dayBtn(nx && !opt.some(function (x) { return x[0] === nx; }) ? nx : '');
     q('.k-bg2').innerHTML = d ? btn('sv857', '', '휴대폰으로 담아 드리기', 'pri') + btn('deal857', '', '계약 준비하기') : btn('go856', 'desk', '상담석에서 집 찾기', 'pri');
@@ -18869,7 +18885,7 @@ if(typeof prState58==='function'){var _s=prState58;prState58=function(){var m=_s
    담기는 것: 현장 이름, 질문 한 줄, 판 이름. 손님 이름, 연락처, 동과 호수, 소득으로 보이는 글이 있으면 보내기 단추가 열리지 않는다 */
 (function () {
   if (typeof panel41 !== 'function' || !H.mic41) return;
-  var TO = '01072929602', KEY = 'dear.desk.rep863', MAX = 60, VER = '8.6.4';
+  var TO = '01072929602', KEY = 'dear.desk.rep863', MAX = 60, VER = '8.6.5';
   var SUR = '남궁|황보|제갈|선우|김|이|박|최|정|강|조|윤|장|임|한|오|서|신|권|황|안|송|전|홍|유|고|문|양|손|배|백|허|남|심|노|하|곽|성|차|주|우|구|민|류|나|진|지|엄|채|원|천|방|공|현|함|변|염|여|추|도|소|석|선|설|마|길|연|위|표|명|기|반|왕|금|옥|육|인|맹|제|모|탁|국|은|편|용';
   var NAME = new RegExp('(^|[^가-힣])(?:' + SUR + ')[가-힣]{1,2}\\s?(?:씨|님|고객|사모님|사장님|엄마|아빠)(?![가-힣]*(?:요금|교육))'), OKN = /(고객|손|선생|배우자|이사|차장|과장|부장|실장|소장|주인|장인|시모|본인|지인|부모|사장|사모|어머|아버|할머|할아버|상담사|팀장|본부장|시부모|장모|형|누나|언니|이모|고모|조합원|임차인|세입자|매도인|집주인)님/g;
   function site() { return String(isGY() ? '호반써밋 에디션 위례' : ORG.site || '').slice(0, 40); }

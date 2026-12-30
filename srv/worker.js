@@ -16,7 +16,7 @@
 import { DurableObject } from 'cloudflare:workers';
 
 /* v8.2.2: 운영 서버는 깃허브 페이지 주소만 받음 · 내 컴퓨터 시험 주소는 시험 서버(.dev.vars의 DEV_ORIGINS)에서만 */
-const ORIGINS = ['https://dangerouskill1174-blip.github.io'];
+const ORIGINS = ['https://dangerouskill1174-blip.github.io', 'https://jipmaru.com', 'https://me.jipmaru.com'];
 const MODEL = 'claude-haiku-5-5';
 const TEAM_HASHES = ['f8041949f8af093c78e9cf31647300262315dd61939ed25480a6c081cc330008'];  // 2026-12-11 팀장님 태블릿  // 팀장님 기기에서 만든 '확인 코드'(열쇠 지문)를 여기에 넣음
 const KEEP_DAYS = 400;
