@@ -2,7 +2,7 @@
 // 1) /pair : 태블릿 ↔ 상담사 휴대폰 짝 연결 (상담 하나 = 방 하나 · 화면 상태만 오감 · 화면은 저장 안 함 · 번호를 만든 기기의 열쇠 지문만 3일 보관)
 // 2) /ask  : 상담 도우미(AI) — ANTHROPIC_API_KEY · TEAM_KEY 비밀 변수를 넣었을 때만 켜짐
 // 3) /log  : 어떤 답을 열었는지 번호 세기 (적은 글은 받지 않음 · 현장별 · 400일 보관)  /stats : 팀 열쇠가 있는 기기만 읽기
-// 5) /desk : 같은 상담사의 두 번째 태블릿이 '같이 보기' 번호를 자동으로 받기 (상담사 지문(해시) → 연결 방 번호만 · 12시간 지나면 무효)
+// 5) /desk : 8.6.8부터 쓰지 않음 (예전 앱과 맞추려고 주소만 남김)
 // 6) /home : 상담사 개인 홈페이지의 '지금 공개 현장' (읽기는 누구나 · 바꾸기는 팀 열쇠가 있는 태블릿만 · 날짜 예약 · 이전 현장은 정한 날수 동안 '이전 현장' 띠)
 // 7) /lead : 고객 등록(결과지 QR) — 고객이 이름 · 휴대폰 · [필수] 동의를 직접 넣었을 때만 · 6개월 뒤 자동 삭제 · 팀 열쇠가 있는 태블릿만 읽기 · 지우기
 //    알림 메일은 Cloudflare 비밀 변수 LEAD_HOOK(구글 Apps Script 주소) · LEAD_HOOK_KEY 를 넣었을 때만 보냄 (메일 주소는 이 코드에 없음)
@@ -138,7 +138,7 @@ export class Stats extends DurableObject {
       }
       const site = u.searchParams.get('site') || '', who = u.searchParams.get('who') || '';
       const r = this.ctx.storage.sql.exec('SELECT room, ts FROM desk WHERE site = ? AND who = ?', site, who).toArray()[0];
-      return Response.json({ room: r && r.ts > now - 12 * 3600e3 ? r.room : '' });
+      return Response.json({ room: '' }); // 8.6.8부터 쓰지 않음 (예전 앱과 맞추려고 주소만 남김)
     }
     if (u.pathname === '/home') {
       const now = Date.now();
