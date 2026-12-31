@@ -1822,7 +1822,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">v8.6.5</span><b>디어 상담 데스크</b><small>분양 상담 태블릿</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">v8.6.6</span><b>디어 상담 데스크</b><small>분양 상담 태블릿</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -2344,7 +2344,7 @@ function leadStratGY() {
 function cs1() {
   var c = S.c, e = eff(), gy = isGY();
   function g(list, f, multi) { return '<div class="pick">' + list.map(function (x) { var v = x[0], on = multi ? c.prio.indexOf(v) >= 0 : c[f] === v; return '<button data-a="' + (multi ? 'prio' : 'cf') + '" data-f="' + f + '" data-v="' + esc(v) + '" class="' + (on ? 'on' : '') + '">' + (on ? '✓ ' : '') + esc(x[1] || v) + '</button>'; }).join('') + '</div>'; }
-  var intents = [['단지', '처음 와서 단지를 알고 싶어요'], ['예산', '예산 안에서 보고 싶어요'], ['평면', '평면 차이가 궁금해요'], ['지난번', '지난번에 본 집을 다시']];
+  var intents = [['단지', '처음 와서 단지를 알고 싶어요'], ['예산', '예산 안에서 보고 싶어요'], ['평면', '평면 차이가 궁금해요'], ['지난번', '지난번에 본 집을 다시']]; if (typeof clean67 === 'function' && clean67()) intents.pop();
   var areas = gy ? [['59', '59㎡'], ['71', '71㎡'], ['84', '84㎡'], ['아직', '아직 모름']] : [['84', '84㎡'], ['113', '113㎡'], ['121', '121㎡'], ['아직', '아직 모름']];
   var buds = gy ? [['5억대 후반~6억대', '5억대 후반 ~ 6억대 (59㎡)'], ['7억대', '7억대 (71 · 84㎡)'], ['8억대', '8억대 (84㎡)'], ['아직 모름']] : [['14억대'], ['15억대'], ['16억대'], ['20~23억대', '20~23억대 (113 · 121㎡)'], ['아직 모름']];
   var A = '<h3 style="margin-top:18px">넓이</h3>' + g(areas, 'area');
@@ -2407,7 +2407,7 @@ var PEOPLE = {
 };
 var MEMBERS = { SD: [{ id: 'p4', title: '대리', name: '최민호', since: '2026-11-20' }, { id: 'p6', title: '사원', name: '한도윤', since: '2026-11-25' }], GY: [{ id: 'g4', title: '대리', name: '오하린', since: '2026-11-27' }] };
 var PLABEL = { solo: '각개 팀장', peer: '옆 각개 팀장', lead: '팀 있는 팀장', member: '그 팀원', op: '현장 자료 담당' };
-var FEE = { staff: 4200000, lead: 1500000 };
+var FEE = { staff: 0, lead: 0 };
 var CONTRACTS = {
   SD: [
     { id: 'k1', owner: 'p1', label: '103동 6호 라인 · 84A · 10~19층', date: dayStr(9), st: '확정', s: 'p1', l: 'p1' },
@@ -2447,13 +2447,13 @@ function repTable(reps) {
   return '<div class="tw" style="margin-top:8px"><table><thead><tr><th>시각</th><th>상담사</th><th>단계</th><th>결과</th><th>처음 후보 ① → 최종 선호</th><th>다음 확인</th><th>전달</th></tr></thead><tbody>' + reps.map(function (r) { return '<tr><td>' + esc(r.at.slice(5)) + '</td><td>' + esc(r.who) + '</td><td>' + esc(kName(r.k)) + '</td><td><span class="chip ' + (r.cat === '진행 요청' ? 'gd' : r.cat === '계약 완료' ? 'ok' : 'n') + '">' + esc(r.cat) + '</span></td><td class="mini">' + esc(r.first || '—') + (r.fav && r.fav !== r.first ? '<br>→ <b>' + esc(r.fav) + '</b>' : '') + '</td><td class="mini">' + esc(r.next || '—') + '</td><td class="mini">' + esc(r.sent || '—') + '</td></tr>'; }).join('') + '</tbody></table></div>';
 }
 function askLabel() { var k = eff().k; return k === 'sub' ? '이 타입 청약 준비 문의' : k === 'win' ? '계약 서류 · 납부 일정 문의' : (k === 'pre' || k === 'nos') ? '예비 · 무순위 일정 문의' : '이 호실 가능 여부 문의'; }
-function noticeUrl() { return isGY() ? 'https://gy-thehue.com/pdf/notice_full.pdf' : 'https://www.applyhome.co.kr'; }
+function noticeUrl() { return isGY() ? 'https://www.applyhome.co.kr' : 'https://www.applyhome.co.kr'; }
 function gyNext() { var t = dayStr(0).replace(/-/g, '.'), o = null; GY.sched.forEach(function (x) { var d = x[1].slice(0, 10); if (!o && d >= t) o = { name: x[0], date: x[1], today: d === t }; }); var l = GY.sched[GY.sched.length - 1] || ['', '']; return o || { name: l[0], date: l[1], today: false }; }
 function gyProcSub() {
   var c = S.c, nx = gyNext();
   var sch = '<div class="tw"><table class="mini"><tbody>' + GY.sched.map(function (x) { return '<tr><th>' + x[0] + '</th><td>' + x[1] + '</td></tr>'; }).join('') + '</tbody></table></div>';
   var rules = '<dl class="kv">' + GY.rules.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '<dt>자격 · 순위 · 가점</dt><dd>청약홈 ‘청약자격 확인’에서 본인이 직접 확인 (공고 원문 기준)</dd></dl>';
-  return '<h2>지금 준비할 것</h2><div class="card today" style="margin-top:10px"><p class="k">' + (c.area && c.area !== '아직' ? c.area + '㎡ · ' : '') + '가장 가까운 청약 일정</p><p class="big">' + esc(nx.name) + '</p><p style="color:#C9D3E3;margin-top:4px">' + esc(nx.date) + (nx.today ? ' · 오늘' : '') + '</p><div class="row" style="margin-top:12px"><a class="btn g" href="https://gy-thehue.com/pdf/notice_full.pdf" target="_blank" rel="noopener">' + ic('file') + ' 공고 원문 보기</a><a class="btn s" href="https://www.applyhome.co.kr" target="_blank" rel="noopener">청약홈 열기</a></div></div>' +
+  return '<h2>지금 준비할 것</h2><div class="card today" style="margin-top:10px"><p class="k">' + (c.area && c.area !== '아직' ? c.area + '㎡ · ' : '') + '가장 가까운 청약 일정</p><p class="big">' + esc(nx.name) + '</p><p style="color:#C9D3E3;margin-top:4px">' + esc(nx.date) + (nx.today ? ' · 오늘' : '') + '</p><div class="row" style="margin-top:12px"><a class="btn g" href="https://www.applyhome.co.kr" target="_blank" rel="noopener">' + ic('file') + ' 공고 원문 보기</a><a class="btn s" href="https://www.applyhome.co.kr" target="_blank" rel="noopener">청약홈 열기</a></div></div>' +
     '<p class="must" style="margin-top:8px">공고 기준일 2026.12.03 · 동 · 호는 전산 무작위 추첨</p>' +
     '<details style="margin-top:10px"><summary class="btn s w" style="justify-content:flex-start">신청 일정 전체</summary>' + sch + '</details><details style="margin-top:8px"><summary class="btn s w" style="justify-content:flex-start">공고에서 확인할 조건</summary>' + rules + '</details><details style="margin-top:8px"><summary class="btn s w" style="justify-content:flex-start">돈은 이렇게 냅니다</summary><p class="sub" style="margin-top:6px">계약금 5% (계약 때 1,000만 원 + 30일 안 나머지) · 중도금 60% 6회 (' + GY.MID.join(' · ') + ') · 잔금 35% 입주 지정일 (' + GY.moveIn + ') · 발코니 확장 별도</p></details><details style="margin-top:8px"><summary class="btn s w" style="justify-content:flex-start">동 · 호 도식</summary>' + gySchem() + '</details>';
 }
@@ -2748,7 +2748,7 @@ var LIB = {
     ],
     cx: [
       { id: 'cx-over', t: '단지 개요', img: 'aerial.jpg', pts: ['지하 8층 ~ 지상 49층 · 7개 동 · 1,859세대', '전용 84 ~ 121㎡ · 펜트하우스 타입', '입주 예정 2032년 3월'], src: [SRC_GO, SRC_BR], chips: [], staff: '조감도는 CG라 실제와 다를 수 있다고 같이 말합니다.', k: '개요 세대수 층 동 규모 입주 몇 세대 몇 층' },
-      { id: 'cx-dong', t: '동 배치 · 동별 특징', img: 'siteplan.jpg', pts: ['101 · 107동: 상동역 쪽 북측 · 107동 옆 스포츠클럽', '102 · 106동: 단지 중앙 · 오픈스퀘어 정원 옆 · 106동 커뮤니티 동', '103 · 104 · 105동: 남측 · 어린이공원 쪽'], src: [SRC_SP], chips: [], staff: '동별 특징은 배치도 기준 설명입니다. 조망 · 일조 우열은 자료 없이 말하지 않습니다.', k: '배치도 동 위치 특징 어느 동' },
+      { id: 'cx-dong', t: '동 배치 · 동별 특징', img: 'siteplan.jpg', pts: ['101 · 107동: 상동역 쪽 북측 · 107동 옆 스포츠클럽', '102 · 106동: 단지 중앙 · 오픈스퀘어 정원 옆 · 106동 커뮤니티 동', '103 · 104 · 105동: 남측 · 어린이공원은 103동 아래, 104동 옆'], src: [SRC_SP], chips: [], staff: '동별 특징은 배치도 기준 설명입니다. 조망 · 일조 우열은 자료 없이 말하지 않습니다.', k: '배치도 동 위치 특징 어느 동' },
       { id: 'cx-comm', t: '커뮤니티', img: 'pool.jpg', pts: ['스포츠클럽(수영장 · GX · 피트니스 · 골프 · 사우나) — 107동 옆', '어린이집 · 다함께돌봄센터 · 에듀클럽 · 시니어클럽 — 106동', '컬쳐클럽(L-다이닝카페 · 게스트하우스) — 103동 3층'], src: [SRC_BR, SRC_SP], chips: [['CG · 실제와 다를 수 있음', 'w']], staff: '커뮤니티 이용료 · 운영 방식은 정해지기 전이면 단정하지 않습니다.', k: '커뮤니티 수영장 헬스 피트니스 어린이집 독서실 카페 게스트하우스 골프 사우나 돌봄' },
       { id: 'cx-land', t: '조경 · 어린이공원', img: 'landscape.jpg', pts: ['테마형 테라스 4곳(가든 · 폰드 · 그린 · 모던 테라스)', '약 1.7천 평 규모 어린이공원 (브리핑 자료)', '중앙 오픈스퀘어 정원'], src: [SRC_BR, SRC_SP], chips: [['CG · 실제와 다를 수 있음', 'w']], staff: '', k: '조경 정원 공원 놀이터 산책 아이' },
       { id: 'cx-park', t: '주차', img: '', pts: ['전체 광폭 주차면 계획 · 일부 경차면 제외 (브리핑 자료)', '주차 비율 1.55 : 1 (브리핑 자료 표기)', '차량출입구 3곳 (배치도 표기)'], src: [SRC_BR, SRC_SP], chips: [], staff: '세대당 주차 대수는 공고 · 사업승인 기준으로 다시 확인 후 숫자를 말합니다.', k: '주차 차 광폭 주차장 몇 대' }
@@ -2766,7 +2766,7 @@ var LIB = {
   },
   ALL: {
     mkt: [
-      { id: 'k-813', t: '8 · 13 대책 (2026.8.13)', img: '', pts: ['수도권 공급 23만 호+α (국토교통부 · 금융위원회)', '수도권 · 규제지역 아파트에 실거주 안 하고 임대하는 1주택자 전세대출 제한', '신축 아파트 중도금 · 잔금대출은 가계대출 총량에서 별도 관리'], src: ['언론 보도(더팩트 · 파이낸셜뉴스) 인용'], chips: [['정부 원문 대조 전', 'w']], cust: false, staff: '고객에게 말하기 전에 국토부 · 금융위 보도자료 원문을 확인합니다. 이 현장 고객과 직접 관련: 신축 중도금 · 잔금대출 별도 관리.', k: '대책 정책 대출 규제 전세대출 공급 8.13' },
+      { id: 'k-813', t: '8 · 13 대책 (2026.8.13)', img: '', pts: ['수도권 공급 23만 호+α (국토교통부 · 금융위원회)', '2027년 1월 1일부터, 부부 모두 살았던 적이 없는 수도권과 규제지역 아파트를 세 놓은 1주택자의 전세대출 제한. 새 대출과 만기 연장 모두', '신축 아파트 중도금 · 잔금대출은 가계대출 총량에서 별도 관리'], src: ['언론 보도(더팩트 · 파이낸셜뉴스) 인용'], chips: [['정부 원문 대조 전', 'w']], cust: false, staff: '고객에게 말하기 전에 국토부 · 금융위 보도자료 원문을 확인합니다. 이 현장 고객과 직접 관련: 신축 중도금 · 잔금대출 별도 관리.', k: '대책 정책 대출 규제 전세대출 공급 8.13' },
       { id: 'k-tax', t: '바뀐 세금 (2026.12.22 공포)', img: '', pts: ['종부세: 여러 채는 2027년에 내는 몫부터 공제가 줄고, 2028년부터 집 수 대신 집값으로 매기는 세율표 하나', '한 채는 공시가격 14억 원까지 내지 않음 (2027년 몫부터)', '한 채 장기보유공제: 2029년부터 직접 산 기간만큼만', '조정대상지역끼리 옮기는 일시적 두 채: 처분 기한 3년에서 2년 (2026.10.1 이후 파는 것)'], src: ['종합부동산세법과 소득세법 개정문 (2026.12.22 공포)', '소득세법 시행령 제155조 (2026.9.30 개정)'], chips: [], cust: false, staff: '세금은 단정하지 않고 세무사 · 홈택스 모의계산으로 안내합니다.', k: '세금 양도세 종부세 취득세 보유세 세제 일시적 2주택' },
       { id: 'k-out', t: '2027 집값 전망 · 엇갈린 의견', img: '', pts: ['한국건설산업연구원(11/11): 수도권 매매 +3.0%, 전국 +2.0%, 전세 +4.5%', '하락 전환을 예상하는 전문가 의견도 있음', '전망은 기관 의견 — 단정하지 않음'], src: ['파이낸셜뉴스 인용'], chips: [['반대 의견 같이', 'w']], cust: false, staff: '“오른다” 대신 “기관 전망은 이렇고, 반대 의견도 있습니다”로 말합니다.', k: '전망 집값 시장 동향 예측 내년 2027 오를까' },
       { id: 'k-dont', t: '하지 않는 말', img: '', pts: ['“무조건 오른다” · “프리미엄 보장”', '“저층이 더 오른다”', '확정되지 않은 개발 · 교통을 “확정”처럼'], src: ['디어 상담 원칙'], chips: [['표시 · 광고 주의', 'r']], cust: false, staff: '허위 · 과장 표현은 분쟁의 출발점입니다.', k: '금지 하지 않는 말 주의 광고' }
@@ -3064,7 +3064,7 @@ function csLast() {
   var rc = c.recheck, warn = '';
   if (rc && rc.changed) { var u = unit(rc.changed), next = c.cands.filter(function (k) { return k !== rc.changed && !S.soldOut[k]; })[0]; warn = '<div class="warn"><b>🔄 후보 ' + CIRC[c.cands.indexOf(rc.changed)] + ' 집은 상담사가 다시 확인해야 합니다</b><p style="margin-top:4px">' + esc(u.label) + ' · ' + rc.at + ' 확인</p><div class="row" style="margin-top:8px">' + (next ? '<button class="btn p" data-a="go2" data-v="' + next + '">다음 후보 다시 보기 · ' + esc(unit(next).l.dong) + '동</button>' : '') + '<button class="btn s" data-a="flagcheck">‘최종 확인 필요’로 표시하고 보내기</button></div></div>'; }
   return '<h2>오늘 상담 결과를 휴대폰으로 가져가세요</h2><p class="sub">결과지에는 이름 · 번호가 들어가지 않습니다. 담당 상담사 연락처와 다음에 할 일이 같이 들어갑니다.</p>' +
-    (e.proc ? '<p class="fine" style="margin-top:6px">공고 기준일 ' + (isGY() ? '2026.12.03' : '2026.08.14') + ' · 동 · 호는 공고 절차(전산 추첨 · 순번)로 정해집니다</p>' : '<p class="fine" style="margin-top:6px">호실 확인 ' + (rc ? rc.at : '—') + ' <button class="btn s" style="min-height:36px;padding:2px 10px;font-size:13px" data-a="recheck">🔄 현황 다시 확인</button>' + (c.flag ? ' · <b>최종 확인 필요로 표시됨</b>' : '') + '</p>') + warn +
+    (e.proc ? '<p class="fine" style="margin-top:6px">공고 기준일 ' + (isGY() ? '2026.12.03' : '2026.08.14') + (isGY() ? ' · 지금은 선착순 계약이라 동과 호는 계약하실 때 정해집니다</p>' : ' · 동 · 호는 공고 절차(전산 추첨 · 순번)로 정해집니다</p>') : '<p class="fine" style="margin-top:6px">호실 확인 ' + (rc ? rc.at : '—') + ' <button class="btn s" style="min-height:36px;padding:2px 10px;font-size:13px" data-a="recheck">🔄 현황 다시 확인</button>' + (c.flag ? ' · <b>최종 확인 필요로 표시됨</b>' : '') + '</p>') + warn +
     '<div class="cfm"><b>보내기 전 확인</b> · ' + esc(ORG.site) + ' · 담당 ' + esc(who(me())) + ' ' + esc(me().tel) + ' · ' + (e.proc ? '관심 ' + (c.likes.length ? c.likes.map(function (k, i) { return CIRC[i] + ' ' + unit(k).label; }).join(' / ') : (c.area && c.area !== '아직' ? c.area + '㎡' : '—')) : (c.cands.length ? c.cands.map(function (k, i) { return CIRC[i] + ' ' + unit(k).label; }).join(' / ') : '고른 후보 없음')) + '</div>' +
     '<div class="qrbox" style="margin-top:14px"><div class="qr">' + qrSvg(link) + '</div><div><b style="font-size:1.25em">휴대폰 카메라로<br>이 카메라 코드(QR)를 비춰 주세요</b><ol style="padding-left:20px;margin:8px 0 0;line-height:1.7"><li>카메라를 켜고 1~2초 비춥니다</li><li>뜨는 주소를 누르면 결과지가 열립니다</li><li>궁금한 점은 결과지의 담당자 버튼으로 바로 물어보세요</li></ol><p class="fine" style="margin-top:6px">이 상담 전용 링크 · 이름 · 번호 없음 · 담당 ' + esc(who(me())) + ' <button class="btn s" style="min-height:34px;padding:2px 10px;font-size:13px" data-a="copysnap">링크 복사</button></p>' + (e.pr ? '<p class="chip am" style="margin-top:8px">교육 모드 · 실제로 전달되지 않습니다</p>' : '') + '</div></div>' +
     '<div class="st ' + st[0] + '">' + st[1] + '</div><div class="grid2" style="margin-top:12px"><button class="btn g big" data-a="openphone">📲 고객 휴대폰으로 열어 보기 (시연)</button><button class="btn s big" data-a="endc">✓ 상담 마치기</button></div>' +
@@ -3803,7 +3803,7 @@ var LSAY = {
   'loc-train': LST[0].s, 'loc-school': LST[1].s, 'loc-life': LST[2].s, 'loc-dev': LST[3].s,
   'loc-gate': '단지 기준으로 보시면 상동역 1번 출구가 북서쪽 모서리에 있어요. 걸어서는 북측 보행출입구로 바로 역까지 가시고, 차는 서쪽 27M 도로나 남쪽 30M 도로로 드나들어요.',
   'cx-over': '지하 8층부터 지상 49층까지 7개 동, 1,859세대 대단지예요. 입주는 2032년 3월 예정이에요. 조감도는 CG라 실제와 조금 다를 수 있어요.',
-  'cx-dong': '101 · 107동은 상동역 쪽, 102 · 106동은 단지 가운데 정원 옆, 103 · 104 · 105동은 남쪽 어린이공원 쪽이에요. 어떻게 생활하시느냐에 따라 맞는 동이 달라요.',
+  'cx-dong': '101 · 107동은 상동역 쪽, 102 · 106동은 단지 가운데 정원 옆, 103 · 104 · 105동은 남쪽이고, 어린이공원은 103동 바로 아래, 104동 옆이에요. 어떻게 생활하시느냐에 따라 맞는 동이 달라요.',
   'cx-comm': '운동하시는 분은 107동 옆 스포츠클럽, 아이 있는 집은 106동 어린이집 · 에듀클럽, 손님 오실 때는 103동 3층 게스트하우스를 쓰시면 돼요.',
   'cx-land': '단지 안에 테마 테라스가 네 곳 있고, 남쪽으로 약 1.7천 평 어린이공원이 붙어 있어요. 아이랑 멀리 안 나가도 놀 곳이 많아요.',
   'cx-park': '주차면이 일부 경차면을 빼고 다 넓은 광폭으로 계획돼 있어요(브리핑 자료). 문콕 걱정이 덜하실 거예요.',
@@ -3933,7 +3933,7 @@ function pArch() {
   var cs = S.cust.filter(function (c) { return !c.owner || c.owner === me().id; }), withTel = cs.filter(function (c) { return c.tel && !c.temp; }), old = withTel.filter(function (c) { return adState(c)[1] === '2년 지나 재확인 필요'; }), uns = withTel.filter(function (c) { return c.unsub; });
   return '<section class="v9 v9lib"><button class="linkb" data-a="archopen" data-v="">‹ 현장 보관함</button><div class="v9h" style="margin-top:6px"><h1>' + esc(x.name) + '</h1><span class="v9bd c">보관 · 읽기 전용 미리보기</span></div>' +
     '<div class="pxb"><p><b>분양이 끝난 뒤</b> · 새 상담 · 진행 요청 · 광고 발송 꺼짐</p><small>공고 ' + x.notice + ' 기준 자료를 그대로 보관 · 바뀐 내용은 시행사 공지로 확인</small></div>' +
-    '<h2 class="v9t" style="font-size:22px">계약하신 분 · 관심 고객이 연락하면</h2>' + cards.map(function (c) { return '<div class="v9card"><p class="v9ql">' + c[0] + '</p>' + say9(c[1]) + (c[0] === '전매' ? '<p class="v9fine"><span class="tg w">확인 필요</span> 공고 원문 대조 후 안내 · <a href="' + (gy ? 'https://gy-thehue.com/pdf/notice_full.pdf' : 'https://www.applyhome.co.kr') + '" target="_blank" rel="noopener">공고 원문</a></p>' : '') + (c[0] === '중도금' ? '<p class="v9fine">' + MID.map(function (d, i) { return (i + 1) + '회 ' + d; }).join(' · ') + '</p>' : '') + '</div>'; }).join('') +
+    '<h2 class="v9t" style="font-size:22px">계약하신 분 · 관심 고객이 연락하면</h2>' + cards.map(function (c) { return '<div class="v9card"><p class="v9ql">' + c[0] + '</p>' + say9(c[1]) + (c[0] === '전매' ? '<p class="v9fine"><span class="tg w">확인 필요</span> 공고 원문 대조 후 안내 · <a href="' + (gy ? 'https://www.applyhome.co.kr' : 'https://www.applyhome.co.kr') + '" target="_blank" rel="noopener">공고 원문</a></p>' : '') + (c[0] === '중도금' ? '<p class="v9fine">' + MID.map(function (d, i) { return (i + 1) + '회 ' + d; }).join(' · ') + '</p>' : '') + '</div>'; }).join('') +
     '<h2 class="v9t" style="font-size:22px">공개 자료</h2><div class="v9ways">' + [['loc', '입지'], ['cx', '단지'], ['dongho', '동 · 호 · 공급금액'], ['tour', '유니트 투어'], ['money', '분양가 · 자금']].map(function (c) { return '<button class="btn s2" data-a="archlib" data-v="' + sid + '|' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div>' +
     '<h2 class="v9t" style="font-size:22px">내 상담 기록 · 이름 · 번호 없음</h2>' + (recs.length ? '<div class="glist">' + recs.map(function (r) { var v = lastV(r); return '<button type="button" class="grow" data-a="vopen" data-v="' + r.id + '|' + v.vi + '"><span>' + esc(r.alias) + ' <small>' + r.visits.length + '회 · ' + esc(v.at.slice(0, 10)) + '</small></span>' + ic('chev') + '</button>'; }).join('') + '</div>' : '<p class="v9p">보관된 기록이 없어요.</p>') +
     '<h2 class="v9t" style="font-size:22px">고객 연락처 정리</h2><div class="v9card"><dl class="v9dl"><dt>연락처 있는 고객</dt><dd>' + withTel.length + '명 · 이 현장 안내 목적으로만</dd><dt>다른 현장 홍보</dt><dd>다시 동의를 받아야 합니다 (전원)</dd><dt>2년 지나 재확인</dt><dd>' + old.length + '명</dd><dt>수신거부</dt><dd>' + uns.length + '명 · 발송 제외</dd></dl><p class="v9fine">수집할 때 알린 보유 기간이 지나면 지웁니다 · 지우기 전에 목록을 보여 드리고 한 번 더 묻습니다</p></div>' +
@@ -4137,7 +4137,7 @@ function taxModal() {
   var body = k === 'one' ? '<dl class="v9dl"><dt>세율</dt><dd>6억 원 이하 1% · 6억 초과 9억 이하 (가액 × 2/3억 − 3)% · 9억 초과 3% (지방세법 제11조)</dd><dt>이 현장</dt><dd>84㎡ 공급금액이 9억 원을 넘어 취득세 3% + 지방교육세 0.3% = <b>약 3.3%</b> · 113 · 121㎡는 농어촌특별세 0.2%가 붙어 <b>약 3.5%</b></dd><dt>생애최초 감면</dt><dd>취득가액 12억 원 이하 주택만 200만 원 한도 감면(지방세특례제한법 제36조의3) → <b>이 현장 84㎡ 이상은 공급금액이 12억 원을 넘어 대상이 아닐 가능성이 큽니다</b> · 40세 미만 한도 300만 원 상향은 개편안 단계 <span class="tg w">확인 필요</span></dd></dl>'
     : k === 'swap' ? '<dl class="v9dl"><dt>일시적 2주택</dt><dd>새집을 사고 3년 안에 종전 주택을 처분하면 1주택 세율(1~3%) · 분양권으로 산 집은 그 집을 취득한 날(잔금 · 사용승인 뒤)부터 셉니다 (지방세법 시행령 제28조의5)</dd><dt>바뀔 수 있는 것</dt><dd>종전 · 신규 주택이 모두 조정대상지역이면 처분 기한이 2년으로 줄었습니다(2026.10.1 시행) · 상동(부천)은 비규제라 3년 그대로</dd><dt>이렇게 말하세요</dt><dd>“지금 집을 언제까지 파셔야 하는지는 잔금 때 법으로 정해져요. 지금 기준은 3년이고, 계약 전에 위택스나 세무사에게 한 번 더 확인해 보세요.”</dd></dl>'
     : '<dl class="v9dl"><dt>조정대상지역</dt><dd>2주택 8% (일시적 2주택 제외) · 3주택 12% · 4주택 이상 · 법인 12%</dd><dt>비조정지역</dt><dd>2주택 1~3% · 3주택 8% · 4주택 이상 · 법인 12% (지방세법 제13조의2 · 취득세 본세 기준 · 지방교육세 등 별도)</dd><dt>이 현장</dt><dd>부천은 2026년 7월 보도 기준 비규제지역 · 지정 여부는 <b>잔금(취득) 시점</b>에 다시 확인 <span class="tg w">확인 필요</span></dd><dt>이렇게 말하세요</dt><dd>“주택 수에 따라 세율이 크게 달라져서, 정확한 금액은 위택스 모의계산이나 세무사 상담으로 같이 확인해 보시는 게 좋아요.”</dd></dl>';
-  ov('<p class="k">세금 한눈에 · 참고용 · 세무 상담이 아닙니다</p><h2 style="margin-top:4px">취득세는 잔금 때 · 그때 법으로</h2><p class="v9p">분양 아파트 취득세는 계약할 때가 아니라 <b>잔금(입주 · 2032년 3월 예정) 때</b> 냅니다. 아래는 지금(2026년) 법 기준이고, 그 사이 바뀔 수 있어요.</p>' + tabs + '<div class="v9card">' + body + '</div>' + ex +
+  ov('<p class="k">세금 한눈에 · 참고용 · 세무 상담이 아닙니다</p><h2 style="margin-top:4px">취득세는 잔금 때 · 그때 법으로</h2><p class="v9p">분양 아파트 취득세는 계약할 때가 아니라 <b>잔금(입주 · 2032년 3월 예정) 때</b> 냅니다. 아래는 2026년 12월 말에 확인한 법 기준이고, 그 사이 바뀔 수 있어요.</p>' + tabs + '<div class="v9card">' + body + '</div>' + ex +
     '<div class="v9card"><p class="v9ql">출처</p><ul class="v9inc" style="font-size:13px">' + TAXSRC.map(function (s) { return '<li><a href="' + s[1] + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a></li>'; }).join('') + '</ul><p class="v9fine">금액 계산은 위택스(wetax.go.kr) 모의계산으로 · 개인 상황 판단은 세무사 상담으로 안내합니다 · 단정하지 않습니다</p></div>', true);
 }
 
@@ -4386,7 +4386,7 @@ function cOld32() {
   var trc = '<div class="v9chips sm" style="margin-top:12px">' + TR.map(function (t, i) { return '<button type="button" data-a="c32tr" data-v="' + i + '" class="' + (i === m.tr ? 'on' : '') + '">' + esc(t.name) + '</button>'; }).join('') + '</div>';
   var bc = '<p class="v9ql" style="margin-top:10px">구축 매매가 · 최근 ' + s.n + '건 (' + esc(s.from) + ' ~ ' + esc(s.to) + ')</p><div class="v9chips sm">' + [['lo', '낮은 거래 ' + eok32(s.lo)], ['mid', '가운데 ' + eok32(s.med)], ['hi', '높은 거래 ' + eok32(s.hi)]].map(function (b) { return '<button type="button" data-a="c32b" data-v="' + b[0] + '" class="' + (m.base === b[0] ? 'on' : '') + '">' + b[1] + '</button>'; }).join('') + '</div>';
   var sl = '<div class="s32sl"><label><span>구축 수리비 · <b>고객님이 정해 주세요</b> (샷시 · 배관 · 주방 · 욕실)</span><b id="c32rv">' + man32(m.rep) + '</b></label><input type="range" min="0" max="1.5" step="0.1" value="' + m.rep + '" data-f="c32rep" aria-label="구축 수리비"></div>';
-  return trc + bc + sl + '<div id="c32res">' + cRes32() + '</div>' + srcLine32(['rt', 'fee', 'ann']) + '<p class="v9fine">2026.12.22에 국토교통부 자료와 한 건씩 대조했어요 · 취소된 거래와 직거래는 뺐어요 · 새 아파트 금액은 고르신 집 공급금액 + 담으신 옵션' + (isGY() || nol862() ? '' : ' + 중도금 이자') + '를 더했어요 · 가운데 금액은 위 그림이 올해 거래 전체, 이 칸이 최근 ' + s.n + '건이라 서로 다를 수 있어요</p>';
+  return trc + bc + sl + '<div id="c32res">' + cRes32() + '</div>' + srcLine32(['rt', 'fee', 'ann']) + '<p class="v9fine">2026.12.22에 국토교통부 자료와 한 건씩 대조했어요 · 취소된 거래와 직거래는 뺐어요 · 새 아파트 금액은 고르신 집 공급금액 + 담으신 옵션' + (isGY() || nol862() ? '' : ' + 중도금 이자') + '를 더했어요 · 가운데 금액은 위 그림이 2026년 1월 1일부터 12월 9일까지 거래 전체, 이 칸이 최근 ' + s.n + '건이라 서로 다를 수 있어요</p>';
 }
 function man32(x) { return x <= 0 ? '0원' : won(x); }
 function cRes32() {
@@ -4984,7 +4984,7 @@ var ENV35 = {
   '104': ['서측 어린이공원', '남측 폭 30m 도로 · 동측 터미널 차량출입구 · 도시가스 정압기', '남측 공동주택 차량출입구 · 판매시설 하역차량 출입구', '남서측 보행자출입구 · 소방차 진입로', '북서측 판매시설 직원 출입구 · 북동측 판매시설 하역장', '북측 차량출입구 램프', '하부 쓰레기분리수거장 · 판매시설 공조실 · 104 · 105동 사이 판매 운영시설', '지상 2층 북측 판매시설 냉각탑', '지상 3층 어린이놀이터 · 수경시설'],
   '105': ['서측 광장', '남측 차량출입구 연결 램프', '동측 부천종합터미널 차량출입구', '북측 보행통로 · 어린이집 · 유아놀이터 · 돌봄센터', '하부 판매시설 기계실 · 북서측 쓰레기분리수거장', '지하 1층 판매시설 · 104 · 105동 사이 판매 운영시설', '지상 1층 근린생활시설', '지상 2층 서측 판매시설 냉각탑 · 실외기', '지상 3층 서측 어린이놀이터 · 남측 수경시설'],
   '106': ['서측 공개공지 · 근린생활시설 출입구', '동측 부천종합터미널 차량출입구 · 버스정류장', '하부 남측 쓰레기분리수거장 · 판매시설 소화수조 · 펌프실', '지상 1 · 2층 근린생활시설', '지상 2 · 3층 동측 102동 연결 브릿지', '동측 주민공동시설 출입동선', '지상 3층 어린이놀이터 · 휴게공간 · 주민운동시설', '지상 1층 어린이집 · 다함께돌봄센터 · 유아놀이터'],
-  '107': ['북측 폭 72m 도로 · 버스정류소', '동측 터미널 차량출입구 · 터미널 시설', '서측 쌈지형공지', '하부 북동측 쓰레기분리수거장 · 지열기계실 · 판매시설 공조실', '남 · 동측 3개층 주민공동시설', '지상 1 · 2층 근린생활시설', '지상 3층 남측 어린이놀이터 · 휴게공간 · 용역원휴게실', '106 · 107동 사이 주민공동시설 출입구']
+  '107': ['북측 폭 72m 도로 · 버스정류소', '동측 터미널 차량출입구 · 터미널 시설', '서측 공개공지 · 북측 쌈지형공지', '하부 북동측 쓰레기분리수거장 · 지열기계실 · 판매시설 공조실', '남 · 동측 3개층 주민공동시설', '지상 1 · 2층 근린생활시설', '지상 3층 남측 어린이놀이터 · 휴게공간 · 용역원휴게실', '106 · 107동 사이 주민공동시설 출입구']
 };
 
 function dongUnits35(d) { var out = []; [1, 2, 3, 4, 5, 6].forEach(function (h) { var k = d + '-' + h; (GDH[k] || []).forEach(function (f) { var u = gU(k, f); if (u && u.bi !== 7) out.push(u); }); }); return out; }
@@ -5329,7 +5329,7 @@ var CASE38 = [
   /* 2주택 이상 */
   { id: 't1', g: 'two', t: 'loan', who: '2주택 이상 세대', q: '중도금 대출 되죠?', say: '수도권에서는 2주택 이상 세대의 주택 구입 목적 대출이 막혀 있어요. 그래서 집을 사는 대출은 안 나오는 것으로 보고 셈해요. 은행에 먼저 확인하고, 직접 내실 수 있는 계획으로 같이 볼게요.', pts: ['수도권 · 규제지역 다주택자 주택 구입 목적 주담대 금지 (6.27)', '중도금은 공고상 ‘대출 알선 · 정책과 금융기관 사정으로 제한될 수 있고 그때는 직접 납부’', '자납 계획: 계약금 5% + 중도금 60% + 잔금 35%'], src: ['r627', 'gg'], no: '“중도금은 집단대출이라 다주택도 다 돼요”', chk: '중도금 대출 취급 은행', x: ['중도금은 집단대출이라 주택 수와 상관없이 다 나와요.'] },
   { id: 't2', g: 'two', t: 'tax', who: '2주택 · 이 집이 세 번째', q: '세 번째 집이면 취득세 얼마예요?', say: '부천은 비조정이라, 이 집이 세 번째면 취득세 본세가 8%예요. 네 번째부터는 12%고요. 주택 수에는 분양권과 주거용 오피스텔도 들어갈 수 있어서 같이 세어 볼게요.', pts: ['비조정 3주택 8% · 4주택 이상 12% (본세 · 지방교육세 · 농특세 별도)', '84㎡ 1,401백만 원 × 8% = 약 ' + won(P84L * 0.08) + ' (본세만)', '주택 수: 2020.8.12 이후 취득한 분양권 · 입주권 · 주거용 오피스텔 포함 (세무사 확인)', '취득세는 잔금 때 내지만, 집 수는 분양 계약하는 날로 셉니다 (지방세법 시행령 제28조의4)'], src: ['l13'], no: '“분양권은 주택 수에 안 들어가요”', chk: '위택스 · 세무사' },
-  { id: 't3', g: 'two', t: 'tax', who: '2주택 · 서울 집 하나 정리 예정', q: '서울 집 팔면 양도세 중과 나오잖아요?', say: '조정대상지역 집을 다주택자가 팔면 중과가 붙어요. 다만 이번 국회 통과로 2년 넘게 가진 집은 2027년에 팔면 2주택 +5%p, 2028년엔 +10%p로 낮아지고, 2029년부터 원래대로 돌아가요.', pts: ['2027년 양도: 2주택 +5%p · 3주택 이상 +10%p / 2028년: +10%p · +15%p / 2029년~ +20%p · +30%p', '보유 2년 이상 주택만 · 장기보유특별공제는 여전히 안 됨', '2026.12.02 국회 통과 (소득세법)'], src: ['ytax'], no: '“내년엔 중과 없어요”', chk: '세무사' },
+  { id: 't3', g: 'two', t: 'tax', who: '2주택 · 서울 집 하나 정리 예정', q: '서울 집 팔면 양도세 중과 나오잖아요?', say: '조정대상지역 집을 다주택자가 팔면 중과가 붙어요. 2027년에 파시면 2주택은 +5%p, 3주택 이상은 +10%p예요. 어떤 집이 되는지는 시행령에서 정해서 세무사께 먼저 확인하셔야 해요. 2028년에는 +10%p와 +15%p, 2029년부터는 +20%p와 +30%p로 돌아가요.', pts: ['2027년 양도: 2주택 +5%p · 3주택 이상 +10%p / 2028년: +10%p · +15%p / 2029년~ +20%p · +30%p', '어떤 집이 되는지는 시행령에서 정함, 세무사 확인 필요. 장기보유특별공제는 여전히 안 됨', '소득세법 2026.12.22 공포'], src: ['ytax'], no: '“내년엔 중과 없어요”', chk: '세무사' },
   { id: 't4', g: 'two', t: 'tax', who: '다주택 · 종부세', q: '종부세 다주택 중과는요?', say: '줄어드는 것이 아니에요. 2027년에 내는 몫부터 여러 채 가진 분의 공제가 줄고, 2028년부터는 집 수 대신 집값으로 매기는 높은 세율표 하나를 써요. 세무사와 먼저 계산해 보세요.', pts: ['여러 채 공제: 9억 원에서, 4억 원에 5억 원 x 사는 집의 몫을 더한 만큼으로 줄어듦 (2027년에 내는 몫부터, 종합부동산세법 2026.12.22 공포)', '실거주 1주택 공제 14억 원 · 비거주 12억 원'], src: ['jong'], no: '“종부세 이제 다 줄었어요”', chk: '세무사' },
   { id: 't5', g: 'two', t: 'tax', who: '다주택 · 자녀 명의 검토', q: '아이 이름으로 사면 주택 수 피할 수 있죠?', say: '자녀가 따로 세대를 이루는지가 먼저예요. 30세 미만 미혼 자녀는 소득 요건이 안 되면 부모와 같은 세대로 봐서 주택 수에 합쳐져요. 자금 출처도 자녀 소득으로 설명돼야 하고요.', pts: ['1세대 판단: 30세 미만 미혼 자녀는 일정 소득이 있어야 별도 세대 (지방세법 시행령 제28조의3)', '자녀 자금 → 자금조달계획서 · 증여세 신고 필요', '대출도 자녀 소득(DSR)으로 심사'], src: ['l13', 'rtf', 'sz'], no: '“자녀 명의면 다 해결돼요”', chk: '세무사' },
   { id: 't6', g: 'two', t: 'tax', who: '다주택 · 법인 명의 검토', q: '법인으로 사면 어때요?', say: '법인이 주택을 사면 취득세가 12%이고 대출도 어려워요. 이 현장에서는 개인 명의가 일반적이에요. 법인은 꼭 세무사와 먼저 상담하세요.', pts: ['법인 주택 취득 12% (지방세법 제13조의2)', '법인 주택 구입 대출 제한'], src: ['l13'], no: '“법인이 세금 훨씬 싸요”', chk: '세무사' },
@@ -5487,7 +5487,7 @@ document.addEventListener('input', function (e) {
   l.innerHTML = xs.length ? xs.map(function (c) { return caseCard38(c, false, document.querySelector('#ovl .m38') ? 'modal' : 'study'); }).join('') : '<p class="sub">맞는 사례가 없어요. 다른 말로 찾아보세요.</p>';
 });
 
-var POL39 = {"ver": "2026122801", "pub": "2026-12-28", "by": "디어 정책 담당 (검토 · 승인 후 배포)", "note": "규제 · 세금 · 대출 규정 한 파일 · 시행일(from)이 되면 앱이 저절로 새 값을 씀 · 발표만 되고 시행 전이면 '예정'으로 보임", "items": [{"k": "cap", "cat": "대출", "lab": "수도권 주택 구입 주담대 상한", "aff": ["m1", "m2", "m9", "a1", "o1"], "hist": [{"from": "2025-06-28", "ann": "2025-06-27", "v": "수도권 · 규제지역 주택 구입 주담대 최대 6억 원", "s": "6억 원", "src": "r627"}, {"from": "2025-10-16", "ann": "2025-10-15", "v": "대출 신청하는 날 시세로 15억 원 이하 6억 · 15억 초과 ~ 25억 이하 4억 · 25억 초과 2억", "s": "15억↓ 6억 · 15~25억 4억 · 25억↑ 2억", "src": "r1015"}]}, {"k": "stress", "cat": "대출", "lab": "수도권 주담대 스트레스 금리", "aff": ["m1", "m9"], "hist": [{"from": "2025-07-01", "ann": "2025-05-20", "v": "3단계 스트레스 DSR · 수도권 1.5%p", "s": "1.5%p", "src": "dsr"}, {"from": "2025-10-16", "ann": "2025-10-15", "v": "수도권 · 규제지역 주담대 스트레스 금리 하한 3%p", "s": "3%p", "src": "r1015f"}]}, {"k": "multi", "cat": "대출", "lab": "2주택 이상 세대 대출", "aff": ["t1"], "hist": [{"from": "2025-06-28", "ann": "2025-06-27", "v": "수도권 · 규제지역 2주택 이상 세대 주택 구입 목적 주담대 금지", "s": "금지", "src": "r627"}]}, {"k": "one", "cat": "대출", "lab": "1주택자 대출 조건", "aff": ["o1", "o7", "o9"], "hist": [{"from": "2025-06-28", "ann": "2025-06-27", "v": "6개월 안에 기존 주택 처분 약정 (중도금 대출은 새 집 등기일부터 · 다른 대출은 대출 실행일부터) · 어기면 회수 · 3년 대출 제한", "s": "6개월 안에 처분", "src": "r627a"}]}, {"k": "move", "cat": "대출", "lab": "대출 후 전입", "aff": ["m6", "o9", "a6"], "hist": [{"from": "2025-06-28", "ann": "2025-06-27", "v": "수도권 주택 구입 주담대 → 6개월 안에 전입", "s": "6개월 내 전입", "src": "r627"}]}, {"k": "bc", "cat": "규제지역", "lab": "부천 규제 상태", "aff": ["a7", "o3"], "hist": [{"from": "2022-11-14", "ann": "2022-11-10", "v": "부천 비규제 (조정대상지역 해제) · 2026.11.06 정부 “부천 추가 지정 사실 아님”", "s": "비규제", "src": "bcno", "adj": 0}]}, {"k": "reg", "cat": "규제지역", "lab": "수도권 규제지역 범위", "aff": ["a3", "a1"], "hist": [{"from": "2025-10-16", "ann": "2025-10-15", "v": "서울 전역 · 경기 12곳 (과천 · 광명 · 성남 3구 · 수원 3구 · 안양 동안 · 용인 수지 · 의왕 · 하남)", "s": "서울 전역 · 경기 12곳", "src": "r1015k"}, {"from": "2026-07-01", "ann": "2026-06-30", "v": "서울 전역 · 경기 15곳 (화성 동탄 · 용인 기흥 · 구리 추가)", "s": "서울 전역 · 경기 15곳", "src": "r0701"}]}, {"k": "toh", "cat": "규제지역", "lab": "서울 아파트 토지거래허가", "aff": ["o4"], "hist": [{"from": "2025-10-20", "ann": "2025-10-15", "v": "서울 아파트 매수 시 허가 · 2년 실거주 (지정 기간 2027.06.30까지 · 2026.12.18 연장 발표)", "s": "허가 · 2년 실거주 (~2027.06.30)", "src": "tohx"}, {"from": "2027-07-01", "ann": "", "v": "지정 기간(2027.06.30)이 지남 · 연장 · 해제 발표를 확인하고 이 칸을 고쳐야 함", "s": "확인 필요", "src": "toh", "chk": 1}]}, {"k": "ytax", "cat": "세금", "lab": "조정대상지역 다주택 양도세 중과", "aff": ["t3", "a3"], "hist": [{"from": "2022-05-10", "ann": "", "v": "다주택 중과 한시 배제 (기본세율 · 장기보유특별공제)", "s": "중과 배제", "src": "ytax"}, {"from": "2026-05-10", "ann": "2026-02-10", "v": "중과 재개 · 2주택 +20%p · 3주택 이상 +30%p · 장기보유특별공제 배제. 다만 2026년 5월 10일부터 12월 31일까지 판 집도 2027년부터 신고하면 +5%p, +10%p로 셈함 (소득세법 법률 제22151호 부칙 제14조 제2항). 어떤 집이 되는지(보유 기간 등)는 시행령에서 정함, 확인 필요", "s": "+20 · +30%p (2027년에 신고하면 +5 · +10%p, 대상 집은 확인 필요)", "src": "ytax"}, {"from": "2027-01-01", "ann": "2026-12-02", "v": "한시 완화 · 2주택 +5%p · 3주택 이상 +10%p (장특공제 여전히 배제). 보유 기간 조건은 시행령에서 정함, 확인 필요. 2년이 안 된 집은 60%나 70% 세율과 견주어 큰 쪽", "s": "+5 · +10%p", "src": "ytax"}, {"from": "2028-01-01", "ann": "2026-12-02", "v": "한시 완화 2년차 · 2주택 +10%p · 3주택 이상 +15%p", "s": "+10 · +15%p", "src": "ytax"}, {"from": "2029-01-01", "ann": "2026-12-02", "v": "완화 끝 · 2주택 +20%p · 3주택 이상 +30%p", "s": "+20 · +30%p", "src": "ytax"}]}, {"k": "tmp", "cat": "세금", "lab": "조정 → 조정 일시적 2주택 처분기한", "aff": ["o5"], "hist": [{"from": "2023-01-12", "ann": "", "v": "종전 주택 처분기한 3년", "s": "3년", "src": "ytmp"}, {"from": "2026-10-01", "ann": "2026-08-03", "v": "종전 · 신규 모두 조정대상지역이면 2년 (2026.8.4 이후 신규 취득) · 새 집을 얻는 날 부천이 조정대상지역이 아니면 해당 없음 (지금은 아님)", "s": "2년 (조정→조정만)", "src": "ytmp"}]}, {"k": "jong", "cat": "세금", "lab": "종부세 기본공제", "aff": ["o6", "t4"], "hist": [{"from": "2023-01-01", "ann": "", "v": "1세대 1주택 12억 원", "s": "12억", "src": "jong"}, {"from": "2027-01-01", "ann": "2026-12-02", "v": "한 분 이름의 한 채는 공시가격 14억 원까지 사시든 세를 놓으시든 내지 않음. 넘으면 사는 분은 14억, 안 사는 분은 12억 원 공제. 부부가 나눠 가진 한 채는 각자 몫이 9억 원까지 내지 않음(반반이면 합쳐 18억 원). 넘으면 사는 부부는 각자 9억, 안 사는 부부는 각자 6억 원 공제. 여러 채는 합쳐 9억 원까지 내지 않고, 넘으면 4억 원에 5억 원 x 사는 집의 몫을 더한 만큼만 공제. 법인은 빼 주는 금액이 0원이라 첫 원부터 냄(2027년 3.5%, 세 채부터 5%, 2028년부터 5%). 공시가격에 곱하는 비율은 가장 낮은 값이 60%에서 70%로 오름, 실제 비율은 시행령에서 정함(확인 필요). 2027년에 내는 몫부터 (종합부동산세법 법률 제22153호, 2026.12.22 공포)", "s": "실거주 14억", "src": "jong"}]}, {"k": "acq", "cat": "세금", "lab": "다주택 취득세", "aff": ["o3", "t2"], "hist": [{"from": "2020-08-12", "ann": "2020-07-10", "v": "비조정 2주택 1~3% · 3주택 8% · 4주택 이상 12% / 조정 2주택 8% (일시적 2주택 제외) · 조정 3주택부터 12%", "s": "비조정 2주택 1~3%", "src": "l13", "rate": {"non": {"3": [8, 0.4, 0.6], "4": [12, 0.4, 1]}, "adj": {"2": [8, 0.4, 0.6], "3": [12, 0.4, 1], "4": [12, 0.4, 1]}, "base": {"lo": [6, 1], "hi": [9, 3], "edu": 0.1, "nong": 0.2}}}]}, {"k": "life", "cat": "세금", "lab": "생애최초 취득세 감면", "aff": ["m3"], "hist": [{"from": "2025-01-01", "ann": "", "v": "취득가액 12억 원 이하 200만 원 한도. 작은 빌라와 도시형 생활주택, 인구감소지역 집은 300만 원. 2028년 12월 31일까지 얻은 집", "s": "12억 이하만", "src": "l36"}]}]};
+var POL39 = {"ver": "2026123101", "pub": "2026-12-31", "by": "디어 정책 담당 (검토 · 승인 후 배포)", "note": "규제 · 세금 · 대출 규정 한 파일 · 시행일(from)이 되면 앱이 저절로 새 값을 씀 · 발표만 되고 시행 전이면 '예정'으로 보임", "items": [{"k": "cap", "cat": "대출", "lab": "수도권 주택 구입 주담대 상한", "aff": ["m1", "m2", "m9", "a1", "o1"], "hist": [{"from": "2025-06-28", "ann": "2025-06-27", "v": "수도권 · 규제지역 주택 구입 주담대 최대 6억 원", "s": "6억 원", "src": "r627"}, {"from": "2025-10-16", "ann": "2025-10-15", "v": "대출 신청하는 날 시세로 15억 원 이하 6억 · 15억 초과 ~ 25억 이하 4억 · 25억 초과 2억", "s": "15억↓ 6억 · 15~25억 4억 · 25억↑ 2억", "src": "r1015"}]}, {"k": "stress", "cat": "대출", "lab": "수도권 주담대 스트레스 금리", "aff": ["m1", "m9"], "hist": [{"from": "2025-07-01", "ann": "2025-05-20", "v": "3단계 스트레스 DSR · 수도권 1.5%p", "s": "1.5%p", "src": "dsr"}, {"from": "2025-10-16", "ann": "2025-10-15", "v": "수도권 · 규제지역 주담대 스트레스 금리 하한 3%p", "s": "3%p", "src": "r1015f"}]}, {"k": "multi", "cat": "대출", "lab": "2주택 이상 세대 대출", "aff": ["t1"], "hist": [{"from": "2025-06-28", "ann": "2025-06-27", "v": "수도권 · 규제지역 2주택 이상 세대 주택 구입 목적 주담대 금지", "s": "금지", "src": "r627"}]}, {"k": "one", "cat": "대출", "lab": "1주택자 대출 조건", "aff": ["o1", "o7", "o9"], "hist": [{"from": "2025-06-28", "ann": "2025-06-27", "v": "6개월 안에 기존 주택 처분 약정 (중도금 대출은 새 집 등기일부터 · 다른 대출은 대출 실행일부터) · 어기면 회수 · 3년 대출 제한", "s": "6개월 안에 처분", "src": "r627a"}]}, {"k": "move", "cat": "대출", "lab": "대출 후 전입", "aff": ["m6", "o9", "a6"], "hist": [{"from": "2025-06-28", "ann": "2025-06-27", "v": "수도권 주택 구입 주담대 → 6개월 안에 전입", "s": "6개월 내 전입", "src": "r627"}]}, {"k": "bc", "cat": "규제지역", "lab": "부천 규제 상태", "aff": ["a7", "o3"], "hist": [{"from": "2022-11-14", "ann": "2022-11-10", "v": "부천 비규제 (조정대상지역 해제) · 2026.11.06 정부 “부천 추가 지정 사실 아님”", "s": "비규제", "src": "bcno", "adj": 0}]}, {"k": "reg", "cat": "규제지역", "lab": "수도권 규제지역 범위", "aff": ["a3", "a1"], "hist": [{"from": "2025-10-16", "ann": "2025-10-15", "v": "서울 전역 · 경기 12곳 (과천 · 광명 · 성남 3구 · 수원 3구 · 안양 동안 · 용인 수지 · 의왕 · 하남)", "s": "서울 전역 · 경기 12곳", "src": "r1015k"}, {"from": "2026-07-01", "ann": "2026-06-30", "v": "서울 전역 · 경기 15곳 (화성 동탄 · 용인 기흥 · 구리 추가)", "s": "서울 전역 · 경기 15곳", "src": "r0701"}]}, {"k": "toh", "cat": "규제지역", "lab": "서울 아파트 토지거래허가", "aff": ["o4"], "hist": [{"from": "2025-10-20", "ann": "2025-10-15", "v": "서울 아파트 매수 시 허가 · 2년 실거주 (지정 기간 2027.06.30까지 · 2026.12.18 연장 발표)", "s": "허가 · 2년 실거주 (~2027.06.30)", "src": "tohx"}, {"from": "2027-07-01", "ann": "", "v": "지정 기간(2027.06.30)이 지남 · 연장 · 해제 발표를 확인하고 이 칸을 고쳐야 함", "s": "확인 필요", "src": "toh", "chk": 1}]}, {"k": "ytax", "cat": "세금", "lab": "조정대상지역 다주택 양도세 중과", "aff": ["t3", "a3"], "hist": [{"from": "2022-05-10", "ann": "", "v": "다주택 중과 한시 배제 (기본세율 · 장기보유특별공제)", "s": "중과 배제", "src": "ytax"}, {"from": "2026-05-10", "ann": "2026-02-10", "v": "중과 재개 · 2주택 +20%p · 3주택 이상 +30%p · 장기보유특별공제 배제. 다만 2026년 5월 10일부터 12월 31일까지 판 집도 2027년부터 신고하면 +5%p, +10%p로 셈함 (소득세법 법률 제22151호 부칙 제14조 제2항). 어떤 집이 되는지(보유 기간 등)는 시행령에서 정함, 확인 필요", "s": "+20 · +30%p (2027년에 신고하면 +5 · +10%p, 대상 집은 확인 필요)", "src": "ytax"}, {"from": "2027-01-01", "ann": "2026-12-22", "law": 1, "v": "한시 완화 · 2주택 +5%p · 3주택 이상 +10%p (장특공제 여전히 배제). 어떤 집이 되는지는 시행령에서 정함, 확인 필요. 2년이 안 된 집은 60%나 70% 세율과 견주어 큰 쪽", "s": "+5 · +10%p", "src": "ytax"}, {"from": "2028-01-01", "ann": "2026-12-22", "law": 1, "v": "한시 완화 2년차 · 2주택 +10%p · 3주택 이상 +15%p", "s": "+10 · +15%p", "src": "ytax"}, {"from": "2029-01-01", "ann": "2026-12-22", "law": 1, "v": "완화 끝 · 2주택 +20%p · 3주택 이상 +30%p", "s": "+20 · +30%p", "src": "ytax"}]}, {"k": "tmp", "cat": "세금", "lab": "조정 → 조정 일시적 2주택 처분기한", "aff": ["o5"], "hist": [{"from": "2023-01-12", "ann": "", "v": "종전 주택 처분기한 3년", "s": "3년", "src": "ytmp"}, {"from": "2026-10-01", "ann": "2026-08-03", "v": "종전 · 신규 모두 조정대상지역이면 2년 (2026.8.4 이후 신규 취득) · 새 집을 얻는 날 부천이 조정대상지역이 아니면 해당 없음 (지금은 아님)", "s": "2년 (조정→조정만)", "src": "ytmp"}]}, {"k": "jong", "cat": "세금", "lab": "종부세 기본공제", "aff": ["o6", "t4"], "hist": [{"from": "2023-01-01", "ann": "", "v": "1세대 1주택 12억 원", "s": "12억", "src": "jong"}, {"from": "2027-01-01", "ann": "2026-12-22", "law": 1, "v": "한 분 이름의 한 채는 공시가격 14억 원까지 사시든 세를 놓으시든 내지 않음. 넘으면 사는 분은 14억, 안 사는 분은 12억 원 공제. 부부가 나눠 가진 한 채는 각자 몫이 9억 원까지 내지 않음(반반이면 합쳐 18억 원). 넘으면 사는 부부는 각자 9억, 안 사는 부부는 각자 6억 원 공제. 여러 채는 합쳐 9억 원까지 내지 않고, 넘으면 4억 원에 5억 원 x 사는 집의 몫을 더한 만큼만 공제. 법인은 빼 주는 금액이 0원이라 첫 원부터 냄(2027년 3.5%, 세 채부터 5%, 2028년부터 5%). 공시가격에 곱하는 비율은 가장 낮은 값이 60%에서 70%로 오름, 실제 비율은 시행령에서 정함(확인 필요). 2027년에 내는 몫부터 (종합부동산세법 법률 제22153호, 2026.12.22 공포)", "s": "실거주 14억", "src": "jong"}]}, {"k": "acq", "cat": "세금", "lab": "다주택 취득세", "aff": ["o3", "t2"], "hist": [{"from": "2020-08-12", "ann": "2020-07-10", "v": "비조정 2주택 1~3% · 3주택 8% · 4주택 이상 12% / 조정 2주택 8% (일시적 2주택 제외) · 조정 3주택부터 12%", "s": "비조정 2주택 1~3%", "src": "l13", "rate": {"non": {"3": [8, 0.4, 0.6], "4": [12, 0.4, 1]}, "adj": {"2": [8, 0.4, 0.6], "3": [12, 0.4, 1], "4": [12, 0.4, 1]}, "base": {"lo": [6, 1], "hi": [9, 3], "edu": 0.1, "nong": 0.2}}}]}, {"k": "life", "cat": "세금", "lab": "생애최초 취득세 감면", "aff": ["m3"], "hist": [{"from": "2025-01-01", "ann": "", "v": "취득가액 12억 원 이하 200만 원 한도. 작은 빌라와 도시형 생활주택, 인구감소지역 집은 300만 원. 2028년 12월 31일까지 얻은 집", "s": "12억 이하만", "src": "l36"}]}]};
 /* ===== v3.9 · 정책 파일(자동 반영 · 바뀐 점 알림) + 고객 결정 기준 · 왜 여기 + 새 현장 1주일 준비 ===== */
 /* POL39 는 p39.py 가 policy.json 을 그대로 넣음 (태블릿 안 기본값). 열 때 서버의 policy.json 이 더 새 버전이면 그것으로 바꿈 */
 Object.assign(SRC32, {
@@ -5560,8 +5560,8 @@ caseCard38 = function (c, open, mode) {
 (function () {
   var t3 = CASEBY38.t3, o4 = CASEBY38.o4, a3 = CASEBY38.a3;
   if (t3) {
-    Object.defineProperty(t3, 'say', { get: function () { var i = cur39('ytax').i; return i <= 1 ? '조정대상지역 집을 다주택자가 팔면 지금은 2주택 +20%p 중과예요. 다만 국회를 통과해서 2027년 양도분은 +5%p, 2028년은 +10%p로 낮아지고, 2029년부터 원래대로 돌아가요. 올해 판 것도 내년 신고 때 요건이 맞으면 완화 세율을 볼 수 있으니 세무사 확인을 받으세요.' : i === 2 ? '올해(2027년)에 파시면 2년 넘게 가진 집은 2주택 +5%p, 3주택 이상 +10%p예요. 내년엔 +10%p로 올라가고 2029년부터 +20%p로 돌아가요. 파실 시기를 세무사와 같이 정하세요.' : i === 3 ? '올해(2028년)는 2주택 +10%p, 3주택 이상 +15%p예요. 내년(2029년)부터 +20%p · +30%p로 돌아가니 시기를 세무사와 같이 보세요.' : '한시 완화가 끝나서 지금은 2주택 +20%p, 3주택 이상 +30%p 중과예요. 장기보유특별공제도 안 돼요. 세무사 계산을 꼭 받아 보세요.'; } });
-    Object.defineProperty(t3, 'pts', { get: function () { var c = cur39('ytax'); return ['오늘 기준: ' + c.h.v, c.nx ? '다음 변경 ' + dot39(c.nx.from) + ': ' + c.nx.v : '예정된 변경 없음', '보유 2년 이상 주택만 완화 · 장기보유특별공제는 계속 안 됨', '2026년 양도분: 2027.1.1 이후 신고하면 요건에 따라 완화 세율 (2026.12.02 국회 통과)']; } });
+    Object.defineProperty(t3, 'say', { get: function () { var i = cur39('ytax').i; return i <= 1 ? '조정대상지역 집을 다주택자가 팔면 지금은 2주택 +20%p 중과예요. 다만 국회를 통과해서 2027년 양도분은 +5%p, 2028년은 +10%p로 낮아지고, 2029년부터 원래대로 돌아가요. 2026년에 판 것도 2027년 신고 때 요건이 맞으면 완화 세율을 볼 수 있으니 세무사 확인을 받으세요.' : i === 2 ? '2027년에 파시면 2주택은 +5%p, 3주택 이상은 +10%p예요. 어떤 집이 되는지는 시행령에서 정해서 세무사께 먼저 확인하셔야 해요. 2028년에는 +10%p와 +15%p, 2029년부터는 +20%p와 +30%p로 돌아가요.' : i === 3 ? '올해(2028년)는 2주택 +10%p, 3주택 이상 +15%p예요. 내년(2029년)부터 +20%p · +30%p로 돌아가니 시기를 세무사와 같이 보세요.' : '한시 완화가 끝나서 지금은 2주택 +20%p, 3주택 이상 +30%p 중과예요. 장기보유특별공제도 안 돼요. 세무사 계산을 꼭 받아 보세요.'; } });
+    Object.defineProperty(t3, 'pts', { get: function () { var c = cur39('ytax'); return ['오늘 기준: ' + c.h.v, c.nx ? '다음 변경 ' + dot39(c.nx.from) + ': ' + c.nx.v : '예정된 변경 없음', '어떤 집이 되는지는 시행령에서 정함, 세무사 확인 필요. 장기보유특별공제는 계속 안 됨', '2026년 양도분: 2027.1.1 이후 신고하면 요건에 따라 완화 세율 (소득세법 부칙, 2026.12.22 공포)']; } });
   }
   if (o4) Object.defineProperty(o4, 'pts', { get: function () { var c = cur39('toh'); return ['서울 토지거래허가: ' + c.h.v, '세입자가 있는 집은 실거주 유예 신청 가능 · 신청기한 2027.12.31까지 연장', '대출 처분 기한: 6개월 (중도금 대출은 새 집 등기일부터)']; } });
   if (a3) { var p0 = a3.pts.slice(); Object.defineProperty(a3, 'pts', { get: function () { return [p0[0], '다주택 상태 양도: ' + cur39('ytax').h.s + ' (오늘 기준 · 정책 파일)', '규제지역: ' + cur39('reg').h.v]; } }); }
@@ -5607,7 +5607,7 @@ function pol39() {
   var flow = '<section class="card s38c"><p class="v9k">새 규정이 구독자 태블릿에 들어가는 길</p><ol class="p39flow"><li><b>① 발표 확인</b><span>디어 정책 담당이 정부 발표 · 법령에서 발표일 · 시행일 · 출처를 확인</span></li><li><b>② 정책 파일에 한 줄</b><span>바뀌는 항목에 ‘시행일부터 새 값’을 추가 (앱은 그대로)</span></li><li><b>③ 검토 · 승인</b><span>다른 담당자가 출처와 숫자를 대조한 뒤 승인</span></li><li><b>④ 파일만 올림</b><span>서버의 정책 파일 하나만 바꿈 · 앱 다시 설치 없음</span></li><li><b>⑤ 모든 태블릿 자동</b><span>태블릿이 열릴 때 새 파일을 받고, 시행일이 되면 화면 · 사례가 저절로 바뀌고 ‘바뀐 점’ 알림</span></li></ol><p class="fine">지금 이 태블릿: ' + esc(polSrc39()) + ' · 배포 ' + dot39(POL39.pub) + '</p></section>';
   var tbl = cats.map(function (ct) { return '<section class="card s38c"><p class="v9k">' + ct + '</p>' + POL39.items.filter(function (it) { return it.cat === ct; }).map(function (it) {
     var c = cur39(it.k, d), sn = seen39()[it.k];
-    return '<div class="p39it"><div class="h"><b>' + esc(it.lab) + '</b>' + (sn !== c.i ? '<span class="p39bad">바뀜</span>' : '') + (c.h && c.h.chk ? '<span class="p39chk">확인 필요</span>' : '') + '</div><p>' + esc(c.h ? c.h.v : '아직 시행 전') + '</p><ol class="p39tl">' + it.hist.map(function (h, j) { var st = j < c.i ? 'old' : j === c.i ? 'now' : 'next'; return '<li class="' + st + '"><span>' + dot39(h.from) + '</span>' + esc(h.s) + (st === 'now' ? ' · 지금' : st === 'next' ? ' · 예정' : '') + '</li>'; }).join('') + '</ol><p class="s32src">출처 · ' + srcA39(c.h ? c.h.src : it.hist[0].src) + (c.h && c.h.ann ? ' · 발표 ' + dot39(c.h.ann) : '') + '</p></div>';
+    return '<div class="p39it"><div class="h"><b>' + esc(it.lab) + '</b>' + (sn !== c.i ? '<span class="p39bad">바뀜</span>' : '') + (c.h && c.h.chk ? '<span class="p39chk">확인 필요</span>' : '') + '</div><p>' + esc(c.h ? c.h.v : '아직 시행 전') + '</p><ol class="p39tl">' + it.hist.map(function (h, j) { var st = j < c.i ? 'old' : j === c.i ? 'now' : 'next'; return '<li class="' + st + '"><span>' + dot39(h.from) + '</span>' + esc(h.s) + (st === 'now' ? ' · 지금' : st === 'next' ? ' · 예정' : '') + '</li>'; }).join('') + '</ol><p class="s32src">출처 · ' + srcA39(c.h ? c.h.src : it.hist[0].src) + (c.h && c.h.ann ? ' · ' + (c.h.law ? '공포 ' : '발표 ') + dot39(c.h.ann) : '') + '</p></div>';
   }).join('') + '</section>'; }).join('');
   return '<section class="card s38c"><p class="v9k">오늘 기준 ' + dot39(d) + (S.sim39 ? ' · 시연 날짜' : '') + '</p><p class="v9p">규정은 모두 정책 파일 한 곳에서 와요. 시행일이 되면 화면 · 사례 · 홈 알림이 저절로 바뀌어요.</p>' + sim + '</section>' + flow + tbl;
 }
@@ -5938,7 +5938,7 @@ Object.assign(SRC32, {
 var STEP43 = ['특별정비예정구역', '예비사업시행자', '특별정비계획 · 구역 지정', '사업시행자 지정', '설계 · 시공사 선정', '통합심의 · 사업시행인가', '관리처분 (분담금 확정) · 이주', '착공', '입주'];
 var RD43 = [
   { nm: '은하마을', lead: 1, at: '중동 1036 일원 · 7호선 부천시청역', who: '대우동부 · 효성쌍용 · 주공1 · 2단지', hh: '2,387 → 3,432세대 · 최고 49층', way: '신탁방식 · 한국토지신탁', st: 5, now: '설계자 선정 입찰 (2026.10.21 공고 · 11.16 마감)', done: '선도지구 2024.11.27 → 특별정비계획 결정 · 구역 지정 2026.06.15 → 사업시행자 지정 고시 2026.08.04', next: '정비사업위원회 · 시공사 선정 → 통합심의', src: ['rdSel', 'rdA', 'rdT', 'rdD'] },
-  { nm: '반달마을A', lead: 1, at: '상동 395 일원', who: '삼익 · 동아 · 선경 · 건영', hh: '3,570 → 약 4,429세대 (입안 예정안)', way: '공공시행 · LH', st: 3, now: '특별정비계획 수립 · 연내 구역 지정 목표 (LH)', done: '선도지구 2024.11.27 → LH 예비사업시행자 2026.05', next: '특별정비구역 지정 → 사업시행자 지정', src: ['rdSel', 'rdF', 'rdS'] },
+  { nm: '반달마을A', lead: 1, at: '상동 395 일원', who: '삼익 · 동아 · 선경 · 건영', hh: '3,570 → 약 4,429세대 (입안 예정안)', way: '공공시행 · LH', st: 3, now: '특별정비계획 수립 · 2026년 안에 구역 지정 목표 (LH)', done: '선도지구 2024.11.27 → LH 예비사업시행자 2026.05', next: '특별정비구역 지정 → 사업시행자 지정', src: ['rdSel', 'rdF', 'rdS'] },
   { nm: '중흥마을', at: '중동', who: '', hh: '2,019세대', way: '신탁방식 · 한국토지신탁', st: 3, now: '특별정비계획 수립 추진', done: '예비사업시행자 지정 2026.06.11', next: '특별정비구역 지정', src: ['rdA'] },
   { nm: '복사골마을', at: '중동', who: '', hh: '1,030 → 약 1,400세대', way: '신탁방식 · 한국토지신탁', st: 2, now: '예비사업시행자 지정 신청 (2026.07.20)', done: '', next: '예비사업시행자 지정 → 특별정비계획', src: ['rdB'] },
   { nm: '포도 · 사랑 · 꿈동산 · 보람 · 금강마을', at: '중동 · 상동', who: '', hh: '', way: '', st: 2, now: '예비사업시행자 지정 신청 준비 (2026.06 ~ 07 보도 기준)', done: '', next: '예비사업시행자 지정', src: ['rdA'] },
@@ -6350,7 +6350,7 @@ kw47('rd', ['주변아파트', '아파트시세', '주변시세', '근처시세'
 kw47('opt', ['에어컨', '시스템에어컨', '중문', '붙박이']);
 
 /* ===== v4.9 · 현황 반영 (상담사 전용 · 고객 화면에는 숫자 없음) =====
-   1) 기본(공개판): 선착순 중기 무렵의 흐름을 가정한 ‘예상 현황’ — 공원 쪽 84 거의 계약 · 외부 뷰 고층 계약 · 내부 정원 쪽 · 대형은 남음
+   1) 기본: 현황판 링크를 열기 전에는 모든 호실을 남은 것으로 봄. 가정한 현황은 두지 않음
    2) 현황판 반영: 현황 링크(#hb=…)를 이 태블릿에서 한 번 열면 이 기기에만 저장 · 서버 · 미리보기 파일에는 없음 */
 var HB49 = null;
 function hbLoad49() { try { var t = localStorage.getItem('dear.desk.hb49'); HB49 = t ? JSON.parse(t) : null; } catch (e) { HB49 = null; } }
@@ -6388,16 +6388,7 @@ function hbBand49(l, b) {
   var r = HB49 && HB49.L[l.dong + '-' + l.ho]; if (!r) return null; var lo = Math.max(b.lo, l.start), hi = Math.min(b.hi, l.top);
   return { a: r.a.filter(function (f) { return f >= lo && f <= hi; }), h: r.h.filter(function (f) { return f >= lo && f <= hi; }) };
 }
-/* 기본 예상 현황 (선착순 중기 무렵 흐름 가정 · 실제 현황 아님) */
-function guess49(l, b) {
-  var g = grp(l), out = { west: 1, east: 1, south: 1, park: 1 }[l.front];
-  if (g === '84') {
-    if (l.front === 'park') return b.i <= 1 ? 'u' : 'n';
-    if (out) return b.i >= 4 ? 'n' : b.i === 3 ? 'u' : 'y';
-    return b.i >= 5 ? 'u' : 'y';
-  }
-  return b.i >= 6 ? 'u' : 'y';
-}
+function guess49() { return 'y'; }
 var _av49 = av;
 av = function (l, b) {
   if (isGY()) return _av49(l, b);
@@ -6417,9 +6408,10 @@ function hbNote49(k) {
 /* 🔒 오늘 현황 흐름 · 상담석 첫 화면 */
 var FR49 = { park: '어린이공원 쪽', west: '서측(상가 · 보행로)', east: '동측(터미널)', south: '남측(30M 도로)', garden: '중앙 정원 쪽', gdiag: '정원 대각' };
 function flow49() {
-  var by = {}, src = hbOn49() ? '현황판 ' + HB49.d + ' 기준' : '예상 현황 (선착순 중기 무렵 가정 · 현황 링크를 열면 실제 현황으로)';
+  var by = {}, src = hbOn49() ? '현황판 ' + HB49.d + ' 기준' : '현황판 링크를 아직 열지 않음';
   all().forEach(function (x) { var key = grp(x.l) + '|' + x.l.front, o = by[key] || (by[key] = { y: 0, t: 0, hi: 0 }); o.t++; if (x.av === 'y') { o.y++; o.hi = Math.max(o.hi, x.b.i); } });
   var rows = Object.keys(by).sort().map(function (k) { var o = by[k], p = k.split('|'), r = o.y / o.t; return { g: p[0], f: p[1], r: r, hi: o.hi, y: o.y }; });
+  if (!hbOn49()) return '<details class="staffc f49"><summary><span class="sl">' + ic('lock') + ' 상담사만 보임</span> 오늘 현황 흐름 · ' + esc(src) + '</summary><p>현장 현황판 링크를 이 태블릿에서 한 번 열면 여기에 나와요. 그 전에는 모든 호실을 남은 것으로 보고 상담해요.</p></details>';
   var few = rows.filter(function (x) { return x.r <= 0.2; }), many = rows.filter(function (x) { return x.r >= 0.6; });
   var line = function (x) { return x.g + ' · ' + FR49[x.f]; };
   return '<details class="staffc f49"><summary><span class="sl">' + ic('lock') + ' 상담사만 보임</span> 오늘 현황 흐름 · ' + esc(src) + '</summary>' +
@@ -6447,7 +6439,7 @@ Object.assign(H, {
     box.parentNode.insertBefore(d, box);
   },
   hfl49: function (f) { var e = $('#hfl'); if (e) { e.value = f; } document.querySelectorAll('[data-a=hfl49]').forEach(function (b) { b.classList.toggle('on', b.dataset.v === String(f)); }); },
-  hboff49: function () { try { localStorage.removeItem('dear.desk.hb49'); } catch (e) { } HB49 = null; render(); toast('이 태블릿의 현황을 지웠어요 · 예상 현황으로 돌아갑니다'); }
+  hboff49: function () { try { localStorage.removeItem('dear.desk.hb49'); } catch (e) { } HB49 = null; render(); toast('이 태블릿의 현황을 지웠어요 · 링크를 다시 열 때까지 모든 호실을 남은 것으로 봐요'); }
 });
 /* 추천 집 2곳과 ‘고른 집 점검’이 같은 기준으로 (가족 조건 가점을 추천 단계부터) */
 var _v9score49 = v9score;
@@ -9557,7 +9549,7 @@ function p10bad() {
   document.body.className = 'p10bad'; document.body.innerHTML = '<main id="p10bad" role="alert"><h1>결과지를 열지 못했습니다</h1><p>링크가 끝까지 오지 않은 것 같습니다. 보내 준 상담사에게 다시 받아 주세요.</p></main><div id="app"></div><div id="ovl"></div><div id="toast"></div>';
   document.documentElement.classList.add('v80on'); window.addEventListener('hashchange', function () { location.reload(); }); window.stop();
 }
-window.addEventListener('hashchange', function () { var h = (location.hash || '').replace('#', ''); if (/^r(=|$)/.test(h)) { if ('#' + h !== S.snapHash) location.reload(); return; } if (h !== S.view && ['tablet', 'client', 'phone', 'staff'].indexOf(h) >= 0) { S.view = h; render(); } }); /* 다른 결과지 링크로 바뀌면 새로 연다. 켜는 줄보다 앞에 둔다: 위례는 켜질 때 오류가 한 번 나서 뒤의 줄이 돌지 않는다 */
+window.addEventListener('hashchange', function () { var h = (location.hash || '').replace('#', ''); if (/^r(=|$)/.test(h)) { if ('#' + h !== S.snapHash) location.reload(); return; } if (h !== S.view && ['tablet', 'client', 'phone', 'staff'].indexOf(h) >= 0) { if ((h === 'tablet' || h === 'staff') && window.cust866 && cust866()) { try { history.pushState({ g83: 1 }, '', '#' + S.view); } catch (e) { } return; } S.view = h; render(); } }); /* 다른 결과지 링크로 바뀌면 새로 연다. 켜는 줄보다 앞에 둔다: 위례는 켜질 때 오류가 한 번 나서 뒤의 줄이 돌지 않는다 */
 (function () {
   var h = (location.hash || '').replace('#', ''); if (/^r(=|$)/.test(h)) { if (!p10ok(h)) { p10bad(); return; } recLoad(); if (loadSnap(p10cut(h))) { render(); return; } p10bad(); return; } recLoad(); if (/-gy$/.test(h)) { switchSite('GY'); h = h.replace('-gy', ''); } if (['tablet', 'client', 'phone', 'staff'].indexOf(h) >= 0) S.view = h; if (isGY() && S.view === 'phone') { S.c.area = '84'; S.c.budget = '8억대'; S.c.likes = ['G|84a|4', 'G|71|4']; }
   restoreOnReload68();
@@ -11809,7 +11801,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
 (function () {
   if (typeof vPhoneSD !== 'function') return;
   /* 단지 개략 배치 (공식 배치도를 보고 단순화한 위치 · 축척 아님) */
-  var POS = { '101': [78, 46], '107': [206, 46], '102': [78, 104], '106': [206, 104], '103': [96, 160], '105': [214, 160], '104': [150, 206] };
+  var POS = { '101': [84, 48], '107': [204, 48], '102': [84, 106], '106': [204, 106], '103': [84, 164], '105': [204, 164], '104': [204, 222] };
   function won1(x) { var m = Math.round(x * 1e4), e = Math.floor(m / 1e4), r = m % 1e4; return (e ? e + '억' : '') + (r ? (e ? ' ' : '') + r.toLocaleString('ko-KR') + '만' : '') + ' 원'; }
   function mapSvg(fav, others) {
     var mark = {}; mark[fav.l.dong] = 'f'; others.forEach(function (o, i) { if (!mark[o.l.dong]) mark[o.l.dong] = String(i + 1); });
@@ -11817,10 +11809,10 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
       var p = POS[d], m = mark[d], fill = m === 'f' ? '#E8590C' : m ? '#2563EB' : '#E5E7EB', tc = m ? '#fff' : '#6B7280';
       return '<g><rect x="' + (p[0] - 30) + '" y="' + (p[1] - 16) + '" width="60" height="32" rx="9" fill="' + fill + '"/><text x="' + p[0] + '" y="' + (p[1] + 6) + '" text-anchor="middle" font-size="16" font-weight="800" fill="' + tc + '">' + d + '</text>' +
         (m && m !== 'f' ? '<circle cx="' + (p[0] + 30) + '" cy="' + (p[1] - 16) + '" r="10" fill="#fff" stroke="#2563EB" stroke-width="2"/><text x="' + (p[0] + 30) + '" y="' + (p[1] - 11) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#2563EB">' + m + '</text>' : '') +
-        (m === 'f' ? '<text x="' + p[0] + '" y="' + (p[1] + 32) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#E8590C">마음에 든 집</text>' : '') + '</g>';
+        (m === 'f' ? '<text x="' + p[0] + '" y="' + (p[1] + 28) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#E8590C">마음에 든 집</text>' : '') + '</g>';
     }).join('');
-    return '<svg class="map105" viewBox="0 0 290 236" role="img" aria-label="단지 속 동 위치 개략도"><rect x="2" y="2" width="286" height="232" rx="16" fill="#F3F6F4"/>' +
-      '<text x="14" y="22" font-size="12" font-weight="700" fill="#0F6E56">↖ 상동역 1번 출구</text><text x="14" y="226" font-size="12" font-weight="700" fill="#0F6E56">어린이공원 ↙</text><text x="276" y="226" text-anchor="end" font-size="12" font-weight="700" fill="#6B7280">터미널 쪽 →</text>' + g + '</svg>';
+    return '<svg class="map105" viewBox="0 0 290 268" role="img" aria-label="단지 속 동 위치 개략도"><rect x="2" y="2" width="286" height="264" rx="16" fill="#F3F6F4"/>' +
+      '<text x="14" y="22" font-size="12" font-weight="700" fill="#0F6E56">↖ 상동역 1번 출구</text><text x="276" y="22" text-anchor="end" font-size="12" font-weight="700" fill="#6B7280">터미널 쪽 →</text><rect x="130" y="32" width="28" height="148" rx="10" fill="#DCEBDD"/><text x="144" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#0F6E56">정원</text><rect x="24" y="208" width="132" height="48" rx="14" fill="#CFE6D2"/><text x="90" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#0F6E56">어린이공원</text>' + g + '</svg>';
   }
   function moneyBar(p) {
     var x = payOf(p), mid = p * 0.6, bal = p * 0.35;
@@ -12260,7 +12252,7 @@ function sell109(r, own, cust) {
       '<ol><li>소득세법 시행령 제156조의3 제2항: 지금 집을 산 날부터 1년이 지난 뒤 분양권을 계약하고, 계약일부터 3년 안에 지금 집을 팔면 1채처럼 봐요.</li><li>입주(2032.3)보다 훨씬 전이라 그 사이 사실 곳(전세 등)이 필요해요.</li></ol>') +
     '<div class="cm109"><p class="wh109">✅ 세 경우 모두 확인할 것 · 지금 집 기준</p><ul>' +
     '<li><b>2년 이상</b> 갖고 계셨나요?</li><li>살 때 그곳이 <b>규제지역(조정대상지역)</b>이었다면 <b>2년 이상 사셨나요?</b></li><li>파는 값이 <b>12억 원</b>을 넘으면 넘는 부분은 세금이 있어요</li><li>‘판 날’은 <b>잔금 받은 날과 등기 넘긴 날 중 빠른 날</b>이에요 → 계약만으로는 안 돼요</li><li>집 수는 <b>세대 전체</b>(배우자 · 같이 사는 가족)로 세요</li></ul></div>' +
-    why109('기한을 놓치면 어떻게 되나요?', '<ol><li>지금 집에 양도세가 나와요 (기본 세율 6~45%).</li>' + (rg ? '<li>지금 사시는 곳이 <b>규제지역</b>이라, 2채인 상태로 팔면 세율이 더 붙어요 (중과 · 2년 이상 갖고 있던 집): 2027년 +5%p · 2028년 +10%p · 2029년부터 +20%p · 오래 가진 만큼 깎아 주는 공제(장기보유특별공제)도 안 돼요.</li>' : '<li>지금 사시는 곳은 비규제라 더 붙는 세금(중과)은 없지만, 비과세는 받을 수 없어요.</li>') + '</ol>') +
+    why109('기한을 놓치면 어떻게 되나요?', '<ol><li>지금 집에 양도세가 나와요 (기본 세율 6~45%).</li>' + (rg ? '<li>지금 사시는 곳이 <b>규제지역</b>이라, 2채인 상태로 팔면 세율이 더 붙어요 (중과). 2027년은 +5%p, 2028년은 +10%p, 2029년부터는 +20%p예요. 어떤 집이 +5%p와 +10%p가 되는지는 시행령에서 정해서 세무사께 먼저 확인하셔야 해요. 오래 가진 만큼 깎아 주는 공제(장기보유특별공제)도 안 돼요.</li>' : '<li>지금 사시는 곳은 비규제라 더 붙는 세금(중과)은 없지만, 비과세는 받을 수 없어요.</li>') + '</ol>') +
     (rg ? '<p class="toh109">🔑 지금 사시는 ' + esc(r.nm) + '는 <b>토지거래허가구역</b>이라 사는 분이 구청 허가를 받고 직접 살아야 해요 → 전세를 끼고 사는 분은 못 사서 파는 데 시간이 더 걸릴 수 있어요 → <b>A 기한(6개월)</b>을 생각하면 일찍 내놓는 게 좋아요. <small>(지정 기간 ' + esc(pol109('toh', '').s) + ')</small></p>' : '');
   return h + calc109('htax') + src109(['fsc627', 'r627a', 'l1563', 'nts2t', 'tmp929', 'ytax', 'tohx', 'htax']);
 }
@@ -12380,7 +12372,7 @@ function keep109() { var o = document.querySelector('.libov'), y = o ? o.scrollT
    - 상담사 화면: 계약 = 흐리게 + 누를 수 없음 · 고객 화면: 겉모습은 그대로(현황을 알 수 없게) · 호실 고르기 · 추천 · 목록에서만 빠짐 · 계약 칸을 누르면 공고 금액만 (고르기 버튼 없음)
    - 남은 수 · 계약 수는 상담사 현황판 창에만 (고객 화면에는 숫자 없음) */
 var HB110OFF = false; try { HB110OFF = localStorage.getItem('dear.desk.hb110off') === '1'; } catch (e) { }
-function src110() { return hbOn49() ? '현황판 ' + HB49.d + ' 기준' : '지금 들어 있는 현황 · 정확하지 않을 수 있어요'; }
+function src110() { return hbOn49() ? '현황판 ' + HB49.d + ' 기준' : '현황판 링크를 아직 열지 않음 · 모든 호실을 남은 것으로 봄'; }
 function st110(d, h, f) {
   if (HB110OFF || isGY()) return 'open';
   var k = d + '-' + h, l = lineOf(d, +h); if (!l) return 'open';
@@ -12477,7 +12469,7 @@ flow49 = function () { var h = _flow110(); return h.replace('</details>', '<butt
 /* ===== v6.8.35 · 정식 상담 전환 (가상 · 시연 · 테스트 문구 정리 · 가짜 이름 · 기록 · 수수료 지움 · 현황 기본 끔) =====
    - 문구: 화면이 그려질 때마다 글자를 바꿈(TX111) · 시연 전용 버튼은 숨김
    - 내 정보 등록 전: 이름은 '담당 상담사' · 결과지 QR은 내 정보를 넣은 뒤에 보임
-   - 현황: 현황판 링크를 열기 전에는 모든 호실을 남은 것으로 봄 (예상 현황은 🔒 현황판 창에서 켤 수 있음 · 연습용) */
+   - 현황: 현황판 링크를 열기 전에는 모든 호실을 남은 것으로 봄 */
 (function () {
   if (ORIG51 && ORIG51.SD) ORIG51.SD = { title: '담당', name: '상담사', tel: '' };
   if (typeof me51Apply === 'function') me51Apply();
@@ -12490,8 +12482,8 @@ flow49 = function () { var h = _flow110(); return h.replace('</details>', '<butt
   seedRecs = function () { RECS = RECS.filter(function (r) { return !r.demo; }); };
 })();
 H.recclearok = function () { RECS = []; try { recSave(); } catch (e) { } close(); render(); toast('이 태블릿의 상담 기록을 지웠어요'); };
-/* 현황 기본 끔: 현황판 링크가 없으면 예상 현황을 쓰지 않음 */
-var EST111 = false; try { EST111 = localStorage.getItem('dear.desk.est111') === '1'; } catch (e) { }
+/* v8.6.6: 가정한 현황(연습용)을 뺌. 켜 두었던 태블릿도 끔 */
+var EST111 = false; try { localStorage.removeItem('dear.desk.est111'); } catch (e) { }
 var _av111 = av;
 av = function (l, b) {
   if (isGY() || EST111 || hbOn49()) return _av111(l, b);
@@ -12499,14 +12491,11 @@ av = function (l, b) {
   var st = S.subx[l.type] || S.types[grp(l)]; return st === 'check' ? 'u' : 'y';
 };
 if (S.types && S.types['121'] === 'check') { S.types['121'] = 'open'; if (S.tnote) S.tnote['121'] = ''; }
-H.est111 = function () { EST111 = !EST111; try { localStorage.setItem('dear.desk.est111', EST111 ? '1' : '0'); } catch (e) { } render(); if (H.hb110) ov(hbView110()); };
 var _hbView111 = hbView110;
 hbView110 = function () {
   var h = _hbView111();
   if (hbOn49()) return h;
-  var msg = EST111 ? '⚠ 예상 현황(선착순 중기 무렵 가정 · 연습용)을 쓰고 있어요 · 실제 상담 전에 끄거나 현황판 링크를 열어 주세요' : '현황판 링크를 아직 열지 않았어요 · 지금은 모든 호실을 남은 것으로 보고 있어요 · 현장 현황판 링크를 이 태블릿에서 한 번 열면 반영돼요';
-  h = h.replace(/<p class="hv110s est">[\s\S]*?<\/p>/, '<p class="hv110s est">' + msg + '</p>');
-  return h.replace('<div class="hv110o">', '<div class="hv110o"><button type="button" data-a="est111" class="' + (EST111 ? 'on' : '') + '">' + (EST111 ? '● 예상 현황(연습용) · 켜짐' : '○ 예상 현황(연습용) · 꺼짐') + '</button>');
+  return '<p class="k">🔒 상담사만 보는 현황판 · 고객에게 보여 주지 마세요</p><h2 style="margin-top:4px">현황판</h2><p class="hv110s est">현황판 링크를 아직 열지 않았어요. 지금은 모든 호실을 남은 것으로 보고 있어요.</p><p>현장 현황판 링크를 이 태블릿에서 한 번 열면 여기에 나와요. 그 전에는 고르신 호실이 남아 있는지 분양팀에 꼭 확인해 주세요.</p>';
 };
 /* 글자 바꾸기 */
 var TX111 = [
@@ -12578,15 +12567,22 @@ new MutationObserver(function (ms) { ms.forEach(function (m) { [].forEach.call(m
    ★★★ ④ 대출 · 세금 칸 = 입지와 같은 그림(대출 6억/4억 · 집 팔 때 A/B/C · 취득세 3.3/3.5%) · 세금 한눈에 창도 같은 그림 · 숫자로 맞춰 보기 = 막대
    ★★ 계약 조건 = 상동 vs 규제지역 비교 · ③ 집 확인 = 단지도 · 향 · 층 위치 · 넓이 막대 · ① 가장 중요한 조건 = 단지도에 동 켜기
    ★ 유니트 넓이 3단 막대 · 교통 역 · 도로 막대 · 고객 휴대폰 결과지 '입주 때까지 드는 돈' 쌓은 막대 */
-var POS112 = { '101': [78, 46], '107': [206, 46], '102': [78, 104], '106': [206, 104], '103': [96, 160], '105': [214, 160], '104': [150, 206] };
+var POS112 = { '101': [84, 48], '107': [204, 48], '102': [84, 106], '106': [204, 106], '103': [84, 164], '105': [204, 164], '104': [204, 222] };
+/* v8.6.6: 이름표에 같은 말은 한 번만, 길면 두 줄로 */
+function tag112(t, p, m) {
+  if (!t) return ''; var w = []; String(t).split(' · ').forEach(function (x) { if (x && w.indexOf(x) < 0) w.push(x); });
+  var len = function (a) { return a.join(' · ').replace(/[ ·]/g, '').length * 11 + (a.length - 1) * 10; }, L = [w];
+  if (len(w) > 104 && w.length > 1) { var k = Math.ceil(w.length / 2); L = [w.slice(0, k), w.slice(k)]; }
+  return L.map(function (a, i) { return '<text x="' + p[0] + '" y="' + (p[1] + 28 + i * 11) + '" text-anchor="middle" font-size="' + (L.length > 1 ? 10 : 11) + '" font-weight="800" fill="' + (m ? (m === 'f' ? '#E8590C' : '#1D4ED8') : '#6B7280') + '">' + esc(a.join(' · ')) + '</text>'; }).join('');
+}
 function map112(on, tags, lab) {
   var g = Object.keys(POS112).map(function (d) {
     var p = POS112[d], m = on[d], fill = m === 'f' ? '#E8590C' : m ? '#2563EB' : '#E5E7EB', tc = m ? '#fff' : '#6B7280', t = (tags && tags[d]) || '';
     return '<g><rect x="' + (p[0] - 30) + '" y="' + (p[1] - 16) + '" width="60" height="32" rx="9" fill="' + fill + '"/><text x="' + p[0] + '" y="' + (p[1] + 6) + '" text-anchor="middle" font-size="16" font-weight="800" fill="' + tc + '">' + d + '</text>' +
-      (t ? '<text x="' + p[0] + '" y="' + (p[1] + 30) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + (m ? (m === 'f' ? '#E8590C' : '#1D4ED8') : '#6B7280') + '">' + esc(t) + '</text>' : '') + '</g>';
+      tag112(t, p, m) + '</g>';
   }).join('');
-  return '<svg class="map112" viewBox="0 0 290 236" role="img" aria-label="' + esc(lab || '단지 속 동 위치') + '"><rect x="2" y="2" width="286" height="232" rx="16" fill="#F3F6F4"/>' +
-    '<text x="14" y="22" font-size="12" font-weight="700" fill="#0F6E56">↖ 상동역 1번 출구</text><text x="14" y="226" font-size="12" font-weight="700" fill="#0F6E56">어린이공원 ↙</text><text x="276" y="226" text-anchor="end" font-size="12" font-weight="700" fill="#6B7280">터미널 쪽 →</text>' + g + '</svg>';
+  return '<svg class="map112" viewBox="0 0 290 268" role="img" aria-label="' + esc(lab || '단지 속 동 위치') + '"><rect x="2" y="2" width="286" height="264" rx="16" fill="#F3F6F4"/>' +
+    '<text x="14" y="22" font-size="12" font-weight="700" fill="#0F6E56">↖ 상동역 1번 출구</text><text x="276" y="22" text-anchor="end" font-size="12" font-weight="700" fill="#6B7280">터미널 쪽 →</text><rect x="130" y="32" width="28" height="148" rx="10" fill="#DCEBDD"/><text x="144" y="110" text-anchor="middle" font-size="11" font-weight="700" fill="#0F6E56">정원</text><rect x="24" y="208" width="132" height="48" rx="14" fill="#CFE6D2"/><text x="90" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#0F6E56">어린이공원</text>' + g + '</svg>';
 }
 /* ---------- ★★★ 1 · ④ 대출 · 세금 칸 ---------- */
 function reg112() {
@@ -12660,7 +12656,7 @@ terms54 = function () {
 /* ---------- ★★ 5 · ③ 집 확인 = 단지도 · 향 · 층 위치 · 넓이 ---------- */
 var DIRDEG112 = { '남향': 180, '남동향': 135, '남서향': 225, '동향': 90, '서향': 270, '북향': 0, '북동향': 45, '북서향': 315 };
 function compass112(dir) {
-  var d = DIRDEG112[dir] == null ? 180 : DIRDEG112[dir], a = (d - 90) * Math.PI / 180, x = 60 + Math.cos(a) * 34, y = 60 + Math.sin(a) * 34;
+  var d = DIRDEG112[dir] == null ? DIRDEG112[dir + '향'] : DIRDEG112[dir]; if (d == null) d = 180; var a = (d - 90) * Math.PI / 180, x = 60 + Math.cos(a) * 34, y = 60 + Math.sin(a) * 34;
   return '<svg class="cp112" viewBox="0 0 120 120" role="img" aria-label="' + esc(dir) + '"><circle cx="60" cy="60" r="48" fill="#F3F6F4" stroke="#C7D3CC"/>' + ['북', '동', '남', '서'].map(function (t, i) { var b = (i * 90 - 90) * Math.PI / 180; return '<text x="' + (60 + Math.cos(b) * 40) + '" y="' + (64 + Math.sin(b) * 40) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#6B7280">' + t + '</text>'; }).join('') +
     '<line x1="60" y1="60" x2="' + x + '" y2="' + y + '" stroke="#E8590C" stroke-width="6" stroke-linecap="round"/><circle cx="60" cy="60" r="6" fill="#E8590C"/></svg>';
 }
@@ -12686,7 +12682,7 @@ function fronts112() {
   var on = {}, tags = {}, extra = [];
   fs.forEach(function (f) {
     if (FD112[f]) FD112[f].forEach(function (x) { on[x[0]] = '1'; tags[x[0]] = tags[x[0]] ? tags[x[0]] + ' · ' + x[1] : x[1]; });
-    else if (f === 'open') LN.forEach(function (l) { if (/park|garden|gdiag/.test(l.front)) { on[l.dong] = '1'; tags[l.dong] = tags[l.dong] || '정원 · 공원 쪽'; } });
+    else if (f === 'open') LN.forEach(function (l) { if (/park|garden|gdiag/.test(l.front)) { on[l.dong] = '1'; tags[l.dong] = tags[l.dong] || (/^10[34]$/.test(l.dong) ? '공원 쪽' : '정원 쪽'); } });
     else if (f === 'am') extra.push('남동향: 모든 동의 4~6호'); else if (f === 'pm') extra.push('남서향: 모든 동의 1~3호');
   });
   return { on: on, tags: tags, extra: extra, n: fs.length };
@@ -13716,7 +13712,7 @@ var BD722 = { srv: null, err: '', busy: false };
   /* 현장 관리 한 줄 */
   function box() {
     if (!key()) return '<div class="bd722"><p>📋 <b>현황판 공유</b> · 팀 열쇠가 있는 태블릿만 써요</p></div>';
-    var me = HB49 && HB49.L ? (HB49.ts722 ? (HB49.src722 === 'me' ? '이 태블릿이 올린 것' : '서버에서 받은 것') : '이 태블릿에만 있음') + ' · ' + HB49.d + ' 기준' : '없음 (예상 현황으로 상담 중)';
+    var me = HB49 && HB49.L ? (HB49.ts722 ? (HB49.src722 === 'me' ? '이 태블릿이 올린 것' : '서버에서 받은 것') : '이 태블릿에만 있음') + ' · ' + HB49.d + ' 기준' : '없음';
     var sv = BD722.srv ? (BD722.srv.d ? BD722.srv.d + ' 기준' : '아직 없음') : '확인 전';
     return '<div class="bd722"><p>📋 <b>현황판 공유</b> · 서버: ' + esc(sv) + ' · 이 태블릿: ' + esc(me) + (BD722.err ? ' · <b class="w">⚠ ' + esc(BD722.err) + '</b>' : '') + '</p>' +
       '<div class="bd722b">' + (HB49 && HB49.L && !HB49.ts722 ? '<button type="button" class="btn s" data-a="bd722up">이 현황 서버에 올리기</button>' : '') + '<button type="button" class="btn s" data-a="bd722pull">서버에서 받기</button></div>' +
@@ -14645,7 +14641,7 @@ var _typeOfRec729 = typeOfRec; typeOfRec = function (o) { var d = o.c, k = d.fa 
 function wrTy729(tk) { return GY.types.filter(function (t) { return t.t === tk; })[0]; }
 gyPriceRef = function () {
   var c = S.c, tks = GY.types.map(function (t) { return t.t; }).filter(wrArea729);
-  return '<h2>층 구간별 공급금액</h2><p class="sub">브리핑북 공급금액표(61쪽) 그대로예요. <b>부가세 포함 금액 · 취득세 4.6% 별도.</b> 24층은 피난층이라 호실이 없어요. 남은 호실은 상담사 화면에서 확인해요.</p>' +
+  return '<h2>층 구간별 공급금액</h2><p class="sub">브리핑북 공급금액표(61쪽) 그대로예요. <b>부가세 포함 금액 · 취득세 4.6% 별도.</b> 24층은 피난층이라 호실이 없어요.' + (see730() ? ' 남은 호실은 상담사 화면에서 확인해요.' : '') + '</p>' +
     tks.map(function (tk) { var g = GY.price[tk], ty = wrTy729(tk);
       return '<div class="card" style="margin-top:12px"><div class="between"><b style="font-size:1.1em">' + tk + ' · ' + esc(ty.nick) + ' · ' + esc(g.lines) + '</b><span class="fine">전용 ' + ty.ex + '㎡ · 발코니 ' + ty.balc + '㎡ · 계약 ' + ty.ctr + '㎡</span></div><div class="tw"><table style="margin-top:6px"><tbody>' + g.rows.map(function (r, i) { var k = 'G|' + tk + '|' + i, on = c.likes.indexOf(k) >= 0, ok = inBud(r[1]); return '<tr' + (ok ? '' : ' class="ov8515"') + '><td><b>' + r[0] + '</b></td><td class="num"><b>' + won(r[1]) + '</b></td><td style="text-align:right"><button class="btn ' + (on ? 'sel' : 's') + '" style="min-height:44px" data-a="like" data-v="' + k + '">' + (on ? ic('check') + ' 관심 저장됨' : '관심 층으로 저장') + '</button></td></tr>'; }).join('') + '</tbody></table></div>' + (WR.opts[tk] ? '<p class="fine" style="margin-top:6px">마감 선택(유상): ' + WR.opts[tk].map(function (o) { return o[0] + ' ' + won(o[1]).replace(' 원', ''); }).join(' · ') + ' · 고르지 않으면 기본 제공</p>' : '') + '</div>'; }).join('');
 };
@@ -14662,11 +14658,16 @@ function wrFloors729(w) { if (!w.dong || !w.ho) return []; var d = w.ho.split(' 
 function wrMonths729(d) { var a = new Date(d.replace(/\./g, '-') + 'T00:00:00+09:00'), b = new Date('2031-02-01T00:00:00+09:00'); return Math.max(0, (b - a) / (864e5 * 30.44)); }
 function wrInt729(p) { var m = GY.MID.reduce(function (s, d) { return s + wrMonths729(d); }, 0); return Math.round(p * 0.1 * (WR.rate / 100) * m / 12 * 10000) / 10000; }
 function wrTax729(p) { return Math.round(p * (1 - 0.04358) * 0.046 * 10000) / 10000; } /* 취득세는 부가세 뺀 금액에 매김 (지방세법 시행령 제18조) · 부가세 ≈ 공급금액의 4.36% (공급금액표) */
+/* v8.6.6: 위례의 상담사 글은 상담사 기기에만 그린다. 손님과 함께 보는 태블릿에서는 상담사가 펼친 걸음에만 그리고, 걸음이나 손님이 바뀌면 접힌다 */
+var FO730 = null;
+function own730() { return PR58.role === 'rem' || !!(window.desk38 && desk38()); }
+function see730() { return !clean67() && (own730() || !!FO730 && FO730.c === S.c && FO730.n === S.c.step); }
+H.fo730 = function () { if (clean67()) return; FO730 = see730() ? null : { c: S.c, n: S.c.step }; render(); };
 function wrOff729(open) {
   var R = function (k) { var r = GY.rules.filter(function (x) { return x[0] === k; })[0]; return r ? r[1] : ''; };
   return '<details class="card wr729" style="margin-top:12px"' + (open ? ' open' : '') + '><summary><b>🏢 오피스텔이라 꼭 짚을 것 7가지</b></summary><dl class="kv" style="margin-top:8px">' +
     [['전매', R('전매')], ['취득세', R('취득세')], ['직접 살면', R('직접 살면')], ['임대(업무용)로 하면', R('임대(업무용)로 하면')], ['대출', R('중도금 대출') + ' · ' + R('잔금 대출')], ['발코니', R('발코니')], ['계약 서류', R('계약 서류')]].map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') +
-    '</dl><p class="fine">“직접 사실 건가요, 임대하실 건가요?” 를 먼저 여쭤보세요. 세금 · 부가세 · 주택 수가 이 답으로 갈려요.</p></details>';
+    '</dl>' + (see730() ? '<p class="fine">“직접 사실 건가요, 임대하실 건가요?” 를 먼저 여쭤보세요. 세금 · 부가세 · 주택 수가 이 답으로 갈려요.</p>' : '') + '</details>';
 }
 gyProc = function (k) {
   var c = S.c, w = c.win, pk = gyWinPick(), lst = w.dong && GY.price[w.dong] ? GY.price[w.dong].ls : [], fl = wrFloors729(w);
@@ -14677,7 +14678,7 @@ gyProc = function (k) {
       '<div class="mrows" style="margin-top:8px"><div><span>중도금 60% (6회 · 이자후불)</span><b class="won">' + won(p * .6) + '</b></div><div><span>잔금 35% · 입주 지정일</span><b class="won">' + won(p * .35) + '</b></div><div><span>입주 때 함께 · 중도금 이자 (금리 ' + WR.rate + '% 가정)</span><b class="won">약 ' + won(it) + '</b></div><div><span>취득세 4.6% (부가세 뺀 금액 · 입주 · 등기 때)</span><b class="won">약 ' + won(tax) + '</b></div></div>' +
       '<p class="fine" style="margin-top:6px">중도금 ' + GY.MID.join(' · ') + ' · 입주 ' + GY.moveIn + ' · 이자는 은행 금리에 따라 달라져요 (보도: 1억 원에 이를 수 있음)</p></div>';
   }
-  return '<h2>선착순 · 고른 호실 계약 준비</h2><p class="sub">고객님이 고른 타입 · 동 · 호 · 층을 넣으면 공급금액표 그대로 금액이 나와요. 남은 호실 여부는 상담사 화면(현황)으로만 확인해요.</p>' +
+  return '<h2>선착순 · 고른 호실 계약 준비</h2><p class="sub">고객님이 고른 타입 · 동 · 호 · 층을 넣으면 공급금액표 그대로 금액이 나와요.' + (see730() ? ' 남은 호실 여부는 상담사 화면(현황)으로만 확인해요.' : '') + '</p>' +
     '<div class="row" style="margin-top:8px"><select class="inp" style="max-width:150px" data-f="win" data-g="dong"><option value="">타입</option>' + GY.types.map(function (t) { return '<option value="' + t.t + '"' + (w.dong === t.t ? ' selected' : '') + '>' + t.t + '</option>'; }).join('') + '</select><select class="inp" style="max-width:160px" data-f="win" data-g="ho"><option value="">동 · 호</option>' + lst.map(function (x) { return '<option' + (w.ho === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select><select class="inp" style="max-width:120px" data-f="win" data-g="band"><option value="">층</option>' + fl.map(function (f) { return '<option value="' + f + '"' + (String(w.band) === String(f) ? ' selected' : '') + '>' + f + '층</option>'; }).join('') + '</select></div>' +
     (w.band && !pk.row ? '<div class="warn">이 동 · 호 · 층은 공급금액표에 없어요 · 다시 골라 주세요</div>' : '') + money + wrOff729(!pk.row) +
     '<h3 style="margin-top:14px">지금까지 일정</h3><div class="tw"><table class="mini"><tbody>' + GY.sched.map(function (x) { return '<tr><th>' + x[0] + '</th><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '</tbody></table></div><p class="must">취득세 · 등기비 별도 · 근거: 분양광고 전문 (하남시 건축과-40225 · 2026.12.03)</p>';
@@ -14773,7 +14774,7 @@ var FQ730 = false, FQS730 = -1;
 function wr730() { var c = S.c; c.wr7 = c.wr7 || { use: '', own: '' }; return c.wr7; }
 H.wr730 = function (v, el) { var w = wr730(), k = el && el.dataset ? el.dataset.k : 'use'; w[k] = w[k] === v ? '' : v; render(); };
 H.wrfq730 = function (v) { if (v === 'open') { FQ730 = true; FQS730 = -1; } else if (v === 'x') { FQ730 = false; close(); return; } else FQS730 = FQS730 === +v ? -1 : +v; ov(faq730()); };
-function say730(n) { var s = WR7.script[n]; if (!s) return ''; return '<details class="card sc730" open><summary><b>📋 대본 한 줄</b> <span class="fine">상담사가 할 말</span></summary><p class="ln730">“' + esc(s[0]) + '”</p>' + (s[1] ? '<p class="fine">' + esc(s[1]) + '</p>' : '') + '</details>'; }
+function say730(n) { if (FO730 && (FO730.c !== S.c || FO730.n !== n)) FO730 = null; var s = WR7.script[n]; if (!s || clean67()) return ''; if (!see730()) return '<button type="button" class="btn s" style="margin:0 0 12px" data-a="fo730">상담사용</button>'; return '<details class="card sc730" open><summary' + (own730() ? '' : ' data-a="fo730"') + '><b>📋 대본 한 줄</b> <span class="fine">상담사가 할 말</span></summary><p class="ln730">“' + esc(s[0]) + '”</p>' + (s[1] ? '<p class="fine">' + esc(s[1]) + '</p>' : '') + '</details>'; }
 function guide730(compact) {
   var w = wr730(); if (!w.use && !w.own) return '';
   var g = WR7.guide, L = (g[w.use || 'undecided'] || []).slice(), o = w.own === '0' ? g.own0 : w.own === '1' ? g.own1 : w.own === '2' ? g.own2 : '';
@@ -14788,7 +14789,7 @@ function faq730() {
   return '<div class="fq730"><p class="k">❓ 위례 고객 질문 · ' + WR7.faq.length + '개 · 근거 있음 ' + n + '</p><h2 style="margin-top:4px">고객이 많이 묻는 것</h2>' + WR7.faq.map(function (f, i) {
     var g = f[0] !== last ? '<p class="fg726">' + esc(f[0]) + '</p>' : ''; last = f[0]; var open = FQS730 === i;
     return g + '<button type="button" class="fq726' + (open ? ' on' : '') + (f[4] ? '' : ' nk726') + '" data-a="wrfq730" data-v="' + i + '"><span>' + esc(f[1]) + '</span><i>' + (f[4] ? '근거 있음' : '확인 필요') + '</i></button>' +
-      (open ? '<div class="fa726' + (f[4] ? '' : ' nk726') + '"><p class="ln723 sm">“' + esc(f[2]) + '”</p>' + (f[4] ? '' : '<p class="yl726">⚠ 아직 확인 필요 · 이렇게 답해요: “' + esc(f[5] || '확인해서 바로 알려 드릴게요.') + '”</p>') + '<p class="fine">근거 · ' + esc(f[3]) + '</p></div>' : '');
+      (open ? '<div class="fa726' + (f[4] ? '' : ' nk726') + '"><p class="ln723 sm">“' + esc(f[2]) + '”</p>' + (f[4] || !see730() ? '' : '<p class="yl726">⚠ 아직 확인 필요 · 이렇게 답해요: “' + esc(f[5] || '확인해서 바로 알려 드릴게요.') + '”</p>') + '<p class="fine">근거 · ' + esc(f[3]) + '</p></div>' : '');
   }).join('') + '</div>';
 }
 var _cs1_730 = cs1; cs1 = function () {
@@ -16480,7 +16481,7 @@ DEAR_HOOKS.addStyle('css836',
     return !/상담사만|상담사 전용|🔒|본인 정보|상담을 마칠까요|첫 화면으로 돌아갈까요/.test(t.textContent || '');
   }
   function auto38() { var b = box38(); return !!(b && b.querySelector('.dt724,.zm108')); }
-  function ovHtml38() { var o = document.getElementById('ovl').cloneNode(true); [].forEach.call(o.querySelectorAll('.ov38,.v9say,.v9rec,.v9cons,.staffc,.pxmemo,.v9qbox,.st64,.v64ob'), function (e) { e.remove(); }); return o.innerHTML; }
+  function ovHtml38() { var o = document.getElementById('ovl').cloneNode(true); [].forEach.call(o.querySelectorAll('.ov38,.v9say,.v9rec,.v9cons,.staffc,.pxmemo,.v9qbox,.st64,.v64ob' + (isGY() ? ',.yl726' : '')), function (e) { e.remove(); }); return o.innerHTML; }
   function ovBar38() {
     var b = box38(); if (!b) return; var o = b.querySelector('.ov38'); if (o) o.remove();
     if (!desk() || !inTalk() || !share38()) return;
@@ -17163,7 +17164,7 @@ DEAR_HOOKS.addStyle('css836',
     if (isGY() || !S.verified) return '';
     var rows = TR.filter(function (t) { return t.y && t.y.length; }).map(function (t) { return { name: t.name, yr: ((/(\d{4})년/.exec(t.size) || [])[1] || '') + (/입주/.test(t.size) ? '년 입주' : '년 준공'), y: t.y }; }).sort(function (p, q) { var v = function (r) { return median(r.y.map(function (x) { return x[2]; })); }; return v(p) - v(q); }); if (!rows.length) return '';
     var u = ours(), last = rows.map(function (r) { return r.y[0][0]; }).sort().pop();
-    return '<section class="dl843"><h3>주변 세 단지 84㎡는 올해 이 금액에 거래됐어요</h3><p class="lg"><span><i class="d"></i>실제 거래 1건</span><span><i class="m"></i>가운데 금액</span><span><i class="u"></i>이 단지 공급금액</span></p>' +
+    return '<section class="dl843"><h3>주변 세 단지 84㎡는 2026년에 이 금액에 거래됐어요</h3><p class="lg"><span><i class="d"></i>실제 거래 1건</span><span><i class="m"></i>가운데 금액</span><span><i class="u"></i>이 단지 공급금액</span></p>' +
       svg(rows, u, 1120, false) + svg(rows, u, 470, true).replace('class="na"', 'class="na mi"') + svg(rows, u, 350, true) +
       '<p class="tip843" aria-live="polite">점을 누르면 거래한 날과 층이 나와요</p>' +
       '<p class="v9fine">위 세 곳은 지금 사서 바로 들어가는 집, 아래는 앞으로 지어질 집이에요. 층과 향에 따라 금액이 달라요.</p>' +
@@ -18885,7 +18886,7 @@ if(typeof prState58==='function'){var _s=prState58;prState58=function(){var m=_s
    담기는 것: 현장 이름, 질문 한 줄, 판 이름. 손님 이름, 연락처, 동과 호수, 소득으로 보이는 글이 있으면 보내기 단추가 열리지 않는다 */
 (function () {
   if (typeof panel41 !== 'function' || !H.mic41) return;
-  var TO = '01072929602', KEY = 'dear.desk.rep863', MAX = 60, VER = '8.6.5';
+  var TO = '01072929602', KEY = 'dear.desk.rep863', MAX = 60, VER = '8.6.6';
   var SUR = '남궁|황보|제갈|선우|김|이|박|최|정|강|조|윤|장|임|한|오|서|신|권|황|안|송|전|홍|유|고|문|양|손|배|백|허|남|심|노|하|곽|성|차|주|우|구|민|류|나|진|지|엄|채|원|천|방|공|현|함|변|염|여|추|도|소|석|선|설|마|길|연|위|표|명|기|반|왕|금|옥|육|인|맹|제|모|탁|국|은|편|용';
   var NAME = new RegExp('(^|[^가-힣])(?:' + SUR + ')[가-힣]{1,2}\\s?(?:씨|님|고객|사모님|사장님|엄마|아빠)(?![가-힣]*(?:요금|교육))'), OKN = /(고객|손|선생|배우자|이사|차장|과장|부장|실장|소장|주인|장인|시모|본인|지인|부모|사장|사모|어머|아버|할머|할아버|상담사|팀장|본부장|시부모|장모|형|누나|언니|이모|고모|조합원|임차인|세입자|매도인|집주인)님/g;
   function site() { return String(isGY() ? '호반써밋 에디션 위례' : ORG.site || '').slice(0, 40); }
@@ -18930,6 +18931,22 @@ if(typeof prState58==='function'){var _s=prState58;prState58=function(){var m=_s
     var i = h.indexOf('<p class="fine" style="margin-top:10px">'); return i < 0 ? h : h.slice(0, i) + '<div class="mh40b" style="margin-top:10px"><button type="button" class="btn p" data-a="rp863">이 질문 제보하기</button></div>' + h.slice(i);
   };
   window.rep863 = { bad: bad, msg: msg, href: href, log: log };
+})();
+</script>
+
+<script>
+/* v8.6.6: 고객이 보는 화면에서는 다른 손님의 목록과 기록을 열지 않는다.
+   고객이 보는 화면: 고객과 같이 보기, 고객용 기기, 거기서 연 고객 휴대폰 미리보기, 링크나 QR로 연 결과지 */
+(function () {
+  function cust866() { try { return clean67() || S.view === 'phone' && (display67 || !!S.snapHash && S.snapHash === H0_58); } catch (e) { return false; } }
+  window.cust866 = cust866;
+  function staffView(v) { return v === 'tablet' || v === 'staff'; }
+  var _go = go; go = function (view, tab) { if (staffView(view) && (tab || S.tab) !== 'today' && cust866()) return; return _go.apply(this, arguments); };
+  var _nr = navRestore; navRestore = function (e) { if (e && staffView(e.view) && cust866()) return; return _nr.apply(this, arguments); };
+  var _cf = H.cf; H.cf = function (v) { if (v === '지난번' && cust866()) return; return _cf.apply(this, arguments); };
+  ['sb', 'tab', 'gocust', 'resume', 'log', 'del', 'delok', 'bulk', 'bulksend', 'sel', 'filter', 'recopen', 'recback', 'recmore', 'revisit', 'vopen', 'recmove', 'recdel87', 'recdel87ok', 'recclear', 'recclearok', 'again53', 'archopen', 'archlib', 'snapkeep', 'snapresume', 'snapresume2', 'dgfor', 'dgset', 'dgmake', 'dgopen', 'pxcust', 'ld102re', 'ld102open', 'ld102del', 'stu38'].forEach(function (k) {
+    var f = H[k]; if (typeof f === 'function') H[k] = function () { if (cust866()) return; return f.apply(this, arguments); };
+  });
 })();
 </script>
 </body>
