@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><script>window.OT0=(/[#&?]o=([\w-]+)/.exec(location.href)||[])[1]</script>
-<style id="v80pre">html{background:#F7F6F3}html:not(.v80on) body{visibility:hidden}</style><script>setTimeout(function(){document.documentElement.classList.add("v80on")},3000)</script>
+<style id="v80pre">html{background:#F7F6F3}html:not(.v80on) body{visibility:hidden}</style><script>setTimeout(function(){document.documentElement.classList.add("v80on")},3000);/* v8.6.9: 손님 기기로 쓰는 창(잇는 주소, 이은 중, 끝난 뒤)은 파일을 다 읽기 전부터 안내 한 장만 보인다. 걷는 곳은 맨 끝의 v869b 한 곳이다 */(function(){try{var K="dear.beta68.",s=sessionStorage,h=location.hash,d=document.documentElement;if(/[#&](mir81|rm58)=/.test(h))d.classList.add("g869");else if(!/^#r=/.test(h)){if(!s.getItem(K+"end90")&&localStorage.getItem(K+"guest869")&&!/"role":"(tab|rem)"/.test(s.getItem(K+"pr58")||""))s.setItem(K+"end90","1");if(s.getItem(K+"mir81")==="1"||s.getItem(K+"end90")||s.getItem(K+"hold868"))d.classList.add("g869")}}catch(e){}})()</script><style id="g869css">html.g869 body>*:not(#end89):not(#off868):not(#end12):not(#p10bad):not(style):not(script){display:none!important}html.g869::before{content:"잠시만 기다려 주세요";position:fixed;left:0;right:0;top:44%;text-align:center;font:700 22px/1.5 sans-serif;color:#17211d}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>디어 상담 데스크</title>
@@ -1822,7 +1822,7 @@ body.walk68 .v9-desk .aw62n{gap:8px}
 <body>
 <header class="top" aria-label="시연 화면 전환">
   <div class="wrap">
-    <div class="brand"><span class="tag">v8.6.8</span><b>디어 상담 데스크</b><small>분양 상담 태블릿</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
+    <div class="brand"><span class="tag">v8.6.9</span><b>디어 상담 데스크</b><small>분양 상담 태블릿</small><button type="button" class="topfold" data-a="topfold">시연 설정</button></div>
     <nav class="views" id="views">
       <button data-a="view" data-v="tablet">🖥 내 태블릿</button>
       <button data-a="view" data-v="client">👥 고객과 같이 보기</button>
@@ -2243,7 +2243,7 @@ function met(x, p) {
 var METL = { ok: ['✓', '맞음'], part: ['△', '일부 맞음'], no: ['✕', '안 맞음'], chk: ['?', '확인 필요'] };
 function fitTable(x) {
   var c = S.c, rows = [];
-  if (c.area && c.area !== '아직') rows.push(['넓이 ' + c.area + '㎡', grp(x.l) === c.area ? 'ok' : 'no']);
+  if (c.area && c.area !== '아직') rows.push(['넓이 ' + ar869(c.area), grp(x.l) === c.area ? 'ok' : 'no']);
   if (BUD[c.budget]) rows.push(['예산 ' + c.budget, inBud(x.price) ? 'ok' : 'no']);
   c.prio.forEach(function (p) { if (p !== '예산') rows.push([p, met(x, p)]); });
   rows.push(['개별 호실', held(x.key) ? 'ok' : 'chk']);
@@ -2263,6 +2263,7 @@ function isGY() { return S.sid === 'GY'; }
 function pv867(v) { return isGY() ? String(v).split(' · ').filter(function (x) { return x.indexOf('부천') < 0; }).join(' · ') : v; }
 function pk867(it) { return !isGY() || it.k !== 'bc'; }
 /* v8.6.7: 8 · 13 대책의 신축 아파트 대출 줄은 오피스텔에 해당하는지 확인하지 못해 위례에서는 뺀다 */
+function ar869(a) { a = String(a || ''); return /^\d+$/.test(a) ? a + '㎡' : a; } /* v8.6.9: 넓이는 숫자일 때만 ㎡. 위례의 121A는 타입 이름이라 그대로 */
 function mkt867() { return !isGY() ? LIB.ALL.mkt : LIB.ALL.mkt.map(function (x) { return x.id !== 'k-813' ? x : Object.assign({}, x, { pts: x.pts.filter(function (p) { return p.indexOf('신축 아파트') !== 0; }), staff: '고객에게 말하기 전에 국토부 · 금융위 보도자료 원문을 확인합니다. 오피스텔에도 해당하는지는 확인하지 못했습니다.' }); }); }
 function gyHint() { var d = dayStr(0); if (d < '2026-12-09') return { st: 'sub', t: '① 최초 청약 (12/9 당첨자 발표 전)', short: '청약 접수 기간 · 공고 일정 기준' }; if (d <= '2026-12-23') return { st: 'win', t: '② 당첨 · 정당계약 (12/21~23 계약)', short: '당첨 · 계약 기간 · 공고 일정 기준' }; return { st: 'res', t: '③ 예비 · 무순위 (계약 후 미계약 물량)', short: '계약 이후 · 공고 일정 기준' }; }
 function phoneLink() { return snapLink(); }
@@ -2277,7 +2278,18 @@ function gyState() {
     sp: { tab: 'alarm', call: 'in', chk: [false, false, false], media: '네이버 검색', res: '방문 예약', tally: { '네이버 검색': 2, '유튜브': 1, '현수막': 1, '부동산 소개': 0, '지인 소개': 1 }, tel: '' } };
 }
 var SS = {};
-function switchSite(sid) { if (S.sid === sid) return; var keep = { view: S.view, role: S.role, persona: S.persona, font: S.font }; SS[S.sid] = S; S = SS[sid] || (sid === 'GY' ? gyState() : S); Object.assign(S, keep); var d = SITES[sid]; ORG = d.org; TEAM = d.team; DEMOTEL = d.tel; close(); }
+/* v8.6.9: 닫는 스위치. 같은 폴더의 switch.json 하나로 현장(SD 상동, GY 위례)과 기기 연결(PAIR)을 닫는다. 읽는 곳은 맨 끝의 v869이고 처음에는 모두 열려 있다.
+   닫힌 현장은 어떤 길로 와도 이 문에서 막는다. 손님 화면이 될 수 있는 길로 켜질 때는 스위치를 읽을 때까지만 화면을 가려 둔다(길어도 4초. 마지막에 읽은 목록이 닫힘이면 그 목록대로 닫는다) */
+var OFF868 = {}, KNOW868 = false, NM868 = { SD: '상동', GY: '위례' };
+function off868(k) { return OFF868[k] === 1; }
+function say868(sid) { ov('<h2>' + (NM868[sid] || '이') + ' 현장은 지금 열지 않습니다</h2><p class="v9p" style="margin-top:8px">현장 자료를 다시 확인하고 있습니다. 확인이 끝나면 다시 열립니다.</p><div class="v9btns" style="margin-top:14px"><button type="button" class="btn p" data-a="close">닫기</button></div>'); }
+function veil868() { if (!KNOW868) document.documentElement.classList.add('w868'); }
+function know868() { KNOW868 = true; document.documentElement.classList.remove('w868'); }
+document.head.insertAdjacentHTML('beforeend', '<style>html.w868 body{opacity:0!important;pointer-events:none!important}html.w868::before{content:"현장 자료를 확인하는 중입니다";position:fixed;left:0;right:0;top:44%;text-align:center;font:700 18px/1.5 sans-serif;color:#3B4660}</style>');
+/* 마지막에 제대로 읽은 목록. 못 읽으면 이것을 쓴다 */
+function last868() { try { var a = JSON.parse(localStorage.getItem(RECKEY.replace('recs.v1', 'off868')) || '[]'); return Array.isArray(a) ? ['SD', 'GY', 'PAIR'].filter(function (k) { return a.indexOf(k) >= 0; }) : []; } catch (e) { return []; } }
+setTimeout(function () { if (window.late868) late868(); else if (!last868().length) know868(); }, 4000);
+function switchSite(sid) { if (S.sid === sid) return; if (off868(sid)) { say868(sid); return; } if (sid === 'GY') veil868(); var keep = { view: S.view, role: S.role, persona: S.persona, font: S.font }; SS[S.sid] = S; S = SS[sid] || (sid === 'GY' ? gyState() : S); Object.assign(S, keep); var d = SITES[sid]; ORG = d.org; TEAM = d.team; DEMOTEL = d.tel; close(); }
 function gyUnit(k) { var p = k.split('|'), g = GY.price[p[1]], r = g.rows[+p[2]]; return { key: k, gy: true, tk: p[1], price: r[1], label: p[1].slice(0, 2) + '㎡ · ' + g.lines + ' · ' + r[0] }; }
 function gyKeys() { var c = S.c, o = []; Object.keys(GY.price).forEach(function (tk) { if (c.area && c.area !== '아직' && tk.slice(0, 2) !== c.area) return; GY.price[tk].rows.forEach(function (r, i) { if (inBud(r[1])) o.push('G|' + tk + '|' + i); }); }); return o; }
 function gyPriceRef() {
@@ -2316,7 +2328,7 @@ function gyPhone() {
     h = hd + (pk.row ? '<div class="card favc"><p class="k">배정받은 집</p><h3 style="font-size:21px;margin-top:4px">' + esc(w.ho) + ' ' + w.band + '층 · ' + w.dong + '㎡</h3><p class="won" style="font-size:24px;font-weight:900;color:var(--navy)">' + won(pk.row[1]) + '</p></div><div class="card"><h3>처음 필요한 금액</h3>' + moneyRows(pk.row[1]) + '<p class="must" style="margin-top:8px">발코니 확장 · 취득세 별도</p><p class="fine">중도금 ' + GY.MID.join(' · ') + ' · 잔금 35% (' + GY.moveIn + ')</p></div>' : '<div class="card"><h3>배정받은 집을 아직 넣지 않았어요</h3><p class="sub">당첨 안내 문자의 동 · 호 · 층으로 상담사와 같이 확인하세요.</p></div>') +
       '<div class="card"><h3>계약까지 일정 · 준비</h3><ul style="padding-left:18px;margin:6px 0">' + GY.sched.slice(4).map(function (x) { return '<li>' + x[0] + ' · ' + x[1] + '</li>'; }).join('') + '<li>준비 서류 · 공고 원문 목록 그대로 (담당자가 같이 확인)</li></ul></div>' + agent + actions();
   } else { var likes = c.likes.map(unit);
-    h = hd + '<div class="card favc"><p class="k">내가 관심 있는 타입</p><h3 style="font-size:21px;margin-top:4px">' + (c.area && c.area !== '아직' ? c.area + '㎡' : '타입 미정') + (c.budget ? ' · ' + esc(c.budget) : '') + '</h3>' + (likes.length ? likes.map(function (x) { return '<div class="between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + esc(x.label) + '</span><b class="won">' + won(x.price) + '</b></div>'; }).join('') + '<p class="must">관심 층대 · 동 · 호는 전산 추첨으로 정해집니다</p>' : '') + '</div>' +
+    h = hd + '<div class="card favc"><p class="k">내가 관심 있는 타입</p><h3 style="font-size:21px;margin-top:4px">' + (c.area && c.area !== '아직' ? ar869(c.area) : '타입 미정') + (c.budget ? ' · ' + esc(c.budget) : '') + '</h3>' + (likes.length ? likes.map(function (x) { return '<div class="between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + esc(x.label) + '</span><b class="won">' + won(x.price) + '</b></div>'; }).join('') + '<p class="must">관심 층대 · 동 · 호는 전산 추첨으로 정해집니다</p>' : '') + '</div>' +
       '<div class="card"><h3>공고에서 확인할 조건</h3><ul style="padding-left:18px;margin:6px 0"><li>자격 · 순위 · 가점 · 청약홈 ‘청약자격 확인’</li>' + GY.rules.slice(2, 6).map(function (r) { return '<li>' + r[0] + ' · ' + r[1] + '</li>'; }).join('') + '</ul></div>' +
       '<div class="card"><h3>신청 일정</h3><ul style="padding-left:18px;margin:6px 0">' + GY.sched.map(function (x) { return '<li>' + x[0] + ' · ' + x[1] + '</li>'; }).join('') + '</ul><p class="fine">원문: 청약홈 www.applyhome.co.kr · 입주자모집공고 2026.12.03</p></div>' + agent + actions();
   }
@@ -2370,7 +2382,7 @@ function side() {
   var c = S.c, e = eff(), list = e.proc ? c.likes : c.cands, fav = !e.proc && c.fav && list.indexOf(c.fav) >= 0;
   var order = fav ? [c.fav].concat(list.filter(function (k) { return k !== c.fav; })) : list;
   return '<aside class="card side" style="position:sticky;top:16px"><div class="between"><h3>' + (e.proc ? '관심 층대' : '우리 집 후보') + '</h3><span class="chip">' + list.length + '/3</span></div>' +
-    (c.area || c.budget ? '<p class="sub" style="margin-top:6px">' + [c.area && c.area !== '아직' ? c.area + '㎡' : '', c.budget].filter(Boolean).map(esc).join(' · ') + '</p>' : '') + (c.prio.length ? '<div class="row" style="margin-top:6px">' + c.prio.map(function (p) { return '<span class="chip n">' + esc(p) + '</span>'; }).join('') + '</div>' : '') +
+    (c.area || c.budget ? '<p class="sub" style="margin-top:6px">' + [c.area && c.area !== '아직' ? ar869(c.area) : '', c.budget].filter(Boolean).map(esc).join(' · ') + '</p>' : '') + (c.prio.length ? '<div class="row" style="margin-top:6px">' + c.prio.map(function (p) { return '<span class="chip n">' + esc(p) + '</span>'; }).join('') + '</div>' : '') +
     (order.length ? order.map(function (k, i) { var u = unit(k), f = fav && k === c.fav; return '<div class="cand ' + (f ? 'fav' : '') + '"><div class="between">' + (fav ? (f ? '<span class="chip ok">' + ic('check') + ' 가장 마음에 든 후보</span>' : '<span class="chip">함께 비교</span>') : '<span class="chip n">후보 ' + CIRC[i] + '</span>' + (S.c.added && S.c.added.indexOf(k) >= 0 ? '<span class="chip gd">' + S.c.n + '차 추가</span>' : '')) + '</div><p style="font-weight:800;margin-top:4px">' + esc(u.label) + '</p><p class="won" style="font-weight:900;color:var(--navy)">' + won(u.price) + '</p></div>'; }).join('') : '<p class="sub" style="margin-top:10px">' + (e.proc ? '관심 층대를 저장하면 여기에 나옵니다.' : '마음에 드는 후보를 담으면 여기에 나옵니다.') + '</p>') + '</aside>';
 }
 function diffWhy(a, b, crit) {
@@ -2400,7 +2412,7 @@ function practiceModal() {
 }
 function sceneGY(v) {
   if (v === '12') { switchSite('SD'); S.persona = 'op'; S.checkin = S.checkin || stamp(); S.rule = true; S.pending = ['103-6-3', '106-3-3']; go('tablet', 'more'); setTimeout(function () { var el = document.getElementById('brv'); if (el) el.scrollIntoView({ block: 'center' }); }, 50); toast('현황판에 바뀐 점 2건 · 진행 중 상담에 주는 영향을 보고 반영하세요'); return; }
-  switchSite('GY'); S.practice = null; S.rule = true; S.checkin = S.checkin || stamp(); S.persona = 'solo';
+  if (off868('GY')) return say868('GY'); switchSite('GY'); S.practice = null; S.rule = true; S.checkin = S.checkin || stamp(); S.persona = 'solo';
   if (v === '9') { go('tablet', 'today'); toast('현장을 호반써밋 에디션 위례로 바꿨습니다 · 가격 · 일정 · 팀 · 담당자 번호가 모두 이 현장 것으로'); return; }
 }
 
@@ -2458,7 +2470,7 @@ function gyProcSub() {
   var c = S.c, nx = gyNext();
   var sch = '<div class="tw"><table class="mini"><tbody>' + GY.sched.map(function (x) { return '<tr><th>' + x[0] + '</th><td>' + x[1] + '</td></tr>'; }).join('') + '</tbody></table></div>';
   var rules = '<dl class="kv">' + GY.rules.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + r[1] + '</dd>'; }).join('') + '<dt>자격 · 순위 · 가점</dt><dd>청약홈 ‘청약자격 확인’에서 본인이 직접 확인 (공고 원문 기준)</dd></dl>';
-  return '<h2>지금 준비할 것</h2><div class="card today" style="margin-top:10px"><p class="k">' + (c.area && c.area !== '아직' ? c.area + '㎡ · ' : '') + '가장 가까운 청약 일정</p><p class="big">' + esc(nx.name) + '</p><p style="color:#C9D3E3;margin-top:4px">' + esc(nx.date) + (nx.today ? ' · 오늘' : '') + '</p><div class="row" style="margin-top:12px"><a class="btn g" href="https://www.applyhome.co.kr" target="_blank" rel="noopener">' + ic('file') + ' 공고 원문 보기</a><a class="btn s" href="https://www.applyhome.co.kr" target="_blank" rel="noopener">청약홈 열기</a></div></div>' +
+  return '<h2>지금 준비할 것</h2><div class="card today" style="margin-top:10px"><p class="k">' + (c.area && c.area !== '아직' ? ar869(c.area) + ' · ' : '') + '가장 가까운 청약 일정</p><p class="big">' + esc(nx.name) + '</p><p style="color:#C9D3E3;margin-top:4px">' + esc(nx.date) + (nx.today ? ' · 오늘' : '') + '</p><div class="row" style="margin-top:12px"><a class="btn g" href="https://www.applyhome.co.kr" target="_blank" rel="noopener">' + ic('file') + ' 공고 원문 보기</a><a class="btn s" href="https://www.applyhome.co.kr" target="_blank" rel="noopener">청약홈 열기</a></div></div>' +
     '<p class="must" style="margin-top:8px">공고 기준일 2026.12.03 · 동 · 호는 전산 무작위 추첨</p>' +
     '<details style="margin-top:10px"><summary class="btn s w" style="justify-content:flex-start">신청 일정 전체</summary>' + sch + '</details><details style="margin-top:8px"><summary class="btn s w" style="justify-content:flex-start">공고에서 확인할 조건</summary>' + rules + '</details><details style="margin-top:8px"><summary class="btn s w" style="justify-content:flex-start">돈은 이렇게 냅니다</summary><p class="sub" style="margin-top:6px">계약금 5% (계약 때 1,000만 원 + 30일 안 나머지) · 중도금 60% 6회 (' + GY.MID.join(' · ') + ') · 잔금 35% 입주 지정일 (' + GY.moveIn + ') · 발코니 확장 별도</p></details><details style="margin-top:8px"><summary class="btn s w" style="justify-content:flex-start">동 · 호 도식</summary>' + gySchem() + '</details>';
 }
@@ -2479,7 +2491,7 @@ function modeOf(u) { return S.persona === 'solo' && S.soloTeam && !(S.view === '
 function noticeVis(n) { return !n.team || (hasTeam() && n.team === PEOPLE[S.sid].lead.id) || (S.soloTeam && n.team === PEOPLE[S.sid].solo.id && S.persona === 'solo'); }
 function resLink() { return S.snapHash ? base() + S.snapHash : snapLink(); }
 function smsBody(ask) {
-  var c = S.c, t = c.cands.length ? target() : null, lab = t ? t.label : c.likes[0] ? unit(c.likes[0]).label : (c.area && c.area !== '아직' ? c.area + '㎡' : '');
+  var c = S.c, t = c.cands.length ? target() : null, lab = t ? t.label : c.likes[0] ? unit(c.likes[0]).label : (c.area && c.area !== '아직' ? ar869(c.area) : '');
   return '[' + ORG.site + '] 결과지 보고 문의드립니다 (' + ask + ')' + (lab ? '\n관심: ' + lab : '') + '\n결과지: ' + resLink();
 }
 function smsHref(tel, body) { var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && 'ontouchend' in document); return 'sms:' + tel + (ios ? '&' : '?') + 'body=' + encodeURIComponent(body); }
@@ -2570,7 +2582,7 @@ window.addEventListener('storage', function (e) { if (e.key === RECKEY && e.newV
 function recById(id) { return RECS.filter(function (r) { return r.id === id; })[0]; }
 function lastV(r) { return r.visits[r.visits.length - 1]; }
 function labelK(k) { return unitRaw(k).label; }
-function typeOfRec(o) { var d = o.c, k = d.fa || (d.ca || [])[0] || (d.li || [])[0]; return k ? (k.indexOf('G|') === 0 ? k.split('|')[1].slice(0, 2) + '㎡' : unitRaw(k).l.type) : (d.ar ? d.ar + '㎡' : '조건 확인'); }
+function typeOfRec(o) { var d = o.c, k = d.fa || (d.ca || [])[0] || (d.li || [])[0]; return k ? (k.indexOf('G|') === 0 ? k.split('|')[1].slice(0, 2) + '㎡' : unitRaw(k).l.type) : (d.ar ? ar869(d.ar) : '조건 확인'); }
 function autoAlias(o) { var d = new Date((o.at || stamp()).replace(' ', 'T')), h = d.getHours(); return WD[d.getDay()] + '요일 ' + (h < 12 ? '오전' : h < 18 ? '오후' : '저녁') + ' · ' + typeOfRec(o); }
 function snapObj() {
   var c = S.c, u = c.owner || me(), e = eff(), p = {};
@@ -2594,6 +2606,7 @@ function back25() { var k = K25[S.sid]; if (!k) return; delete K25[S.sid]; F25.f
 function loadSnap(h) {
   var o; try { o = jp22(b64d(h.slice(2))); } catch (x) { return false; }
   if (!o || !o.c) return false;
+  if (off868(o.s)) { say868(o.s); return false; }
   if (o.s === 'GY') switchSite('GY'); else if (o.s === 'SD') switchSite('SD');
   var a25 = K25[S.sid] ? K25[S.sid].a : pick25(); S.c = newC(); applySnap(o, true); S.c.qr = 'open'; K25[S.sid] = { a: a25, b: pick25() };
   S.snapPrice = o.p || {}; S.snapAgent = { title: o.a[0], name: o.a[1], tel: o.a[2] }; S.snapAt = o.at; S.snapObj = o; S.snapHash = '#' + h; S.view = 'phone';
@@ -2639,7 +2652,7 @@ function recStatus(o, k) {
 function tRec() {
   var r = recById(S.recId); if (!r) return '<section class="card"><p class="sub">기록을 찾을 수 없습니다.</p></section>';
   var v = lastV(r), o = v.o, d = o.c, gy = o.s === 'GY', mine = r.owner.tel === PEOPLE[S.sid][S.persona].tel;
-  var favK = d.fa || (d.ca || [])[0] || (d.li || [])[0] || '', favL = favK ? labelK(favK) : (d.ar ? d.ar + '㎡' : '조건만 확인'), nx = (d.nx || []).map(function (i) { return NEXTS[i]; }).filter(Boolean), pm = nx[0] && PROMISE[nx[0]];
+  var favK = d.fa || (d.ca || [])[0] || (d.li || [])[0] || '', favL = favK ? labelK(favK) : (d.ar ? ar869(d.ar) : '조건만 확인'), nx = (d.nx || []).map(function (i) { return NEXTS[i]; }).filter(Boolean), pm = nx[0] && PROMISE[nx[0]];
   var dis = mine ? '' : ' disabled';
   var head = '<section class="card"><div class="between"><div style="min-width:0"><p class="k">🔄 지난 상담</p><h2 style="margin-top:2px">' + esc(r.alias) + '</h2></div><button class="btn s" data-a="tab" data-v="today">홈</button></div><p class="fine" style="margin-top:4px">원담당 ' + esc(r.owner.title + ' ' + r.owner.name) + ' · 상담 ' + r.visits.length + '회 · 이 기기에 보관 · 이름 · 번호 없음</p>' +
     '<div class="row" style="margin-top:8px">' + r.visits.map(function (x) { return '<button class="btn s" style="min-height:36px;font-size:13px" data-a="vopen" data-v="' + r.id + '|' + x.vi + '">' + x.n + '차 ' + esc(x.at.slice(5)) + ' · 응대 ' + esc(x.by || '—') + (x.open ? ' · 진행 중' : '') + ' · 결과지</button>'; }).join('') + '</div>' +
@@ -2658,13 +2671,13 @@ function tRec() {
   var keys = gy ? (d.li || []) : (d.ca || []);
   var tbl = '<section class="card"><h3>지난 상담 당시 · 지금</h3>' + (keys.length ? '<div class="tw" style="margin-top:8px"><table><thead><tr><th>' + (gy ? '관심 층대' : '후보') + '</th><th class="num">당시 금액</th><th class="num">지금</th><th>당시 확인</th><th>최근 확인</th></tr></thead><tbody>' + keys.map(function (k, i) { var st = recStatus(o, k), was = o.p && o.p[k], nw = unitRaw(k).price, same = was != null && Math.abs(was - nw) < 1e-9;
       return '<tr><td><b>' + (gy ? '' : '후보 ' + CIRC[i] + ' ') + '</b>' + esc(labelK(k)) + (d.fa === k ? ' <span class="chip ok">최종 선호</span>' : '') + (d.ad && d.ad.indexOf(k) >= 0 ? ' <span class="chip gd">' + o.n + '차 추가</span>' : '') + '</td><td class="num">' + (was != null ? won(was) : '—') + '</td><td class="num">' + (same ? '같음' : '<b class="bad">' + won(nw) + '</b>') + '</td><td class="mini">' + st[0] + '</td><td class="mini">' + st[1] + '</td></tr>'; }).join('') + '</tbody></table></div>' : '<p class="sub" style="margin-top:6px">담은 후보가 없습니다.</p>') +
-    '<p class="fine" style="margin-top:6px">조건 · ' + esc((d.ar ? d.ar + '㎡' : '넓이 미정') + ' · ' + (d.bu || '예산 미정') + (d.pr && d.pr.length ? ' · ' + d.pr.join(' · ') : '')) + (nx.length ? ' · 다음 확인 ' + esc(nx.join(' · ')) : '') + '</p><p class="fine">분양가는 공고 금액이라 잘 바뀌지 않습니다 · 바뀌는 것은 주로 공급 상태입니다 · 특정 호실 계약 여부는 1차에 그 호실을 확인한 경우에만 표시</p></section>';
+    '<p class="fine" style="margin-top:6px">조건 · ' + esc((d.ar ? ar869(d.ar) : '넓이 미정') + ' · ' + (d.bu || '예산 미정') + (d.pr && d.pr.length ? ' · ' + d.pr.join(' · ') : '')) + (nx.length ? ' · 다음 확인 ' + esc(nx.join(' · ')) : '') + '</p><p class="fine">분양가는 공고 금액이라 잘 바뀌지 않습니다 · 바뀌는 것은 주로 공급 상태입니다 · 특정 호실 계약 여부는 1차에 그 호실을 확인한 경우에만 표시</p></section>';
   var foot = '<section class="card"><div class="row" style="align-items:center"><label class="mini" style="flex:1;min-width:200px">별칭 (실명 · 번호 넣지 않기 · 결과지에 안 들어감)<input class="inp" style="margin-top:4px;min-height:44px;font-size:16px" data-f="alias" value="' + esc(r.alias) + '" maxlength="30"></label><button class="btn s" data-a="recmove">📲 다른 기기로 옮기기 (QR)</button></div></section>';
   return head + '<div class="grid2" style="margin-top:14px"><div>' + prom + '</div><div>' + tbl + '</div></div><div style="margin-top:14px">' + foot + '</div>';
 }
 function rvBanner() {
   var c = S.c, h = '<div class="rvb"><div class="between"><b>🔄 ' + c.n + '차 상담 · ' + esc((isGY() && c.revisit === 'result' ? '' : RVN[c.revisit]) || '이어서 상담') + '</b><button class="btn s" data-a="recback">지난 상담 카드</button></div>' + (c.prevFav ? '<p class="fine">지난번 가장 마음에 든 집 · ' + esc(labelK(c.prevFav)) + '</p>' : '');
-  if (c.revisit === 'cond' && c.step === 1 && c.prev) { var p = c.prev; h += '<p class="mini" style="margin-top:6px">지난 조건 · ' + esc((p.ar ? p.ar + '㎡' : '넓이 미정') + ' · ' + (p.bu || '예산 미정') + (p.pr && p.pr.length ? ' · ' + p.pr.join(' · ') : '')) + ' → <b>바뀐 것만</b> 고쳐 주세요</p>' + (c.cands.length && !isGY() ? '<div class="fitt" style="margin-top:6px">' + c.cands.map(function (k, i) { var u = unitRaw(k), ok = (!c.area || c.area === '아직' || grp(u.l) === c.area) && inBud(u.price); return '<div class="frow ' + (ok ? 'ok' : 'no') + '"><span>후보 ' + CIRC[i] + ' ' + esc(u.label) + '</span><b>' + (ok ? '✓ 새 조건에 맞음' : '✕ 새 조건과 다름') + '</b></div>'; }).join('') + '</div>' : ''); }
+  if (c.revisit === 'cond' && c.step === 1 && c.prev) { var p = c.prev; h += '<p class="mini" style="margin-top:6px">지난 조건 · ' + esc((p.ar ? ar869(p.ar) : '넓이 미정') + ' · ' + (p.bu || '예산 미정') + (p.pr && p.pr.length ? ' · ' + p.pr.join(' · ') : '')) + ' → <b>바뀐 것만</b> 고쳐 주세요</p>' + (c.cands.length && !isGY() ? '<div class="fitt" style="margin-top:6px">' + c.cands.map(function (k, i) { var u = unitRaw(k), ok = (!c.area || c.area === '아직' || grp(u.l) === c.area) && inBud(u.price); return '<div class="frow ' + (ok ? 'ok' : 'no') + '"><span>후보 ' + CIRC[i] + ' ' + esc(u.label) + '</span><b>' + (ok ? '✓ 새 조건에 맞음' : '✕ 새 조건과 다름') + '</b></div>'; }).join('') + '</div>' : ''); }
   if (c.revisit === 'alt' && c.step === 2 && !isGY()) h += altBox();
   if (c.revisit === 'alt' && isGY()) h += '<p class="mini" style="margin-top:6px">다른 타입도 같은 공고 기준으로 봅니다 · 지난 관심 층대는 그대로 남습니다</p>';
   return h + '</div>';
@@ -2680,7 +2693,7 @@ function altBox() {
 function familyModal() {
   var c = S.c, gy = isGY(), k = c.fav || c.cands[0] || c.likes[0], u = k ? unitRaw(k) : null, r = recById(c.recId), st = r && k ? recStatus(lastV(r).o, k) : null;
   var why = c.favWhy.length ? c.favWhy.join(' · ') : (c.rec ? c.rec.reasons.slice(0, 2).join(' · ') : '');
-  ov('<p class="k">가족분께 · 3분 요약</p><h2 style="margin-top:4px">' + (gy ? '지난번 관심 타입 · 층대' : '왜 이 집을 고르셨는지') + '</h2><div class="fam"><div class="card favc" style="margin-top:10px"><b style="font-size:1.25em">' + esc(u ? u.label : (c.area ? c.area + '㎡' : '—')) + '</b>' + (why ? '<p style="color:var(--green);font-weight:800;margin-top:4px">고른 이유 · ' + esc(why) + '</p>' : '') + (st ? '<p class="fine" style="margin-top:4px">지금 · ' + st[1] + '</p>' : '') + '</div>' +
+  ov('<p class="k">가족분께 · 3분 요약</p><h2 style="margin-top:4px">' + (gy ? '지난번 관심 타입 · 층대' : '왜 이 집을 고르셨는지') + '</h2><div class="fam"><div class="card favc" style="margin-top:10px"><b style="font-size:1.25em">' + esc(u ? u.label : (c.area ? ar869(c.area) : '—')) + '</b>' + (why ? '<p style="color:var(--green);font-weight:800;margin-top:4px">고른 이유 · ' + esc(why) + '</p>' : '') + (st ? '<p class="fine" style="margin-top:4px">지금 · ' + st[1] + '</p>' : '') + '</div>' +
     (u ? '<div class="card"><h3>처음 필요한 금액</h3>' + moneyRows(u.price) + '<p class="fine" style="margin-top:6px">' + (gy ? '분양광고 2026.12.03 기준 · 동과 호는 계약서를 쓰실 때 정해집니다. 계약 방법은 분양 사무실에서 확인합니다' : '공고 2026.08.14 기준 · 옵션 · 취득세 별도') + '</p></div>' : '') +
     '<div class="card"><h3>다음에 할 일</h3><p>' + esc(gy ? gyNext().name + ' · ' + gyNext().date : (c.next.join(' · ') || '계약 가능 여부 확인')) + '</p></div></div>' +
     '<div class="grid2" style="margin-top:12px">' + (gy ? '<button class="btn p" data-a="famgo" data-v="price">층대별 가격 보기</button>' : '<button class="btn p" data-a="famgo" data-v="model">모형에서 위치 보기</button><button class="btn s" data-a="famgo" data-v="alt">다른 집 한 곳 같이 보기</button>') + '</div>');
@@ -2697,14 +2710,14 @@ function snapBar() {
 function startRevisit(mode) {
   var r = recById(S.recId); if (!r) return false; var v = lastV(r), o = v.o, me0 = PEOPLE[S.sid][S.persona];
   if (r.owner.tel !== me0.tel) { toast('이어서 상담은 담당자 본인만 (시연 · 계정 인증 전)'); return false; }
-  if (o.s !== S.sid) switchSite(o.s);
+  if (off868(o.s)) { say868(o.s); return false; } if (o.s !== S.sid) switchSite(o.s);
   var c;
   if (v.open && v.o.vd === dayStr(0)) {
     if (S.c.vid !== v.vi) { S.c = newC(); applySnap(o, false); c = S.c; c.owner = r.owner; c.src = '재방문'; c.start = stamp(); c.qr = 'wait'; c.prevFav = v.pf || ''; c.prev = v.pv || null; S.cp = newCp(); }
   } else {
     S.c = newC(); applySnap(o, false); c = S.c; c.owner = r.owner; c.vid = rid('V'); c.n = v.n + 1; c.src = '재방문'; c.start = stamp(); c.qr = 'wait'; c.added = []; c.flag = ''; c.recheck = null; c.prevFav = o.c.fa || ''; c.prev = { ar: o.c.ar, bu: o.c.bu, pr: o.c.pr || [] }; S.cp = newCp(); S.cat = '';
     c.revisit = mode; if (!sales68()) { var nr = upsertObj(snapObj(), '', true), nv = lastV(nr); nv.pf = c.prevFav; nv.pv = c.prev; recSave(); }
-    var lab = c.prevFav ? labelK(c.prevFav) : c.likes[0] ? '관심 ' + labelK(c.likes[0]) : (c.area ? c.area + '㎡' : '');
+    var lab = c.prevFav ? labelK(c.prevFav) : c.likes[0] ? '관심 ' + labelK(c.likes[0]) : (c.area ? ar869(c.area) : '');
     S.reports.unshift({ at: stamp(), who: who(me0), owner: me0.id, share: me0.leader || '', k: eff().k, cat: '이어간 상담', first: lab, fav: '', next: RVN[mode] || '', sent: c.n + '차 상담 시작', vi: c.vid });
   }
   S.c.revisit = mode; S.view = 'client'; S.demoBar = false; close(); return true;
@@ -2721,7 +2734,7 @@ function goMode(mode) {
 function sceneV27(v) {
   if (v === '20') { NOW = new Date(); DEMOD = false; switchSite('SD'); S.persona = 'solo'; S.practice = null; S.stage = 'm'; S.rate = { lo: 50, hi: 59, dm: 1, src: '현장 공지', at: dayStr(0) + ' 09:00' }; S.types = { '84': 'open', '113': 'open', '121': 'check' }; S.subx = {}; S.soldOut = {}; S.boardAt = hm(); S.soldUnits = {}; S.soldUnits['103-6-3|1506'] = dayStr(0) + ' 10:05';
     seedRecs(); S.c = newC(); S.recId = 'RDEMOSD1'; S.recMore = false; go('tablet', 'rec'); toast('어제 상담 기록 · 1차에 확인한 1506호는 그사이 계약됨 → ‘가족과 3분 요약 보기’'); return; }
-  if (v === '21') { NOW = new Date('2026-12-10T11:00:00+09:00'); DEMOD = true; switchSite('GY'); S.persona = 'solo'; S.practice = null; S.stage = 'sub';
+  if (v === '21') { if (off868('GY')) return say868('GY'); NOW = new Date('2026-12-10T11:00:00+09:00'); DEMOD = true; switchSite('GY'); S.persona = 'solo'; S.practice = null; S.stage = 'sub';
     seedRecs(); S.c = newC(); S.recId = 'RDEMOGY1'; S.recMore = false; go('tablet', 'rec'); toast('시연 날짜 12/10 · 발표 뒤라 첫 질문이 ‘청약 결과를 확인하셨나요?’'); return; }
 }
 
@@ -2774,7 +2787,7 @@ var LIB = {
   ALL: {
     mkt: [
       { id: 'k-813', t: '8 · 13 대책 (2026.8.13)', img: '', pts: ['수도권 공급 23만 호+α (국토교통부 · 금융위원회)', '2027년 1월 1일부터, 부부 모두 살았던 적이 없는 수도권과 규제지역 아파트를 세 놓은 1주택자의 전세대출 제한. 새 대출과 만기 연장 모두', '신축 아파트 중도금 · 잔금대출은 가계대출 총량에서 별도 관리'], src: ['언론 보도(더팩트 · 파이낸셜뉴스) 인용'], chips: [['정부 원문 대조 전', 'w']], cust: false, staff: '고객에게 말하기 전에 국토부 · 금융위 보도자료 원문을 확인합니다. 이 현장 고객과 직접 관련: 신축 중도금 · 잔금대출 별도 관리.', k: '대책 정책 대출 규제 전세대출 공급 8.13' },
-      { id: 'k-tax', t: '바뀐 세금 (2026.12.22 공포)', img: '', pts: ['종부세: 여러 채는 2027년에 내는 몫부터 공제가 줄고, 2028년부터 집 수 대신 집값으로 매기는 세율표 하나', '한 채는 공시가격 14억 원까지 내지 않음 (2027년 몫부터)', '한 채 장기보유공제: 2029년부터 직접 산 기간만큼만', '조정대상지역끼리 옮기는 일시적 두 채: 처분 기한 3년에서 2년 (2026.10.1 이후 파는 것)'], src: ['종합부동산세법과 소득세법 개정문 (2026.12.22 공포)', '소득세법 시행령 제155조 (2026.9.30 개정)'], chips: [], cust: false, staff: '세금은 단정하지 않고 세무사 · 홈택스 모의계산으로 안내합니다.', k: '세금 양도세 종부세 취득세 보유세 세제 일시적 2주택' },
+      { id: 'k-tax', t: '바뀐 세금 (2026.12.22 공포)', img: '', pts: ['종부세: 여러 채는 2027년에 내는 몫부터 공제가 줄고, 2028년부터 집 수 대신 집값으로 매기는 세율표 하나', '한 채는 공시가격 14억 원까지 내지 않음 (2027년 몫부터)', '한 채를 오래 가진 공제(종부세): 2027년 몫은 가진 기간과 산 기간 가운데 큰 쪽, 2028년 몫부터 산 기간만', '한 채를 오래 가진 공제(양도세): 2028년에 판 집까지는 가진 기간도 셈에 들어가고, 2029년에 판 집부터 산 기간만', '조정대상지역끼리 옮기는 일시적 두 채: 새 집을 2026.8.4 이후 얻었으면 지금 집은 3년이 아니라 2년 안에 (2026.10.1 이후 파는 것). 8월 3일까지 계약하고 계약금을 냈으면 3년 그대로'], src: ['종합부동산세법과 소득세법 개정문 (2026.12.22 공포)', '소득세법 시행령 제155조 (2026.9.30 개정)'], chips: [], cust: false, staff: '세금은 단정하지 않고 세무사 · 홈택스 모의계산으로 안내합니다.', k: '세금 양도세 종부세 취득세 보유세 세제 일시적 2주택' },
       { id: 'k-out', t: '2027 집값 전망 · 엇갈린 의견', img: '', pts: ['한국건설산업연구원(11/11): 수도권 매매 +3.0%, 전국 +2.0%, 전세 +4.5%', '하락 전환을 예상하는 전문가 의견도 있음', '전망은 기관 의견 — 단정하지 않음'], src: ['파이낸셜뉴스 인용'], chips: [['반대 의견 같이', 'w']], cust: false, staff: '“오른다” 대신 “기관 전망은 이렇고, 반대 의견도 있습니다”로 말합니다.', k: '전망 집값 시장 동향 예측 내년 2027 오를까' },
       { id: 'k-dont', t: '하지 않는 말', img: '', pts: ['“무조건 오른다” · “프리미엄 보장”', '“저층이 더 오른다”', '확정되지 않은 개발 · 교통을 “확정”처럼'], src: ['디어 상담 원칙'], chips: [['표시 · 광고 주의', 'r']], cust: false, staff: '허위 · 과장 표현은 분쟁의 출발점입니다.', k: '금지 하지 않는 말 주의 광고' }
     ]
@@ -2904,7 +2917,7 @@ function tToday1() {
     '<label class="ck ' + (S.rule ? 'on' : '') + '"><input type="checkbox" data-a="rule" ' + (S.rule ? 'checked' : '') + '><span><b>오늘의 수칙 2가지</b><br><span class="fine">① 고객 연락처는 고객이 직접 넣은 것만 보관 ② “확정 · 보장 · 무조건 오른다” 같은 말 쓰지 않기</span></span></label>' +
     '<button class="btn p big" style="margin-top:10px" data-a="checkin" ' + (S.rule ? '' : 'disabled') + '>▶ 업무 개시 체크인</button><p class="fine" style="margin-top:6px">휴대폰에서는 체크인이 안 됩니다(책상 태블릿 전용). 알림 · 상담 · 자료 보내기는 휴대폰에서도 됩니다.</p></section>';
   var e = eff(), s2 = '<section class="card stp"><span class="no">② 오늘의 상담 미리 보기</span><h2>' + esc(stName(e.stage)) + '</h2><p class="sub" style="margin-top:4px">' + rateLine() + '</p><p style="margin-top:8px;font-weight:700">' + esc(PB[e.k].first) + '</p></section>';
-  var s3 = '<section class="card stp"><span class="no">③ 응대 순서 (한 번 고르면 기억)</span><div class="opt">' + ['A', 'B', 'M'].map(function (k) { return '<button data-a="route" data-v="' + k + '" class="' + (S.route === k ? 'on' : '') + '"><b>' + ROUTE[k].t + (RSTAGE[e.stage] === k ? '<span class="pill">' + esc(stName(e.stage).slice(2)) + ' 추천</span>' : '') + '</b><small>' + ROUTE[k].o.join(' → ') + '</small></button>'; }).join('') + '</div></section>';
+  var s3 = '<section class="card stp"><span class="no">③ 응대 순서 (한 번 고르면 기억)</span><div class="opt">' + ['A', 'B', 'M'].map(function (k) { return '<button data-a="route" data-v="' + k + '" class="' + (S.route === k ? 'on' : '') + '"><b>' + ROUTE[k].t + (RSTAGE[e.stage] === k ? '<span class="pill">' + esc(stName(e.stage).replace(/^[①-⑳]\s*/, '')) + ' 추천</span>' : '') + '</b><small>' + ROUTE[k].o.join(' → ') + '</small></button>'; }).join('') + '</div></section>';
   return '<div class="steps3">' + s1 + s2 + s3 + '</div>';
 }
 function tCust() {
@@ -3072,7 +3085,7 @@ function csLast() {
   if (rc && rc.changed) { var u = unit(rc.changed), next = c.cands.filter(function (k) { return k !== rc.changed && !S.soldOut[k]; })[0]; warn = '<div class="warn"><b>🔄 후보 ' + CIRC[c.cands.indexOf(rc.changed)] + ' 집은 상담사가 다시 확인해야 합니다</b><p style="margin-top:4px">' + esc(u.label) + ' · ' + rc.at + ' 확인</p><div class="row" style="margin-top:8px">' + (next ? '<button class="btn p" data-a="go2" data-v="' + next + '">다음 후보 다시 보기 · ' + esc(unit(next).l.dong) + '동</button>' : '') + '<button class="btn s" data-a="flagcheck">‘최종 확인 필요’로 표시하고 보내기</button></div></div>'; }
   return '<h2>오늘 상담 결과를 휴대폰으로 가져가세요</h2><p class="sub">결과지에는 이름 · 번호가 들어가지 않습니다. 담당 상담사 연락처와 다음에 할 일이 같이 들어갑니다.</p>' +
     (e.proc ? '<p class="fine" style="margin-top:6px">공고 기준일 ' + (isGY() ? '2026.12.03' : '2026.08.14') + (isGY() ? ' · 동과 호는 계약서를 쓰실 때 정해집니다. 계약 방법은 분양 사무실에서 확인합니다</p>' : ' · 동 · 호는 공고 절차(전산 추첨 · 순번)로 정해집니다</p>') : '<p class="fine" style="margin-top:6px">호실 확인 ' + (rc ? rc.at : '—') + ' <button class="btn s" style="min-height:36px;padding:2px 10px;font-size:13px" data-a="recheck">🔄 현황 다시 확인</button>' + (c.flag ? ' · <b>최종 확인 필요로 표시됨</b>' : '') + '</p>') + warn +
-    '<div class="cfm"><b>보내기 전 확인</b> · ' + esc(ORG.site) + ' · 담당 ' + esc(who(me())) + ' ' + esc(me().tel) + ' · ' + (e.proc ? '관심 ' + (c.likes.length ? c.likes.map(function (k, i) { return CIRC[i] + ' ' + unit(k).label; }).join(' / ') : (c.area && c.area !== '아직' ? c.area + '㎡' : '—')) : (c.cands.length ? c.cands.map(function (k, i) { return CIRC[i] + ' ' + unit(k).label; }).join(' / ') : '고른 후보 없음')) + '</div>' +
+    '<div class="cfm"><b>보내기 전 확인</b> · ' + esc(ORG.site) + ' · 담당 ' + esc(who(me())) + ' ' + esc(me().tel) + ' · ' + (e.proc ? '관심 ' + (c.likes.length ? c.likes.map(function (k, i) { return CIRC[i] + ' ' + unit(k).label; }).join(' / ') : (c.area && c.area !== '아직' ? ar869(c.area) : '—')) : (c.cands.length ? c.cands.map(function (k, i) { return CIRC[i] + ' ' + unit(k).label; }).join(' / ') : '고른 후보 없음')) + '</div>' +
     '<div class="qrbox" style="margin-top:14px"><div class="qr">' + qrSvg(link) + '</div><div><b style="font-size:1.25em">휴대폰 카메라로<br>이 카메라 코드(QR)를 비춰 주세요</b><ol style="padding-left:20px;margin:8px 0 0;line-height:1.7"><li>카메라를 켜고 1~2초 비춥니다</li><li>뜨는 주소를 누르면 결과지가 열립니다</li><li>궁금한 점은 결과지의 담당자 버튼으로 바로 물어보세요</li></ol><p class="fine" style="margin-top:6px">이 상담 전용 링크 · 이름 · 번호 없음 · 담당 ' + esc(who(me())) + ' <button class="btn s" style="min-height:34px;padding:2px 10px;font-size:13px" data-a="copysnap">링크 복사</button></p>' + (e.pr ? '<p class="chip am" style="margin-top:8px">교육 모드 · 실제로 전달되지 않습니다</p>' : '') + '</div></div>' +
     '<div class="st ' + st[0] + '">' + st[1] + '</div><div class="grid2" style="margin-top:12px"><button class="btn g big" data-a="openphone">📲 고객 휴대폰으로 열어 보기 (시연)</button><button class="btn s big" data-a="endc">✓ 상담 마치기</button></div>' +
     '<div class="card" style="margin-top:12px;background:#FAF8F4"><h3>📞 전화 고객이면 · 문자로 보내기</h3><input class="inp" style="margin-top:8px" type="tel" inputmode="tel" id="ctel" data-f="ctel" placeholder="010-0000-0000"><div class="grid2" style="margin-top:8px"><button class="btn p" data-a="smsgo" data-v="ctel">📱 문자 앱 열기 (휴대폰)</button><button class="btn s" data-a="smsqr" data-v="ctel">💻 태블릿이면: 내 휴대폰으로 넘기기</button></div><div id="smsqr"></div></div>';
@@ -3085,7 +3098,7 @@ function vPhoneSD() {
   var agent = '<div class="card agent"><p class="k">담당 상담사</p><div class="between" style="margin-top:4px"><b style="font-size:20px">' + esc(who(u)) + '</b><span class="mini won">' + u.tel + ' (시연용)</span></div><div class="grid2" style="margin-top:8px"><a class="btn p" href="tel:' + tel + '">' + ic('phone') + ' 전화하기</a><a class="btn s" href="' + smsHref(tel, smsBody(askLabel())) + '">' + ic('msg') + ' 문자로 질문</a></div><p class="fine" style="margin-top:6px">상담사 본인 번호입니다 · 현장 대표번호가 아닙니다</p></div>';
   if (e.proc) {
     var likes = c.likes.map(unit);
-    h = hd + '<div class="card"><p class="k">오늘 상담 · ' + esc(kName(e.k)) + '</p><h3 style="margin-top:4px">' + (c.area && c.area !== '아직' ? c.area + '㎡' : '관심 타입') + (c.budget ? ' · ' + esc(c.budget) : '') + '</h3>' + (likes.length ? '<p class="k" style="margin-top:10px">관심 층대 (호실 선점 아님)</p>' + likes.map(function (x) { return '<div class="between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + esc(x.label) + '</span><b class="won">' + won(x.price) + '</b></div>'; }).join('') : '') + '</div><div class="card"><h3>다음에 할 일</h3><ul style="padding-left:18px;margin:6px 0">' + PB[e.k].rec.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul><p class="fine">자격 · 일정은 공고 원문(청약홈 www.applyhome.co.kr)이 기준입니다.</p></div>' + agent + actions();
+    h = hd + '<div class="card"><p class="k">오늘 상담 · ' + esc(kName(e.k)) + '</p><h3 style="margin-top:4px">' + (c.area && c.area !== '아직' ? ar869(c.area) : '관심 타입') + (c.budget ? ' · ' + esc(c.budget) : '') + '</h3>' + (likes.length ? '<p class="k" style="margin-top:10px">관심 층대 (호실 선점 아님)</p>' + likes.map(function (x) { return '<div class="between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + esc(x.label) + '</span><b class="won">' + won(x.price) + '</b></div>'; }).join('') : '') + '</div><div class="card"><h3>다음에 할 일</h3><ul style="padding-left:18px;margin:6px 0">' + PB[e.k].rec.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul><p class="fine">자격 · 일정은 공고 원문(청약홈 www.applyhome.co.kr)이 기준입니다.</p></div>' + agent + actions();
   } else if (!c.cands.length) {
     h = hd + '<div class="card" style="text-align:center"><h3>아직 고른 집이 없어요</h3><p class="sub" style="margin-top:6px">담당 상담사와 조건을 다시 보시거나 편하실 때 물어보세요.</p></div>' + agent;
   } else {
@@ -3174,7 +3187,7 @@ function stairModal() {
 }
 function endModal() {
   var c = S.c, e = eff(), t = target(), cats = (e.proc ? ['안내 완료', '방문 희망'] : ['선호', '방문 희망', '진행 요청', '계약 완료']).concat('아직 모름');
-  var rows = e.proc ? [['관심 타입', (c.area && c.area !== '아직' ? c.area + '㎡' : '—')], ['관심 층대', c.likes.map(function (k) { return unit(k).label; }).join(' / ') || '—'], ['다음에 할 일', PB[e.k].rec.join(' · ')], ['결과 전달', sentTxt(c)]]
+  var rows = e.proc ? [['관심 타입', (c.area && c.area !== '아직' ? ar869(c.area) : '—')], ['관심 층대', c.likes.map(function (k) { return unit(k).label; }).join(' / ') || '—'], ['다음에 할 일', PB[e.k].rec.join(' · ')], ['결과 전달', sentTxt(c)]]
     : [['처음 후보', c.cands.map(function (k, i) { return CIRC[i] + ' ' + unit(k).label; }).join(' / ') || '—'], ['최종 선호', c.fav ? unit(c.fav).label : '—'], ['고른 이유', c.favWhy.join(' · ') || '—'], ['다음 확인', c.next.join(' · ') || '—'], ['🔒 내 메모 (비공개)', c.rec && c.rec.memo ? c.rec.memo : '—'], ['현황 재확인', c.recheck ? c.recheck.at + (c.recheck.changed ? ' · 후보 ' + (CIRC[c.cands.indexOf(c.recheck.changed)] || '') + ' 변경' : '') : '보내기 전 확인 안 함'], ['결과 전달', sentTxt(c)]];
   ov('<p class="k">상담 마치기 · ' + esc(kName(e.k)) + '</p><h2 style="margin-top:4px">오늘 상담 결과</h2><dl class="kv">' + rows.map(function (r) { return '<dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl><p class="k" style="margin-top:14px">상담 결과 구분 · ' + (me().leader ? esc(pname(me().leader)) + '에게 요약 공유' : '내 상담 기록에만 저장') + ' (고객 이름 · 번호 없음)</p><div class="fl" style="margin-top:6px">' + cats.map(function (x, i) { return '<button data-a="cat" data-v="' + x + '" class="' + ((S.cat || '아직 모름') === x ? 'on' : '') + '">' + x + '</button>'; }).join('') + '</div>' + (e.pr ? '<p class="chip am" style="margin-top:10px">교육 모드 · 실적에 들어가지 않습니다</p>' : '') +
     nvisHtml() + '<div class="stack" style="margin-top:14px"><button class="btn p w" data-a="savenext">' + (me().leader ? '💾 저장하고 ' + esc(pname(me().leader)) + '에게 요약 공유' : '💾 내 상담 기록에 저장') + ' · 다음 고객</button><button class="btn s w" data-a="endnosave">저장하지 않고 지우기</button><button class="btn s w" data-a="close">계속 상담</button></div>');
@@ -3339,7 +3352,7 @@ var H = {
   focus: function (v) { S.c.focus = v; S.c.ph = ''; render(); },
   ph: function (v) { S.c.ph = v; render(); },
   subx: function (v, el) { if (v) S.subx[el.dataset.g] = v; else delete S.subx[el.dataset.g]; render(); },
-  reqcheck: function () { S.alerts.push({ title: '현황 확인 요청 · ' + (S.c.area || '') + '㎡ ' + (S.c.budget || ''), at: stamp(), state: '현장 분양팀 확인 대기' }); toast('현장 분양팀에 현황 확인 요청을 보냈습니다 (고객 정보 없이)'); },
+  reqcheck: function () { S.alerts.push({ title: '현황 확인 요청 · ' + ar869(S.c.area) + ' ' + (S.c.budget || ''), at: stamp(), state: '현장 분양팀 확인 대기' }); toast('현장 분양팀에 현황 확인 요청을 보냈습니다 (고객 정보 없이)'); },
   hold: function (v) { var u = unit(v), b = u.b, l = u.l, hh = held(v); ov('<p class="k">상담사 입력 · 고객 화면에 ‘상담사 확인 시각’과 함께 표시</p><h2 style="margin-top:4px">호실 확인 입력</h2><p class="sub" style="margin-top:6px">' + esc(u.label) + '</p><label style="display:block;margin-top:12px;font-weight:700">층 (' + b.lo + '~' + Math.min(b.hi, l.top) + ')<input class="inp" type="number" inputmode="numeric" id="hfl" value="' + (hh ? hh.floor : Math.min(b.hi, l.top)) + '"></label><label class="ck"><input type="checkbox" id="hok"><span>현황판 · 분양팀에서 이 호실이 지금 공급 가능한지 확인했습니다</span></label><button class="btn p big" style="margin-top:12px" data-a="holdok" data-v="' + v + '">확인한 호실로 저장</button>' + (hh ? '<button class="btn s w" style="margin-top:8px" data-a="holdoff" data-v="' + v + '">호실 확인 지우기</button>' : ''), true); },
   holdok: function (v) { var u = unit(v), f = parseInt($('#hfl').value, 10), hi = Math.min(u.b.hi, u.l.top); if (!(f >= u.b.lo && f <= hi)) { toast(u.b.lo + '~' + hi + '층 사이로'); return; } if (!$('#hok').checked) { toast('현황 확인을 체크해 주세요'); return; } S.c.held[v] = { floor: f, hosu: String(f * 100 + u.l.ho), at: hm() }; close(); render(); toast(u.l.dong + '동 ' + S.c.held[v].hosu + '호 · 상담사 확인 ' + S.c.held[v].at); },
   holdoff: function (v) { delete S.c.held[v]; close(); render(); },
@@ -3671,7 +3684,7 @@ function dPick() {
   var v = V(), c = S.c, ps;
   if (!c.cands.length || v.dk === 'pick' && !c.fav && v._re) { ps = v9pick(); c.cands = ps.slice(0, 2).map(function (x) { return x.key; }); v.rs = ps[2] ? ps[2].key : ''; v._re = 0; }
   var cs = c.cands.map(unit);
-  var head = '<div class="v9lcs">' + likeChips() + '<span class="v9lc n">' + esc([v.fam, c.area ? c.area + '㎡' : '', c.budget].filter(Boolean).join(' · ')) + '</span></div>';
+  var head = '<div class="v9lcs">' + likeChips() + '<span class="v9lc n">' + esc([v.fam, c.area ? ar869(c.area) : '', c.budget].filter(Boolean).join(' · ')) + '</span></div>';
   if (!cs.length) return head + '<div class="v9card" style="text-align:center"><h2>지금 고르신 조건에 맞는 확인된 집이 없어요</h2><p class="v9p">조건을 조금 바꾸시거나, 상담사가 현황을 바로 확인해 드릴게요.</p><div class="v9btns"><button class="btn p v9mid" data-a="reqcheck">현황 확인 요청</button><button class="btn s2 v9mid" data-a="v9desk" data-v="ask">조건 다시 보기</button></div></div>';
   var f = c.fav, ord = f ? cs.slice().sort(function (a) { return a.key === f ? -1 : 1; }) : cs;
   var card = function (u, i) { var mine = f === u.key; return '<article class="v9hc' + (mine ? ' on' : '') + '"><p class="v9k">' + (mine ? '고른 집' : f ? '비교한 집' : (i ? '다른 성격의 집' : '오늘 말씀과 맞는 집')) + '</p><h2>' + u.l.dong + '동 ' + u.l.ho + '호 라인 · ' + u.l.type + ' · ' + bandName(u.l, u.b) + '</h2><p class="v9pr">' + won(u.price) + '</p><p class="v9why">' + esc(whyLine(u)) + '</p></article>'; };
@@ -3838,7 +3851,7 @@ function sumLines(o) {
   var v9 = d.v9; if (v9 && v9.lk && v9.lk.length) out.push(['마음에 든 곳', v9.lk.map(function (x) { var p = x.split('|'); return (p[2] === 's' ? '♥ ' : '♡ ') + p[0] + ' ' + spShort(p[1]); }).join(' · ')]);
   if (v9 && v9.op) Object.keys(v9.op).forEach(function (t) { var ids = String(v9.op[t]).split('.').filter(Boolean); if (ids.length && optOK()) out.push(['옵션 견적 · ' + t, OPT.lines(t, ids).lines.map(function (x) { return x.n; }).join(' · ')]); });
   var nx = (d.nx || []).map(function (i) { return NEXTS[i]; }).filter(Boolean); if (nx.length) out.push(['다음에 확인할 것', nx.join(' · ')]);
-  if (d.ar || d.bu) out.push(['조건', [d.ar ? d.ar + '㎡' : '', d.bu || ''].filter(Boolean).join(' · ')]);
+  if (d.ar || d.bu) out.push(['조건', [d.ar ? ar869(d.ar) : '', d.bu || ''].filter(Boolean).join(' · ')]);
   return out;
 }
 function dlHtml(rows) { return '<dl class="v9dl lg">' + rows.map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>'; }
@@ -3988,7 +4001,7 @@ document.addEventListener('input', function (e) { var el = e.target; if (el.data
 function load30(h) {
   h = (h || '').replace(/^#/, ''); if (h.indexOf('d=') !== 0 && h.indexOf('h=') !== 0) return false;
   var o; try { o = jp22(b64d(h.slice(2))); } catch (e) { return false; } if (!o || !o.o || !o.x) return false;
-  if (o.o.s && o.o.s !== S.sid) switchSite(o.o.s);
+  if (off868(o.o.s)) { say868(o.o.s); return false; } if (o.o.s && o.o.s !== S.sid) switchSite(o.o.s);
   if (h[0] === 'd') { S.dIn = o; S.p30 = 'din'; } else { S.hIn = o; S.p30 = 'hin'; }
   S.tab = 'rec'; S.view = 'tablet'; S.snapAgent = null; S.snapObj = null; S.snapHash = ''; back25(); close(); return true;
 }
@@ -4021,7 +4034,7 @@ Object.assign(H, {
   wown: function (v) { S.wOwner = S.wOwner === v ? '' : v; srcModal(); },
   cshow: function () { S.cshow = !S.cshow; render(); },
   archopen: function (v) { S.archOpen = v; render(); scrollTo(0, 0); },
-  archlib: function (v) { var p = v.split('|'); if (p[0] !== S.sid) switchSite(p[0]); S.p30 = ''; S.tab = 'lib'; S.libCat = p[1]; S.libSel = ''; render(); scrollTo(0, 0); }
+  archlib: function (v) { var p = v.split('|'); if (off868(p[0])) return say868(p[0]); if (p[0] !== S.sid) switchSite(p[0]); S.p30 = ''; S.tab = 'lib'; S.libCat = p[1]; S.libSel = ''; render(); scrollTo(0, 0); }
 });
 var _scene30 = H.scene; H.scene = function (v, el) { if (['28', '29', '30', '31', '32'].indexOf(v) >= 0) return sceneV30(v); return _scene30(v, el); };
 function sceneV30(v) {
@@ -4058,7 +4071,7 @@ render = function () {
   var app = $('#app'); if (app) { var old = app.querySelector(':scope > .navb'); if (old) old.remove(); var nb = navBar(); if (nb) app.insertAdjacentHTML('afterbegin', nb); }
 };
 function navRestore(e) {
-  NAVBUSY = true; if (e.sid !== S.sid) switchSite(e.sid);
+  if (off868(e.sid)) return; NAVBUSY = true; if (e.sid !== S.sid) switchSite(e.sid);
   S.view = e.view; S.tab = e.tab; S.p30 = e.p30; S.libCat = e.libCat; S.libSel = e.libSel; S.libOv = e.libOv; S.recId = e.recId; S.archOpen = e.archOpen; if (e.tour) S.tour = { type: e.tour.type, i: e.tour.i };
   if (e.c === S.c) { if (e.v9 && S.c.v9) Object.assign(S.c.v9, e.v9); S.c.step = e.step; }
   render(); NAVBUSY = false; NAVLAST = navSnap(); scrollTo(0, 0);
@@ -4512,7 +4525,8 @@ var GTY = {"84A": {"ex": 84.9199, "sup": 117.423, "con": 184.67, "land": 13.1985
 /* ===== v3.3 · 공고 한 장 · 가격 배치도 · 금액 묶음 · 경쟁 분양 · 재건축까지 총비용 · 중도금 이자 정산 ===== */
 S.g33 = { tab: 'sum', d: '103', ty: '84', col: 'price', ex: '103-6-12' };
 S.v33 = { tab: 'cp', pick: ['dw', 'ep', 'sy', 'hs'] };
-S.rb = { pre: 'jg2', buy: 6.4, rep: 0.5, years: 9, rent: 0.2, mv: 4, rgt: 6.5, rate: 0.045 };
+function now869() { return new Date().getFullYear(); } /* 재건축 셈의 첫해. 2035년 무렵이라는 처음 값은 그대로 두고, 지금부터 몇 년인지를 해마다 센다 */
+S.rb = { pre: 'jg2', buy: 6.4, rep: 0.5, years: Math.max(5, 2035 - now869()), rent: 0.2, mv: 4, rgt: 6.5, rate: 0.045 };
 S.irate = 0.045;
 SRC32.gg = ['입주자모집공고 (2026.08.14 · 부천시 공동주택과-33827호 승인)', ''];
 SRC32.gs = ['공급안내 (사업주체 · 공고 가격표 · 동·호수표 그대로 옮김)', ''];
@@ -4616,7 +4630,7 @@ var CP33 = [
   { id: 'ours', ours: true, nm: '상동역 롯데캐슬 시그니처', loc: '원미구 상동 · 일반상업지역 (부천시 상동지구 시행지침, 2026년 7월)', tr: '7호선 상동역 1번 출구 앞 · 도보 1분 (브리핑 자료)', sz: '1,859세대 · 7개 동 · 최고 49층 · 조합원 없이 전부 일반분양', cm: '실내수영장 · 사우나 · 실내골프 · GX · 독서실 140석 · 게스트하우스 · 어린이집 (공급안내)', lq: '84㎡ 1,370세대 (전체 1,859세대의 73.7%, 모두 일반분양)', fu: 'GTX-B 부천종합운동장역 (예정) · 상동 특별계획구역 복합개발 (계획) · 중동 1기 신도시 재정비 (진행)', mv: '2032년 3월 예정', pr: '84㎡ 14억 100만 ~ 16억 3,800만 원', cd: '계약금 5% (1차 1,000만 원 정액) · 중도금 60% 이자 후불제 · 발코니 확장 무상', w: [140100, 163800], ex: [0, 0], st: '7호선 상동역', src: [['입주자모집공고 (2026.08.14)', '']] },
   { id: 'dw', nm: '두산위브더제니스 부천', loc: '소사구 소사본동 · 소사본1-1구역 재개발', tr: '1호선 · 서해선 소사역 도보권', sz: '총 2,008세대 (아파트 1,728 + 오피스텔 280) · 7개 동 · 최고 49층', cm: '피트니스 · 골프연습장 · 작은도서관 · 어린이집 · 다함께돌봄센터 (공고)', lq: '84㎡ 일반분양 351세대 (84A 105 · 84B 246)', fu: '소사역 일대 정비사업 · 약 7,000가구 주거벨트 전망 (분양 측)', mv: '2032년 2월 예정', pr: '84㎡ 9억 5,400만 ~ 11억 8,200만 원', cd: '계약금 5% · 중도금 60% 이자 후불제 · 발코니 확장비 84㎡ 2,890만 ~ 2,930만 원 별도', w: [95400, 118200], ex: [2890, 2930], st: '1호선 · 서해선 소사역', src: [['입주자모집공고 (2026.08.12)', 'https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000382&pblancNo=2026000382'], ['이코노미스트 2026.10.20', 'https://economist.co.kr/article/view/ecn202610200037'], ['시대일보 2026.07.30', 'https://www.sidae.com/article/2026073016374222267']] },
   { id: 'ep', nm: 'e편한세상 부천 어반스퀘어', loc: '원미구 소사동 · 소사3구역 재개발', tr: '1호선 · 서해선 소사역 인근', sz: '1,649세대 · 13개 동 · 최고 38층 (일반분양 897)', cm: '사우나 · 피트니스 · 골프연습장 · 작은도서관 · 게스트하우스 · 어린이집 · 키즈라운지', lq: '84㎡ 일반분양 100세대 (84A 73 · 84B 27)', fu: '소사역 일대 정비사업 (진행)', mv: '2029년 10월 예정', pr: '84㎡ 10억 1,360만 ~ 11억 3,900만 원', cd: '계약금 5% · 중도금 60% 이자 후불제 · 발코니 확장비 84㎡ 3,102만 ~ 3,109만 원 별도', w: [101360, 113900], ex: [3102, 3109], st: '1호선 · 서해선 소사역', src: [['입주자모집공고 (2026.04.23)', 'https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000152&pblancNo=2026000152'], ['뉴시스 2026.04.24', 'https://mobile.newsis.com/view/NISX20260424_0003605668'], ['비즈워치 2026.07.22', 'https://news.bizwatch.co.kr/article/real_estate/2026/07/22/0022']] },
-  { id: 'sy', nm: '쌍용 더 플래티넘 온수역', loc: '소사구 괴안동 · 괴안3D구역 재개발 · 서울 구로구 경계', tr: '1 · 7호선 온수역 도보권', sz: '759세대 · 6개 동 · 최고 35층 (일반분양 230)', cm: '피트니스 · GX · 작은도서관 · 어린이집 (공고)', lq: '84㎡ 일반분양 4세대 (대부분 59㎡)', fu: '[확인 필요]', mv: '2028년 10월 예정', pr: '84㎡B 10억 9,360만 ~ 11억 3,760만 원', cd: '계약금 5% · 중도금 60% 이자 후불제 · 발코니 확장비 84㎡ 3,690만 원 별도', w: [109360, 113760], ex: [3690, 3690], st: '1 · 7호선 온수역', src: [['입주자모집공고 (2026.02.13)', 'https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000017&pblancNo=2026000017'], ['비즈워치 2026.02.20', 'https://news.bizwatch.co.kr/article/real_estate/2026/02/20/0044'], ['위키트리 (공고 인용)', 'https://www.wikitree.co.kr/articles/1119903']] },
+  { id: 'sy', nm: '쌍용 더 플래티넘 온수역', loc: '소사구 괴안동 · 괴안3D구역 재개발 · 서울 구로구 경계', tr: '1 · 7호선 온수역 도보권', sz: '759세대 · 6개 동 · 최고 35층 (일반분양 230)', cm: '피트니스 · GX · 작은도서관 · 어린이집 (공고)', lq: '84㎡ 일반분양 4세대 (대부분 59㎡)', fu: '아직 확인 못 함', mv: '2028년 10월 예정', pr: '84㎡B 10억 9,360만 ~ 11억 3,760만 원', cd: '계약금 5% · 중도금 60% 이자 후불제 · 발코니 확장비 84㎡ 3,690만 원 별도', w: [109360, 113760], ex: [3690, 3690], st: '1 · 7호선 온수역', src: [['입주자모집공고 (2026.02.13)', 'https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000017&pblancNo=2026000017'], ['비즈워치 2026.02.20', 'https://news.bizwatch.co.kr/article/real_estate/2026/02/20/0044'], ['위키트리 (공고 인용)', 'https://www.wikitree.co.kr/articles/1119903']] },
   { id: 'hs', nm: '부천대장 하우스토리 디센트 (공공분양)', loc: '오정구 대장동 · 3기 신도시 부천대장지구 A2블록', tr: '대장홍대선 대장역 (가칭 · 공사 중 · 2031년 개통 목표)', sz: '548세대 · 최고 15층 · 59 · 74 · 84㎡', cm: '작은도서관 · 게스트하우스 · 다함께돌봄센터 · 어린이집 (공고)', lq: '84㎡ 116세대 · 공공분양 · 무주택 등 자격 요건이 다름', fu: '대장지구 조성 · 대장홍대선 (공사 중)', mv: '2029년 6월 예정', pr: '84㎡ 8억 281만 ~ 8억 5,406만 원 (분양가상한제)', cd: '계약금 10% · 중도금 60% (대출 이자 직접 납부) · 발코니 확장비 84㎡ 약 812만 원 별도', src: [['입주자모집공고 (2026.11.12)', 'https://www.applyhome.co.kr/ai/aia/selectAPTLttotPblancDetail.do?houseManageNo=2026000457&pblancNo=2026000457'], ['한국경제 2026.11.17', 'https://www.hankyung.com/article/2026111710696'], ['이코노미스트 2026.11.05', 'https://economist.co.kr/article/view/ecn202611050002'], ['케이이티 (대장역 2031 목표)', 'https://www.ket.kr/news/article.html?no=40519']] }
 ];
 var AX33 = [['loc', '입지 · 생활권'], ['tr', '교통 (공사 중인 역은 따로 적음)'], ['sz', '단지 규모'], ['cm', '커뮤니티'], ['lq', '84㎡ 세대수 (조합원 몫 빼고 분양하는 집)'], ['fu', '미래가치 · 개발 계획 (계획 · 예정)'], ['mv', '입주 시기'], ['pr', '84㎡ 공급금액'], ['cd', '계약 조건']];
@@ -4633,14 +4647,14 @@ function gCp(cust) {
   var tbl = '<div class="g33wide g33cpw"><table class="g33cpt"><thead><tr><th></th>' + sel.map(function (c) { return '<th class="' + (c.ours ? 'ours' : '') + '">' + esc(c.ours ? '이 단지' : c.nm.replace(' (공공분양)', '')) + (c.id === 'hs' ? '<small>공공분양</small>' : '') + '</th>'; }).join('') + '</tr></thead><tbody>' + AX33.map(function (a) { return '<tr><th>' + a[1] + '</th>' + sel.map(function (c) { var t = c[a[0]]; return '<td class="' + (c.ours ? 'ours' : '') + (/확인 필요/.test(t) ? ' unk' : '') + '">' + esc(t) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
   var wins = sel.filter(function (c) { return !c.ours; }).map(function (c) { var w = WIN33[c.id]; return '<div class="g33win"><p class="h">' + esc(gwa845(c.nm)) + ' 견주면</p><div class="g33w2"><div><b>이 단지가 앞서는 점</b><ul>' + w.us.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div><div class="th"><b>그 단지가 앞서는 점</b><ul>' + w.them.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div></div></div>'; }).join('');
   var srcs = '<p class="s32src">출처 · ' + sel.map(function (c) { return esc(c.ours ? '이 단지' : c.nm) + ': ' + c.src.map(function (s) { return s[1] ? '<a href="' + s[1] + '" target="_blank" rel="noopener">' + esc(s[0]) + '</a>' : esc(s[0]); }).join(', '); }).join(' · ') + '</p>';
-  return '<section class="card g33c"><p class="v9k">같은 기준으로 나란히 · 각 단지 입주자모집공고 · 보도 기준</p><p class="fine" style="margin-top:4px">다른 단지를 깎아내리지 않습니다 · 비교 대상 · 기준 · 출처를 모두 밝히고, 이 단지가 불리한 점도 그대로 적었습니다</p>' + pick + tbl + '<div class="g33narrow">' + axes + '</div>' + wins + srcs + '<p class="fine">[확인 필요] 칸은 그 단지 공고 원문으로 확인한 뒤 채웁니다 · 미래가치 칸은 계획 · 예정이며 가격이 오른다는 뜻이 아닙니다</p>' + (cust ? '' : gTip('표를 다 보여 드린 뒤 “그래서 이 가격 차이는 역 앞 1분 · 완성된 생활권 · 대단지 값이라고 저는 봐요. 고객님께 이게 그만한 값인지가 핵심이에요”처럼 ‘제 생각엔요’로 마무리하세요.')) + '</section>';
+  return '<section class="card g33c"><p class="v9k">같은 기준으로 나란히 · 각 단지 입주자모집공고 · 보도 기준</p><p class="fine" style="margin-top:4px">다른 단지를 깎아내리지 않습니다 · 비교 대상 · 기준 · 출처를 모두 밝히고, 이 단지가 불리한 점도 그대로 적었습니다</p>' + pick + tbl + '<div class="g33narrow">' + axes + '</div>' + wins + srcs + '<p class="fine">‘아직 확인 못 함’ 칸은 그 단지 공고 원문으로 확인한 뒤 채웁니다 · 미래가치 칸은 계획 · 예정이며 가격이 오른다는 뜻이 아닙니다</p>' + (cust ? '' : gTip('표를 다 보여 드린 뒤 “그래서 이 가격 차이는 역 앞 1분 · 완성된 생활권 · 대단지 값이라고 저는 봐요. 고객님께 이게 그만한 값인지가 핵심이에요”처럼 ‘제 생각엔요’로 마무리하세요.')) + '</section>';
 }
 
 /* 3. 구축 → 재건축까지 총비용 (중동 은하마을 고시 자료로) */
 var RBP33 = { jg2: { nm: '은하마을 주공2단지 전용 58.74㎡', buy: 6.4, src: '2026.04~06 실거래 6.0억~6.8억 (국토부 · dapt 정리)' }, jg1: { nm: '은하마을 주공1단지 전용 49.67㎡', buy: 5.3, src: '2026.04~07 실거래 5.0억~5.7억 (국토부 · dapt 정리)' }, my: { nm: '직접 입력', buy: 6.4, src: '고객님이 알아보신 금액' } };
 function rbCalc(ours) {
   var r = S.rb, buy = r.buy, tax = buy <= 6 ? buy * 0.011 : buy <= 9 ? buy * ((buy * 2 / 3) - 3) / 100 * 1.1 : buy * 0.033, fee = buy * (buy < 9 ? 0.004 : 0.005), rep = r.rep, newP = 11.43, rgt = r.rgt * 1.0157, share = Math.max(0, newP - rgt), rent = r.rent * r.mv;
-  var tot = buy + tax + fee + rep + share + rent, yr = 2026 + r.years;
+  var tot = buy + tax + fee + rep + share + rent, yr = now869() + r.years;
   var o = ours || { w: 1465000000, t: '84A', k: '103-6', f: 12 }, op = 0, ow = o.w / 1e8, otx = taxOf({ l: { type: o.t }, price: ow }, taxN845()).amt / 1e8, oin = gi862(ow), otot = ow + otx + oin;
   return { buy: buy, tax: tax, fee: fee, rep: rep, newP: newP, rgt: rgt, share: share, rent: rent, tot: tot, yr: yr, o: o, ow: ow, otx: otx, oin: oin, otot: otot, simple: ow - buy, gap: otot - tot };
 }
@@ -4648,7 +4662,7 @@ function gRb(cust) {
   var r = S.rb, ou = S.rbU || gU('103-6', 12), c = rbCalc(ou);
   var pre = '<div class="v9chips sm" style="margin-top:10px">' + Object.keys(RBP33).map(function (k) { return '<button type="button" data-a="rbpre" data-v="' + k + '" class="' + (r.pre === k ? 'on' : '') + '">' + esc(RBP33[k].nm) + '</button>'; }).join('') + '</div>';
   var sl = function (f, lab, val, min, max, step, show) { return '<div class="s32sl"><label><span>' + lab + '</span><b id="rbv-' + f + '">' + show + '</b></label><input type="range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '" data-f="rb-' + f + '" aria-label="' + lab + '"></div>'; };
-  var ins = sl('buy', '구축 매수가', r.buy, 3, 12, 0.1, won(r.buy)) + sl('rep', '재건축 전까지 살 수 있게 인테리어 · 고객님이 정해 주세요', r.rep, 0, 1, 0.05, r.rep ? won(r.rep) : '0원') + sl('rgt', '내 집 평가액 (감정평가 · 시세와 다를 수 있음)', r.rgt, 3, 12, 0.1, won(r.rgt)) + sl('years', '새 아파트 입주까지 (지금부터)', r.years, 5, 15, 1, r.years + '년 · ' + (2026 + r.years) + '년') + sl('mv', '공사 기간 이사 가서 사는 기간', r.mv, 2, 6, 0.5, r.mv + '년') + sl('rent', '그동안 다른 집 사는 비용 (1년)', r.rent, 0.05, 0.5, 0.01, won(r.rent));
+  var ins = sl('buy', '구축 매수가', r.buy, 3, 12, 0.1, won(r.buy)) + sl('rep', '재건축 전까지 살 수 있게 인테리어 · 고객님이 정해 주세요', r.rep, 0, 1, 0.05, r.rep ? won(r.rep) : '0원') + sl('rgt', '내 집 평가액 (감정평가 · 시세와 다를 수 있음)', r.rgt, 3, 12, 0.1, won(r.rgt)) + sl('years', '새 아파트 입주까지 (지금부터)', r.years, 5, 15, 1, r.years + '년 · ' + (now869() + r.years) + '년') + sl('mv', '공사 기간 이사 가서 사는 기간', r.mv, 2, 6, 0.5, r.mv + '년') + sl('rent', '그동안 다른 집 사는 비용 (1년)', r.rent, 0.05, 0.5, 0.01, won(r.rent));
   return '<section class="card g33c"><p class="v9k">구축을 사서 재건축까지 기다리면 · 실제 재건축 현장 숫자로</p><p class="fine" style="margin-top:4px">예시 현장: 중동 1기 신도시 선도지구 <b>은하마을</b> · 부천시가 2026.06.15 특별정비계획을 고시했습니다 (2,387세대 → 최고 49층 3,432세대 · 추정 비례율 101.57% · 새 84㎡ 조합원 분양가 추정 11억 4,300만 원)</p>' + pre + '<p class="fine">' + esc(RBP33[r.pre].src) + '</p><div class="g33rbg"><div class="l">' + ins + '</div>' +
     '<div class="r" id="rbres">' + rbRes(c) + '</div></div>' +
     srcLine32(['gh', 'gt', 'it', 'dt', 'mi', 'hr']) +
@@ -4661,7 +4675,7 @@ function rbRes(c) {
     '<div class="s32bars">' + bar('구축 → 재건축 새 84㎡ · ' + c.yr + '년 무렵', c.tot, 'old', '모든 비용 합계 · 일정 · 분담금은 바뀔 수 있음') + bar('이 집 · ' + esc(gLab(c.o.k) + ' ' + c.o.f + '층 ' + c.o.t) + ' · 2032년 3월', c.otot, 'new', '공급금액 ' + won(c.ow) + ' + 취득세 ' + won(c.otx) + (c.oin ? ' + 중도금 이자 정산 ' + won(c.oin) + ' (추정)' : ' (대출 없이 직접 내실 때)')) + '</div>' +
     '<div class="s32sum"><p class="s32k">함께 보는 세 줄</p><ol><li>단순 비교: 구축 매수가와 이 집 공급금액 차이 <b>' + won(c.simple) + '</b></li><li>재건축까지 다 넣으면 차이 <b>' + (c.gap >= 0 ? won(c.gap) + ' (이 집이 더 듦)' : won(-c.gap) + ' (구축 쪽이 더 듦)') + '</b> · 새 집에 들어가는 때는 이 집이 ' + Math.max(0, c.yr - 2032) + '년 빠름</li><li>재건축 쪽은 분담금 · 일정이 아직 확정이 아닙니다 · 결정은 고객님이 하십니다</li></ol></div>';
 }
-function rbRefresh() { var e = $('#rbres'); if (e) e.innerHTML = rbRes(rbCalc(S.rbU || gU('103-6', 12))); var r = S.rb; [['buy', won(r.buy)], ['rep', r.rep ? won(r.rep) : '0원'], ['rgt', won(r.rgt)], ['years', r.years + '년 · ' + (2026 + r.years) + '년'], ['mv', r.mv + '년'], ['rent', won(r.rent)]].forEach(function (x) { var l = $('#rbv-' + x[0]); if (l) l.textContent = x[1]; }); }
+function rbRefresh() { var e = $('#rbres'); if (e) e.innerHTML = rbRes(rbCalc(S.rbU || gU('103-6', 12))); var r = S.rb; [['buy', won(r.buy)], ['rep', r.rep ? won(r.rep) : '0원'], ['rgt', won(r.rgt)], ['years', r.years + '년 · ' + (now869() + r.years) + '년'], ['mv', r.mv + '년'], ['rent', won(r.rent)]].forEach(function (x) { var l = $('#rbv-' + x[0]); if (l) l.textContent = x[1]; }); }
 document.addEventListener('input', function (e) { var f = e.target.dataset && e.target.dataset.f; if (!f || f.indexOf('rb-') !== 0) return; var k = f.slice(3); S.rb[k] = parseFloat(e.target.value); if (k === 'buy' && S.rb.pre !== 'my') { S.rb.pre = 'my'; } rbRefresh(); });
 
 /* 4. 신호등 · 중도금 이자 정산 추가 */
@@ -5327,7 +5341,7 @@ var CASE38 = [
   { id: 'o1', g: 'one', t: 'loan', who: '1주택 · 지금 집 팔고 이사', q: '지금 집 안 팔아도 대출 돼요?', say: '돼요. 다만 6개월 안에 지금 집 이름까지 넘긴다는 약정을 쓰셔야 해요. 중도금 대출은 새 집 등기일부터, 다른 대출은 대출금이 나온 날부터 세요. 어기면 대출이 회수돼요. 매도 일정을 미리 같이 짜 드릴게요.', pts: ['수도권 1주택자 → 중도금 · 잔금 대출 가능 · 6개월 안에 기존 주택 처분 약정 (중도금 대출은 새 집 등기일부터 · 다른 대출은 대출 실행일부터) (2025.06.28 이후 공고 단지 · 이 현장 공고 2026.08.14)', '어기면 대출 회수 · 3년간 주택 관련 대출 제한', '처분조건부 1주택자는 무주택자와 같은 한도(대출 신청하는 날 시세로 15억 원 이하 6억 원)'], src: ['r627a', 'r627'], no: '“2주택으로 그냥 들고 가셔도 돼요”', chk: '대출 은행 약정서', x: ['1주택은 대출 조건이 없어요. 두 채 다 가지고 계셔도 돼요.', '지금 집은 입주하고 3년 안에만 팔면 돼요. 대출도 똑같아요.'] },
   { id: 'o2', g: 'one', t: 'tax', who: '1주택 · 양도세 걱정', q: '지금 집 팔 때 양도세 비과세 받을 수 있어요?', say: '분양권을 산 경우엔 특례가 있어요. 분양권 계약하고 3년 안에 지금 집을 파시면 돼요. 3년이 넘으면 늦어도 새 집이 다 지어진 뒤 3년 안에는 지금 집을 파시고, 그 3년 안에 온 가족이 이사해서 1년 이상 사셔야 해요. 둘 다 지켜야 비과세를 볼 수 있어요. 정확한 판단은 세무사 확인이 필요해요.', pts: ['① 분양권 취득일부터 3년 안에 종전 주택 양도 (종전 주택 취득 후 1년 지난 뒤 분양권 취득)', '② 3년이 지나도 완공 후 3년 안에 세대 전원 이사 · 1년 이상 거주 + 완공 전 또는 완공 후 3년 안에 종전 주택 양도', '종전 주택 자체 비과세 요건(2년 보유, 조정대상지역에서 산 집은 2년 거주)도 충족해야 함', '세법은 ‘3년’이어도 대출 약정은 ‘6개월’이라 먼저 옴 → 대출 쓰면 대출 일정이 기준'], src: ['s156', 'r627a'], no: '“3년 안에만 팔면 무조건 비과세예요”', chk: '세무사 · 홈택스 상담' },
   { id: 'o3', g: 'one', t: 'tax', who: '1주택 · 취득세', q: '집이 두 채 되면 취득세 8%라던데요?', say: '부천은 조정대상지역이 아니라서, 지금 집이 있어도 이 집 취득세는 1주택과 같은 일반 세율이에요. 상동 집은 모두 9억이 넘어서 취득세 3%에 지방교육세 0.3%가 붙어 84타입은 3.3%, 113 · 121타입은 농어촌특별세 0.2%까지 3.5%예요. 8%는 조정대상지역에서 두 번째 집을 사거나, 비조정에서 세 번째 집을 살 때예요.', pts: ['비조정지역 2주택 취득 → 1~3% · 3주택 → 8% · 4주택 이상 → 12% (지방세법 제13조의2)', '조정대상지역 2주택 취득 → 8% (일시적 2주택 제외)', '부천은 비규제 (2026.12.05 기준) · 상동 84㎡ 3.3% · 113 · 121㎡ 3.5% (분양가 모두 9억 초과 → 취득세 3%)'], src: ['l13', 'bcno'], no: '“1주택자는 무조건 8%예요”', chk: '위택스 · 세무사' },
-  { id: 'o4', g: 'one', t: 'loan', who: '1주택 · 서울 아파트 보유', q: '서울 집 내놓으면 금방 팔리겠죠?', say: '서울 아파트는 지금 토지거래허가구역이라, 사는 분이 허가를 받고 2년 직접 살아야 해요. 그래서 전세 끼고 사려는 분한테는 못 팔아요. 6개월 처분 기한을 생각해서 매도 일정을 넉넉히 잡으시는 게 좋아요.', pts: ['서울 전역 아파트 토지거래허가 · 매수자 2년 실거주 (10.15) · 지정 기간 2027.06.30까지 연장', '세입자가 있는 집은 실거주 유예 신청 가능 · 신청기한 2027.12.31까지 연장', '대출 처분 기한: 6개월 (중도금 대출은 새 집 등기일부터)'], src: ['r1015k', 'tohx', 'tohy', 'r627a'], no: '“서울 집은 내놓으면 바로 나가요”', chk: '서울시 · 구청 토지거래허가 담당 · 중개사' },
+  { id: 'o4', g: 'one', t: 'loan', who: '1주택 · 서울 아파트 보유', q: '서울 집 내놓으면 금방 팔리겠죠?', say: '서울 아파트는 지금 토지거래허가구역이라, 사는 분이 허가를 받고 2년 직접 살아야 해요. 그래서 전세 끼고 사려는 분께는 팔기 어려워요. 이미 세놓으신 집은 들어가 사는 날을 미룰 수 있는 경우도 있으니 구청에 먼저 확인하세요. 6개월 처분 기한을 생각해서 매도 일정을 넉넉히 잡으시는 게 좋아요.', pts: ['서울 전역 아파트 토지거래허가 · 매수자 2년 실거주 (10.15) · 지정 기간 2027.06.30까지 연장', '세입자가 있는 집은 실거주 유예 신청 가능 · 신청기한 2027.12.31까지 연장', '대출 처분 기한: 6개월 (중도금 대출은 새 집 등기일부터)'], src: ['r1015k', 'tohx', 'tohy', 'r627a'], no: '“서울 집은 내놓으면 바로 나가요”', chk: '서울시 · 구청 토지거래허가 담당 · 중개사' },
   { id: 'o5', g: 'one', t: 'tax', who: '1주택 · 2026년 세법 개정 뉴스 봄', q: '일시적 2주택이 2년으로 줄었다던데요?', say: '그건 조정대상지역 집을 가진 분이 조정대상지역 집을 새로 살 때 얘기예요. 이 현장은 부천이라 조정대상지역이 아니어서, 그 단축 대상은 아닌 것으로 보여요. 그래도 세무사 확인은 꼭 받으세요.', pts: ['일시적 2주택 처분기한 3년 → 2년: 종전 · 신규 주택 모두 조정대상지역일 때 · 2026.8.4 이후 신규 취득 · 2026.10.1 이후 양도분', '부천은 비조정 (2026.12.05 기준)', '분양권 특례(시행령 제156조의3)는 따로 판단'], src: ['ytmp', 's156', 'bcno'], no: '“세법 바뀐 거 이 현장은 전혀 상관없어요” (단정 금지)', chk: '세무사' },
   { id: 'o6', g: 'one', t: 'tax', who: '1주택 · 종부세 걱정', q: '분양권 있으면 종부세 더 나와요?', say: '종부세는 ‘주택’에 매기는 거라, 짓는 동안의 분양권은 보통 주택 수에 들어가지 않아요. 완공돼서 두 채가 되는 시점부터 따져 보시면 되고, 실거주 1주택 공제는 이번에 14억 원으로 늘었어요.', pts: ['분양권은 완공 전 종부세 주택 수에 미포함 (세무사 확인)', '실거주 1주택 기본공제 14억 원 · 비거주 12억 원 (2026.12.02 국회 통과)', '완공 후 일시적 2주택 특례 기간도 확인'], src: ['jong'], no: '“종부세는 신경 안 쓰셔도 돼요”', chk: '세무사 · 홈택스' },
   { id: 'o7', g: 'one', t: 'money', who: '1주택 · 매도 일정 걱정', q: '집이 6개월 안에 안 팔리면 어떡해요?', say: '그게 가장 큰 위험이라 솔직하게 말씀드려요. 못 팔면 대출이 회수될 수 있어서, 입주 전에 미리 파시거나, 대출을 덜 쓰는 계획을 같이 짜 두시는 게 안전해요.', pts: ['약정 위반 → 대출 회수 · 3년간 주택 관련 대출 제한', '입주 전 매도 → 입주 때까지 거주할 곳(전세 · 월세) 필요 → 이사 두 번 비용', '매도 대금이 잔금일보다 먼저 들어오게 계약 일정 맞추기'], src: ['r627a'], no: '“안 팔려도 연장해 줘요”', chk: '대출 은행 · 중개사' },
@@ -5421,7 +5435,7 @@ function sum38() {
   var top = [['m1', '대출 얼마나 나와요?'], ['o1', '지금 집 안 팔아도 돼요?'], ['o3', '두 채면 취득세 8%?'], ['m3', '생애최초 감면 돼요?'], ['e4', '지금 사면 오를까요?'], ['a7', '부천도 규제된다던데?']];
   return '<section class="card s38c"><p class="v9k">이 현장 한 장 · 입주자모집공고 2026.08.14</p><table class="mini g33kv">' + kv.map(function (x) { return '<tr><th>' + x[0] + '</th><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '</table>' + srcLine32(['gg']) + '</section>' +
     '<section class="card s38c"><p class="v9k">고객이 가장 많이 묻는 6가지 · 한 번에 답 찾기</p><div class="s38top">' + top.map(function (x) { return '<button type="button" data-a="stu38c" data-v="' + x[0] + '"><b>“' + esc(x[1]) + '”</b><span>사례 보기 ›</span></button>'; }).join('') + '</div></section>' +
-    '<section class="card s38c"><p class="v9k">2026년 12월 규정 한눈에 · 이 현장 vs 규제지역</p><div class="tw"><table class="mini s38t"><thead><tr>' + cmp[0].map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + cmp.slice(1).map(function (r) { return '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+    '<section class="card s38c"><p class="v9k">규정 한눈에 · 이 현장 vs 규제지역</p><div class="tw"><table class="mini s38t"><thead><tr>' + cmp[0].map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + cmp.slice(1).map(function (r) { return '<tr><th>' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
     '<p class="fine" style="margin-top:6px">' + ASOF38 + ' 기준 · 잔금(2032년) 때 규정은 바뀔 수 있어요 · 규제지역: 서울 전역 · 경기 15곳 (2025.10.15 · 2026.07.01 추가)</p>' + srcLine32(['r627', 'r1015', 'r1015k', 'r0701', 'ytax', 'bcno']) + '</section>' +
     '<section class="card s38c"><p class="v9k">입주 때 내 돈 · 대출 상한 기준 추정 (소득 한도 별도)</p><ul class="g33li">' + [[P84L, false, '84㎡ 최저'], [P84H, false, '84㎡ 최고'], [P113L, true, '113A 최저'], [P121H, true, '121㎡ 최고']].map(function (x) { return '<li>' + esc(ownLine38(x[0], x[1], x[2])) + '</li>'; }).join('') + '</ul><p class="fine">취득세는 1주택 세율 기준 (84㎡ 3.3%, 85㎡ 초과는 건물 부가세를 뺀 금액의 3.5%) · 중도금 이자는 공고 한 장 화면에서 금리별로</p></section>' +
     '<section class="card s38c s38no"><p class="v9k">절대 하지 않는 말</p><ul class="g33li"><li>“오른다” · “저층이 더 오른다” · “프리미엄 보장”</li><li>사실이 아닌 “마감 임박” · 남은 호실 수 · 판매율 · 계약률</li><li>세금 · 대출 단정 (“무조건 비과세”, “6억 확정”)</li><li>“학교는 ○○초 배정” · GTX 개통 시기</li><li>공고에 없는 조건 · 할인 · 해지 약속</li></ul></section>' +
@@ -5494,7 +5508,7 @@ document.addEventListener('input', function (e) {
   l.innerHTML = xs.length ? xs.map(function (c) { return caseCard38(c, false, document.querySelector('#ovl .m38') ? 'modal' : 'study'); }).join('') : '<p class="sub">맞는 사례가 없어요. 다른 말로 찾아보세요.</p>';
 });
 
-var POL39 = {"ver": "2026123101", "pub": "2026-12-31", "by": "디어 정책 담당 (검토 · 승인 후 배포)", "note": "규제 · 세금 · 대출 규정 한 파일 · 시행일(from)이 되면 앱이 저절로 새 값을 씀 · 발표만 되고 시행 전이면 '예정'으로 보임", "items": [{"k": "cap", "cat": "대출", "lab": "수도권 주택 구입 주담대 상한", "aff": ["m1", "m2", "m9", "a1", "o1"], "hist": [{"from": "2025-06-28", "ann": "2025-06-27", "v": "수도권 · 규제지역 주택 구입 주담대 최대 6억 원", "s": "6억 원", "src": "r627"}, {"from": "2025-10-16", "ann": "2025-10-15", "v": "대출 신청하는 날 시세로 15억 원 이하 6억 · 15억 초과 ~ 25억 이하 4억 · 25억 초과 2억", "s": "15억↓ 6억 · 15~25억 4억 · 25억↑ 2억", "src": "r1015"}]}, {"k": "stress", "cat": "대출", "lab": "수도권 주담대 스트레스 금리", "aff": ["m1", "m9"], "hist": [{"from": "2025-07-01", "ann": "2025-05-20", "v": "3단계 스트레스 DSR · 수도권 1.5%p", "s": "1.5%p", "src": "dsr"}, {"from": "2025-10-16", "ann": "2025-10-15", "v": "수도권 · 규제지역 주담대 스트레스 금리 하한 3%p", "s": "3%p", "src": "r1015f"}]}, {"k": "multi", "cat": "대출", "lab": "2주택 이상 세대 대출", "aff": ["t1"], "hist": [{"from": "2025-06-28", "ann": "2025-06-27", "v": "수도권 · 규제지역 2주택 이상 세대 주택 구입 목적 주담대 금지", "s": "금지", "src": "r627"}]}, {"k": "one", "cat": "대출", "lab": "1주택자 대출 조건", "aff": ["o1", "o7", "o9"], "hist": [{"from": "2025-06-28", "ann": "2025-06-27", "v": "6개월 안에 기존 주택 처분 약정 (중도금 대출은 새 집 등기일부터 · 다른 대출은 대출 실행일부터) · 어기면 회수 · 3년 대출 제한", "s": "6개월 안에 처분", "src": "r627a"}]}, {"k": "move", "cat": "대출", "lab": "대출 후 전입", "aff": ["m6", "o9", "a6"], "hist": [{"from": "2025-06-28", "ann": "2025-06-27", "v": "수도권 주택 구입 주담대 → 6개월 안에 전입", "s": "6개월 내 전입", "src": "r627"}]}, {"k": "bc", "cat": "규제지역", "lab": "부천 규제 상태", "aff": ["a7", "o3"], "hist": [{"from": "2022-11-14", "ann": "2022-11-10", "v": "부천 비규제 (조정대상지역 해제) · 2026.11.06 정부 “부천 추가 지정 사실 아님”", "s": "비규제", "src": "bcno", "adj": 0}]}, {"k": "reg", "cat": "규제지역", "lab": "수도권 규제지역 범위", "aff": ["a3", "a1"], "hist": [{"from": "2025-10-16", "ann": "2025-10-15", "v": "서울 전역 · 경기 12곳 (과천 · 광명 · 성남 3구 · 수원 3구 · 안양 동안 · 용인 수지 · 의왕 · 하남)", "s": "서울 전역 · 경기 12곳", "src": "r1015k"}, {"from": "2026-07-01", "ann": "2026-06-30", "v": "서울 전역 · 경기 15곳 (화성 동탄 · 용인 기흥 · 구리 추가)", "s": "서울 전역 · 경기 15곳", "src": "r0701"}]}, {"k": "toh", "cat": "규제지역", "lab": "서울 아파트 토지거래허가", "aff": ["o4"], "hist": [{"from": "2025-10-20", "ann": "2025-10-15", "v": "서울 아파트 매수 시 허가 · 2년 실거주 (지정 기간 2027.06.30까지 · 2026.12.18 연장 발표)", "s": "허가 · 2년 실거주 (~2027.06.30)", "src": "tohx"}, {"from": "2027-07-01", "ann": "", "v": "지정 기간(2027.06.30)이 지남 · 연장 · 해제 발표를 확인하고 이 칸을 고쳐야 함", "s": "확인 필요", "src": "toh", "chk": 1}]}, {"k": "ytax", "cat": "세금", "lab": "조정대상지역 다주택 양도세 중과", "aff": ["t3", "a3"], "hist": [{"from": "2022-05-10", "ann": "", "v": "다주택 중과 한시 배제 (기본세율 · 장기보유특별공제)", "s": "중과 배제", "src": "ytax"}, {"from": "2026-05-10", "ann": "2026-02-10", "v": "중과 재개 · 2주택 +20%p · 3주택 이상 +30%p · 장기보유특별공제 배제. 다만 2026년 5월 10일부터 12월 31일까지 판 집도 2027년부터 신고하면 +5%p, +10%p로 셈함 (소득세법 법률 제22151호 부칙 제14조 제2항). 어떤 집이 되는지(보유 기간 등)는 시행령에서 정함, 확인 필요", "s": "+20 · +30%p (2027년에 신고하면 +5 · +10%p, 대상 집은 확인 필요)", "src": "ytax"}, {"from": "2027-01-01", "ann": "2026-12-22", "law": 1, "v": "한시 완화 · 2주택 +5%p · 3주택 이상 +10%p (장특공제 여전히 배제). 어떤 집이 되는지는 시행령에서 정함, 확인 필요. 2년이 안 된 집은 60%나 70% 세율과 견주어 큰 쪽", "s": "+5 · +10%p", "src": "ytax"}, {"from": "2028-01-01", "ann": "2026-12-22", "law": 1, "v": "한시 완화 2년차 · 2주택 +10%p · 3주택 이상 +15%p", "s": "+10 · +15%p", "src": "ytax"}, {"from": "2029-01-01", "ann": "2026-12-22", "law": 1, "v": "완화 끝 · 2주택 +20%p · 3주택 이상 +30%p", "s": "+20 · +30%p", "src": "ytax"}]}, {"k": "tmp", "cat": "세금", "lab": "조정 → 조정 일시적 2주택 처분기한", "aff": ["o5"], "hist": [{"from": "2023-01-12", "ann": "", "v": "종전 주택 처분기한 3년", "s": "3년", "src": "ytmp"}, {"from": "2026-10-01", "ann": "2026-08-03", "v": "종전 · 신규 모두 조정대상지역이면 2년 (2026.8.4 이후 신규 취득) · 새 집을 얻는 날 부천이 조정대상지역이 아니면 해당 없음 (지금은 아님)", "s": "2년 (조정→조정만)", "src": "ytmp"}]}, {"k": "jong", "cat": "세금", "lab": "종부세 기본공제", "aff": ["o6", "t4"], "hist": [{"from": "2023-01-01", "ann": "", "v": "1세대 1주택 12억 원", "s": "12억", "src": "jong"}, {"from": "2027-01-01", "ann": "2026-12-22", "law": 1, "v": "한 분 이름의 한 채는 공시가격 14억 원까지 사시든 세를 놓으시든 내지 않음. 넘으면 사는 분은 14억, 안 사는 분은 12억 원 공제. 부부가 나눠 가진 한 채는 각자 몫이 9억 원까지 내지 않음(반반이면 합쳐 18억 원). 넘으면 사는 부부는 각자 9억, 안 사는 부부는 각자 6억 원 공제. 여러 채는 합쳐 9억 원까지 내지 않고, 넘으면 4억 원에 5억 원 x 사는 집의 몫을 더한 만큼만 공제. 법인은 빼 주는 금액이 0원이라 첫 원부터 냄(2027년 3.5%, 세 채부터 5%, 2028년부터 5%). 공시가격에 곱하는 비율은 가장 낮은 값이 60%에서 70%로 오름, 실제 비율은 시행령에서 정함(확인 필요). 2027년에 내는 몫부터 (종합부동산세법 법률 제22153호, 2026.12.22 공포)", "s": "실거주 14억", "src": "jong"}]}, {"k": "acq", "cat": "세금", "lab": "다주택 취득세", "aff": ["o3", "t2"], "hist": [{"from": "2020-08-12", "ann": "2020-07-10", "v": "비조정 2주택 1~3% · 3주택 8% · 4주택 이상 12% / 조정 2주택 8% (일시적 2주택 제외) · 조정 3주택부터 12%", "s": "비조정 2주택 1~3%", "src": "l13", "rate": {"non": {"3": [8, 0.4, 0.6], "4": [12, 0.4, 1]}, "adj": {"2": [8, 0.4, 0.6], "3": [12, 0.4, 1], "4": [12, 0.4, 1]}, "base": {"lo": [6, 1], "hi": [9, 3], "edu": 0.1, "nong": 0.2}}}]}, {"k": "life", "cat": "세금", "lab": "생애최초 취득세 감면", "aff": ["m3"], "hist": [{"from": "2025-01-01", "ann": "", "v": "취득가액 12억 원 이하 200만 원 한도. 작은 빌라와 도시형 생활주택, 인구감소지역 집은 300만 원. 2028년 12월 31일까지 얻은 집", "s": "12억 이하만", "src": "l36"}]}]};
+var POL39 = {"ver": "2027010101", "pub": "2027-01-01", "by": "디어 정책 담당 (검토 · 승인 후 배포)", "note": "규제 · 세금 · 대출 규정 한 파일 · 시행일(from)이 되면 앱이 저절로 새 값을 씀 · 발표만 되고 시행 전이면 '예정'으로 보임", "items": [{"k": "cap", "cat": "대출", "lab": "수도권 주택 구입 주담대 상한", "aff": ["m1", "m2", "m9", "a1", "o1"], "hist": [{"from": "2025-06-28", "ann": "2025-06-27", "v": "수도권 · 규제지역 주택 구입 주담대 최대 6억 원", "s": "6억 원", "src": "r627"}, {"from": "2025-10-16", "ann": "2025-10-15", "v": "대출 신청하는 날 시세로 15억 원 이하 6억 · 15억 초과 ~ 25억 이하 4억 · 25억 초과 2억", "s": "15억↓ 6억 · 15~25억 4억 · 25억↑ 2억", "src": "r1015"}]}, {"k": "stress", "cat": "대출", "lab": "수도권 주담대 스트레스 금리", "aff": ["m1", "m9"], "hist": [{"from": "2025-07-01", "ann": "2025-05-20", "v": "3단계 스트레스 DSR · 수도권 1.5%p", "s": "1.5%p", "src": "dsr"}, {"from": "2025-10-16", "ann": "2025-10-15", "v": "수도권 · 규제지역 주담대 스트레스 금리 하한 3%p", "s": "3%p", "src": "r1015f"}]}, {"k": "multi", "cat": "대출", "lab": "2주택 이상 세대 대출", "aff": ["t1"], "hist": [{"from": "2025-06-28", "ann": "2025-06-27", "v": "수도권 · 규제지역 2주택 이상 세대 주택 구입 목적 주담대 금지", "s": "금지", "src": "r627"}]}, {"k": "one", "cat": "대출", "lab": "1주택자 대출 조건", "aff": ["o1", "o7", "o9"], "hist": [{"from": "2025-06-28", "ann": "2025-06-27", "v": "6개월 안에 기존 주택 처분 약정 (중도금 대출은 새 집 등기일부터 · 다른 대출은 대출 실행일부터) · 어기면 회수 · 3년 대출 제한", "s": "6개월 안에 처분", "src": "r627a"}]}, {"k": "move", "cat": "대출", "lab": "대출 후 전입", "aff": ["m6", "o9", "a6"], "hist": [{"from": "2025-06-28", "ann": "2025-06-27", "v": "수도권 주택 구입 주담대 → 6개월 안에 전입", "s": "6개월 내 전입", "src": "r627"}]}, {"k": "bc", "cat": "규제지역", "lab": "부천 규제 상태", "aff": ["a7", "o3"], "hist": [{"from": "2022-11-14", "ann": "2022-11-10", "v": "부천 비규제 (조정대상지역 해제) · 2026.11.06 정부 “부천 추가 지정 사실 아님”", "s": "비규제", "src": "bcno", "adj": 0}]}, {"k": "reg", "cat": "규제지역", "lab": "수도권 규제지역 범위", "aff": ["a3", "a1"], "hist": [{"from": "2025-10-16", "ann": "2025-10-15", "v": "서울 전역 · 경기 12곳 (과천 · 광명 · 성남 3구 · 수원 3구 · 안양 동안 · 용인 수지 · 의왕 · 하남)", "s": "서울 전역 · 경기 12곳", "src": "r1015k"}, {"from": "2026-07-01", "ann": "2026-06-30", "v": "서울 전역 · 경기 15곳 (화성 동탄 · 용인 기흥 · 구리 추가)", "s": "서울 전역 · 경기 15곳", "src": "r0701"}]}, {"k": "toh", "cat": "규제지역", "lab": "서울 아파트 토지거래허가", "aff": ["o4"], "hist": [{"from": "2025-10-20", "ann": "2025-10-15", "v": "서울 아파트 매수 시 허가 · 2년 실거주 (지정 기간 2027.06.30까지 · 2026.12.18 연장 발표)", "s": "허가 · 2년 실거주 (~2027.06.30)", "src": "tohx"}, {"from": "2027-07-01", "ann": "", "v": "지정 기간(2027.06.30)이 지남 · 연장 · 해제 발표를 확인하고 이 칸을 고쳐야 함", "s": "확인 필요", "src": "toh", "chk": 1}]}, {"k": "ytax", "cat": "세금", "lab": "조정대상지역 다주택 양도세 중과", "aff": ["t3", "a3"], "hist": [{"from": "2022-05-10", "ann": "", "v": "다주택 중과 한시 배제 (기본세율 · 장기보유특별공제)", "s": "중과 배제", "src": "ytax"}, {"from": "2026-05-10", "ann": "2026-02-10", "v": "중과 재개 · 2주택 +20%p · 3주택 이상 +30%p · 장기보유특별공제 배제. 다만 2026년 5월 10일부터 12월 31일까지 판 집도 2027년부터 신고하면 +5%p, +10%p로 셈함 (소득세법 법률 제22151호 부칙 제14조 제2항). 어떤 집이 되는지(보유 기간 등)는 시행령에서 정함, 확인 필요", "s": "+20 · +30%p (2027년에 신고하면 +5 · +10%p, 대상 집은 확인 필요)", "src": "ytax"}, {"from": "2027-01-01", "ann": "2026-12-22", "law": 1, "v": "한시 완화 · 2주택 +5%p · 3주택 이상 +10%p (장특공제 여전히 배제). 어떤 집이 되는지는 시행령에서 정함, 확인 필요. 2년이 안 된 집은 60%나 70% 세율과 견주어 큰 쪽", "s": "+5 · +10%p · 어떤 집이 되는지는 시행령에서 정함", "src": "ytax"}, {"from": "2028-01-01", "ann": "2026-12-22", "law": 1, "v": "한시 완화 2년차 · 2주택 +10%p · 3주택 이상 +15%p", "s": "+10 · +15%p", "src": "ytax"}, {"from": "2029-01-01", "ann": "2026-12-22", "law": 1, "v": "완화 끝 · 2주택 +20%p · 3주택 이상 +30%p", "s": "+20 · +30%p", "src": "ytax"}]}, {"k": "tmp", "cat": "세금", "lab": "조정 → 조정 일시적 2주택 처분기한", "aff": ["o5"], "hist": [{"from": "2023-01-12", "ann": "", "v": "종전 주택 처분기한 3년", "s": "3년", "src": "ytmp"}, {"from": "2026-10-01", "ann": "2026-08-03", "v": "종전 · 신규 모두 조정대상지역이면 2년 (2026.8.4 이후 신규 취득) · 새 집을 얻는 날 부천이 조정대상지역이 아니면 해당 없음 (지금은 아님)", "s": "2년 (조정→조정만)", "src": "ytmp"}]}, {"k": "jong", "cat": "세금", "lab": "종부세 기본공제", "aff": ["o6", "t4"], "hist": [{"from": "2023-01-01", "ann": "", "v": "1세대 1주택 12억 원", "s": "12억", "src": "jong"}, {"from": "2027-01-01", "ann": "2026-12-22", "law": 1, "v": "한 분 이름의 한 채는 공시가격 14억 원까지 사시든 세를 놓으시든 내지 않음. 넘으면 사는 분은 14억, 안 사는 분은 12억 원 공제. 부부가 나눠 가진 한 채는 각자 몫이 9억 원까지 내지 않음(반반이면 합쳐 18억 원). 넘으면 사는 부부는 각자 9억, 안 사는 부부는 각자 6억 원 공제. 여러 채는 합쳐 9억 원까지 내지 않고, 넘으면 4억 원에 5억 원 x 사는 집의 몫을 더한 만큼만 공제. 법인은 빼 주는 금액이 0원이라 첫 원부터 냄(2027년 3.5%, 세 채부터 5%, 2028년부터 5%). 공시가격에 곱하는 비율은 가장 낮은 값이 60%에서 70%로 오름, 실제 비율은 시행령에서 정함(확인 필요). 2027년에 내는 몫부터 (종합부동산세법 법률 제22153호, 2026.12.22 공포)", "s": "실거주 14억", "src": "jong"}]}, {"k": "acq", "cat": "세금", "lab": "다주택 취득세", "aff": ["o3", "t2"], "hist": [{"from": "2020-08-12", "ann": "2020-07-10", "v": "비조정 2주택 1~3% · 3주택 8% · 4주택 이상 12% / 조정 2주택 8% (일시적 2주택 제외) · 조정 3주택부터 12%", "s": "비조정 2주택 1~3%", "src": "l13", "rate": {"non": {"3": [8, 0.4, 0.6], "4": [12, 0.4, 1]}, "adj": {"2": [8, 0.4, 0.6], "3": [12, 0.4, 1], "4": [12, 0.4, 1]}, "base": {"lo": [6, 1], "hi": [9, 3], "edu": 0.1, "nong": 0.2}}}]}, {"k": "life", "cat": "세금", "lab": "생애최초 취득세 감면", "aff": ["m3"], "hist": [{"from": "2025-01-01", "ann": "", "v": "취득가액 12억 원 이하 200만 원 한도. 작은 빌라와 도시형 생활주택, 인구감소지역 집은 300만 원. 2028년 12월 31일까지 얻은 집", "s": "12억 이하만", "src": "l36"}]}]};
 /* ===== v3.9 · 정책 파일(자동 반영 · 바뀐 점 알림) + 고객 결정 기준 · 왜 여기 + 새 현장 1주일 준비 ===== */
 /* POL39 는 p39.py 가 policy.json 을 그대로 넣음 (태블릿 안 기본값). 열 때 서버의 policy.json 이 더 새 버전이면 그것으로 바꿈 */
 Object.assign(SRC32, {
@@ -5945,7 +5959,7 @@ Object.assign(SRC32, {
 var STEP43 = ['특별정비예정구역', '예비사업시행자', '특별정비계획 · 구역 지정', '사업시행자 지정', '설계 · 시공사 선정', '통합심의 · 사업시행인가', '관리처분 (분담금 확정) · 이주', '착공', '입주'];
 var RD43 = [
   { nm: '은하마을', lead: 1, at: '중동 1036 일원 · 7호선 부천시청역', who: '대우동부 · 효성쌍용 · 주공1 · 2단지', hh: '2,387 → 3,432세대 · 최고 49층', way: '신탁방식 · 한국토지신탁', st: 5, now: '설계자 선정 입찰 (2026.10.21 공고 · 11.16 마감)', done: '선도지구 2024.11.27 → 특별정비계획 결정 · 구역 지정 2026.06.15 → 사업시행자 지정 고시 2026.08.04', next: '정비사업위원회 · 시공사 선정 → 통합심의', src: ['rdSel', 'rdA', 'rdT', 'rdD'] },
-  { nm: '반달마을A', lead: 1, at: '상동 395 일원', who: '삼익 · 동아 · 선경 · 건영', hh: '3,570 → 약 4,429세대 (입안 예정안)', way: '공공시행 · LH', st: 3, now: '특별정비계획 수립 · 2026년 안에 구역 지정 목표 (LH)', done: '선도지구 2024.11.27 → LH 예비사업시행자 2026.05', next: '특별정비구역 지정 → 사업시행자 지정', src: ['rdSel', 'rdF', 'rdS'] },
+  { nm: '반달마을A', lead: 1, at: '상동 395 일원', who: '삼익 · 동아 · 선경 · 건영', hh: '3,570 → 약 4,429세대 (입안 예정안)', way: '공공시행 · LH', st: 3, now: '특별정비계획 수립 · 2026년 안 구역 지정이 목표였음 (LH) · 지정 여부는 확인 필요', done: '선도지구 2024.11.27 → LH 예비사업시행자 2026.05', next: '특별정비구역 지정 → 사업시행자 지정', src: ['rdSel', 'rdF', 'rdS'] },
   { nm: '중흥마을', at: '중동', who: '', hh: '2,019세대', way: '신탁방식 · 한국토지신탁', st: 3, now: '특별정비계획 수립 추진', done: '예비사업시행자 지정 2026.06.11', next: '특별정비구역 지정', src: ['rdA'] },
   { nm: '복사골마을', at: '중동', who: '', hh: '1,030 → 약 1,400세대', way: '신탁방식 · 한국토지신탁', st: 2, now: '예비사업시행자 지정 신청 (2026.07.20)', done: '', next: '예비사업시행자 지정 → 특별정비계획', src: ['rdB'] },
   { nm: '포도 · 사랑 · 꿈동산 · 보람 · 금강마을', at: '중동 · 상동', who: '', hh: '', way: '', st: 2, now: '예비사업시행자 지정 신청 준비 (2026.06 ~ 07 보도 기준)', done: '', next: '예비사업시행자 지정', src: ['rdA'] },
@@ -5984,7 +5998,7 @@ function gRd(cust) {
     '④ 준신축 84㎡ 실거래(약 9억 ~ 14억)가 이 현장 분양가(14억 100만 ~ 16억 3,800만)보다 낮은 경우가 많아요. 숨기지 말고 <b>2032년 새 아파트 · 상동역 1분 · 49층</b> 차이를 사실로 말하고, 판단은 고객에게.<br>' +
     '하지 않는 말: “재건축은 오래 걸려서 의미 없어요” · “여기도 오른다” · “구축은 손해예요”</div>';
   return '<p class="v9p" style="margin:12px 0 4px">주변 구축 단지들은 1기 신도시 재건축을 준비하고 있어요. <b>지금 어디까지 왔는지</b>를 공식 발표 기준으로 보여 드릴게요.</p>' +
-    '<section class="card d43s"><p class="v9k">재건축 순서 (노후계획도시정비 · 일반적인 흐름 · 단지마다 다를 수 있음)</p><ol class="d43steps">' + nowStr + '</ol><p class="v9fine">중동 신도시는 1993 ~ 1996년 입주한 49개 단지 4만여 세대 · 부천시: 2026년 하반기 특별정비예정구역 특별정비계획 수립 및 구역 지정(예정)</p>' + srcLine32(['rdBC', 'rdG']) + '</section>' +
+    '<section class="card d43s"><p class="v9k">재건축 순서 (노후계획도시정비 · 일반적인 흐름 · 단지마다 다를 수 있음)</p><ol class="d43steps">' + nowStr + '</ol><p class="v9fine">중동 신도시는 1993 ~ 1996년 입주한 49개 단지 4만여 세대 · 부천시 누리집(2026.11.09)에는 2026년 하반기에 구역을 지정할 예정이라고 적혀 있었어요. 지금 지정되었는지는 확인이 필요해요</p>' + srcLine32(['rdBC', 'rdG']) + '</section>' +
     ladders + '<section class="card d43s"><p class="v9k">주변 실거래 · 재건축 추진 단지와 준신축</p>' + rtTbl + '</section>' + staff +
     '<button type="button" class="btn s2 v9mid" data-a="v33tab" data-v="rb" style="margin-top:10px">구축 → 재건축까지 총비용 비교로 ›</button>';
 }
@@ -7483,7 +7497,7 @@ function prRecv58(m) {
     if (m.t === 'hello' || m.t === 'ping') { if (m.t === 'hello') prPush58(); else prSend58({ t: 'pong' }); return; }
     if (m.t === 'bye') { PR58.on = false; render(); toast('휴대폰 연결이 끊겼어요'); return; }
     if (m.t === 'cmd') { PR58.remT = Date.now(); cmd58(m); return; }
-    if (m.t === 'inp') { var el = document.querySelector('[data-f="' + m.f + '"]'); if (el) { el.value = m.val; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); } return; }
+    if (m.t === 'inp') { if (!/^(?!alias$)[\w-]+$/.test(m.f)) return; var el = document.querySelector('[data-f="' + m.f + '"]'); if (el) { el.value = m.val; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); } return; }
     if (m.t === 'pt') { PR58.remT = Date.now(); point58(m); return; }
     return;
   }
@@ -7496,6 +7510,8 @@ function prRecv58(m) {
 }
 /* 태블릿: 휴대폰이 누른 것 실행 (같은 버튼이 화면에 있으면 진짜로 누름 · 없으면 그 일만) */
 function cmd58(m) {
+  if (m.a != null && !/^[a-z0-9]+$/i.test(m.a)) return;
+  if (m.a && m.a !== 'navback' && (LOCAL58[m.a] || /^(recclear|recdel|wipe|del|ld102|tk65|bk862|mv86|imp39|home97|me51)/.test(m.a))) return; /* 이은 기기에서는 눌리지 않는 단추 */
   try {
     if (m.ret) { if (!(m.a === 'ask36go')) retPush57(m.ret); }
     if (m.fn === 'run41') { close(); run41(m.args[0], m.args[1]); prPush58(); return; }
@@ -7570,6 +7586,7 @@ function forMir862(m) {
   var k = m.s.b862 != null ? m.s.b862 : band862(m.s.rate), v = { f: 90, m: 45, o: 10 }[k] || 0; delete m.s.b862; m.s.rate = { lo: v, hi: v, src: v ? '-' : '', at: '' }; m.ov = ovMir862(m.ov); return m;
 }
 function remApply58(m) {
+  if (m && m.okc && mir862() && [].concat(m.okc).indexOf(mirId59()) < 0) return; /* v8.6.9: 상담사가 고른 기기에만 그린다 */
   m = forMir862(m);
   REMAPPLY58 = true;
   try {
@@ -7676,7 +7693,7 @@ prOpen58 = function () {
   clearTimeout(WS59.t); if (!PR58.role || !PR58.room) return;
   var ws; try { ws = new WebSocket(wsUrl59()); } catch (e) { retry59(); return; }
   WS59.ws = ws; PR58.ch = { close: function () { try { ws.onclose = null; ws.close(); } catch (e) { } WS59.ws = null; }, postMessage: function () { } };
-  ws.onopen = function () { WS59.tries = 0; var q = WS59.q; WS59.q = []; q.forEach(function (s) { try { ws.send(s); } catch (e) { } }); if (PR58.role === 'rem') { if (PR58.d38) prSend58({ t: 'hello', re: 1 }); else ws.send(JSON.stringify({ t: 'hello', from: 'rem' })); } if (PR58.role === 'tab') prPush58(); };
+  ws.onopen = function () { WS59.tries = 0; var q = WS59.q; WS59.q = []; q.forEach(function (s) { try { ws.send(s); } catch (e) { } }); if (PR58.role === 'rem') { if (PR58.d38) prSend58({ t: 'hello', re: 1 }); else ws.send(JSON.stringify(mir862() ? { t: 'hello', from: 'rem', mir: 1, cid: mirId59() } : { t: 'hello', from: 'rem' })); } if (PR58.role === 'tab') prPush58(); };
   ws.onmessage = function (ev) { var m = null; try { m = in25(JSON.parse(ev.data)); } catch (e) { } if (m) prRecv58(m); };
   ws.onclose = function (ev) { if (WS59.ws !== ws) return; WS59.ws = null; if (ev && ev.code === 4000) return; if (PR58.role) retry59(); };
   ws.onerror = function () { };
@@ -9550,18 +9567,18 @@ function p10ok(h) {
     return s === 'GY' || [].concat(d.ca || [], d.li || [], d.k7 || [], d.fa || [], d.rc ? d.rc.k : []).every(function (k) { var p = String(k).split('-'), l = lineOf(p[0], p[1]), b = BANDS[+p[2]]; return !!l && !!b && bandsOf(l).indexOf(b) >= 0; });
   } catch (e) { return false; }
 }
-function p10bad() {
+function p10bad(h) {
   render = recSave = recLoad = prOpen58 = prSend58 = prRecv58 = function () { }; S.view = 'phone'; try { if (PR58.ch) PR58.ch.close(); } catch (e) { }
   document.head.insertAdjacentHTML('beforeend', '<style>html,body{background:#F7F6F3!important}body.p10bad>*:not(#p10bad){display:none!important}#p10bad{box-sizing:border-box;min-height:100vh;display:flex;flex-direction:column;justify-content:center;max-width:520px;margin:0 auto;padding:32px 24px;color:#1F2A44;word-break:keep-all}#p10bad h1{margin:0;font-size:25px;line-height:1.4;font-weight:800;color:#1F2A44}#p10bad p{margin:14px 0 0;font-size:18px;line-height:1.65;color:#3B4660}</style>');
-  document.body.className = 'p10bad'; document.body.innerHTML = '<main id="p10bad" role="alert"><h1>결과지를 열지 못했습니다</h1><p>링크가 끝까지 오지 않은 것 같습니다. 보내 준 상담사에게 다시 받아 주세요.</p></main><div id="app"></div><div id="ovl"></div><div id="toast"></div>';
+  document.body.className = 'p10bad'; document.body.innerHTML = '<main id="p10bad" role="alert">' + (h || '<h1>결과지를 열지 못했습니다</h1><p>링크가 끝까지 오지 않은 것 같습니다. 보내 준 상담사에게 다시 받아 주세요.</p>') + '</main><div id="app"></div><div id="ovl"></div><div id="toast"></div>';
   document.documentElement.classList.add('v80on'); window.addEventListener('hashchange', function () { location.reload(); }); window.stop();
 }
 window.addEventListener('hashchange', function () { var h = (location.hash || '').replace('#', ''); if (/^r(=|$)/.test(h)) { if ('#' + h !== S.snapHash) location.reload(); return; } if (h !== S.view && ['tablet', 'client', 'phone', 'staff'].indexOf(h) >= 0) { if ((h === 'tablet' || h === 'staff') && window.cust866 && cust866()) { try { history.pushState({ g83: 1 }, '', '#' + S.view); } catch (e) { } return; } S.view = h; render(); } }); /* 다른 결과지 링크로 바뀌면 새로 연다. 켜는 줄보다 앞에 둔다: 위례는 켜질 때 오류가 한 번 나서 뒤의 줄이 돌지 않는다 */
 (function () {
-  var h = (location.hash || '').replace('#', ''); if (/^r(=|$)/.test(h)) { if (!p10ok(h)) { p10bad(); return; } recLoad(); if (loadSnap(p10cut(h))) { render(); return; } p10bad(); return; } recLoad(); if (/-gy$/.test(h)) { switchSite('GY'); h = h.replace('-gy', ''); } if (['tablet', 'client', 'phone', 'staff'].indexOf(h) >= 0) S.view = h; if (isGY() && S.view === 'phone') { S.c.area = '84'; S.c.budget = '8억대'; S.c.likes = ['G|84a|4', 'G|71|4']; }
+  var h = (location.hash || '').replace('#', ''); try { if (/^(r|d|h|mir81)=|^(client|phone)/.test(h) || PR58.role === 'rem' || last868().length || ['hold868', 'end90'].some(function (k) { return sessionStorage.getItem(RECKEY.replace('recs.v1', k)); })) veil868(); } catch (e) { } if (/^r(=|$)/.test(h)) { if (!p10ok(h)) { p10bad(); return; } recLoad(); if (loadSnap(p10cut(h))) { if (!isGY() || Object.keys(GY.price).length) render(); /* v8.6.9: 위례의 집 표는 뒤에서 채워지고, 그때 그린다 */ return; } p10bad(); return; } recLoad(); if (/-gy$/.test(h)) { switchSite('GY'); h = h.replace('-gy', ''); } if (['tablet', 'client', 'phone', 'staff'].indexOf(h) >= 0) S.view = h; if (isGY() && S.view === 'phone') { S.c.area = '84'; S.c.budget = '8억대'; S.c.likes = ['G|84a|4', 'G|71|4']; }
   restoreOnReload68();
   if (!isGY() && S.view === 'phone' && !S.c.cands.length) { var c = S.c; c.area = '84'; c.budget = '14억대'; c.prio = ['예산', '공원 · 정원']; c.cands = ['103-6-0', '103-6-3']; c.fav = '103-6-3'; c.favWhy = ['층 · 조망', '위치 · 동선']; c.next = ['가족과 상의']; c.qr = 'open'; c.rec = { key: '103-6-3', dong: '103', type: '84A', floor: 15, hosu: '1506', price: P.A6[3], reasons: [REASONS[1], REASONS[2]], note: '정원 쪽이라 아이 키우기 좋습니다.', at: stamp() }; }
-  render();
+  if (!isGY() || S.view !== 'phone' || Object.keys(GY.price).length) render();
 })();
 </script>
 <script>
@@ -9621,7 +9638,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   var _pair81 = H.pair58;
   H.pair58 = function () { var r = _pair81.apply(this, arguments); try { var c = document.querySelector('#ovl .pc64c'); if (c && !document.querySelector('#ovl .mir81c')) c.insertAdjacentHTML('afterend', '<div class="pc64c mir81c" style="background:#E6F1FB"><p>👫 부부가 각자 태블릿으로 같이 보려면: <b style="display:inline;font-size:1em;letter-spacing:0;font-family:inherit">두 번째 태블릿 위쪽 🖥 같이 보는 태블릿</b>을 누르고 위 번호를 넣어요</p></div>'); } catch (e) { } return r; };
   H.mir81 = function () {
-    ov('<p class="k">👫 같이 보는 태블릿</p><h2 style="margin-top:4px">첫 번째 태블릿의 연결 번호를 넣어 주세요</h2><p class="v9p">첫 번째 태블릿에서 📱 휴대폰 연결(또는 ● 휴대폰 연결됨)을 누르면 6글자 번호가 보여요. 넣으면 이 태블릿도 같은 화면으로 바뀌어요.</p>' +
+    ov('<p class="k">👫 같이 보는 태블릿</p><h2 style="margin-top:4px">첫 번째 태블릿의 연결 번호를 넣어 주세요</h2><p class="v9p">첫 번째 태블릿에서 📱 휴대폰 연결(또는 ● 휴대폰 연결됨)을 누르면 6글자 번호가 보여요. 넣으면 이 태블릿도 같은 화면으로 바뀌어요.</p><p class="v9p">다 쓴 뒤에는 <b>상담이 종료되었습니다</b>가 나와요. 아래 단추를 상담사가 2초 동안 누르면 첫 화면으로 돌아가요.</p>' +
       '<input id="mir81i" class="pc64in" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="7" placeholder="ABC-DEF" aria-label="연결 번호">' +
       '<p id="mir81e" class="fine" style="margin-top:6px;color:#A32D2D"></p><div class="v9btns" style="margin-top:10px"><button type="button" class="btn p" data-a="mir81go">같이 보기 시작</button><button type="button" class="btn s2" data-a="close">닫기</button></div>');
     setTimeout(function () { var i = document.getElementById('mir81i'); if (i) i.focus(); }, 50);
@@ -9629,7 +9646,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   H.mir81go = function () {
     var i = document.getElementById('mir81i'), c = ((i && i.value) || '').toLowerCase().replace(/[^a-z0-9]/g, '');
     if (!/^[a-z0-9]{6}$/.test(c)) { var e = document.getElementById('mir81e'); if (e) e.textContent = '6글자를 모두 넣어 주세요 (예: ABC-DEF)'; return; }
-    location.href = location.pathname + '?c=' + Date.now().toString(36) + '#mir81=' + c;
+    location.replace(location.pathname + '?c=' + Date.now().toString(36) + '#mir81=' + c);
   };
   H.mir81off = function () { try { sessionStorage.removeItem(MIRK); sessionStorage.setItem('dear.beta68.bye64', '같이 보기를 끝냈어요'); } catch (e) { } try { PR58.ch && PR58.ch.close(); } catch (e) { } PR58.ch = null; PR58.role = ''; PR58.room = ''; PR58.on = false; prSave58(); location.href = location.pathname + '#tablet'; location.reload(); };
   ['mir81', 'mir81go', 'mir81off'].forEach(function (k) { LOCAL58[k] = 1; });
@@ -9807,23 +9824,40 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   var DENY84 = { v9fav: '이 집으로 정하기', base84: '비교 기준 바꾸기', alt53: '비교 기준 바꾸기', v9opt: '견적에 담기', restore68: '담은 집으로 돌아가기', reset68: '조건 지우기', resetAll84: '조건 초기화', applyLike68: '관심 타입 담기', navhome: '첫 화면으로', endc: '상담 마치기', newc: '새 상담', start: '상담 시작', v9save: '저장', save68: '저장', mir84ok: '연결 관리', mir84off: '연결 관리', pair58: '연결 관리', band85: '층 바꾸기' };
 
   /* ---------- 1. 두 번째 태블릿 연결 수명 · 권한 ---------- */
-  var M84 = { app: '', armed: false, last: 0 };
+  /* v8.6.9: 허락은 상담마다, 기기마다 친다.
+     - 이 번호로 처음 하는 상담은 전처럼 기기가 들어오면 바로 같이 본다
+     - 손님이 바뀐 뒤에는 상담사가 '같이 보기'를 누를 때만, 그때 이어져 있던 기기에만 보인다. 뒤에 다른 기기가 들어오면 다시 묻는다
+     - 태블릿을 새로 고쳐도 이 규칙이 남게 번호와 함께 이 창에만 적어 둔다 */
+  var M84 = { app: '', armed: false, last: 0, room: '', first: '', ok: [], on: {}, any: 0 }, K868 = RECKEY.replace('recs.v1', 'm868'), R868 = PR58.role === 'tab' ? PR58.room : ''; /* R868: 이 화면이 열릴 때 이미 쓰던 번호 */
+  function sv868() { try { sessionStorage.setItem(K868, JSON.stringify({ room: M84.room, app: M84.app, first: M84.first, ok: M84.ok, any: M84.any })); } catch (e) { } }
+  function rm868() {
+    if (M84.room === PR58.room) return; var o = null; try { o = JSON.parse(sessionStorage.getItem(K868) || 'null'); } catch (e) { }
+    var had = !!o && o.room === PR58.room; if (!had) o = { first: PR58.room && PR58.room === R868 ? '?' : '' }; /* 앞 판에서 쓰던 번호면 새로 묻는다 */
+    M84.room = PR58.room; M84.app = o.app || ''; M84.first = o.first || ''; M84.ok = Array.isArray(o.ok) ? o.ok : []; M84.any = o.any ? 1 : 0; M84.on = {}; M84.armed = false; if (!had && PR58.room) sv868();
+  }
+  function used868(v) { return !!M84.first && M84.first !== v; }
+  function on868() { return Object.keys(M84.on).filter(function (k) { return Date.now() - M84.on[k] < 15000; }); }
+  function in868(m) {
+    rm868(); var v = vid84(), id = /^[a-z0-9]{1,12}$/.test(m.cid || '') ? m.cid : ''; M84.last = Date.now(); if (id) M84.on[id] = M84.last;
+    if (!M84.any) { M84.any = 1; sv868(); }
+    if (m.t === 'hello' && !m.re && !used868(v)) M84.armed = true;
+    if (v && used868(v) && M84.app === v && M84.ok.indexOf(id) < 0) { M84.app = ''; sv868(); prPush58(); render(); toast('다른 고객 기기가 들어와 고객 화면을 가렸습니다. 이 상담을 같이 보시려면 다시 눌러 주세요'); }
+  }
   function mirOn84() { return Date.now() - M84.last < 15000; }
   function vid84() { return S.c && S.c.vid ? S.c.vid : ''; }
   function hold84() { /* '' = 같이 보는 중 · 'wait' = 상담 시작 전 · 'hold' = 다음 상담(승인 필요) */
-    var v = vid84();
+    rm868(); var v = vid84();
     if (!v) return 'wait';
-    if (M84.armed) { M84.app = v; M84.armed = false; }
+    if (M84.armed) { M84.app = v; M84.armed = false; if (!M84.first) M84.first = v; sv868(); }
     return v === M84.app ? '' : 'hold';
   }
-  window.mirState84 = function () { return { on: mirOn84(), mh: hold84() }; };
+  window.mirState84 = function () { return { on: mirOn84(), mh: hold84(), any: M84.any, ok: used868(vid84()) ? M84.ok.slice() : null }; };
   var _ps84 = prState58;
   prState58 = function () { var m = _ps84.apply(this, arguments); W(function () { if (PR58.role === 'tab') { m.mon = mirOn84() ? 1 : 0; m.mh = hold84(); m.r30 = 1; } }); return m; };
   var _rv84 = prRecv58;
   prRecv58 = function (m) {
     if (m && PR58.role === 'tab' && m.mir) {
-      M84.last = Date.now();
-      if (m.t === 'hello' && !m.re) M84.armed = true;
+      in868(m);
       if (m.t === 'req84') { prSend58({ t: 'req84b', a: m.a }); return; }
       if ((m.t === 'cmd' || m.t === 'det' || m.t === 'inp' || m.t === 'pt') && (hold84() || (m.t === 'cmd' && DENY84[m.a]) || m.t === 'inp')) { if (m.t === 'cmd' && DENY84[m.a]) prSend58({ t: 'req84b', a: m.a }); return; }
     }
@@ -9832,8 +9866,8 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     if (m && (m.t === 'req84b' || m.t === 'bye84')) return;
     return _rv84.apply(this, arguments);
   };
-  H.mir84ok = function () { if (PR58.role !== 'tab') return; M84.armed = true; hold84(); prPush58(); render(); toast('두 번째 태블릿도 이 상담을 같이 봐요'); };
-  H.mir84off = function () { if (PR58.role !== 'tab') return; prSend58({ t: 'bye84' }); M84.last = 0; M84.app = ''; M84.armed = false; prPush58(); render(); toast('두 번째 태블릿 연결을 끝냈어요'); };
+  H.mir84ok = function () { if (PR58.role !== 'tab') return; rm868(); var v = vid84(); if (!v) return; M84.app = v; M84.armed = false; M84.ok = on868(); if (!M84.first) M84.first = v; sv868(); prPush58(); render(); toast('두 번째 태블릿도 이 상담을 같이 봐요'); };
+  H.mir84off = function () { if (PR58.role !== 'tab') return; prSend58({ t: 'bye84' }); M84.last = 0; M84.app = ''; M84.armed = false; M84.ok = []; M84.on = {}; M84.any = 0; sv868(); prPush58(); render(); toast('두 번째 태블릿 연결을 끝냈어요'); };
   /* 두 번째 태블릿: 대기 화면 */
   var WAIT84 = '', WSID84 = '';
   window.site84 = function (k) { var x = Object.prototype.hasOwnProperty.call(SITES, k || WSID84) ? SITES[k || WSID84].org.site : ''; return x || ''; }; window.sid84 = function () { return WSID84; };
@@ -10071,7 +10105,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   };
   criteria67 = function () {
     var z = V(), labels = [], ts = tps53(), c = S.c;
-    if (ts.length) labels.push(ts.join(' · ')); else if (c.area && /^\d+$/.test(c.area)) labels.push(c.area + '㎡');
+    if (ts.length) labels.push(ts.join(' · ')); else if (c.area && /^\d+$/.test(c.area)) labels.push(ar869(c.area));
     if (BUD[c.budget]) { labels.push(c.budget + ' (옵션 제외)'); if (!ts.length && !(c.area && /^\d+$/.test(c.area))) labels.push('모든 평형'); }
     [[z.flr, FLRQ]].concat((z.fronts && z.fronts.length ? z.fronts : [z.front]).map(function (f) { return [f, prior68]; })).forEach(function (p) { var a = p[1].find(function (d) { return d[0] === p[0]; }); if (a && p[0] !== 'any') labels.push(a[1]); });
     return labels.join(' · ');
@@ -10326,8 +10360,8 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
 /* ===== v6.8.8 (Claude) · 상담 기록 정리
    1) 첫 화면 최근 상담을 둘로: '이어서 상담할 고객' / '결과지까지 전한 고객' (결과지 단계까지 간 상담)
    2) 상담 기록마다 '지우기' (이 기기에서만)
-   3) 🔒 완전 초기화 (디어 전용): 상담 내용을 이름 · 연락처 · 메모 없이 서버에 보관한 뒤 이 기기 기록을 지움 (질문 기록은 보내지 않고 지움)
-      팀 열쇠가 서버에서 확인돼야만 진행 · 서버 보관이 끝까지 확인되지 않으면 아무것도 지우지 않음 ===== */
+   3) 🔒 완전 초기화 (디어 전용): 이 기기 기록을 지움. v8.6.9: 서버에 남기지 않고, 지우기 전에 파일을 만들어 두었는지 한 번 묻는다
+      팀 열쇠가 서버에서 확인돼야만 진행(열쇠만 보내고 상담 기록은 보내지 않는다) ===== */
 (function () {
   var W = function (f) { try { return f(); } catch (e) { } };
   /* 1. 결과지 단계까지 갔는지 표시 */
@@ -10376,36 +10410,28 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   H.recclear = function () {
     var d = data87(), k = key87();
     ov('<p class="k">🔒 디어 전용</p><h2 style="margin-top:4px">완전 초기화</h2>' +
-      '<div class="w87"><p><b>① 서버에 보관해요</b> (이름 · 연락처 · 메모 · 예산 · 사시는 지역 · 식구는 빼고)</p><ul><li>상담 기록 <b>' + d.recs.length + '건</b> · 조건 · 후보 · 정한 집 · ♥ · 옵션 · 후속 상태</li></ul>' +
-      '<p><b>② 서버 보관이 확인되면 이 기기에서 지워요</b></p><ul><li>상담 기록 · 정리 안 한 상담</li><li>질문 기록 <b>' + d.ev.length + '건</b>과 못 찾은 말은 서버로 보내지 않고 지워요</li></ul><p class="fine">남는 것: 테스트 의견 · 현장 단계 · 연결 설정 · 시연용 기록 3건</p></div>' +
+      '<div class="w87"><p><b>내 메모 백업 저장으로 파일을 만들어 두셨나요?</b></p><p>지우면 되돌릴 수 없어요. 서버에도 남기지 않아요. 아직이면 취소하고 내 정보 창 아래의 <b>내 메모 백업 저장</b>을 먼저 눌러 주세요. 그 파일에는 내 이름으로 저장한 상담만 들어가요. 같이 쓰는 분의 상담은 그분이 따로 저장하셔야 해요.</p>' +
+      '<p><b>이 기기에서 지우는 것</b></p><ul><li>상담 기록 <b>' + d.recs.length + '건</b>(이 태블릿을 같이 쓰는 분의 상담까지) · 정리 안 한 상담</li><li>질문 기록 <b>' + d.ev.length + '건</b>과 못 찾은 말</li></ul><p class="fine">남는 것: 테스트 의견 · 현장 단계 · 연결 설정 · 시연용 기록 3건. 팀 열쇠와 다른 주소에 있는 기록은 남아요. 태블릿을 다른 분께 넘기실 때는 브라우저의 사이트 데이터도 지워 주세요.</p></div>' +
       (k ? '<p class="fine">이 기기에 저장된 디어 열쇠로 확인해요.</p>' : '<label class="k87">디어 관리자 열쇠<input id="k87" type="password" autocomplete="off" placeholder="열쇠를 직접 입력해 주세요"></label>') +
-      '<p id="e87" class="fine" style="color:#A32D2D;margin-top:6px"></p><div class="grid2" style="margin-top:12px"><button class="btn r" data-a="wipe87">서버에 보관하고 초기화</button><button class="btn s" data-a="close">취소</button></div>');
+      '<p id="e87" class="fine" style="color:#A32D2D;margin-top:6px"></p><div class="grid2" style="margin-top:12px"><button class="btn r" data-a="wipe87">파일을 만들었어요. 초기화</button><button class="btn s" data-a="close">취소</button></div>');
   };
-  function err87(t) { var e = document.getElementById('e87'); if (e) e.textContent = t; var b = document.querySelector('#ovl [data-a=wipe87]'); if (b) { b.disabled = false; b.textContent = '서버에 보관하고 초기화'; } }
+  function err87(t) { var e = document.getElementById('e87'); if (e) e.textContent = t; var b = document.querySelector('#ovl [data-a=wipe87]'); if (b) { b.disabled = false; b.textContent = '파일을 만들었어요. 초기화'; } }
   H.wipe87 = function () {
     if (PR58.role === 'rem') return;
     var inp = document.getElementById('k87'), k = key87() || (inp && inp.value.trim()) || ''; if (!k) { err87('디어 관리자 열쇠가 필요해요.'); return; }
-    if (!SRV59 || !window.fetch) { err87('서버 주소가 없어 보관할 수 없어요. 아무것도 지우지 않았어요.'); return; }
-    var b = document.querySelector('#ovl [data-a=wipe87]'); if (b) { b.disabled = true; b.textContent = '서버에 보관하는 중…'; }
-    var d = data87(), site = site65(), dev = W(function () { return localStorage.getItem('dear.beta68.dev65') || ''; }) || '', batch = 'W' + Date.now().toString(36);
-    var jobs = []; for (var i = 0; i < d.recs.length; i += 50) jobs.push({ kind: 'consult', items: d.recs.slice(i, i + 50) });
-    /* 질문 기록은 서버로 보내지 않고 지운다 */
-    var want = { consult: d.recs.length, ev: 0 }, gone = d.ev.length, url = SRV59.replace(/\/$/, '') + '/archive';
-    var send = function (q) { return fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', 'x-team-key': k }, body: JSON.stringify({ site: site, dev: dev, batch: batch, kind: q.kind, items: q.items }) }).then(function (r) { if (r.status === 401) throw new Error('key'); if (!r.ok) throw new Error('net'); return r.json(); }).then(function (j) { if (!j || j.ok !== q.items.length) throw new Error('count'); }); };
-    var chain = Promise.resolve(); jobs.forEach(function (q) { chain = chain.then(function () { return send(q); }); });
-    chain.then(function () { /* 서버에 실제로 들어갔는지 다시 확인 */
-      return fetch(url + '?site=' + encodeURIComponent(site), { headers: { 'x-team-key': k } }).then(function (r) { if (!r.ok) throw new Error('net'); return r.json(); }).then(function (j) {
-        var got = { consult: 0, ev: 0 }; (j.rows || []).forEach(function (x) { if (x.batch === batch && got[x.kind] != null) got[x.kind] += x.n; });
-        if (got.consult !== want.consult || got.ev !== want.ev) throw new Error('verify');
-      });
-    }).then(function () {
+    if (!SRV59 || !window.fetch) { err87('서버 주소가 없어 디어 열쇠를 확인할 수 없어요. 아무것도 지우지 않았어요.'); return; }
+    var b = document.querySelector('#ovl [data-a=wipe87]'); if (b) { b.disabled = true; b.textContent = '열쇠를 확인하는 중…'; }
+    var d = data87(), n = d.recs.length, gone = d.ev.length;
+    /* v8.6.9: 서버에는 열쇠가 맞는지만 묻고, 상담 기록은 보내지 않는다 */
+    fetch(SRV59.replace(/\/$/, '') + '/archive?site=' + encodeURIComponent(site65()), { headers: { 'x-team-key': k } }).then(function (r) { if (r.status === 401) throw new Error('key'); if (!r.ok) throw new Error('net'); return r.json(); }).then(function (j) {
+      if (!j || !Array.isArray(j.rows)) throw new Error('net');
       WIPE87.forEach(function (key) { W(function () { localStorage.removeItem(key); }); });
       RECS = []; seedRecs(); recSave();
-      W(function () { log65('wipe', batch, String(want.consult) + '/' + String(want.ev)); });
-      close(); render(); toast('서버에 보관했어요 (상담 ' + want.consult + '건) · 질문 기록 ' + gone + '건은 보내지 않고 지웠어요 · 이 기기 기록을 초기화했어요');
+      W(function () { log65('wipe', 'local', String(n) + '/' + String(gone)); });
+      close(); render(); toast('이 기기 기록을 초기화했어요 (상담 ' + n + '건, 질문 기록 ' + gone + '건). 서버에는 남기지 않았어요');
     }).catch(function (e) {
       var m = e && e.message;
-      err87(m === 'key' ? '디어 열쇠가 맞지 않아요. 아무것도 지우지 않았어요.' : m === 'verify' || m === 'count' ? '서버 보관이 끝까지 확인되지 않았어요. 아무것도 지우지 않았어요. 다시 눌러 주세요.' : '서버에 연결하지 못했어요(와이파이 · 데이터 확인). 아무것도 지우지 않았어요.');
+      err87(m === 'key' ? '디어 열쇠가 맞지 않아요. 아무것도 지우지 않았어요.' : '서버에 연결하지 못했어요(와이파이 · 데이터 확인). 아무것도 지우지 않았어요.');
     });
   };
   ['recdel87', 'recdel87ok', 'recclear', 'wipe87'].forEach(function (k) { LOCAL58[k] = 1; });
@@ -10452,15 +10478,15 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     if (document.getElementById('end89')) return;
     var nm41 = ''; try { nm41 = site84(sessionStorage.getItem(EK) || '1'); } catch (e) { }
     var d = document.createElement('div'); d.id = 'end89'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true');
-    d.innerHTML = '<div class="e89">' + (nm41 ? '<p class="e89k">' + esc(nm41) + '</p>' : '') + '<h1>상담이 종료되었습니다</h1><p>태블릿을 상담사에게 전달해 주세요.<br>감사합니다.</p><button type="button" id="end89b">상담사: 2초 길게 눌러 첫 화면으로</button></div>';
+    d.innerHTML = '<div class="e89">' + (nm41 ? '<p class="e89k">' + esc(nm41) + '</p>' : '') + '<h1>상담이 종료되었습니다</h1><p>태블릿을 상담사에게 전달해 주세요.<br>감사합니다.</p><button type="button" id="end89b">상담사용 단추입니다. 2초 누르면 첫 화면으로 갑니다</button></div>';
     document.body.appendChild(d);
     var b = document.getElementById('end89b'), tm = null;
-    var down = function (e) { e.preventDefault(); b.classList.add('hold'); tm = setTimeout(function () { try { sessionStorage.removeItem(EK); } catch (x) { } d.remove(); }, 2000); };
+    var down = function (e) { e.preventDefault(); b.classList.add('hold'); tm = setTimeout(function () { try { sessionStorage.removeItem(EK); } catch (x) { } if (window.free869) free869(); d.remove(); }, 2000); };
     var up = function () { b.classList.remove('hold'); clearTimeout(tm); };
     b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
   }
   window.lock89 = lock89;
-  function mark89() { try { sessionStorage.setItem(EK, window.sid84 && sid84() || '1'); } catch (e) { } }
+  function mark89() { try { sessionStorage.setItem(EK, window.sid84 && sid84() || '1'); } catch (e) { } W(lock89); /* v8.6.9: 새로 열리기 전에 먼저 덮는다 */ }
   var _end89 = prEnd64;
   prEnd64 = function () { if (window.isMir81 && isMir81()) mark89(); return _end89.apply(this, arguments); };
   var _off89 = H.mir81off;
@@ -10472,7 +10498,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
   var st = document.createElement('style');
   st.textContent = '#end89{position:fixed;inset:0;z-index:2147483000;background:#0C2D4E;color:#fff;display:flex;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top,0px)) 24px 24px;text-align:center}' +
     '#end89 .e89k{margin:0 0 10px;font-size:15px;color:#B5D4F4;letter-spacing:.04em}#end89 h1{margin:0 0 14px;font-size:34px;line-height:1.3}#end89 p{font-size:19px;line-height:1.6;margin:0}' +
-    '#end89 button{margin-top:40px;min-height:48px;padding:0 18px;border-radius:999px;border:1px solid #378ADD;background:transparent;color:#B5D4F4;font-size:14px;transition:background 2s linear}#end89 button.hold{background:#185FA5;color:#fff}' +
+    '#end89 button{margin-top:40px;min-height:60px;max-width:min(92vw,560px);padding:10px 24px;border-radius:30px;border:2px solid #378ADD;background:transparent;color:#fff;font-size:19px;line-height:1.45;word-break:keep-all;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none;transition:background 2s linear}#end89 button.hold{background:#185FA5;color:#fff}' +
     '.phone .sb{position:relative!important;top:auto!important;margin:0 0 8px!important;z-index:1;display:flex!important;flex-direction:row!important;justify-content:space-between!important;align-items:center!important;gap:8px;height:30px!important;min-height:0!important;padding:4px 18px!important;font-size:12px!important;line-height:1!important}.phone .sb>span{display:inline!important}' +
     '.phone .fine,.phone .v9fine,.phone .sub{font-size:14.5px!important;line-height:1.55!important}.phone small{font-size:13.5px}';
   document.head.appendChild(st);
@@ -11425,7 +11451,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
     var g = S.lg, a = agent(), ok = g.n.trim().length >= 1 && /^01\d{8,9}$/.test(g.t.replace(/\D/g, '')) && g.req && g.xf;
     return '<div class="card lg102">' + (EX ? '<p class="lg102x" role="note" style="' + YEL + '">' + SAY + '</p>' : '') + '<p class="lg102k">' + esc(who()) + jo(who(), '이', '가') + ' 보낸 상담 결과지</p>' +
       '<h2>결과지를 받아 보관할까요?</h2>' +
-      '<p class="fine">성함과 휴대폰을 남겨 주시면 오늘 결과지를 보관하고, 남은 호수 확인처럼 필요한 연락을 드려요.</p>' +
+      '<p class="fine">성함과 휴대폰을 남겨 주시면 오늘 결과지를 보관하고, 계약할 수 있는 집인지 알려 드리는 것처럼 필요한 연락을 드려요.</p>' +
       (favLab() ? '<div class="lg102f"><span>오늘 함께 본 집</span><b>' + esc(favLab()) + '</b></div>' : '') +
       '<label class="ci61l">성함 (호칭도 괜찮아요)<input class="inp" id="lg102n" maxlength="20" autocomplete="' + (EX ? 'off' : 'name') + '" placeholder="예: 김민지" value="' + esc(g.n) + '"></label>' +
       '<label class="ci61l">휴대폰 번호<input class="inp" id="lg102t" type="tel" inputmode="tel" autocomplete="' + (EX ? 'off' : 'tel') + '" placeholder="010-0000-0000" value="' + esc(g.t) + '"></label>' +
@@ -11505,7 +11531,7 @@ window.addEventListener('hashchange', function () { var h = (location.hash || ''
       ' <button type="button" data-a="ld102del" data-v="' + r.id + '">' + (LD.del === r.id ? '정말 지울까요? 한 번 더' : '지우기') + '</button></div></li>';
   }
   function card() {
-    if (S.sid !== 'SD' && S.sid !== 'GY') return '';
+    if (window.fold869 || S.sid !== 'SD' && S.sid !== 'GY') return '';
     if (EX) return '<div class="ld102"><div class="ld102t"><b>📋 등록 고객 (견본)</b><small>' + SAY + '. 그래서 이 명단은 늘 비어 있습니다. 운영판에서는 결과지 QR로 등록하신 손님이 여기에 보입니다.</small></div></div>';
     if (LD.site !== (S.sid === 'GY' ? 'wr' : 'sd')) { LD.rows = null; setTimeout(function () { load(true); }, 0); }
     if (!key()) return '<div class="ld102"><div class="ld102t"><b>📋 등록 고객</b><small>결과지 QR로 고객이 직접 등록한 명단 · 팀 열쇠가 있는 기기에서만 보여요</small></div></div>';
@@ -12240,7 +12266,7 @@ function sell109(r, own, cust) {
     '<div class="cm109"><p class="wh109">✅ 세 경우 모두 확인할 것 · 지금 집 기준</p><ul>' +
     '<li><b>2년 이상</b> 갖고 계셨나요?</li><li>살 때 그곳이 <b>규제지역(조정대상지역)</b>이었다면 <b>2년 이상 사셨나요?</b></li><li>파는 값이 <b>12억 원</b>을 넘으면 넘는 부분은 세금이 있어요</li><li>‘판 날’은 <b>잔금 받은 날과 등기 넘긴 날 중 빠른 날</b>이에요 → 계약만으로는 안 돼요</li><li>집 수는 <b>세대 전체</b>(배우자 · 같이 사는 가족)로 세요</li></ul></div>' +
     why109('기한을 놓치면 어떻게 되나요?', '<ol><li>지금 집에 양도세가 나와요 (기본 세율 6~45%).</li>' + (rg ? '<li>지금 사시는 곳이 <b>규제지역</b>이라, 2채인 상태로 팔면 세율이 더 붙어요 (중과). 2027년은 +5%p, 2028년은 +10%p, 2029년부터는 +20%p예요. 어떤 집이 +5%p와 +10%p가 되는지는 시행령에서 정해서 세무사께 먼저 확인하셔야 해요. 오래 가진 만큼 깎아 주는 공제(장기보유특별공제)도 안 돼요.</li>' : '<li>지금 사시는 곳은 비규제라 더 붙는 세금(중과)은 없지만, 비과세는 받을 수 없어요.</li>') + '</ol>') +
-    (rg ? '<p class="toh109">🔑 지금 사시는 ' + esc(r.nm) + '는 <b>토지거래허가구역</b>이라 사는 분이 구청 허가를 받고 직접 살아야 해요 → 전세를 끼고 사는 분은 못 사서 파는 데 시간이 더 걸릴 수 있어요 → <b>A 기한(6개월)</b>을 생각하면 일찍 내놓는 게 좋아요. <small>(지정 기간 ' + esc(pol109('toh', '').s) + ')</small></p>' : '');
+    (rg ? '<p class="toh109">🔑 지금 사시는 ' + esc(r.nm) + '는 <b>토지거래허가구역</b>이라 사는 분이 구청 허가를 받고 직접 살아야 해요 → 전세를 끼고 팔기는 어렵고, 이미 세놓으신 집은 예외가 있어 구청 확인이 먼저예요. 파는 데 시간이 더 걸릴 수 있어요 → <b>A 기한(6개월)</b>을 생각하면 일찍 내놓는 게 좋아요. <small>(지정 기간 ' + esc(pol109('toh', '').s) + ')</small></p>' : '');
   return h + calc109('htax') + src109(['fsc627', 'r627a', 'l1563', 'nts2t', 'tmp929', 'ytax', 'tohx', 'htax']);
 }
 function acq109(r, own, cust) {
@@ -12612,7 +12638,7 @@ taxModal = function () {
   if (isGY()) return _taxModal112.apply(this, arguments);
   if (S.taxK && !own109() && S.c) S.c.own98 = S.taxK === 'one' ? 'none' : S.taxK === 'multi' ? 'multi' : 'sell';
   if (S.sw109 !== 'sell' && S.sw109 !== 'acq') S.sw109 = 'acq';
-  ov('<div class="tax112"><p class="k">세금 한눈에 · 참고용 · 세무 상담이 아닙니다</p><h2 style="margin-top:4px">취득세는 잔금 때 · 지금 집은 기한 안에</h2><p class="v9p">분양 아파트 취득세는 계약할 때가 아니라 <b>잔금(입주 · 2032년 3월 예정) 때</b> 냅니다. 아래는 지금(' + dot39(today39()) + ') 법 기준이고, 그 사이 바뀔 수 있어요.</p>' + pane112(['acq', 'sell'], cv64(), 'ov112') + '</div>', true);
+  ov('<div class="tax112"><p class="k">세금 한눈에 · 참고용 · 세무 상담이 아닙니다</p><h2 style="margin-top:4px">취득세는 잔금 때 · 지금 집은 기한 안에</h2><p class="v9p">분양 아파트 취득세는 계약할 때가 아니라 <b>잔금(입주 · 2032년 3월 예정) 때</b> 냅니다. 아래는 2026년 12월 말에 확인한 법 기준이고, 그 사이 바뀔 수 있어요.</p>' + pane112(['acq', 'sell'], cv64(), 'ov112') + '</div>', true);
 };
 /* ---------- ★★★ 3 · 고객님 숫자로 맞춰 보기 = 막대 ---------- */
 function seg112(parts, base) {
@@ -13536,10 +13562,8 @@ window.COL719 = {
 /* ===== v7.0.5 · 3단계 ① 끊겨도 쓰기 + ② 자동 백업 =====
    ① 태블릿에 앱 · 현장 자료 · 그림을 미리 저장 (sw68.js · 이 시연판에만) → 인터넷이 끊겨도 앱이 열리고 상담 계속
       - 고객 휴대폰 결과지 · 상담사 휴대폰 리모컨에서는 저장하지 않음
-      - 끊기면 위에 '인터넷 끊김' 띠 · 다시 연결되면 밀린 질문 기록 · 백업을 바로 보냄
-   ② 상담 기록 자동 백업 (팀 열쇠가 있는 태블릿만): 바뀐 상담만 1시간마다 서버에 보관
-      - 이름 · 연락처 · 메모 · 별칭은 빼고 (상담사가 별칭에 이름을 적었을 수 있어서) · 시연용 기록은 안 보냄
-      - 보관이 확인된 것만 '보냄'으로 표시 · 실패하면 다음에 다시 */
+      - 끊기면 위에 '인터넷 끊김' 띠
+   ② 상담 기록 자동 백업은 v8.6.9에서 껐다. 상담 기록은 서버로 보내지 않는다 */
 var OFF721 = { sw: 'wait', n: 0, all: 0, on: navigator.onLine !== false };
 var BK721 = { last: '', n: 0, err: '', busy: false };
 (function () {
@@ -13548,13 +13572,15 @@ var BK721 = { last: '', n: 0, err: '', busy: false };
   /* ① 끊겨도 쓰기 */
   function phoneish() { return S.view === 'phone' || !!S.snapObj || (window.PR58 && PR58.role === 'rem'); }
   function count() { W(function () { var c = navigator.serviceWorker.controller; if (c) c.postMessage({ q: 'count' }); }); }
+  function new869(sc) { return navigator.serviceWorker.register('sw68.js', { scope: sc }).then(function (r) { return r.update().then(function (x) { r = x && x.active !== undefined ? x : r; var w = r.installing || r.waiting; return !w ? r : new Promise(function (ok, no) { function f() { if (w.state === 'activated') ok(r); else if (w.state === 'redundant') no(); } w.addEventListener('statechange', f); f(); }); }); }); }
+  function both869() { Promise.all(['./beta68.html', './old.html'].map(new869)).then(function (a) { a[0].active.postMessage({ q: 'sweep' }); }).catch(function () { }); }
   function reg() {
     if (!('serviceWorker' in navigator) || !window.caches) { OFF721.sw = 'no'; return; }
     if (phoneish()) { OFF721.sw = 'phone'; return; }
     navigator.serviceWorker.register('sw68.js', { scope: './beta68.html' }).then(function () {
       OFF721.sw = 'on';
       navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.q === 'count') { OFF721.n = e.data.n; OFF721.all = e.data.all; } });
-      navigator.serviceWorker.ready.then(function () { setTimeout(count, 800); setTimeout(count, 6000); setTimeout(function () { navigator.serviceWorker.register('sw68.js', { scope: './old.html' }).catch(function () { }); }, 3000); });
+      navigator.serviceWorker.ready.then(function () { setTimeout(count, 800); setTimeout(count, 6000); setTimeout(both869, 3000); setTimeout(function () { navigator.serviceWorker.register('sw68.js', { scope: './old.html' }).catch(function () { }); }, 3000); });
     }).catch(function () { OFF721.sw = 'no'; });
   }
   window.OFFCNT721 = count;
@@ -13562,13 +13588,12 @@ var BK721 = { last: '', n: 0, err: '', busy: false };
     var b = document.getElementById('off721');
     if (OFF721.on) { if (b) b.remove(); return; }
     if (b || phoneish()) return;
-    document.body.insertAdjacentHTML('beforeend', '<div id="off721" role="status">📴 인터넷이 끊겼어요 · 저장해 둔 자료로 상담은 그대로 할 수 있어요 <small>(결과지 문자 · 서버 기록은 다시 연결되면 보내요)</small></div>');
+    document.body.insertAdjacentHTML('beforeend', '<div id="off721" role="status">📴 인터넷이 끊겼어요 · 저장해 둔 자료로 상담은 그대로 할 수 있어요 <small>(상담 기록은 이 태블릿에 저장돼요. 결과지 문자는 다시 연결된 뒤에 보내 주세요)</small></div>');
   }
   window.addEventListener('offline', function () { OFF721.on = false; band(); });
   window.addEventListener('online', function () {
     OFF721.on = true; band();
     W(function () { if (typeof flush65 === 'function') flush65(); });
-    setTimeout(function () { backup721(false); }, 1500);
     W(function () { toast('인터넷이 다시 연결됐어요'); });
   });
   if (document.readyState === 'complete') setTimeout(reg, 300); else window.addEventListener('load', function () { setTimeout(reg, 300); });
@@ -13589,45 +13614,13 @@ var BK721 = { last: '', n: 0, err: '', busy: false };
   function stamp() { var d = new Date(), p = function (n) { return ('0' + n).slice(-2); }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
   function ymd() { var d = new Date(); return d.getFullYear() + '.' + ('0' + (d.getMonth() + 1)).slice(-2) + '.' + ('0' + d.getDate()).slice(-2); } /* 서버가 8자리 넘는 숫자를 가리므로 점으로 나눔 */
   W(function () { var l = JSON.parse(LS(LKEY) || 'null'); if (l) { BK721.last = l.at || ''; BK721.n = l.n || 0; } });
-  function backup721(force) {
-    var k = key();
-    if (!k || !SRV59 || !window.fetch || phoneish() || BK721.busy) return Promise.resolve('skip');
-    if (!OFF721.on) return Promise.resolve('off');
-    var t = todo(); if (!t.length) return Promise.resolve('none');
-    if (!force) { var la = +(LS('dear.beta68.bk72try') || 0); if (Date.now() - la < 55 * 60 * 1000) return Promise.resolve('wait'); }
-    LS('dear.beta68.bk72try', String(Date.now()));
-    BK721.busy = true; BK721.err = '';
-    var dev = (LS('dear.beta68.dev65') || 'tab').slice(0, 12), batch = 'D' + ymd() + '-' + dev, url = SRV59.replace(/\/$/, '') + '/archive';
-    var parts = []; for (var i = 0; i < t.length; i += 40) parts.push(t.slice(i, i + 40));
-    var done = 0, chain = Promise.resolve();
-    parts.forEach(function (p) {
-      chain = chain.then(function () {
-        return fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', 'x-team-key': k }, body: JSON.stringify({ site: site65(), dev: dev, batch: batch.slice(0, 24), kind: 'consult', items: p.map(function (x) { return x.r; }) }) })
-          .then(function (r) { if (r.status === 401) throw new Error('key'); if (!r.ok) throw new Error('net'); return r.json(); })
-          .then(function (j) { if (!j || j.ok !== p.length) throw new Error('verify'); var g = sent(); p.forEach(function (x) { g[x.r.id] = x.h; }); LS(HKEY, JSON.stringify(g)); done += p.length; });
-      });
-    });
-    return chain.then(function () {
-      BK721.last = stamp(); BK721.n = done; LS(LKEY, JSON.stringify({ at: BK721.last, n: done }));
-      W(function () { log65('bk', 'ok', String(done)); });
-      return 'ok';
-    }).catch(function (e) { BK721.err = e && e.message === 'key' ? '팀 열쇠가 서버에서 확인되지 않아요' : '서버에 닿지 않아요 · 1시간 뒤 다시 해요'; return 'err'; })
-      .then(function (x) { BK721.busy = false; W(function () { var o = document.querySelector('#ovl .bk721'); if (o) o.outerHTML = box(); }); return x; });
-  }
-  window.backup721 = backup721;
-  setTimeout(function () { backup721(false); }, 20000);
-  setInterval(function () { backup721(false); }, 10 * 60 * 1000);
-  H.bk721 = function () { backup721(true); W(function () { var o = document.querySelector('#ovl .bk721'); if (o) o.innerHTML = '<p>☁️ 백업하는 중…</p>'; }); };
+  /* v8.6.9: 상담 기록을 서버로 보내던 자동 백업은 껐다(켤 때, 10분마다, 다시 이어질 때, '지금 백업' 단추). 기록은 이 태블릿에만 있고, 파일로 저장하는 '내 메모 백업 저장'은 그대로다 */
 
   /* 현장 관리에 두 줄 */
   function box() {
-    var t = W(todo) || [], k = !!key();
     var sw = OFF721.sw === 'on' ? (OFF721.n ? '준비됨 · 파일 ' + OFF721.n + ' / ' + OFF721.all + '개 저장' : '준비하는 중') : OFF721.sw === 'no' ? '이 기기는 지원 안 함' : OFF721.sw === 'phone' ? '휴대폰 화면이라 안 씀' : '준비하는 중';
-    var bk = !k ? '팀 열쇠가 있는 태블릿만 해요' : !SRV59 ? '서버 연결이 꺼져 있어요' : BK721.busy ? '백업하는 중…' : BK721.err ? '⚠ ' + BK721.err : BK721.last ? '마지막 ' + BK721.last + ' · ' + BK721.n + '건 보냄' : '아직 보낸 적 없음';
     return '<div class="bk721"><p>📴 <b>끊겨도 쓰기</b> · ' + esc(sw) + (OFF721.on ? '' : ' · <b class="w">지금 인터넷 끊김</b>') + '</p>' +
-      '<p>☁️ <b>상담 기록 자동 백업</b> · ' + esc(bk) + (k ? ' · 보낼 상담 <b>' + t.length + '건</b>' : '') + '</p>' +
-      (k && SRV59 && t.length && !BK721.busy ? '<button type="button" class="btn s" data-a="bk721">지금 백업</button>' : '') +
-      '<p class="fine">이름 · 연락처 · 메모 · 별칭 · 예산 · 사시는 지역 · 식구는 빼고 보내요 · 바뀐 상담만 1시간마다 · 시연용 기록은 안 보내요</p></div>';
+      '<p>☁️ <b>상담 기록 자동 백업 꺼짐</b>. 기록은 이 태블릿에만 있습니다. <b>내 메모 백업 저장</b>으로 파일을 만들어 두세요 (내 정보 창 아래에 있어요)</p></div>';
   }
   window.box721 = box;
   var _a = admBody718;
@@ -14553,7 +14546,7 @@ var WR = {
   rate: 4.5
 };
 (function () {
-  GY.note = '분양광고 전문(하남시 건축과-40225 · 2026.12.03) · 브리핑북으로 만든 상담 예시 · 사업주체와 무관 · [확인 필요]는 현장 확인 전';
+  GY.note = '분양광고 전문(하남시 건축과-40225 · 2026.12.03) · 브리핑북으로 만든 상담 예시 · 사업주체와 무관';
   GY.addr = '경기도 하남시 학암동 648, 648-1 일원 (위례택지개발지구 일반상업용지 9-1 · 9-2BL)';
   GY.size = '4개 동 · 지하 2층 ~ 지상 48층 · 주거용 오피스텔 576실';
   GY.mh = '하우징 갤러리: 서울 서초구 양재대로2길 18';
@@ -14569,9 +14562,9 @@ var WR = {
     '186': { lines: '각 동 최상층 1 · 2호', ls: ls([1, 2]), rows: [['최상층', 47.86, [44, 47]]] }
   };
   GY.MID = ['2027.08.13', '2028.04.14', '2028.12.14', '2029.09.14', '2030.04.15', '2030.11.14']; GY.moveIn = '2031년 2월 예정';
-  GY.sched = [['분양 공고', '2026.12.03'], ['청약 접수', '2026.12.08'], ['당첨자 발표', '2026.12.11'], ['정당계약', '2026.12.12'], ['잔여 호실 계약', '2026.12.13 ~ 진행 중 · 미계약 잔여호실은 수의계약(선착순) · 방법 · 시간은 현장 안내 [확인 필요]']];
+  GY.sched = [['분양 공고', '2026.12.03'], ['청약 접수', '2026.12.08'], ['당첨자 발표', '2026.12.11'], ['정당계약', '2026.12.12'], ['잔여 호실 계약', '정당계약이 끝난 뒤 · 진행 중 · 미계약 잔여호실은 수의계약 · 방법 · 시간은 현장에서 확인']];
   GY.rules = [
-    ['규제지역', '하남시 · 투기과열지구 · 조정대상지역 (2026.6 기준) [확인 필요]'],
+    ['규제지역', '하남시 · 투기과열지구 · 조정대상지역 (2026.6 기준) · 지금도 그런지는 계약 전에 확인'],
     ['계약 자격', '만 19세 이상 · 청약통장 · 주택 수 · 사는 곳 제한 없음 (오피스텔)'],
     ['전매', '분양계약일부터 사용승인 후 소유권이전등기 때까지 제한 · 상속만 예외 (분양광고 전문)'],
     ['실거주 의무', '없음'],
@@ -14581,11 +14574,11 @@ var WR = {
     ['임대(업무용)로 하면', '부가세 환급은 사업자등록증 사본(일반과세자) 제출이 조건 (분양광고 전문) · 나중에 주거로 쓰면 돌려줘야 할 수 있어요 (세무 확인)'],
     ['주택임대사업자', '전용 120㎡ 초과라 등록 불가 (브리핑북 77쪽)'],
     ['발코니', '구조변경(확장) · 난방 설치 원칙적으로 불가 · 현관 · 발코니엔 난방배관 없음 (분양광고 전문)'],
-    ['계약 해제', '계약자 사정으로 해약하면 공급계약서에 따라 위약금 공제 · 비율은 공급계약서 확인 [확인 필요]'],
+    ['계약 해제', '계약자 사정으로 해약하면 공급계약서에 따라 위약금 공제 · 비율은 공급계약서에서 확인'],
     ['유상옵션', '공개 금액 범위 안에서 별도 계약 · 철근콘크리트 공사 착수 등 일정 시점 뒤엔 계약 불가 (분양광고 전문)'],
     ['계약 서류', '계약금 입금확인증 · 주민등록등본 · 인감도장 · 인감증명서(오피스텔 계약용) 또는 본인서명사실확인서 · 신분증 · 수입인지 (분양광고 전문)'],
-    ['중도금 대출', '60% · 이자후불제 조건 알선 예정 · 알선 의무 없음 · 대출이 안 돼도 해제 사유 아님, 본인이 납부 (분양광고 전문) · 은행 · 금리 [확인 필요]'],
-    ['잔금 대출', '분양 측 “LTV 최대 70%” 안내 · 은행 심사 · 규제로 달라져요 [확인 필요]']
+    ['중도금 대출', '60% · 이자후불제 조건 알선 예정 · 알선 의무 없음 · 대출이 안 돼도 해제 사유 아님, 본인이 납부 (분양광고 전문) · 은행 · 금리는 현장에서 확인'],
+    ['잔금 대출', '분양 측 “LTV 최대 70%” 안내 · 은행 심사 · 규제로 달라져요 · 은행에서 확인']
   ];
   /* 현장 · 팀 */
   SITES.GY.org = { siteId: 'WRHB', site: WR.name, hq: 'A총괄', div: '2본부', team: '1팀' };
@@ -14600,21 +14593,21 @@ var WR = {
 })();
 /* 단계: 위례는 선착순 (안쪽 단계 이름 win 을 선착순 문구로) */
 var PBWIN_SD = PB.win, PBWIN_WR = Object.assign({}, PB.win, {
-  name: '선착순 계약', q: '“남은 호실 중에 몇 층이 좋고, 돈은 언제 얼마 들어요?”', first: '고객이 고른 타입 · 동 · 호 · 층의 공급금액 · 계약 때 금액 · 쌓이는 중도금 이자부터',
+  name: '잔여 호실 계약', q: '“남은 호실 중에 몇 층이 좋고, 돈은 언제 얼마 들어요?”', first: '고객이 고른 타입 · 동 · 호 · 층의 공급금액 · 계약 때 금액 · 쌓이는 중도금 이자부터',
   screen: '타입 → 동 · 호 → 층 → 공급금액 · 돈 계단 · 오피스텔 체크', cmp: '고른 집과 위 · 아래 층 구간만', model: '“고르신 라인이 배치도에서 여기예요.”',
   close: '계약 때 필요한 금액 · 서류와, 직접 사실지 임대하실지를 같이 정리해 드릴까요?',
   s: { 1: ['남은 호실은 상담사 화면에서만 확인 · 고객 화면엔 남은 개수 안 보여요.'], 2: ['층 구간 가격은 공급금액표 그대로.'], 3: ['직접 사실지 · 임대하실지 먼저 여쭤봐요 → 세금 · 부가세 · 주택 수가 갈려요.'], 4: ['개인 준비표를 결과지로 드려요.'] },
   obj: [['바로 팔 수 있어요?', '분양계약일부터 소유권이전등기 때까지 전매가 제한돼요. 공고 원문으로 같이 확인해요.'], ['오피스텔이라 집으로 안 쳐요?', '아파트 청약 때는 주택이 아니에요. 다만 직접 살면 양도세 · 종부세 계산 때 주택 수에 들어갈 수 있어요.'], ['중도금 이자는요?', '이자후불제라 지금은 안 내고 입주 때 한꺼번에 내요. 입주가 2031년이라 쌓이는 이자가 커요.']],
   dont: ['“투자 · 임대 자유” (전매 제한 있음)', '“가격 상승여력” · 프리미엄 표현', '“곧 마감” (현황과 다르면 금지)', '트램 · 위례신사선을 확정처럼'], rec: ['고른 호실 · 층', '계약 때 금액 · 서류', '직접 거주 / 임대 선택']
 });
-function wrSync729() { var on = typeof S === 'object' && S.sid === 'GY'; if (on) { S.stage = 'win'; if (S.practice) S.practice.stage = 'win'; } PB.win = on ? PBWIN_WR : PBWIN_SD; STG[1][1] = on ? '선착순 계약' : '② 당첨 · 정당계약'; }
+function wrSync729() { var on = typeof S === 'object' && S.sid === 'GY'; if (on) { S.stage = 'win'; if (S.practice) S.practice.stage = 'win'; } PB.win = on ? PBWIN_WR : PBWIN_SD; STG[1][1] = on ? '잔여 호실 계약' : '② 당첨 · 정당계약'; }
 var _switch729 = switchSite; switchSite = function (sid) { var r = _switch729.apply(this, arguments); wrSync729(); if (S.sid === 'GY') S.stage = 'win'; return r; };
-gyHint = function () { return { st: 'win', t: '선착순 계약 (2026.12.13 ~)', short: '선착순 계약 · 오피스텔' }; };
+gyHint = function () { return { st: 'win', t: '잔여 호실 계약', short: '잔여 호실 계약 · 오피스텔' }; };
 var _gyState729 = gyState; gyState = function () {
   var s = _gyState729(); s.stage = 'win';
-  s.notices = [{ d: dayStr(0), t: '위례는 지금 선착순 계약 중 · 남은 호실은 상담사 화면에서만 확인 (고객에게 개수 말하지 않기)', by: '실장 · 현장 자료 담당', seen: 4 }, { d: dayStr(0), t: '“바로 팔 수 있다”는 말 금지 · 전매는 소유권이전등기 때까지 제한 (공고 확인 중)', by: '실장 · 현장 자료 담당', seen: 3 }];
+  s.notices = [{ d: dayStr(0), t: '위례는 지금 잔여 호실 계약 중 · 남은 호실은 상담사 화면에서만 확인 (고객에게 개수 말하지 않기)', by: '실장 · 현장 자료 담당', seen: 4 }, { d: dayStr(0), t: '“바로 팔 수 있다”는 말 금지 · 전매는 소유권이전등기 때까지 제한 (공고 확인 중)', by: '실장 · 현장 자료 담당', seen: 3 }];
   s.reports = [{ at: dayStr(0) + ' 11:05', who: '팀장 홍길동', owner: 'g1', share: '', k: 'win', cat: '안내 완료', first: '121A · 31~35층', fav: '', next: '계약 서류 확인', sent: '결과지 열림' }];
-  s.cust = [{ id: 'g1', name: '임지호', tel: '01000003106', src: '네이버 검색', interest: '121A · 임대 고민', docs: ['선착순 계약 결과지'], kept: true, promo: false, ad: [], adDate: '', unsub: false, log: [[dayStr(1) + ' 15:10', '상담 시작 (네이버 검색) · 선착순'], [dayStr(1) + ' 15:42', '고객이 직접 확인 요청 · 필수 동의만']] }];
+  s.cust = [{ id: 'g1', name: '임지호', tel: '01000003106', src: '네이버 검색', interest: '121A · 임대 고민', docs: ['계약 준비 결과지'], kept: true, promo: false, ad: [], adDate: '', unsub: false, log: [[dayStr(1) + ' 15:10', '상담 시작 (네이버 검색) · 잔여 호실'], [dayStr(1) + ' 15:42', '고객이 직접 확인 요청 · 필수 동의만']] }];
   return s;
 };
 var _seed729 = seedRecs; seedRecs = function () {
@@ -14667,14 +14660,14 @@ gyProc = function (k) {
       '<div class="mrows" style="margin-top:8px"><div><span>중도금 60% (6회 · 이자후불)</span><b class="won">' + won(p * .6) + '</b></div><div><span>잔금 35% · 입주 지정일</span><b class="won">' + won(p * .35) + '</b></div><div><span>입주 때 함께 · 중도금 이자 (금리 ' + WR.rate + '% 가정)</span><b class="won">약 ' + won(it) + '</b></div><div><span>취득세 4.6% (부가세 뺀 금액 · 입주 · 등기 때)</span><b class="won">약 ' + won(tax) + '</b></div></div>' +
       '<p class="fine" style="margin-top:6px">중도금 ' + GY.MID.join(' · ') + ' · 입주 ' + GY.moveIn + ' · 이자는 은행 금리에 따라 달라져요 (보도: 1억 원에 이를 수 있음)</p></div>';
   }
-  return '<h2>선착순 · 고른 호실 계약 준비</h2><p class="sub">고객님이 고른 타입 · 동 · 호 · 층을 넣으면 공급금액표 그대로 금액이 나와요.' + (see730() ? ' 남은 호실 여부는 상담사 화면(현황)으로만 확인해요.' : '') + '</p>' +
+  return '<h2>고른 호실 계약 준비</h2><p class="sub">고객님이 고른 타입 · 동 · 호 · 층을 넣으면 공급금액표 그대로 금액이 나와요.' + (see730() ? ' 남은 호실 여부는 상담사 화면(현황)으로만 확인해요.' : '') + '</p>' +
     '<div class="row" style="margin-top:8px"><select class="inp" style="max-width:150px" data-f="win" data-g="dong"><option value="">타입</option>' + GY.types.map(function (t) { return '<option value="' + t.t + '"' + (w.dong === t.t ? ' selected' : '') + '>' + t.t + '</option>'; }).join('') + '</select><select class="inp" style="max-width:160px" data-f="win" data-g="ho"><option value="">동 · 호</option>' + lst.map(function (x) { return '<option' + (w.ho === x ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select><select class="inp" style="max-width:120px" data-f="win" data-g="band"><option value="">층</option>' + fl.map(function (f) { return '<option value="' + f + '"' + (String(w.band) === String(f) ? ' selected' : '') + '>' + f + '층</option>'; }).join('') + '</select></div>' +
     (w.band && !pk.row ? '<div class="warn">이 동 · 호 · 층은 공급금액표에 없어요 · 다시 골라 주세요</div>' : '') + money + wrOff729(!pk.row) +
     '<h3 style="margin-top:14px">지금까지 일정</h3><div class="tw"><table class="mini"><tbody>' + GY.sched.map(function (x) { return '<tr><th>' + x[0] + '</th><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '</tbody></table></div><p class="must">취득세 · 등기비 별도 · 근거: 분양광고 전문 (하남시 건축과-40225 · 2026.12.03)</p>';
 };
 gyPhone = function () {
   var c = S.c, u = me(), tel = u.tel.replace(/\D/g, ''), pk = gyWinPick(), w = c.win, likes = c.likes.map(unit).filter(function (x) { return x.price; });
-  var hd = '<div class="card" style="background:var(--navy);color:#fff;border:0"><span class="chip" style="background:rgba(255,255,255,.15);color:#fff">이름 · 번호가 없는 결과지</span><h2 style="font-size:24px;margin-top:8px">선착순 계약 준비 결과지</h2><p style="color:#C9D3E3">' + esc(ORG.site) + ' · ' + (S.snapAt ? '안내 ' + esc(S.snapAt) : stamp()) + '</p><p style="color:#C9D3E3;font-size:12px;margin-top:4px">' + esc(GY.note) + '</p></div>';
+  var hd = '<div class="card" style="background:var(--navy);color:#fff;border:0"><span class="chip" style="background:rgba(255,255,255,.15);color:#fff">이름 · 번호가 없는 결과지</span><h2 style="font-size:24px;margin-top:8px">계약 준비 결과지</h2><p style="color:#C9D3E3">' + esc(ORG.site) + ' · ' + (S.snapAt ? '안내 ' + esc(S.snapAt) : stamp()) + '</p><p style="color:#C9D3E3;font-size:12px;margin-top:4px">' + esc(GY.note) + '</p></div>';
   var agent = '<div class="card agent"><p class="k">담당 상담사</p><div class="between" style="margin-top:4px"><b style="font-size:20px">' + esc(who(u)) + '</b><span class="mini won">' + u.tel + ' (시연용)</span></div><div class="grid2" style="margin-top:8px"><a class="btn p" href="tel:' + tel + '">' + ic('phone') + ' 전화하기</a><a class="btn s" href="' + smsHref(tel, smsBody(askLabel())) + '">' + ic('msg') + ' 문자로 질문</a></div><p class="fine" style="margin-top:6px">상담사 본인 번호입니다 · 현장 대표번호가 아닙니다</p></div>';
   var mine = pk.row ? '<div class="card favc"><p class="k">고르신 집</p><h3 style="font-size:21px;margin-top:4px">' + esc(w.ho) + ' ' + w.band + '층 · ' + w.dong + '</h3><p class="won" style="font-size:24px;font-weight:900;color:var(--navy)">' + won(pk.row[1]) + '</p></div><div class="card"><h3>처음 필요한 금액</h3>' + moneyRows(pk.row[1]) + '<div class="mrows" style="margin-top:8px"><div><span>입주 때 함께 · 중도금 이자 (' + WR.rate + '% 가정)</span><b class="won">약 ' + won(wrInt729(pk.row[1])) + '</b></div><div><span>취득세 4.6%</span><b class="won">약 ' + won(wrTax729(pk.row[1])) + '</b></div></div><p class="fine">중도금 ' + GY.MID.join(' · ') + ' · 잔금 35% (' + GY.moveIn + ')</p></div>'
     : (likes.length ? '<div class="card favc"><p class="k">관심 있는 층 구간</p>' + likes.map(function (x) { return '<div class="between" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + esc(x.label) + '</span><b class="won">' + won(x.price) + '</b></div>'; }).join('') + '</div>' : '<div class="card"><h3>고른 호실을 아직 넣지 않았어요</h3><p class="sub">상담사와 타입 · 동 · 호 · 층을 같이 정해요.</p></div>');
@@ -14683,7 +14676,7 @@ gyPhone = function () {
   return '<div class="phonewrap"><p class="sub" style="text-align:center;max-width:460px;margin-bottom:10px">고객이 카메라 코드(QR)를 찍으면 열리는 결과지입니다.</p><div class="phone"><div class="sb"><span>' + hm() + '</span><span>결과지</span><span>5G</span></div><div class="in">' + h + '<p class="fine" style="text-align:center">금액은 브리핑북 공급금액표 기준이며 계약 전 공고 원문을 꼭 확인하세요.</p></div></div></div>';
 };
 leadStratGY = function () {
-  return '<p class="sub" style="margin-top:6px">선착순 계약 중인 <b>주거용 오피스텔</b> 현장이에요. 계약률 대신 고객이 고른 호실 · 직접 거주 / 임대 선택으로 안내해요.</p>' +
+  return '<p class="sub" style="margin-top:6px">잔여 호실을 계약 중인 <b>주거용 오피스텔</b> 현장이에요. 계약률 대신 고객이 고른 호실 · 직접 거주 / 임대 선택으로 안내해요.</p>' +
     '<p class="k" style="margin-top:12px">1. 일정</p><div class="tw"><table class="mini"><tbody>' + GY.sched.map(function (x) { return '<tr><th>' + x[0] + '</th><td>' + esc(x[1]) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
     '<p class="k" style="margin-top:12px">2. 타입 · 실 수</p><div class="tw"><table class="mini"><thead><tr><th>타입</th><th>전용</th><th>발코니</th><th>실</th><th>라인</th></tr></thead><tbody>' + GY.types.map(function (t) { return '<tr><td><b>' + t.t + '</b></td><td>' + t.ex + '㎡</td><td>' + t.balc + '㎡</td><td>' + t.n + '실</td><td>' + esc(t.lines) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
     '<p class="k" style="margin-top:12px">3. 오피스텔 규정</p><dl class="kv">' + GY.rules.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
@@ -14735,7 +14728,7 @@ var WR7 = {
     ['121B', 'Panorama Suite', ['앞뒤로 바람이 통하는 4Bay', '주방 옆 다이닝 공간 · 개방감', '발코니 37.36㎡ · 각 동 1 · 4호 라인'], '거실 · 다이닝을 넓게 쓰고 싶은 가족']
   ],
   faq: [
-    ['자격', '청약통장이 필요해요?', '아니요. 오피스텔이라 통장 · 주택 수 · 사는 곳 제한이 없어요. 지금은 잔여 호실을 수의계약(선착순)으로 계약해요.', '분양광고 전문', 1],
+    ['자격', '청약통장이 필요해요?', '아니요. 오피스텔이라 통장 · 주택 수 · 사는 곳 제한이 없어요. 지금은 잔여 호실을 추첨 없이 수의계약으로 계약해요.', '분양광고 전문', 1],
     ['자격', '집이 있어도 계약할 수 있어요?', '네. 만 19세 이상이면 집이 있어도 계약할 수 있어요.', '분양광고 전문', 1],
     ['자격', '이거 사면 아파트 청약 때 집으로 쳐요?', '아니요. 오피스텔(분양권 포함)은 아파트 청약 때 주택으로 치지 않아요.', '공식 홈페이지 청약조건', 1],
     ['전매', '바로 팔 수 있어요?', '분양계약일부터 사용승인 후 소유권이전등기 때까지 팔 수 없어요. 상속만 예외예요.', '분양광고 전문', 1],
@@ -15620,7 +15613,7 @@ function pv85() { var p = document.querySelector('#app .preview67'); if (p && /^
       if (!p || !p.c || !p.c.vid || Date.now() - p.at > 3600000) return;
       if (/^#(r|d|h|rm)=|^#rm\b|mir81=|tk65=|srv=|pr58=|#pair/.test(h) || PR58.role === 'rem') return;
       var same = S.view === 'client' && S.c && S.c.vid === p.c.vid; /* 기존 새로고침 복원(일부 항목)보다 이쪽이 더 많이 담고 있음 */
-      if (p.sid && p.sid !== S.sid) { try { switchSite(p.sid); } catch (e) { } }
+      if (off868(p.sid)) return; veil868(); if (p.sid && p.sid !== S.sid) { try { switchSite(p.sid); } catch (e) { } }
       if (p.persona) S.persona = p.persona;
       S.c = Object.assign(newC(), p.c);
       try { display67 = !!p.disp; } catch (e) { }
@@ -16045,7 +16038,7 @@ function day836(base, n) { var y = new Date(base.getTime() + n * 864e5).getFullY
 function next836(from) {
   if (from) {
     var o = S.snapObj || snapObj(), d = o && o.c && o.c.nx8;
-    return '<div class="wn725"><p class="v9k">다음 연락</p><p class="nx836d">' + (d ? '<b>' + day836(base725(d), 0) + '</b>에 연락하기로 했어요' : '편하실 때 담당 상담사에게 연락해 주세요') + '</p><p class="v9fine">계약할 수 있는지와 남은 호실은 연락하실 때 다시 확인해 드려요.</p></div>';
+    return '<div class="wn725"><p class="v9k">다음 연락</p><p class="nx836d">' + (d ? '<b>' + day836(base725(d), 0) + '</b>에 연락하기로 했어요' : '편하실 때 담당 상담사에게 연락해 주세요') + '</p><p class="v9fine">계약할 수 있는 집인지는 연락하실 때 다시 확인해 드려요.</p></div>';
   }
   var v = V(), cur = ok836(v.next836) ? v.next836 : '', iso = iso836;
   var opt = [2, 7, 14].map(function (n) { return [iso(n), day836(NOW, n)]; }), known = opt.some(function (x) { return x[0] === cur; });
@@ -16053,7 +16046,7 @@ function next836(from) {
     opt.map(function (x) { return '<button type="button" data-a="next836" data-v="' + x[0] + '" aria-pressed="' + (cur === x[0]) + '" class="' + (cur === x[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') +
     '<label class="' + (cur && !known ? 'on' : '') + '">다른 날 <input type="date" data-n836="1" min="' + iso(0) + '" value="' + (cur && !known ? esc(cur) : '') + '" aria-label="다른 날 고르기"></label>' +
     '<button type="button" data-a="next836" data-v="" aria-pressed="' + !cur + '" class="' + (cur ? '' : 'on') + '">나중에 정할게요</button></div>' +
-    '<p class="v9fine">고르신 날짜는 연락드리는 날이에요. 계약할 수 있는지와 남은 호실은 그때 다시 확인해 드려요.</p></div>';
+    '<p class="v9fine">고르신 날짜는 연락드리는 날이에요. 계약할 수 있는 집인지는 그때 다시 확인해 드려요.</p></div>';
 }
 H.next836 = function (x) { if (x && !ok836(x)) { toast('오늘이나 그 뒤 날짜를 골라 주세요'); render(); return; } V().next836 = x || ''; render(); };
 document.addEventListener('change', function (e) { var t = e.target; if (!t || !t.dataset || !t.dataset.n836) return; if (t.value && t.value < '2000') return; /* 연도를 치는 중 */ H.next836(t.value); });
@@ -16521,7 +16514,7 @@ DEAR_HOOKS.addStyle('css836',
       if (m.t === 'cmd') CMD = Date.now();
       return _recv.apply(this, arguments);
     }
-    if (m.t === 'desk38') { if (PR58.role === 'rem' && !mir()) { var rm = PR58.room; PR58.role = ''; prSave58(); location.href = location.pathname + '?c=' + Date.now().toString(36) + '#mir81=' + rm; } return; }
+    if (m.t === 'desk38') { if (PR58.role === 'rem' && !mir()) { var rm = PR58.room; window.go869 = 1; document.documentElement.classList.add('g869'); PR58.role = ''; prSave58(); location.replace(location.pathname + '?c=' + Date.now().toString(36) + '#mir81=' + rm); } return; }
     if (m.t === 'see38') return;
     return _recv.apply(this, arguments);
   };
@@ -16683,7 +16676,7 @@ DEAR_HOOKS.addStyle('css836',
       var n = custN();
       ov('<div class="lk38b"><p class="k">상담사용 기기</p><h2>' + (n ? '고객 화면 ' + n + '대가 연결돼 있어요' : '고객 기기에 이 번호를 넣어 주세요') + '</h2><p class="nb38">' + code64(PR58.room) + '</p><div class="qr38">' + qrSvg(location.origin + location.pathname + '#mir81=' + PR58.room) + '</div>' +
         '<ol><li>고객 기기에서 디어를 열고 <b>기기 연결</b>을 눌러요</li><li><b>고객이 볼 기기</b>를 고르고 번호를 넣어요. 카메라로 QR을 찍어도 돼요</li><li>두 분이면 두 번째 기기에도 같은 번호를 넣어요</li></ol>' +
-        '<p class="fine">대본 · 메모 · 확인할 것은 고객 기기로 보내지 않아요. 상담 기록은 고객 기기에 저장되지 않아요.</p><div class="v9btns"><button type="button" class="btn p" data-a="close">닫기</button><button type="button" class="btn s2" data-a="deskoff38">연결 끝내기</button></div></div>'); return;
+        '<p class="fine">대본 · 메모 · 확인할 것은 고객 기기로 보내지 않아요. 상담 기록은 고객 기기에 저장되지 않아요.</p><p class="v9p" style="margin-top:10px">상담이 끝나면 고객 기기에는 <b>상담이 종료되었습니다</b>만 나와요. 그 화면 아래 단추를 상담사가 2초 동안 누르면 다시 쓸 수 있어요.</p><div class="v9btns"><button type="button" class="btn p" data-a="close">닫기</button><button type="button" class="btn s2" data-a="deskoff38">연결 끝내기</button></div></div>'); return;
     }
     if (prLive58()) { H.pair58(); return; }
     ov('<div class="lk38b"><p class="k">기기 연결</p><h2>이 기기는 누가 보나요?</h2><div class="pk38"><button type="button" data-a="deskon38"><b>상담사가 볼 기기</b><span>대본과 메모가 보여요. 연결 번호를 띄워요</span></button><button type="button" data-a="mir81"><b>고객이 볼 기기</b><span>자료만 보여요. 상담사 기기의 번호를 넣어요</span></button></div>' +
@@ -16723,7 +16716,7 @@ DEAR_HOOKS.addStyle('css836',
     var d = desk(); document.body.classList.toggle('desk38', d);
     bar38(); if (d && inTalk() && !phone()) l82(); /* 연결 줄 높이만큼 아래 고정 줄을 다시 맞춤 */
     if (d) { phone723(); if (box38() && !box38().querySelector('.ov38')) ovBar38(); }
-    if (d && window.mirState84 && mirState84().mh === 'hold' && vid() && vid() === ss(VK)) setTimeout(function () { if (desk() && mirState84().mh === 'hold') H.mir84ok(); }, 0); /* 새로고침 뒤 같은 상담은 이어서 */
+    /* v8.6.9: 새로고침 뒤 같은 상담을 잇는 일은 rm868이 적어 둔 허락으로 한다 */
     if (WO) sheet38(); ask38(); free38bar();
     if (S.km && S.km.on && !mir()) { var g = document.querySelector('#app .km103m'); if (g && !g.querySelector('.nt38')) g.insertAdjacentHTML('beforeend', '<p class="nt38">어떤 평면을 오래 보셨는지는 담당 상담사에게만 알려 드려요.</p>'); }
     /* 들어가는 곳: 첫 화면 · 설정 */
@@ -17739,7 +17732,7 @@ var FILE846 = { state: '', err: '', pack: null, note: null, vat: {}, done: {}, w
     x.putImageData(I, 0, 0); var b = document.createElement('canvas'); b.width = w; b.height = h; var y = b.getContext('2d'); y.drawImage(T.b, 0, 0, w, h); y.globalCompositeOperation = 'destination-in'; y.filter = 'blur(.7px)'; y.drawImage(m, 0, 0); y.filter = 'none';
     cv.width = w; cv.height = h; var c = cv.getContext('2d'); c.drawImage(T.a, 0, 0, w, h); if (any) c.drawImage(b, 0, 0);
   }
-  function conds() { var c = S.c, v = V(), o = []; if (c.area && /^\d+$/.test(c.area)) o.push(['area', c.area, c.area + '㎡']); if (BUD[c.budget]) o.push(['budget', c.budget, c.budget + '까지']); if (v.flr) { var f = FLRQ.filter(function (x) { return x[0] === v.flr; })[0]; o.push(['flr', v.flr, f ? f[1].replace('도 좋아요', '') : v.flr]); } return o; }
+  function conds() { var c = S.c, v = V(), o = []; if (c.area && /^\d+$/.test(c.area)) o.push(['area', c.area, ar869(c.area)]); if (BUD[c.budget]) o.push(['budget', c.budget, c.budget + '까지']); if (v.flr) { var f = FLRQ.filter(function (x) { return x[0] === v.flr; })[0]; o.push(['flr', v.flr, f ? f[1].replace('도 좋아요', '') : v.flr]); } return o; }
   function spans() {
     var c = S.c, v = V(), o = {}, a = c.fav ? [c.fav] : picks(); if (a.length) { a.forEach(function (k) { var u = unit(k), z = u.l.dong + '-' + u.l.ho; (o[z] = o[z] || []).push([u.b.lo, u.b.hi]); }); return o; }
     if (!conds().length) return o;
@@ -18458,7 +18451,7 @@ var FILE846 = { state: '', err: '', pack: null, note: null, vat: {}, done: {}, w
     else if (s === 'desk') { if (z.res) N = ['go857', 'chk', '모형도에서 확인하기']; else { var n = PATH[z.path].length; var ty7 = PATH[z.path][z.i] === 'type', T7 = arr(z.a.type), sb7 = z.sb || 0; N = ['nx857', '', ty7 && sb7 < feelN() ? (sb7 ? '다음, ' + T7[sb7] : T7[0] + ' 느낌 여쭙기') : z.i < n - 1 ? (PATH[z.path][z.i] === 'size' && arr(z.a.type).length && !arr(z.a.size).length ? '건너뛰기' : '다음 질문') : '세 곳 찾기']; } }
     else if (s === 'money') { N = ['go856', 'end', '다음, 마무리']; }
     else if (s === 'deal') { var i = S.c.fav ? Math.min(4, z.di || 0) : 0; N = i < 4 ? ['di857', String(i + 1), '다음, ' + DL[i + 1]] : ['sv857', '', '휴대폰으로 담아 드리기']; if (!ok857(i)) N[3] = 1; }
-    return TABS.map(function (x) { return btn('go856', x[0], x[1], 'tb' + (x[0] === tab ? ' on' : '')); }).join('') + '<s></s>' + btn('qa857', '', '질문', 'mr qn' + (QA.on ? ' on' : '')) + btn('more856', '', '메뉴', 'mr', ' aria-expanded="' + !!more + '"') + B + backB() + (N ? btn(N[0], N[1], N[2], 'nx' + (N[3] ? ' off' : ''), N[3] ? ' disabled' : '') : '');
+    return TABS.map(function (x) { return btn('go856', x[0], x[1], 'tb' + (x[0] === tab ? ' on' : '')); }).join('') + '<s></s>' + btn('qa857', '', '질문', 'mr qn' + (QA.on ? ' on' : '')) + btn('more856', '', '메뉴', 'mr', ' aria-expanded="' + !!more + '"') + (PR58.role === 'tab' && window.mirState84 && mirState84().mh === 'hold' ? btn('mir84ok', '', '이 상담 같이 보기', 'mr') : '') + B + backB() + (N ? btn(N[0], N[1], N[2], 'nx' + (N[3] ? ' off' : ''), N[3] ? ' disabled' : '') : '');
   }
   /* 더 보기: 손님과 함께 보는 것과 상담사만 보는 것을 가른다. 상담사만 보는 것은 한 번 더 여쭌 뒤에 연다 */
   var ONLY = [['qb837', 'o:q', '대답하는 요령 보기'], ['qb837', 'o:s', '전체 대본'], ['old856', '', '이 장면을 예전 화면으로'], ['me51', '', '내 이름과 번호 넣기'], ['endc12', '', '상담 마치고 기록 남기기'], ['navhome', '', '첫 화면으로'], ['tbset856', '', '앞으로 예전 화면으로 상담'], ['ot15', '', '화면 옷 갈아입기']];
@@ -18875,7 +18868,7 @@ if(typeof prState58==='function'){var _s=prState58;prState58=function(){var m=_s
    담기는 것: 현장 이름, 질문 한 줄, 판 이름. 손님 이름, 연락처, 동과 호수, 소득으로 보이는 글이 있으면 보내기 단추가 열리지 않는다 */
 (function () {
   if (typeof panel41 !== 'function' || !H.mic41) return;
-  var TO = '01072929602', KEY = 'dear.beta68.rep863', MAX = 60, VER = '8.6.8';
+  var TO = '01072929602', KEY = 'dear.beta68.rep863', MAX = 60, VER = '8.6.9';
   var SUR = '남궁|황보|제갈|선우|김|이|박|최|정|강|조|윤|장|임|한|오|서|신|권|황|안|송|전|홍|유|고|문|양|손|배|백|허|남|심|노|하|곽|성|차|주|우|구|민|류|나|진|지|엄|채|원|천|방|공|현|함|변|염|여|추|도|소|석|선|설|마|길|연|위|표|명|기|반|왕|금|옥|육|인|맹|제|모|탁|국|은|편|용';
   var NAME = new RegExp('(^|[^가-힣])(?:' + SUR + ')[가-힣]{1,2}\\s?(?:씨|님|고객|사모님|사장님|엄마|아빠)(?![가-힣]*(?:요금|교육))'), OKN = /(고객|손|선생|배우자|이사|차장|과장|부장|실장|소장|주인|장인|시모|본인|지인|부모|사장|사모|어머|아버|할머|할아버|상담사|팀장|본부장|시부모|장모|형|누나|언니|이모|고모|조합원|임차인|세입자|매도인|집주인)님/g;
   function site() { return String(isGY() ? '호반써밋 에디션 위례' : ORG.site || '').slice(0, 40); }
@@ -18945,6 +18938,159 @@ if(typeof prState58==='function'){var _s=prState58;prState58=function(){var m=_s
   DEAR_HOOKS.beforeRender('k25', function () { if (S.view !== 'phone') back25(); });
   /* 모형도: 이름이 긴 단추 하나는 두 줄로 */
   DEAR_HOOKS.addStyle('css868', '#tb856[data-s=tower]:not(.k-pt) .k-qs{gap:calc(6*var(--f))}#tb856[data-s=tower] .k-qs button[data-v=quiet]{font-size:max(14.5px,calc(16.5*var(--f)));line-height:1.15;text-align:left;padding:0 calc(22*var(--f)) 0 calc(14*var(--f))}');
+})();
+</script>
+
+<script id="v869">
+(function () {
+  function W(f) { try { return f(); } catch (e) { } }
+
+  /* 닫는 스위치: 이 화면과 같은 폴더의 switch.json 하나만 읽는다(주소에 무엇을 붙여도 다른 곳은 읽지 않는다).
+     읽은 글에서 보는 것은 off 안에 SD, GY, PAIR가 있는지뿐이고, 다른 글과 숫자는 화면에 쓰지 않는다. 못 읽거나 깨지면 지금 상태 그대로 둔다 */
+  var ALL868 = ['SD', 'GY', 'PAIR'], ROOT = document.documentElement, KEY = RECKEY.replace('recs.v1', 'off868');
+  var URL868 = location.origin + location.pathname.replace(/[^\/]*$/, '') + 'switch.json';
+  function read() {
+    if (!window.fetch) return Promise.resolve(null);
+    return fetch(URL868 + '?t=' + Date.now(), { cache: 'no-store', redirect: 'error', credentials: 'omit' }).then(function (r) { return r.ok && r.type === 'basic' ? r.text() : ''; }).then(function (t) {
+      var j = t.length < 2000 ? JSON.parse(t) : null, a = j && j.off;
+      return Array.isArray(a) && a.every(function (x) { return typeof x === 'string'; }) && (!a.length || ALL868.some(function (k) { return a.indexOf(k) >= 0; })) ? ALL868.filter(function (k) { return a.indexOf(k) >= 0; }) : null;
+    }).catch(function () { return null; });
+  }
+  /* 화면을 통째로 덮는 한 장. 덮는 동안 아래의 글은 그리지 않는다 */
+  function panel(h) {
+    var b = document.getElementById('off868'); ROOT.classList.toggle('shut868', !!h); if (!h) { if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('div'); b.id = 'off868'; b.setAttribute('role', 'alert'); document.body.appendChild(b); }
+    if (b.getAttribute('data-h') !== h) { b.innerHTML = '<div>' + h + '</div>'; b.setAttribute('data-h', h); }
+  }
+  var NOTE = 0; function note(h) { NOTE = 1; HOLD = ''; panel(''); p10bad(h); } /* 스위치가 띄운 안내장. 깨진 링크의 안내장과 나눈다 */
+  var WAIT = '<b>잠시만 기다려 주세요</b><p>상담사가 다음 화면을 준비하고 있습니다.</p>'; window.panel868 = panel; window.WAIT868 = WAIT;
+  /* 손님이 보던 중에 닫히면 온 화면을 한 장으로 덮고, 상담사가 2초 길게 눌러야 걷는다. 새로 고치거나 다시 열려도 그대로 남는다 */
+  var HK = RECKEY.replace('recs.v1', 'hold868'), HOLD = '';
+  function mark(sid) { W(function () { sessionStorage.setItem(HK, sid); }); }
+  var PRESS = '<p><button type="button" class="btn s2" id="ok868">상담사용 단추입니다. 2초 누르면 첫 화면으로 갑니다</button></p>';
+  function press(f) {
+    var b = document.getElementById('ok868'), t = 0; function up() { clearTimeout(t); b.classList.remove('on'); }
+    b.addEventListener('pointerdown', function (e) { e.preventDefault(); clearTimeout(t); b.classList.add('on'); t = setTimeout(f, 2000); });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (k) { b.addEventListener(k, up); }); b.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  }
+  function hold(sid) {
+    mark(sid); if (HOLD) return; HOLD = sid; panel(WAIT + PRESS);
+    press(free);
+  }
+  /* 손님께 드릴 기기로 이을 때: 이어질 때까지 안내 한 장만 보인다. 이어지지 않으면 상담사가 길게 눌러 첫 화면으로 간다 */
+  window.join868 = function (mir, off) {
+    function put(h) { panel(h + PRESS); press(function () { if (mir) { H.mir81off(); return; } free869(); off(); panel(''); }); }
+    put('<b>연결하고 있습니다</b><p>상담사 기기와 이어지면 화면이 저절로 바뀝니다.</p>');
+    setTimeout(function () { if (document.getElementById('ok868') && /연결하고/.test(document.getElementById('off868').innerText)) put('<b>번호를 다시 확인해 주세요</b><p>상담사 기기가 꺼져 있거나 인터넷이 끊겨도 이 화면이 나옵니다. 이어지면 화면이 저절로 바뀝니다.</p>'); }, 6000);
+  };
+  function free() { var sid = HOLD; HOLD = ''; window.fold869 = window.up869 = 1; W(function () { sessionStorage.removeItem(HK); }); W(function () { guard869(); }); panel(''); W(render); W(function () { scrollTo(0, 0); }); if (off868(sid)) say868(sid); }
+  function shut() {
+    var sid = S.sid, rem = PR58.role === 'rem', to = sid === 'SD' ? 'GY' : 'SD'; if (!off868(sid)) return;
+    if (S.view === 'phone' && /^#r=/.test(location.hash)) { /* 손님이 받은 결과지: 금액 대신 담당 상담사의 번호만 */
+      var a = S.snapAgent || {}, t = String(a.tel || '').replace(/[^\d-]/g, '');
+      note('<h1>지금은 이 결과지를 열지 않습니다</h1><p>현장 자료를 다시 확인하고 있습니다. 담당 상담사에게 연락해 주세요.</p>' + (t ? '<p><a href="tel:' + t + '" style="font-weight:800;color:#1F2A44">' + esc(((a.title || '') + ' ' + (a.name || '')).trim()) + ' ' + t + '</a></p>' : '')); return;
+    }
+    if (rem) { S.c = newC(); panel(WAIT); return; }
+    var seen = S.view === 'client' || S.view === 'phone'; if (S.view === 'client' || S.preview67 === 'client') W(saveCur);
+    if (seen) { if (off868(to)) mark(sid); else hold(sid); } /* 아래의 첫 화면을 그리기 전에 먼저 덮는다 */
+    W(forget67); W(forgetVisit68); S.c = newC(); S.practice = null; S.p30 = ''; S.view = 'tablet'; S.tab = 'today'; W(function () { history.replaceState(null, '', location.pathname + location.search + '#tablet'); });
+    if (off868(to)) { W(function () { live83save(); }); note('<h1>지금은 상담 화면을 열지 않습니다</h1><p>현장 자료를 다시 확인하고 있습니다. 확인이 끝나면 저절로 다시 열립니다.</p>'); return; }
+    switchSite(to); W(render); W(function () { scrollTo(0, 0); document.getElementById('toast').innerHTML = ''; }); if (!HOLD) say868(sid);
+  }
+  /* 기기 연결을 닫으면: 태블릿은 연결만 끊고 상담은 그대로 한다. 이어져 있던 기기와 옛 연결 큐알로 들어온 기기에는 안내 한 장만 나온다 */
+  function cut() {
+    if (PR58.role === 'tab') { var k = S.view === 'client' && clean67(); W(function () { H.pair58off(); }); if (k && !clean67()) { display67 = true; W(render); } } /* 손님께 보여 드리던 화면은 그대로 둔다 */
+    else if (PR58.role === 'rem') note('<h1>기기 연결은 지금 쓰지 않습니다</h1><p>상담은 담당 상담사의 태블릿으로 함께 보시면 됩니다.</p>');
+  }
+  function set(a) {
+    if (ALL868.filter(off868).join() === a.join()) return; OFF868 = {}; a.forEach(function (k) { OFF868[k] = 1; });
+    ALL868.forEach(function (k) { ROOT.classList.toggle('off-' + k, off868(k)); }); 
+    if (document.getElementById('p10bad')) { if (NOTE) location.reload(); return; }
+    if (off868('PAIR')) { cut(); if (document.getElementById('p10bad')) return; }
+    if (off868(S.sid)) shut(); else if (!HOLD) { panel(''); W(render); }
+  }
+  function keep(a) { W(function () { if (a.length) localStorage.setItem(KEY, JSON.stringify(a)); else localStorage.removeItem(KEY); }); }
+  var DONE = 0; /* 이번에 켠 뒤로 한 번이라도 제대로 읽었나 */
+  function look() { return read().then(function (a) { if (a) { DONE = 1; keep(a); set(a); } else if (!DONE) set(last868()); }); }
+  window.late868 = function () { if (KNOW868) return; if (!DONE) set(last868()); know868(); }; /* 4초가 지나도 답이 없으면 마지막 목록대로 */
+  W(function () { var h = sessionStorage.getItem(HK); if (h && PR58.role !== 'rem' && !/^#[rdh]=/.test(location.hash)) hold(h); });
+  look().then(know868, know868).then(function () { setTimeout(renew, 0); });
+  /* 앞 판에서 만든 연결 번호는 이어 쓰지 않는다. 하던 상담은 그대로 두고, 그 상담이 끝나거나 새 상담이 시작될 때 끊은 뒤 상담사에게 새로 이으시라고 알린다. 새 번호는 옛 연결로 보내지 않는다 */
+  var RK = RECKEY.replace('recs.v1', 'rm869'), OLD = '', VID0 = S.view === 'client' && S.c && S.c.vid || '', TELL = 0;
+  W(function () { if (PR58.role === 'tab' && PR58.room && sessionStorage.getItem(RK) !== PR58.room) OLD = PR58.room; });
+  function renew() {
+    if (OLD && KNOW868) {
+      if (PR58.role !== 'tab' || PR58.room !== OLD) OLD = '';
+      else if (!(VID0 && (S.view === 'client' || S.view === 'phone') && S.c && S.c.vid === VID0)) { OLD = ''; TELL = 1; W(function () { H.pair58off(); }); if (S.view !== 'tablet') toast('기기 연결은 상담 뒤에 새로 이어 주세요'); }
+    }
+    if (TELL && S.view === 'tablet' && !HOLD && !document.querySelector('#ovl .box')) { TELL = 0; ov('<h2>기기 연결을 새로 이어 주세요</h2><p class="v9p" style="margin-top:8px">새 판으로 바뀌어 앞에 쓰던 연결 번호를 닫았습니다. 상담 기록은 그대로 있습니다. 다른 기기와 함께 보시려면 새 번호로 이어 주세요.</p><div class="v9btns" style="margin-top:14px"><button type="button" class="btn p" data-a="link38">새 번호로 잇기</button><button type="button" class="btn s2" data-a="close">나중에</button></div>'); }
+  }
+  DEAR_HOOKS.beforeRender('renew869', function () { if (OLD || TELL) setTimeout(renew, 0); });
+  setInterval(function () { if (!document.hidden) look(); }, 120000); document.addEventListener('visibilitychange', function () { if (!document.hidden) look(); }); window.addEventListener('online', look);
+  ['site', 'archopen'].forEach(function (k) { var f = H[k]; if (f) H[k] = function (v) { if (off868(v)) { say868(v); return; } return f.apply(this, arguments); }; });
+  if (H.scene) { var _sc = H.scene; H.scene = function () { if (off868('SD')) { say868('SD'); return; } return _sc.apply(this, arguments); }; }
+  var PK = ['link38', 'pair58', 'pair58try', 'pc64', 'pc64go', 'deskon38', 'mir81', 'mir81go', 'mir82go', 'mir84ok', 'hold38', 'send38', 'free38'];
+  PK.forEach(function (k) { var f = H[k]; if (f) H[k] = function () {
+    if (off868('PAIR')) { ov('<h2>기기 연결은 지금 쓰지 않습니다</h2><p class="v9p" style="margin-top:8px">상담은 이 태블릿 하나로 그대로 하실 수 있습니다. 결과지 QR, 견적, 저장은 전과 같습니다.</p><div class="v9btns" style="margin-top:14px"><button type="button" class="btn p" data-a="close">닫기</button></div>'); return; }
+    return f.apply(this, arguments);
+  }; });
+  var _po = prOpen58; prOpen58 = function () { if (off868('PAIR')) return; if (PR58.role === 'tab' && PR58.room && PR58.room !== OLD) W(function () { sessionStorage.setItem(RK, PR58.room); }); return _po.apply(this, arguments); };
+  var _ra = remApply58; remApply58 = function (m) {
+    if (PR58.role === 'rem' && m && m.s) { if (off868(String(m.s.sid))) { PR58.last = Date.now(); PR58.on = true; PR58.wait = false; S.c = newC(); panel(WAIT); return; } panel(''); }
+    return _ra.apply(this, arguments);
+  };
+
+  DEAR_HOOKS.addStyle('css869', '#off868{position:fixed;inset:0;z-index:2147482000;background:#fff;color:#17211d;display:grid;place-items:center;padding:28px;text-align:center}#off868 b{font-size:26px;letter-spacing:-.03em}#off868 p{margin:14px 0 0;font-size:18px;line-height:1.6;word-break:keep-all}#off868 .btn{min-height:52px;margin:4px}#ok868{margin-top:30px!important;min-height:60px!important;max-width:min(92vw,560px);padding:10px 24px!important;font-size:19px!important;line-height:1.45;word-break:keep-all;white-space:normal;transition:background 2s linear;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:none}#ok868.on{background:#185FA5!important;color:#fff!important}html.shut868 body>*:not(#off868):not(#end12):not(style):not(script){display:none!important}body:has(>#end89)>*:not(#end89):not(#off868):not(#end12):not(style):not(script){display:none!important}' +
+    'html.off-GY .sites button[data-v="GY"],html.off-SD .sites button[data-v="SD"]{opacity:.45;text-decoration:line-through}' +
+    'html.off-PAIR :is([data-a="link38"],[data-a="pair58"],[data-a="pc64"],[data-a="mir81"],[data-a="mir82go"],.g83.tb83:has([data-a="pair58"])){display:none!important}');
+})();
+</script>
+<script id="v869b">
+(function () {
+  function mir() { return !!(window.isMir81 && isMir81()); }
+  /* 손님 기기로 쓰는 창의 안내장. 파일 맨 앞에서 가린 것(g869)은 여기서만 걷는다. 앱을 다시 켜도 상담사가 길게 누를 때까지 그대로다 */
+  var ROOT = document.documentElement, P = function (k) { return RECKEY.replace('recs.v1', k); }, GK = P('guest869'), GOT = 0, OWN = 0, RM = /[#&]rm58=/.test(typeof H0_58 === 'string' ? H0_58 : '');
+  function ss(k) { try { return sessionStorage.getItem(P(k)) || ''; } catch (e) { return ''; } }
+  var SH = false; try { SH = /^#r=/.test(H0_58) && !!localStorage.getItem(GK); } catch (e) { }
+  function guard() {
+    if (window.go869) return; /* 고객용으로 다시 여는 중 */
+    if (SH && !OWN && S.view !== 'phone' && !ss('end90')) { try { sessionStorage.setItem(P('end90'), '1'); } catch (e) { } if (window.lock89) lock89(); } /* 결과지만 여는 창 */
+    var g = false; if (PR58.role === 'rem' && (mir() || RM && !OWN)) g = !GOT || mir() && !(S.view === 'client' || S.view === 'phone' || document.body.classList.contains('wait84b'));
+    else if (!/^#r=/.test(location.hash)) g = !!(ss('end90') || ss('hold868'));
+    ROOT.classList.toggle('g869', g);
+  }
+  function some(c) { return /"(src|fam|area|budget|intent|typeF|fav|live|size|ut|flr|front|mdong|band|req|lq|use|own)":"[^"]|"(cands|likes|seen|prio|rk)":\[[^\]]|"(a|op|lk|pw|rec)":\{[^}]/.test(JSON.stringify(c)); } /* 고르거나 적은 것이 하나라도 있는 상담 */
+  window.guard869 = guard; window.free869 = function () { try { localStorage.removeItem(GK); } catch (e) { } OWN = 1; window.up869 = 1; if (!PR58.role) { window.fold869 = 1; if (S.view !== 'tablet') { if (!SH && S.view === 'client' && S.c && S.c.recId && S.c.vid && some(S.c)) try { saveCur(); } catch (e) { } forget67(); S.c = newC(); S.view = 'tablet'; S.p30 = ''; } else if (/^[dh]in$/.test(S.p30 || '')) { guard(); return; } S.tab = 'today'; try { history.replaceState(null, '', location.pathname + location.search + '#tablet'); } catch (e) { } render(); } guard(); }; /* 단추의 말대로 첫 화면으로 */
+  if (mir()) try { localStorage.setItem(GK, '1'); } catch (e) { }
+  if (PR58.role === 'rem' && (mir() || RM) && !document.getElementById('p10bad')) { join868(mir(), function () { OWN = 1; guard(); }); prSend58({ t: 'hello', re: 1 }); }
+  DEAR_HOOKS.afterRender('g869', guard); guard();
+  DEAR_HOOKS.afterRender('fold869', function () { /* 길게 눌러 온 첫 화면: 지난 상담과 등록 고객은 단추를 눌러야 나온다 */
+    if (!window.fold869) return; if (S.view !== 'tablet') { window.fold869 = 0; return; }
+    var L = document.querySelectorAll('#app :is(.today81,.recent67,.jobs68)'), p = document.createElement('div'); if (!L.length) return;
+    p.className = 'today81'; p.innerHTML = '<button type="button" class="btn s2" data-a="fold869" style="grid-column:1/-1;min-height:56px">지난 상담과 등록 고객 보기</button>'; L[0].before(p); L.forEach(function (e) { e.remove(); }); document.querySelectorAll('#app .resume67').forEach(function (e) { e.remove(); });
+  });
+  H.fold869 = function () { window.fold869 = 0; render(); };
+  ['pointerdown', 'pointerup', 'pointercancel', 'click'].forEach(function (k) { addEventListener(k, function (e) { /* 길게 누른 손가락을 뗄 때와 그 뒤 0.5초까지의 눌림은 밑의 단추로 보내지 않는다 */
+    var u = window.up869; if (!u || !e.isTrusted) return; if (k === 'click') { if (u === 1 || Date.now() - u < 500) { e.preventDefault(); e.stopImmediatePropagation(); } } else if (u === 1) { if (k !== 'pointerdown') window.up869 = Date.now(); else if (e.isPrimary) window.up869 = 0; }
+  }, true); });
+  ['popstate', 'hashchange'].forEach(function (k) { addEventListener(k, function () { guard(); if (mir()) prSend58({ t: 'hello', re: 1 }); }); });
+  addEventListener('pagehide', function (e) { if (e.persisted) ROOT.classList.add('g869'); });
+  addEventListener('pageshow', function (e) { if (!e.persisted) return; if (ss('mir81') === '1' || ss('end90') || PR58.role === 'rem') location.reload(); else guard(); });
+  /* 기기를 이은 상담: 대기 중에는 상담 글을 보내지 않는다. 휴대폰 리모컨을 함께 쓰는 방식에서는 상담사가 고를 때까지 휴대폰도 멈춘다 */
+  var _ps = prState58; prState58 = function () {
+    var m = _ps.apply(this, arguments); if (PR58.role !== 'tab' || !m) return m; var q = mirState84(), d = desk38();
+    if (!m.mh) { if (q.ok) m.okc = q.ok; return m; }
+    if (!d && !(q.any && m.mh === 'hold')) return m;
+    var o = { t: 'st', s: { sid: S.sid }, sh: null, ov: '', by: 'tab', seq: m.seq, mon: d ? m.mon : 1, mh: m.mh, r30: 1 }; if (d) { o.h38 = m.h38; o.fr38 = m.fr38; } else o.pz = 1; return o;
+  };
+  var _ra = remApply58; remApply58 = function (m) {
+    if (PR58.role === 'rem' && m && m.s && !off868(String(m.s.sid))) {
+      if (!mir() && m.pz) { PR58.wait = false; panel868('<b>앞 손님과 같이 보던 기기가 있습니다</b><p>그 기기에 이 상담도 보여 드릴지 골라 주세요. 고르실 때까지 이 휴대폰도 멈춰 있습니다.</p><p><button type="button" class="btn p" data-a="mir84off">그 기기 끊기</button> <button type="button" class="btn s2" data-a="mir84ok">이 상담도 같이 보기</button></p>'); return; }
+      if (mir() && !m.mh && Array.isArray(m.okc) && m.okc.indexOf(mirId59()) < 0) m = { t: 'st', s: { sid: m.s.sid }, sh: null, ov: '', by: 'tab', seq: m.seq, mon: 1, mh: 'hold', r30: 1, h38: m.h38, fr38: 0 };
+    }
+    if (PR58.role === 'rem' && m && m.s && (mir() || m.h38 == null)) GOT = 1; /* 고객용 기기를 쓰는 상담이면 리모컨으로 들어온 이 창은 곧 고객용으로 다시 열린다. 그때까지 가려 둔다 */
+    var r = _ra.call(this, m); guard(); return r;
+  };
 })();
 </script>
 </body>
